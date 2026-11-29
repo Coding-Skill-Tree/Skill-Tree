@@ -6,6 +6,8 @@ import PageStatus from "./components/PageStatus/PageStatus.jsx";
 import BasicInfo from "./components/BasicInfo/BasicInfo.jsx";
 import Sidebar from "../../shared-components/sidebar/Sidebar.jsx";
 import PageHeader from "../../shared-components/PageHeader.jsx";
+import { useProgress } from "../../skill-map/hooks/useProgress.js";
+import { allNodes, getStats } from "../../skill-map/lib/progress.js";
 import { AVATARS } from "../onboarding/data/characterOptions.js";
 import "../../shared-components/sidebar/style.css";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
@@ -24,6 +26,9 @@ function ProfilePage() {
   const [user, setUser] = useState(null);
   const [attempt, setAttempt] = useState(0);
   const [loggingOut, setLoggingOut] = useState(false);
+  // 等級與經驗值：和 skill-map 頁同一份本機示範進度，正式 XP API 完成後再換成會員端資料
+  const { progress } = useProgress();
+  const totalStats = getStats(allNodes, progress);
   const [notice, setNotice] = useState(null); // { id, text }，同樣文字再出現時換新 id 重新計時
 
   const showNotice = useCallback((text) => setNotice({ id: Date.now(), text }), []);
@@ -62,7 +67,7 @@ function ProfilePage() {
     setLoggingOut(true);
     try {
       await logout();
-      window.location.assign(ROUTES.home);
+      window.location.assign(ROUTES.introduce);
     } catch {
       showNotice(PROFILE_TEXT.logoutFailed);
       setLoggingOut(false);
@@ -77,6 +82,7 @@ function ProfilePage() {
       <div className="profile-body">
         <Sidebar
           activePage="user"
+          stats={totalStats}
           nickname={user?.username || "前端學習者"}
           avatar={avatar}
         />
