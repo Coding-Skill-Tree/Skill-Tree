@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { Eye, EyeClosed } from "iconoir-react";
 import AuthLayout from "../../auth/components/AuthLayout.jsx";
+import { Field, PasswordField } from "../../auth/components/AuthFields.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
 import { ApiRequestError } from "../../../services/api.js";
 import { registerMember } from "../../../services/memberAuth.js";
@@ -16,60 +16,6 @@ const TEXT = {
   submitting: "建立中…",
   genericError: "目前無法建立帳號，請稍後再試。",
 };
-
-function Field({ id, label, type = "text", value, onChange, onBlur, error, hint, autoComplete, disabled, placeholder, fieldClass = "" }) {
-  const describedBy = [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
-  return (
-    <div className={`st-register-field ${fieldClass}`}>
-      <label htmlFor={id}>{label}</label>
-      <input
-        id={id}
-        type={type}
-        className="st-register-input"
-        value={value}
-        placeholder={placeholder}
-        autoComplete={autoComplete}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-        onBlur={onBlur}
-        aria-invalid={Boolean(error)}
-        aria-describedby={describedBy}
-      />
-      {error && <p className="st-register-error" id={`${id}-error`}><span aria-hidden="true">⚠</span><span>{error}</span></p>}
-    </div>
-  );
-}
-
-function PasswordField({ id, label, value, onChange, onBlur, error, showError = true, hint, disabled, fieldClass = "" }) {
-  const [visible, setVisible] = useState(false);
-  const Icon = visible ? EyeClosed : Eye;
-  const actionText = `${visible ? "隱藏" : "顯示"}${label}`;
-  const describedBy = [error && showError && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
-  return (
-    <div className={`st-register-field ${fieldClass}`}>
-      <label htmlFor={id}>{label}</label>
-      <div className="st-register-password-row">
-        <input
-          id={id}
-          type={visible ? "text" : "password"}
-          autoComplete="new-password"
-          className="st-register-input"
-          value={value}
-          disabled={disabled}
-          onChange={(event) => onChange(event.target.value)}
-          onBlur={onBlur}
-          aria-invalid={Boolean(error)}
-          aria-describedby={describedBy}
-        />
-        <button type="button" className="st-register-toggle" aria-controls={id} aria-label={actionText} title={actionText} disabled={disabled} onClick={() => setVisible((v) => !v)}>
-          <Icon className="st-register-toggle-icon" aria-hidden="true" focusable="false" />
-        </button>
-      </div>
-      {error && showError && <p className="st-register-error" id={`${id}-error`}><span aria-hidden="true">⚠</span><span>{error}</span></p>}
-      {hint && <p className="st-register-hint" id={`${id}-hint`}>{hint}</p>}
-    </div>
-  );
-}
 
 export default function RegisterPage() {
   const navigate = useNavigate();

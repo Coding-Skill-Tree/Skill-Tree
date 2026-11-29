@@ -37,6 +37,7 @@
 .st-register-input { width: 100%; min-width: 0; height: 2.75em; padding: .4em .75em; color: var(--st-text); background: var(--st-input); border: 1px solid var(--st-input-border); border-radius: .5em; outline: none; }
 .st-register-input:focus { border-color: var(--st-accent); box-shadow: 0 0 0 2px #c5f07220; }
 .st-register-input[aria-invalid="true"] { border-color: var(--st-danger); border-width: 2px; }
+.st-register-description { margin: .25em 0 1.1667em; color: var(--st-muted); font-size: .9167em; }
 .st-register-email { margin-bottom: 2.1667em; }
 .st-register-password { margin-bottom: 1em; }
 .st-register-password-row { display: flex; gap: .4167em; }
@@ -48,6 +49,8 @@
 .st-register-success { margin-top: .9167em; color: var(--st-accent); }
 .st-register-submit { margin-top: 4em; background: var(--st-accent); color: var(--st-bg); border-color: var(--st-accent); }
 .st-register-submit:hover { background: #d5fa97; }
+/* 用連結做的按鈕：不要被 AuthLayout 的連結色（綠）蓋掉文字色 */
+.st-register-page a.st-register-button { color: var(--st-bg); text-decoration: none; }
 .st-register-login { margin: .75em 0 0; font-size: .9167em; }
 .st-register-login a { color: var(--st-accent); text-underline-offset: .14em; }
 .st-register-page a:focus-visible, .st-register-page button:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 3px; }
