@@ -11,6 +11,8 @@
   --st-muted: #91a395;
   --st-danger: #f07872;
   flex: 1;
+  display: flex;
+  flex-direction: column;
   background: var(--st-bg);
   color: var(--st-text);
   font: 400 clamp(12px, 1.3483vw, 16px)/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
@@ -21,7 +23,7 @@
 
 
 
-.st-register-main { display: flex; justify-content: center; padding: 1.4167em 1em 3em; }
+.st-register-main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 28px 1em; }
 .st-register-form { width: 100%; max-width: 25.6667em; margin: 0; }
 .st-register-card { min-width: 0; margin: 0; padding: .8333em .9167em 1em; background: var(--st-panel); border: 1px solid var(--st-border); border-radius: .75em; box-shadow: 0 2em 4em rgba(0,0,0,.09); }
 .st-register-card legend { margin-left: 0; padding: 0 .35em; color: var(--st-accent); font-weight: 600; }
@@ -38,7 +40,7 @@
 .st-register-email { margin-bottom: 2.1667em; }
 .st-register-password { margin-bottom: 1em; }
 .st-register-password-row { display: flex; gap: .4167em; }
-.st-register-toggle { width: 48px; min-width: 48px; min-height: 48px; flex: 0 0 48px; padding: 0; background: var(--st-input); border: 1px solid var(--st-input-border); border-radius: .5em; color: var(--st-accent); }
+.st-register-toggle { display: flex; align-items: center; justify-content: center; width: 2.75em; min-width: 2.75em; height: 2.75em; min-height: 0; flex: 0 0 2.75em; padding: 0; background: var(--st-input); border: 1px solid var(--st-input-border); border-radius: .5em; color: var(--st-accent); }
 .st-register-toggle-icon { width: 22px; height: 22px; stroke-width: 1.8; }
 .st-register-hint { margin: -.1em 0 0 .5em; font-size: .8333em; color: var(--st-muted); }
 .st-register-error, .st-register-success { margin: 0; font-size: .8333em; line-height: 1.5; font-weight: 600; }
@@ -52,10 +54,11 @@
 @media (max-width: 600px) {
   .st-register-page { font-size: 14px; }
 
-  .st-register-main { padding: 1.75em 1em 3em; }
+  .st-register-main { padding: 28px 1em; }
   .st-register-form { max-width: 26em; }
   .st-register-input { font-size: 16px !important; height: 44px; }
-  .st-register-button, .st-register-toggle { min-height: 44px; }
+  .st-register-button { min-height: 44px; }
+  .st-register-toggle { height: 44px; width: 44px; min-width: 44px; flex-basis: 44px; }
   .st-register-email { margin-bottom: 1.5em; }
   .st-register-submit { margin-top: 2.5em; }
 }
