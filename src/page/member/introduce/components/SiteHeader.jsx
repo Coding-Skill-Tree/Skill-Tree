@@ -4,7 +4,7 @@ import { BrandLogo } from "./Decorations.jsx";
 function SiteHeader() {
   return (
     <header className="site-header">
-      <a className="site-brand" href="/introduce/">
+      <a className="site-brand" href="/skilltree">
         <BrandLogo />
         <span className="site-brand-text">
           <span className="site-brand-name">{SITE_NAME}</span>
