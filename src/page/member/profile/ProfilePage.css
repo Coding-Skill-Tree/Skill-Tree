@@ -21,14 +21,6 @@
   align-items: start;
 }
 
-@media (min-width: 601px) {
-  /* 桌面版 sidebar 固定在頁首下方，高度扣掉頁首的 61px，避免多出捲動 */
-  .profile-body > .sidebar {
-    top: 61px;
-    height: calc(100dvh - 61px);
-  }
-}
-
 @media (max-width: 600px) {
   /* 手機版 sidebar 是頂部橫列，改成單欄 */
   .profile-body {
@@ -45,6 +37,12 @@
   max-width: 880px;
   margin: 0 auto;
   padding: 20px 16px 40px;
+}
+
+/* 整站（src/main.jsx）會一起載入 dashboard 的 .profile-card（align-items: center），
+   這裡用較高的優先權固定成撐滿寬度，避免基本資料區塊被縮在中間 */
+.profile-main .profile-card {
+  align-items: stretch;
 }
 
 /* ---------- 頁面卡片 ---------- */

@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { PROFILE_TEXT, ROUTES } from "./data/profileContent.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { getMe, logout } from "../../../services/memberAuth.js";
-import SiteHeader from "./components/SiteHeader/SiteHeader.jsx";
 import PageStatus from "./components/PageStatus/PageStatus.jsx";
 import BasicInfo from "./components/BasicInfo/BasicInfo.jsx";
 import Sidebar from "../../shared-components/sidebar/Sidebar.jsx";
+import PageHeader from "../../shared-components/PageHeader.jsx";
 import { AVATARS } from "../onboarding/data/characterOptions.js";
 import "../../shared-components/sidebar/style.css";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
@@ -69,21 +69,21 @@ function ProfilePage() {
     }
   }
 
+  const avatar = AVATARS.find((a) => a.id === user?.avatarId) ?? null;
+
   return (
     <div className="profile-page">
       <FloatingNotice notice={notice} onDone={clearNotice} />
-      <SiteHeader />
       <div className="profile-body">
         <Sidebar
           activePage="user"
           nickname={user?.username || "前端學習者"}
-          avatar={AVATARS.find((a) => a.id === user?.avatarId) ?? null}
+          avatar={avatar}
         />
 
         <main className="profile-main">
+        <PageHeader title={PROFILE_TEXT.title} avatarSrc={avatar?.image} />
         <div className="profile-card">
-          <h1 className="profile-title">{PROFILE_TEXT.title}</h1>
-
           {status === "ready" ? (
             <>
               {/* 儲存成功後用 API 回傳的會員資料同步此頁面。 */}
