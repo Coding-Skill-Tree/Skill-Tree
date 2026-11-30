@@ -14,7 +14,7 @@ export const ROUTES = {
 
 export const FORGOT_TEXT = {
   title: "忘記密碼",
-  description: "輸入註冊時使用的 Email；如果符合帳號，我們會寄出六位數密碼重設驗證碼。",
+  description: "輸入註冊時使用的 Email；如果符合帳號，我們會寄出六位數驗證碼。",
   emailLabel: "Email",
   emailPlaceholder: "you@example.com",
   submitLabel: "寄出驗證碼",

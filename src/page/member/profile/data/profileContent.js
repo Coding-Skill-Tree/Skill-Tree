@@ -1,10 +1,10 @@
 // 個人檔案頁的文字與路徑（第一階段靜態資料，不串 API）。
 
-export const SITE_NAME = "Skill Tree";
 
 // 正式路由。第一階段建立角色頁還沒接路由，所以 onboarding 先指向它的 html 檔。
 export const ROUTES = {
   home: "/",
+  introduce: "/skilltree", // 介紹頁，登出後回到這裡
   login: "/login",
   onboarding: "/onboarding",
   learn: "/skillmap",
@@ -34,7 +34,3 @@ export const PROFILE_TEXT = {
   loadFailed: "載入失敗，請再試一次",
   retry: "重試",
 };
-export const NAV_LINKS = [
-  { label: "技能樹地圖", href: ROUTES.learn },
-  { label: "個人檔案", href: ROUTES.profile, current: true },
-];

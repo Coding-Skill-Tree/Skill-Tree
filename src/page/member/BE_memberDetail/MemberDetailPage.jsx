@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ADMIN_ROUTES, COMMON_TEXT } from "../BE_member/shared/adminContent.js";
-import { getMember, restoreMember, suspendMember } from "../BE_member/shared/fakeAdminApi.js";
+import { getMember, restoreMember, suspendMember } from "../BE_member/shared/adminApi.js";
 import { useAdminSession, isAdminUnauthenticated } from "../BE_member/shared/useAdminSession.js";
 import AdminHeader from "../BE_member/shared/AdminHeader/AdminHeader.jsx";
 import AdminStatus from "../BE_member/shared/AdminStatus/AdminStatus.jsx";
@@ -9,7 +9,6 @@ import { formatJoinDate } from "../profile/utils/formatJoinDate.js";
 // 彈窗、浮動通知、示範區塊沿用前台會員頁的元件
 import Modal from "../forget_pwd/components/Modal/Modal.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
-import DemoHint from "../forget_pwd/components/DemoHint/DemoHint.jsx";
 import InfoList from "./components/InfoList/InfoList.jsx";
 import { NO_DATA, formatCourseProgress, formatLevel, formatXp } from "./utils/gameDataFormat.js";
 import "./MemberDetailPage.css";
@@ -40,15 +39,6 @@ const ACTIONS = {
     request: restoreMember,
   },
 };
-
-const DEMO_LINKS = [
-  { label: "小明（正常）", href: "./index.html?id=45" },
-  { label: "未完成建立角色＋Google", href: "./index.html?id=43" },
-  { label: "已停權", href: "./index.html?id=33" },
-  { label: "有遊戲數據", href: "./index.html?id=45&demo=game-data" },
-  { label: "找不到會員", href: "./index.html?id=999999" },
-  { label: "停權／恢復失敗", href: "./index.html?id=45&demo=action-error" },
-];
 
 function MemberDetailPage() {
   const session = useAdminSession();
@@ -202,16 +192,6 @@ function MemberDetailPage() {
             </>
           )}
         </div>
-
-        <DemoHint>
-          <p className="demo-hint-links">
-            {DEMO_LINKS.map((item) => (
-              <a key={item.label} className="text-link" href={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </p>
-        </DemoHint>
       </main>
 
       {/* 停權／恢復確認：按「取消」或 Esc 關閉、不送請求；關閉後焦點回到停權／恢復按鈕 */}

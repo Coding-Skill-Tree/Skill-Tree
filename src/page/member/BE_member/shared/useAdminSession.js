@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAdminMe } from "./fakeAdminApi.js";
+import { getAdminMe } from "./adminApi.js";
 import { ADMIN_ROUTES } from "./adminContent.js";
 
 // 後台受保護頁面（會員列表、會員詳情）共用：確認後台登入狀態。

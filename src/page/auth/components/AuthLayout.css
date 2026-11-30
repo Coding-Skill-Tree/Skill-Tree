@@ -20,6 +20,9 @@
 .st-login, .st-login * { box-sizing: border-box; }
 .st-login button, .st-login input { font: inherit; }
 .st-login a { color: var(--accent); }
+/* 共用按鈕（button.css）做成的連結，文字色維持按鈕自己的設定，不要被上面的連結色蓋掉 */
+.st-login a.btn-primary { color: var(--color-bg, #10130f); }
+.st-login a.btn-secondary { color: var(--color-text, #eef5e9); }
 .st-login button, .st-login a { -webkit-tap-highlight-color: transparent; }
 .st-login :is(button, a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .st-login__header {
