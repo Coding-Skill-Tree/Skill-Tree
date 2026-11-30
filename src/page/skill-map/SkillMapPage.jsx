@@ -1,164 +1,77 @@
 import { useRef, useState } from "react";
 import PageHeader from "../shared-components/PageHeader.jsx";
-import { skills } from "./data/skills.js";
-import {
-  allNodes,
-  getNodes,
-  getStats,
-  getStatus,
-  nextNode,
-  nodeById,
-} from "./lib/progress.js";
-import { useProgress } from "./hooks/useProgress.js";
 import Sidebar from "../shared-components/Sidebar.jsx";
-import SkillSelector from "./components/SkillSelector.jsx";
-import SkillMap from "./components/SkillMap.jsx";
-import TaskPanel from "./components/TaskPanel.jsx";
-import LearningDialog from "./components/LearningDialog.jsx";
+import SkillTreeMap from "./components/SkillTreeMap.jsx";
+import SkillMapEmptyState from "./components/SkillMapEmptyState.jsx";
+import DemoSkillMapPage from "./DemoSkillMapPage.jsx";
+import { useSkillCatalog } from "./hooks/useSkillCatalog.js";
 import "./style/skill-map.css";
 
-// onShowHistory(nodeId) 由歷史紀錄模組提供；尚未整合時顯示提示而非建立假資料。
-export default function SkillMapPage({ onShowHistory }) {
-  const { progress, storageError, start, complete, reset } = useProgress();
+function OfficialSkillMapPage() {
+  const {
+    catalog,
+    skillNodes,
+    errorMessage,
+    status: catalogStatus,
+    retry: retryCatalog,
+  } = useSkillCatalog();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const mobileNavToggleRef = useRef(null);
-  const totalStats = getStats(allNodes, progress);
+
   const closeMobileNav = () => {
     setIsMobileNavOpen(false);
     mobileNavToggleRef.current?.focus();
   };
-  const [activeSkill, setActiveSkill] = useState("html");
-  const [selectedBySkill, setSelectedBySkill] = useState({});
-  const [view, setView] = useState("map");
-  const [sessionId, setSessionId] = useState(null);
-  const [announcement, setAnnouncement] = useState("");
-  const [historyNotice, setHistoryNotice] = useState("");
-  const skill = skills.find((s) => s.id === activeSkill);
-  const nodes = getNodes(skill);
-  const node =
-    nodes.find((n) => n.id === selectedBySkill[activeSkill]) ??
-    nextNode(skill, progress);
-  const status = getStatus(node, progress);
-  const stats = getStats(nodes, progress);
-  const upcoming = nodes[nodes.findIndex((n) => n.id === node.id) + 1];
-  function selectNode(id, bringPanel = false) {
-    setSelectedBySkill((previous) => ({ ...previous, [activeSkill]: id }));
-    if (bringPanel && window.matchMedia("(max-width: 850px)").matches)
-      requestAnimationFrame(() =>
-        document
-          .getElementById("task-panel")
-          ?.scrollIntoView({ block: "nearest" }),
-      );
-  }
-  function openLearning() {
-    if (status === "locked") return;
-    start(node.id);
-    setSessionId(node.id);
-  }
-  function finishLearning() {
-    if (
-      !sessionId ||
-      getStatus(nodeById.get(sessionId), progress) !== "in-progress"
-    )
-      return;
-    const next = nodes[nodes.findIndex((n) => n.id === sessionId) + 1];
-    complete(sessionId);
-    setSelectedBySkill((previous) => ({
-      ...previous,
-      [activeSkill]: next?.id ?? sessionId,
-    }));
-    setSessionId(null);
-    setAnnouncement(`${sessionId} 示範完成，學習進度已更新。`);
-  }
-  function resetDemo() {
-    if (window.confirm("確定清除本裝置的全部示範學習紀錄？")) {
-      reset();
-      setSelectedBySkill({});
-      setSessionId(null);
-      setAnnouncement("示範進度已清除。");
-    }
-  }
+
   return (
     <div className="skill-map-page app-layout">
       <Sidebar
-        user={{
-          name: "前端學習者",
-          avatar: "ST",
-          level: totalStats.level,
-          xp: totalStats.xp,
-        }}
+        user={{ name: "前端學習者", avatar: "ST", level: "—", xp: "—" }}
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />
       <main className="main-content" id="main-content">
         <PageHeader
-          title="選擇前端學習技能"
-          description="挑選一個你想精進的前端技能，展開專屬的學習地圖。"
-          eyebrow="CHOOSE YOUR SKILL"
+          title="技能樹地圖"
+          description="查看技能節點、位置與先修關係。"
+          eyebrow="SKILL TREE MAP"
           onOpenMobileNav={() => setIsMobileNavOpen(true)}
           mobileNavToggleRef={mobileNavToggleRef}
         />
-        <p className="demo-banner">開發測試版 · 示範通關 / 本機進度儲存</p>
-        {storageError && (
-          <p className="storage-warning" role="alert">
-            瀏覽器儲存空間無法寫入，重新整理可能遺失進度。
+        {catalogStatus === "loading" && (
+          <p className="catalog-notice" role="status">
+            技能樹地圖載入中…
           </p>
         )}
-        <SkillSelector
-          skills={skills}
-          activeSkill={activeSkill}
-          progress={progress}
-          onSelect={setActiveSkill}
-        />
-        {historyNotice && (
-          <p className="integration-notice" role="status">
-            {historyNotice}
-          </p>
-        )}
-        <div className="learning-layout">
-          <div className="learning-maps">
-            <SkillMap
-              key={skill.id}
-              skill={skill}
-              stats={stats}
-              progress={progress}
-              selectedId={node.id}
-              onSelect={(id) => selectNode(id, true)}
-              view={view}
-              onViewChange={setView}
-              onReset={resetDemo}
-            />
+        {catalogStatus === "error" && (
+          <div className="catalog-notice catalog-notice-error" role="alert">
+            <span>{errorMessage}</span>
+            <button type="button" onClick={retryCatalog}>
+              重新載入技能樹
+            </button>
           </div>
-          <TaskPanel
-            skill={skill}
-            node={node}
-            status={status}
-            onStart={openLearning}
-            hasNext={Boolean(upcoming)}
-            onNext={() => upcoming && selectNode(upcoming.id)}
-            onShowHistory={(id) => {
-              if (onShowHistory) onShowHistory(id);
-              else {
-                setHistoryNotice(
-                  `已選擇 ${id}：歷史紀錄視窗待與組員的元件整合。`,
-                );
-              }
-            }}
+        )}
+        {catalogStatus === "empty" && (
+          <SkillMapEmptyState
+            categoryCount={catalog.categories.length}
+            onRetry={retryCatalog}
           />
-        </div>
-        <p className="sr-only" role="status">
-          {announcement}
-        </p>
-        {sessionId && (
-          <LearningDialog
-            key={sessionId}
-            node={nodeById.get(sessionId)}
-            completed={progress[sessionId] === "completed"}
-            onClose={() => setSessionId(null)}
-            onComplete={finishLearning}
-          />
+        )}
+        {catalogStatus === "ready" && (
+          <>
+            <p className="catalog-notice" role="status">
+              {catalog.categories.length} 個分類、{skillNodes.length} 個技能節點
+              （目錄版本 {catalog.catalogVersion}）
+            </p>
+            <SkillTreeMap nodes={skillNodes} />
+          </>
         )}
       </main>
     </div>
   );
+}
+
+export default function SkillMapPage({ readOnly = false, onShowHistory }) {
+  if (readOnly) return <DemoSkillMapPage onShowHistory={onShowHistory} />;
+  return <OfficialSkillMapPage />;
 }
