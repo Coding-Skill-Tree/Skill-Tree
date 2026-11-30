@@ -3,9 +3,10 @@ import { sendSuccess } from "../lib/api-response.js";
 import { requireMember } from "../middleware/require-member.js";
 import { validationError, HttpError } from "../lib/http-error.js";
 import { pool } from "../db/pool.js";
-import { isTutorialReady } from "../data/tutorials.js";
 import { selectQuestions } from "../lib/quiz-utils.js";
 import { randomUUID, createHash } from "node:crypto";
+import { readActiveCatalogVersion } from "../services/progress-service.js";
+import { getQuizAvailability } from "../services/question-bank.js";
 
 export const quizzesRouter = Router();
 
@@ -37,10 +38,11 @@ quizzesRouter.post(
       if (
         typeof skillId !== "string" ||
         skillId.trim().length === 0 ||
-        skillId.length > 80
+        skillId.length > 80 ||
+        skillId !== skillId.trim()
       ) {
         throw validationError({
-          skillId: "技能ID必須為非空字串，且不得超過80個字元",
+          skillId: "技能ID必須為非空字串、不得含前後空白，且不得超過80個字元",
         });
       }
       const idempotencyFingerprint = createHash("sha256")
@@ -122,33 +124,20 @@ quizzesRouter.post(
         throw new HttpError(404, "SKILL_NOT_FOUND", "技能不存在或已停用");
       }
 
-      const prerequisiteResult = await client.query(
-        `SELECT prerequisite_skill_id AS "prerequisiteSkillId"
-        FROM skill_prerequisites
-        WHERE skill_id = $1`,
-        [skillId],
-      );
-      const completionResult = await client.query(
-        `SELECT skill_id AS "skillId"
-    FROM user_skill_completions
-    WHERE user_id = $1`,
-        [userId],
-      );
-
-      const prerequisiteSkillIds = prerequisiteResult.rows.map(
-        (row) => row.prerequisiteSkillId,
-      );
-      const completedSkillIds = completionResult.rows.map((row) => row.skillId);
-      const missingPrerequisiteSkillIds = prerequisiteSkillIds.filter(
-        (skill) => !completedSkillIds.includes(skill),
-      );
-      if (missingPrerequisiteSkillIds.length > 0) {
-        throw new HttpError(403, "SKILL_LOCKED", "尚未完成所有先修技能", {
+      const quizAvailability = await getQuizAvailability(client, {
+        userId,
+        skillId,
+        requiredQuestionCount: 5,
+      });
+      if (quizAvailability.reason === "SKILL_NOT_FOUND") {
+        throw new HttpError(404, "SKILL_NOT_FOUND", "技能不存在或尚未啟用");
+      }
+      const missingPrerequisiteSkillIds =
+        quizAvailability.missingPrerequisiteSkillIds;
+      if (quizAvailability.reason === "SKILL_LOCKED") {
+        throw new HttpError(403, "SKILL_LOCKED", "尚未完成先修技能", {
           missingPrerequisiteSkillIds,
         });
-      }
-      if (!isTutorialReady(skillId)) {
-        throw new HttpError(409, "TUTORIAL_NOT_READY", "教材尚未準備完成");
       }
 
       const questionResult = await client.query(
@@ -188,23 +177,21 @@ quizzesRouter.post(
       );
 
       const availableCount = questionResult.rows.length;
-      if (availableCount < 5) {
+      const requiredQuestionCount = quizAvailability.requiredQuestionCount;
+
+      if (availableCount < requiredQuestionCount) {
         throw new HttpError(409, "INSUFFICIENT_QUESTIONS", "有效題目數量不足", {
           availableCount,
-          requiredCount: 5,
+          requiredCount: requiredQuestionCount,
         });
       }
-      const selectedQuestions = selectQuestions(questionResult.rows, 5);
-
-      const catalogResult = await client.query(
-        `SELECT COALESCE(MAX(s.catalog_version), 1)::int AS "catalogVersion"
-   FROM skills s
-   JOIN skill_categories c ON c.id = s.category_id
-   WHERE s.active = true
-     AND c.active = true`,
+      const selectedQuestions = selectQuestions(
+        questionResult.rows,
+        requiredQuestionCount,
       );
 
-      const catalogVersion = catalogResult.rows[0].catalogVersion;
+      const catalogVersion = await readActiveCatalogVersion(client);
+
       await client.query(
         `UPDATE quiz_attempts
         SET status = 'cancelled'
@@ -214,6 +201,7 @@ quizzesRouter.post(
         [userId, skillId],
       );
 
+      const skillTitleSnapshot = skill.title?.trim() || skillId;
       const attemptId = randomUUID();
       const attemptResult = await client.query(
         `INSERT INTO quiz_attempts (id, user_id, skill_id, catalog_version, status, total_questions, skill_title_snapshot, idempotency_key, idempotency_fingerprint)
@@ -226,7 +214,7 @@ quizzesRouter.post(
           catalogVersion,
           "in_progress",
           selectedQuestions.length,
-          skill.title,
+          skillTitleSnapshot,
           idempotencyKey,
           idempotencyFingerprint,
         ],
