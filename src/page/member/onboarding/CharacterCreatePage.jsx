@@ -1,40 +1,39 @@
 import { useState } from "react";
-import { AVATARS, PAGE_TEXT, ROUTES } from "./data/characterOptions.js";
+import { useNavigate } from "react-router";
+import { PAGE_TEXT, ROUTES } from "./data/characterOptions.js";
 import { validateNickname } from "./utils/validateNickname.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { completeOnboarding } from "../../../services/memberAuth.js";
 import SiteHeader from "./components/SiteHeader/SiteHeader.jsx";
 import NicknameField from "./components/NicknameField/NicknameField.jsx";
 import AvatarPicker from "./components/AvatarPicker/AvatarPicker.jsx";
+// 整站入口（src/main.jsx）沒有載入共用按鈕與本頁基礎樣式，這裡補上；順序同 onboarding/main.jsx
+import "../../../style/button.css";
+import "./onboarding-base.css";
 import "./CharacterCreatePage.css";
 
 function CharacterCreatePage() {
+  const navigate = useNavigate();
   const [nickname, setNickname] = useState("");
   const [nicknameTouched, setNicknameTouched] = useState(false);
   const [avatarId, setAvatarId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
-  const [doneMessage, setDoneMessage] = useState("");
   const [submitError, setSubmitError] = useState("");
   const [serverNicknameError, setServerNicknameError] = useState("");
-  const [completed, setCompleted] = useState(false);
 
   const nicknameError = serverNicknameError || validateNickname(nickname);
   const visibleError = nicknameTouched ? nicknameError : "";
-  const canSubmit = !nicknameError && avatarId !== null && !submitting && !completed;
+  const canSubmit = !nicknameError && avatarId !== null && !submitting;
 
   function updateNickname(value) {
     setNickname(value);
     setServerNicknameError("");
     setSubmitError("");
-    setDoneMessage("");
-    setCompleted(false);
   }
 
   function updateAvatar(avatar) {
     setAvatarId(avatar);
     setSubmitError("");
-    setDoneMessage("");
-    setCompleted(false);
   }
 
   async function handleSubmit(event) {
@@ -42,14 +41,11 @@ function CharacterCreatePage() {
     if (!canSubmit) return;
 
     setSubmitting(true);
-    setDoneMessage("");
     setSubmitError("");
     setServerNicknameError("");
     try {
-      const profile = await completeOnboarding({ username: nickname.trim(), avatarId });
-      const avatarName = AVATARS.find((a) => a.id === avatarId)?.name;
-      setDoneMessage(`角色建立完成：${profile.username}・${avatarName}`);
-      setCompleted(true);
+      await completeOnboarding({ username: nickname.trim(), avatarId });
+      navigate(ROUTES.learn, { replace: true });
     } catch (error) {
       if (error instanceof ApiRequestError && error.code === "USERNAME_TAKEN") {
         setServerNicknameError(error.message);
@@ -86,7 +82,7 @@ function CharacterCreatePage() {
           <AvatarPicker value={avatarId} onChange={updateAvatar} />
 
           <div className="character-card-actions">
-            {!canSubmit && !submitting && !completed && (
+            {!canSubmit && !submitting && (
               <p id="submit-hint" className="character-card-hint">
                 {PAGE_TEXT.disabledHint}
               </p>
@@ -95,17 +91,13 @@ function CharacterCreatePage() {
               type="submit"
               className="btn btn-primary btn-large"
               disabled={!canSubmit}
-              aria-describedby={!canSubmit && !submitting && !completed ? "submit-hint" : undefined}
+              aria-describedby={!canSubmit && !submitting ? "submit-hint" : undefined}
             >
               {submitting ? PAGE_TEXT.submittingLabel : PAGE_TEXT.submitLabel}
             </button>
           </div>
 
           {submitError && <p className="character-card-error" role="alert">{submitError}</p>}
-          <p className="character-card-status" role="status">
-            {doneMessage}
-          </p>
-          {completed && <a className="btn btn-primary" href={ROUTES.learn}>{PAGE_TEXT.learnLabel}</a>}
         </form>
       </main>
     </div>

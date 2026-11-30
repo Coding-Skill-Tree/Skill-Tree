@@ -1,5 +1,12 @@
 import { FEATURES } from "../data/welcomeContent.js";
 import IllustrationCard from "./IllustrationCard.jsx";
+import { MapThumbnail, TaskThumbnail } from "./SkillMapPreview.jsx";
+
+// 這兩張卡的示意圖直接用 skill-map 頁的畫面（技能樹地圖、闖關學習的任務面板）
+const PREVIEWS = {
+  "skill-map": <MapThumbnail />,
+  "quest-learning": <TaskThumbnail />,
+};
 
 function FeatureSection() {
   return (
@@ -13,6 +20,7 @@ function FeatureSection() {
             <IllustrationCard
               image={feature.image}
               imageAlt={feature.imageAlt}
+              preview={PREVIEWS[feature.id]}
               title={feature.title}
               description={feature.description}
             />

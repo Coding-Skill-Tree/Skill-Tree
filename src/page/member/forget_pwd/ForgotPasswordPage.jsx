@@ -1,13 +1,15 @@
 import { useCallback, useRef, useState } from "react";
+import { Link } from "react-router";
 import { FORGOT_TEXT, ROUTES } from "./data/authContent.js";
 import { normalizeEmail, validateEmail } from "./utils/validators.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { requestPasswordReset } from "../../../services/memberAuth.js";
-import AuthHeader from "./components/AuthHeader/AuthHeader.jsx";
-import AuthCard from "./components/AuthCard/AuthCard.jsx";
-import TextField from "./components/TextField/TextField.jsx";
+import AuthLayout from "../../auth/components/AuthLayout.jsx";
 import Modal from "./components/Modal/Modal.jsx";
 import FloatingNotice from "./components/FloatingNotice/FloatingNotice.jsx";
+// 樣式沿用註冊頁的設計稿；Modal 裡的按鈕用共用的 button.css
+import "../../../style/button.css";
+import "../../auth/RegisterPage.css";
 
 function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -60,43 +62,49 @@ function ForgotPasswordPage() {
   const resetHref = "/reset-password";
 
   return (
-    <div className="auth-page">
-      <AuthHeader />
-      <FloatingNotice notice={notice} onDone={clearNotice} />
+    <AuthLayout page="forgot" title={FORGOT_TEXT.title} loginPath={ROUTES.login} registerPath={ROUTES.register} LinkComponent={Link}>
+      <div className="st-register-page">
+        <FloatingNotice notice={notice} onDone={clearNotice} />
 
-      <AuthCard
-        title={FORGOT_TEXT.title}
-        description={FORGOT_TEXT.description}
-      >
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          <TextField
-            id="email"
-            label={FORGOT_TEXT.emailLabel}
-            type="email"
-            value={email}
-            placeholder={FORGOT_TEXT.emailPlaceholder}
-            autoComplete="email"
-            inputRef={inputRef}
-            onChange={handleEmailChange}
-            onBlur={() => setTouched(true)}
-            error={visibleError}
-          />
+        <main className="st-register-main">
+          <form className="st-register-form" onSubmit={handleSubmit} noValidate>
+            <fieldset className="st-register-card" disabled={sending}>
+              <legend>{FORGOT_TEXT.title}</legend>
+              <p className="st-register-description">{FORGOT_TEXT.description}</p>
 
-          <div className="auth-form-actions">
-            <button
-              ref={submitRef}
-              type="submit"
-              className="btn btn-primary btn-large btn-block"
-              disabled={sending}
-            >
-              {sending ? FORGOT_TEXT.sendingLabel : FORGOT_TEXT.submitLabel}
-            </button>
-            <a className="text-link" href={ROUTES.login}>
-              {FORGOT_TEXT.backToLogin}
-            </a>
-          </div>
-        </form>
-      </AuthCard>
+              <div className="st-register-field st-register-email">
+                <label htmlFor="email">{FORGOT_TEXT.emailLabel}</label>
+                <input
+                  id="email"
+                  ref={inputRef}
+                  type="email"
+                  className="st-register-input"
+                  value={email}
+                  placeholder={FORGOT_TEXT.emailPlaceholder}
+                  autoComplete="email"
+                  onChange={(event) => handleEmailChange(event.target.value)}
+                  onBlur={() => setTouched(true)}
+                  aria-invalid={Boolean(visibleError)}
+                  aria-describedby={visibleError ? "email-error" : undefined}
+                />
+                {visibleError && (
+                  <p className="st-register-error" id="email-error">
+                    <span aria-hidden="true">⚠</span>
+                    <span>{visibleError}</span>
+                  </p>
+                )}
+              </div>
+
+              <button ref={submitRef} type="submit" className="st-register-button st-register-submit">
+                {sending ? FORGOT_TEXT.sendingLabel : FORGOT_TEXT.submitLabel}
+              </button>
+              <p className="st-register-login">
+                <Link to={ROUTES.login}>{FORGOT_TEXT.backToLogin}</Link>
+              </p>
+            </fieldset>
+          </form>
+        </main>
+      </div>
 
       <Modal open={sentOpen} labelId="sent-message" onClose={closeSentDialog} returnFocusRef={submitRef}>
         <div className="modal-body">
@@ -111,7 +119,7 @@ function ForgotPasswordPage() {
           </div>
         </div>
       </Modal>
-    </div>
+    </AuthLayout>
   );
 }
 

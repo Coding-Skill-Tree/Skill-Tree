@@ -9,6 +9,7 @@ export default function PageHeader({
   mobileNavToggleRef,
   onNotificationClick,
   onAvatarClick,
+  avatarSrc, // 選填：會員角色圖；沒給就用預設頭像
 }) {
   return (
     <header className="st-page-header">
@@ -77,7 +78,7 @@ export default function PageHeader({
           onClick={onAvatarClick}
           disabled={!onAvatarClick}
         >
-          <img src={avatarIcon} alt="" className="st-avatar-image" />
+          <img src={avatarSrc || avatarIcon} alt="" className="st-avatar-image" />
         </button>
       </div>
     </header>

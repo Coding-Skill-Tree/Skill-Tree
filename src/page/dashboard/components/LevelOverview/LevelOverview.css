@@ -10,6 +10,8 @@
   font-weight: 750;
   letter-spacing: -0.03em;
   line-height: 1;
+  display: flex;
+  gap: 15px;
 }
 .level-progress-copy {
   display: flex;
@@ -24,9 +26,7 @@
 .level-card .progress-track {
   margin-top: 7px;
 }
-.progress-level {
-  width: 1%;
-}
+
 .level-footnote {
   margin: 9px 0 0;
   color: var(--color-text-muted);
@@ -113,6 +113,10 @@
 .level-up-notification .level-up-closed-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+.summary-card.level-card.error-message {
+  text-align: center;
 }
 
 @keyframes flowUp {

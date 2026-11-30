@@ -15,7 +15,6 @@ function RewardSection() {
               imageAlt={reward.imageAlt}
               title={reward.name}
               description={reward.description}
-              sampleValue={reward.sampleValue}
             />
           </li>
         ))}
