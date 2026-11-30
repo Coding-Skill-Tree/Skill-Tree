@@ -1,7 +1,23 @@
+import { useEffect, useState } from "react";
 import "./XpOverview.css";
 import { mockUsers, xpRecords } from "../../data/mockData.js";
 
 const XpOverview = () => {
+  // 重新渲染用的狀態
+  const [refreshCount, setRefreshCount] = useState(0);
+
+  // 監聽 XP 更新事件
+  useEffect(() => {
+    const handleXpUpdate = () => {
+      setRefreshCount((prev) => prev + 1);
+    };
+
+    window.addEventListener("xp-updated", handleXpUpdate);
+
+    return () => {
+      window.removeEventListener("xp-updated", handleXpUpdate);
+    };
+  }, []);
   // 取得目前使用者的累積 XP
   // 1. 從 mockUsers 找到 alice
   const currentId = "alice";
