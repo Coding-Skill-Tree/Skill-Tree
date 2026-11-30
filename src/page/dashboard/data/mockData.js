@@ -13,7 +13,7 @@ export const mockUsers = {
     name: "alice",
     email: "matt02416@gmail.com",
     startDate: "2026-11-26",
-    totalXp: 100,
+    totalXp: 0,
   },
 };
 

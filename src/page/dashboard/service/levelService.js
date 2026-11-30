@@ -2,8 +2,8 @@ import { levelConfig } from "../data/levelConfig.js";
 
 // 邏輯：取得使用者目前等級
 export function getCurrentLevel(totalXp) {
-  // 邊界限制：若發現totalXp是負數，就立即停止計算
-  if (totalXp < 0) return;
+  // 邊界限制：若發現totalXp是負數、NaN、非數字、Infinity，就立即停止計算
+  if (totalXp < 0 || !Number.isFinite(totalXp)) return;
   // 篩選符合條件的等級
   const filteredLevel = levelConfig.filter((level) => level.minXp <= totalXp);
   // 回傳最接近xp的等級
@@ -12,8 +12,8 @@ export function getCurrentLevel(totalXp) {
 
 // 邏輯：計算升級進度
 export function getLevelProgress(totalXp) {
-  // 如果totalXp是負數就不執行
-  if (totalXp < 0) return;
+  // 如果totalXp是負數、NaN、非數字、Infinity就不執行
+  if (totalXp < 0 || !Number.isFinite(totalXp)) return;
 
   // 最高等級
   const maxLevel = levelConfig.at(-1);
@@ -57,10 +57,3 @@ export function getLevelProgress(totalXp) {
   };
   return levelProgress;
 }
-
-// console.log(1, getLevelProgress(0));
-// console.log(2, getLevelProgress(100));
-// console.log(3, getLevelProgress(135));
-// console.log(4, getLevelProgress(350));
-// console.log(5, getLevelProgress(400));
-// console.log(6, getLevelProgress(-1));
