@@ -2,6 +2,8 @@ import { Route, Routes, useLocation } from "react-router";
 import Profile from "./page/member/profile/ProfilePage.jsx";
 import SkillMap from "./page/skill-map/SkillMapPage.jsx";
 import Quizs from "./page/quiz/QuizResultPage.jsx";
+import QuizTutorialPage from "./page/quiz/QuizTutorialPage.jsx";
+import QuizPage from "./page/quiz/QuizPage.jsx";
 import Dashboard from "./page/dashboard/Dashboard.jsx";
 import AdminApp from "./page/admin/AdminApp.jsx";
 import Home from "./page/home/Home.jsx";
@@ -39,6 +41,8 @@ function App() {
         <Route path="/skillmap" element={<SkillMap />} />
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/quizs" element={<Quizs />} />
+        <Route path="/learn/:skillId" element={<QuizTutorialPage />} />
+        <Route path="/quiz/attempts/:attemptId" element={<QuizPage />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/admin/*" element={<AdminApp />} />
         {import.meta.env.DEV && <Route path="/acceptance" element={<AcceptanceLab />} />}

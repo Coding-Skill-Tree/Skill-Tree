@@ -82,6 +82,7 @@
   padding: 10px 40px;
   font-size: 14px;
   font-weight: bolder;
+  color: var(--color-bg);
 }
 .quiz-tutorial-start:hover {
   background-color: #9ac17c;

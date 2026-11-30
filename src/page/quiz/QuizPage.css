@@ -109,6 +109,7 @@
   font-weight: bolder;
   transition: transform 0.2s ease;
   gap: 10px;
+  color: var(--color-bg);
 }
 .quiz-last-button:hover,
 .quiz-next-button:hover {
