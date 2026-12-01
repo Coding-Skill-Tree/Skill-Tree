@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./QuizPage.css";
 import { Xmark } from "iconoir-react";
 import { ArrowLeftTagSolid } from "iconoir-react";
@@ -57,6 +57,7 @@ function QuizPage() {
   const [retryCount, setRetryCount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const requestVersionRef = useRef(0);
 
   useEffect(() => {
     let ignore = false;
@@ -69,6 +70,7 @@ function QuizPage() {
       setCurrentQuestionIndex(0);
       setSelectedAnswer(null);
       setSubmitError("");
+      setIsSubmitting(false);
       try {
         if (!attemptId) {
           throw new Error("缺少測驗 ID");
@@ -107,7 +109,15 @@ function QuizPage() {
           throw new Error("測驗作答資料不一致");
         }
 
+        const firstUnansweredIndex = result.questions.findIndex(
+          (question) => question.answer === null,
+        );
+        const resumeIndex =
+          firstUnansweredIndex === -1
+            ? result.totalCount - 1
+            : firstUnansweredIndex;
         setAttempt(result);
+        setCurrentQuestionIndex(resumeIndex);
       } catch (error) {
         if (!ignore) {
           setLoadError(error?.message || "取得測驗失敗，請稍後再試。");
@@ -121,6 +131,7 @@ function QuizPage() {
     loadAttempt();
     return () => {
       ignore = true;
+      requestVersionRef.current += 1;
     };
   }, [attemptId, retryCount]);
 
@@ -186,10 +197,14 @@ function QuizPage() {
     : selectedAnswer;
   const progress = (question.ordinal / attempt.totalCount) * 100;
 
+  //===============================================================================
+  // 提交答案功能
+
   async function handleSubmitAnswer() {
     if (isSubmitting || isSubmitted || selectedAnswer === null) {
       return;
     }
+    const requestVersion = requestVersionRef.current;
 
     setIsSubmitting(true);
     setSubmitError("");
@@ -198,6 +213,9 @@ function QuizPage() {
       const result = await submitQuizAnswer(attemptId, question.ordinal, [
         selectedAnswer,
       ]);
+      if (requestVersion !== requestVersionRef.current) {
+        return;
+      }
 
       if (
         result?.ordinal !== question.ordinal ||
@@ -226,10 +244,42 @@ function QuizPage() {
         };
       });
     } catch (error) {
+      if (requestVersion !== requestVersionRef.current) {
+        return;
+      }
+
       setSubmitError(error?.message || "提交答案錯誤，請稍後再試");
     } finally {
-      setIsSubmitting(false);
+      if (requestVersion === requestVersionRef.current) {
+        setIsSubmitting(false);
+      }
     }
+  }
+
+  //===============================================================================
+  // 上一題切換函式
+  function handlePrevQuestion() {
+    if (isSubmitting || currentQuestionIndex === 0) {
+      return;
+    }
+    setCurrentQuestionIndex((prev) => prev - 1);
+    setSelectedAnswer(null);
+    setSubmitError("");
+  }
+
+  //===============================================================================
+  // 下一題切換函式
+  function handleNextQuestion() {
+    if (
+      isSubmitting ||
+      currentQuestionIndex === attempt.totalCount - 1 ||
+      !isSubmitted
+    ) {
+      return;
+    }
+    setCurrentQuestionIndex((prev) => prev + 1);
+    setSelectedAnswer(null);
+    setSubmitError("");
   }
 
   return (
@@ -276,11 +326,23 @@ function QuizPage() {
             </p>
           )}
           <div className="quiz-navigation">
-            <button className="quiz-last-button" disabled>
+            <button
+              className="quiz-last-button"
+              onClick={handlePrevQuestion}
+              disabled={isSubmitting || currentQuestionIndex === 0}
+            >
               <ArrowLeftTagSolid />
               上一題
             </button>
-            <button className="quiz-next-button" disabled>
+            <button
+              className="quiz-next-button"
+              onClick={handleNextQuestion}
+              disabled={
+                isSubmitting ||
+                currentQuestionIndex === attempt.totalCount - 1 ||
+                !isSubmitted
+              }
+            >
               下一題
               <ArrowRightTagSolid />
             </button>
