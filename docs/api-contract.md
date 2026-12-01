@@ -32,33 +32,33 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 
 目前的資料責任對照如下；C、D 的業務規則和寫入流程由該模組負責人確認，E 維護共用 Schema 與 migration，不替其他模組決定業務邏輯。
 
-| Tables | 資料責任 | 對齊事項 |
-| --- | --- | --- |
-| `users`, `member_profiles`, `member_sessions`, `email_tokens` | 會員帳號、個人檔案、驗證與 session | A 確認會員欄位；E 維護共用身份 Schema |
-| `admin_accounts`, `admin_sessions`, `admin_audit_log`, `auth_rate_limits` | 後台身份、session、管理操作紀錄與登入節流 | E 維護，管理操作需可追溯 |
-| `skill_categories`, `skills`, `skill_prerequisites` | 技能目錄、節點、座標與先修關係 | B 確認正式目錄 ID、排序和版本 |
-| `questions` | 題庫與管理員維護 | E 提供 CRUD 與資料契約；C 確認測驗取用格式 |
-| `quiz_attempts`, `quiz_attempt_questions` | 測驗流程、題目快照、作答與結果 | C 確認測驗狀態和保存欄位；E 維護共用 migration |
-| `user_skill_completions`, `user_progress_revisions` | 永久通過狀態及會員進度版本 | C 在通過測驗時呼叫共用 completion service；首次插入才遞增 revision |
-| `user_learning_activity_history` | 已完成測驗的學習歷史唯讀投影 | D 的歷史 API 讀 view；不複製 C 的 quiz attempts |
-| `xp_outbox`, `xp_ledger` | 首通事件與實際 XP 發放帳本 | C 僅在首通時產生事件；D 定義金額、消費和重試 |
+| Tables                                                                    | 資料責任                                  | 對齊事項                                                           |
+| ------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------ |
+| `users`, `member_profiles`, `member_sessions`, `email_tokens`             | 會員帳號、個人檔案、驗證與 session        | A 確認會員欄位；E 維護共用身份 Schema                              |
+| `admin_accounts`, `admin_sessions`, `admin_audit_log`, `auth_rate_limits` | 後台身份、session、管理操作紀錄與登入節流 | E 維護，管理操作需可追溯                                           |
+| `skill_categories`, `skills`, `skill_prerequisites`                       | 技能目錄、節點、座標與先修關係            | B 確認正式目錄 ID、排序和版本                                      |
+| `questions`                                                               | 題庫與管理員維護                          | E 提供 CRUD 與資料契約；C 確認測驗取用格式                         |
+| `quiz_attempts`, `quiz_attempt_questions`                                 | 測驗流程、題目快照、作答與結果            | C 確認測驗狀態和保存欄位；E 維護共用 migration                     |
+| `user_skill_completions`, `user_progress_revisions`                       | 永久通過狀態及會員進度版本                | C 在通過測驗時呼叫共用 completion service；首次插入才遞增 revision |
+| `user_learning_activity_history`                                          | 已完成測驗的學習歷史唯讀投影              | D 的歷史 API 讀 view；不複製 C 的 quiz attempts                    |
+| `xp_outbox`, `xp_ledger`                                                  | 首通事件與實際 XP 發放帳本                | C 僅在首通時產生事件；D 定義金額、消費和重試                       |
 
 ## A：會員與管理員
 
 ### 會員登入服務
 
-| Method | Path | 認證 | 用途 |
-| --- | --- | --- | --- |
-| POST | `/api/auth/register` | 無 | 同交易建立會員、profile、session；`{email,password}`，成功 `201` 設定 `sid` 並回 `nextStep: "/onboarding"` |
-| POST | `/api/auth/verify-email` | 無 | 舊版 Email 驗證連結相容端點；新註冊不再寄送驗證連結 |
-| POST | `/api/auth/login` | 無 | 登入；`{email,password}`，建立 `sid` cookie |
-| POST | `/api/auth/logout` | `sid` 可有可無 | 撤銷目前會員 session，回 `204` |
-| GET | `/api/me` | 會員 | 讀取目前登入會員資料 |
-| POST | `/api/auth/forgot-password` | 無 | 申請密碼重設；對已註冊與未註冊 Email 使用相同訊息 |
-| POST | `/api/auth/reset-password/verify` | 無 | `{email,code}`；檢查六位數驗證碼但不消耗，成功 `204` |
-| POST | `/api/auth/reset-password` | 無 | `{email,code,password}`；驗證碼一次性使用，回 `204` 並撤銷既有 sessions |
-| POST | `/api/auth/change-password` | 會員 | `{currentPassword,newPassword}`；回 `204`，撤銷其他 sessions |
-| PATCH | `/api/me/profile` | 會員 | `{username,avatarId}`；更新目前會員 onboarding profile，成功回傳會員資料 |
+| Method | Path                              | 認證           | 用途                                                                                                       |
+| ------ | --------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
+| POST   | `/api/auth/register`              | 無             | 同交易建立會員、profile、session；`{email,password}`，成功 `201` 設定 `sid` 並回 `nextStep: "/onboarding"` |
+| POST   | `/api/auth/verify-email`          | 無             | 舊版 Email 驗證連結相容端點；新註冊不再寄送驗證連結                                                        |
+| POST   | `/api/auth/login`                 | 無             | 登入；`{email,password}`，建立 `sid` cookie                                                                |
+| POST   | `/api/auth/logout`                | `sid` 可有可無 | 撤銷目前會員 session，回 `204`                                                                             |
+| GET    | `/api/me`                         | 會員           | 讀取目前登入會員資料                                                                                       |
+| POST   | `/api/auth/forgot-password`       | 無             | 申請密碼重設；對已註冊與未註冊 Email 使用相同訊息                                                          |
+| POST   | `/api/auth/reset-password/verify` | 無             | `{email,code}`；檢查六位數驗證碼但不消耗，成功 `204`                                                       |
+| POST   | `/api/auth/reset-password`        | 無             | `{email,code,password}`；驗證碼一次性使用，回 `204` 並撤銷既有 sessions                                    |
+| POST   | `/api/auth/change-password`       | 會員           | `{currentPassword,newPassword}`；回 `204`，撤銷其他 sessions                                               |
+| PATCH  | `/api/me/profile`                 | 會員           | `{username,avatarId}`；更新目前會員 onboarding profile，成功回傳會員資料                                   |
 
 會員識別一律來自驗證過的 `sid`。新註冊會在建立 user/profile 的同一個 transaction 建立登入 session，成功回應後即可呼叫會員 API 並接續 `/onboarding`；不寄驗證信，另寄歡迎信。舊的未驗證帳號仍可透過成功的密碼重設流程補上 Email 驗證時間。停權帳號不可登入或使用會員 API。密碼只保存雜湊，session token 只以雜湊保存。
 
@@ -68,13 +68,13 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 
 ### A-08 管理員登入
 
-| Method | Path | 認證 | 用途 |
-| --- | --- | --- | --- |
-| POST | `/api/admin/auth/login` | 無 | `{username,password}`；成功建立 `admin_sid`，回傳 `role` |
-| GET | `/api/admin/me` | 管理員 | 讀取目前管理員與 `role` |
-| POST | `/api/admin/auth/logout` | `admin_sid` 可有可無 | 撤銷管理員 session，回 `204` |
-| GET | `/api/admin/team` | `owner` | 列出管理員帳號；不回傳密碼雜湊或會員資料 |
-| PATCH | `/api/admin/team/{id}` | `owner` | `{disabled}` 停用／恢復組員；更改管理員角色只允許在可信任主機執行 |
+| Method | Path                     | 認證                 | 用途                                                              |
+| ------ | ------------------------ | -------------------- | ----------------------------------------------------------------- |
+| POST   | `/api/admin/auth/login`  | 無                   | `{username,password}`；成功建立 `admin_sid`，回傳 `role`          |
+| GET    | `/api/admin/me`          | 管理員               | 讀取目前管理員與 `role`                                           |
+| POST   | `/api/admin/auth/logout` | `admin_sid` 可有可無 | 撤銷管理員 session，回 `204`                                      |
+| GET    | `/api/admin/team`        | `owner`              | 列出管理員帳號；不回傳密碼雜湊或會員資料                          |
+| PATCH  | `/api/admin/team/{id}`   | `owner`              | `{disabled}` 停用／恢復組員；更改管理員角色只允許在可信任主機執行 |
 
 管理員角色只有 `owner` 和 `editor`。唯一的 `owner` 是專案最高管理者；`editor` 組員可瀏覽會員和編輯題庫，但不能管理組員帳號。新管理員不提供公開註冊，需在可信任主機執行 `admin:create`。登入失敗使用一致訊息並套用帳號節流；管理員 session 與會員 session 分開保存與驗證。
 
@@ -88,14 +88,16 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 {
   "success": true,
   "data": {
-    "items": [{
-      "userId": "123",
-      "username": "小明",
-      "avatarId": "avatar-03",
-      "email": "member@example.com",
-      "createdAt": "2026-11-24T01:00:00.000Z",
-      "suspended": false
-    }],
+    "items": [
+      {
+        "userId": "123",
+        "username": "小明",
+        "avatarId": "avatar-03",
+        "email": "member@example.com",
+        "createdAt": "2026-11-24T01:00:00.000Z",
+        "suspended": false
+      }
+    ],
     "page": 1,
     "pageSize": 20,
     "total": 1,
@@ -108,11 +110,11 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 
 ### A-10 會員詳情與停權管理（已實作並由共用管理後台整合）
 
-| Method | Path | 認證 | 用途 |
-| --- | --- | --- | --- |
-| GET | `/api/admin/members/:userId` | 管理員 | 讀取會員基本與遊戲資料 |
-| POST | `/api/admin/members/:userId/suspend` | 管理員 | 停權、撤銷該會員所有 sessions、寫入管理稽核紀錄 |
-| POST | `/api/admin/members/:userId/restore` | 管理員 | 恢復登入並寫入管理稽核紀錄 |
+| Method | Path                                 | 認證   | 用途                                            |
+| ------ | ------------------------------------ | ------ | ----------------------------------------------- |
+| GET    | `/api/admin/members/:userId`         | 管理員 | 讀取會員基本與遊戲資料                          |
+| POST   | `/api/admin/members/:userId/suspend` | 管理員 | 停權、撤銷該會員所有 sessions、寫入管理稽核紀錄 |
+| POST   | `/api/admin/members/:userId/restore` | 管理員 | 恢復登入並寫入管理稽核紀錄                      |
 
 詳情 `data` 欄位：`userId`、`username`、`avatarId`、`email`、`role`、`createdAt`、`learningRoute`、`onboardingCompleted`、`googleLinked`、`suspended`、`suspendedAt`、`xp`、`level`、`courseProgress`。`xp` 為十進位整數字串；沒有活動時是 `"0"`。`courseProgress` 每筆包含 `courseName`、`currentLevel`（已完成節點數）及 `totalLevels`（啟用節點數）。
 
@@ -133,7 +135,9 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
     "suspendedAt": null,
     "xp": "1250",
     "level": 3,
-    "courseProgress": [{ "courseName": "HTML", "currentLevel": 8, "totalLevels": 15 }]
+    "courseProgress": [
+      { "courseName": "HTML", "currentLevel": 8, "totalLevels": 15 }
+    ]
   }
 }
 ```
@@ -142,11 +146,11 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 
 ## B：技能目錄與會員進度
 
-| Method | Path | 認證 | 用途 |
-| --- | --- | --- | --- |
-| GET | `/api/skills` | 無 | 讀取啟用中的分類與技能目錄 |
-| GET | `/api/progress` | 會員 | 讀取目前會員完成的技能及版本 |
-| GET | `/api/skills/{skillId}/quiz-availability` | 會員 | 只讀取可否開始 C v1 測驗、原因、缺少的先修 ID 和合格題數；不回題目或正解 |
+| Method | Path                                      | 認證 | 用途                                                                     |
+| ------ | ----------------------------------------- | ---- | ------------------------------------------------------------------------ |
+| GET    | `/api/skills`                             | 無   | 讀取啟用中的分類與技能目錄                                               |
+| GET    | `/api/progress`                           | 會員 | 讀取目前會員完成的技能及版本                                             |
+| GET    | `/api/skills/{skillId}/quiz-availability` | 會員 | 只讀取可否開始 C v1 測驗、原因、缺少的先修 ID 和合格題數；不回題目或正解 |
 
 `GET /api/skills` 回傳 `{catalogVersion,categories,skills}`。每個 skill 的正式識別欄位為 `skillId`，並包含 `categoryId`、`category`、`title`、`description`、`learningItems`、`position:{x,y}`、`catalogVersion`、`sortOrder`、`prerequisiteSkillIds`。
 
@@ -168,14 +172,14 @@ B×C 在 [整合討論 #1](https://github.com/Coding-Skill-Tree/Skill-Tree/issue
 
 C 的 [PR #93](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/93) 提供建立和讀取測驗 API，但目前仍未合併；E app 不重複實作 C 的 router，也不會在本分支 OpenAPI 假裝端點已掛載。migration 010、CORS `Idempotency-Key`、題庫可用性服務和 history projection 是 E 提供的整合依賴。答案提交與結算 endpoint 尚未出現在 PR #93。
 
-| Method | Path | 認證 | 實作狀態／用途 |
-| --- | --- | --- | --- |
-| POST | `/api/quizzes/attempts` | 會員 | **C PR #93，尚未合併**；建立 C v1 五題測驗；body `{ skillId }`；必帶 UUID `Idempotency-Key` |
-| GET | `/api/quizzes/attempts/:attemptId` | 同一會員 | **C PR #93，尚未合併**；取得本人的測驗快照；取消、不存在或非本人 attempt 回 `404 ATTEMPT_NOT_FOUND` |
-| POST | `/api/quizzes/attempts/:attemptId/answers` | 同一會員 | **尚未實作**；C 擁有；預計使用 `{ ordinal, selectedChoices }`，首版只收一個選項索引 |
-| GET | `/api/quizzes/attempts/:attemptId/result` | 同一會員 | **尚未實作**；完成後回成績、通過狀態、正解和解析 |
-| GET | `/api/skills/{skillId}/quiz-availability` | 會員 | **E 此分支已實作**；回可用狀態、先修缺口和符合 C v1 規則的題數；不回題目或答案 |
-| GET | `/api/progress/history?skillId=...` | 會員 | **E 此分支已實作**；沿用 `limit`／`cursor`，不另做 C 專用 history route |
+| Method | Path                                       | 認證     | 實作狀態／用途                                                                                      |
+| ------ | ------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------- |
+| POST   | `/api/quizzes/attempts`                    | 會員     | **C PR #93，尚未合併**；建立 C v1 五題測驗；body `{ skillId }`；必帶 UUID `Idempotency-Key`         |
+| GET    | `/api/quizzes/attempts/:attemptId`         | 同一會員 | **C PR #93，尚未合併**；取得本人的測驗快照；取消、不存在或非本人 attempt 回 `404 ATTEMPT_NOT_FOUND` |
+| POST   | `/api/quizzes/attempts/:attemptId/answers` | 同一會員 | **尚未實作**；C 擁有；預計使用 `{ ordinal, selectedChoices }`，首版只收一個選項索引                 |
+| GET    | `/api/quizzes/attempts/:attemptId/result`  | 同一會員 | **尚未實作**；完成後回成績、通過狀態、正解和解析                                                    |
+| GET    | `/api/skills/{skillId}/quiz-availability`  | 會員     | **E 此分支已實作**；回可用狀態、先修缺口和符合 C v1 規則的題數；不回題目或答案                      |
+| GET    | `/api/progress/history?skillId=...`        | 會員     | **E 此分支已實作**；沿用 `limit`／`cursor`，不另做 C 專用 history route                             |
 
 C PR #93 的冪等結果為：第一次建題 `201`；相同會員、相同 key 和相同本文重送 `200` 並回同一 attempt；同 key 換本文回 `409 IDEMPOTENCY_KEY_CONFLICT`。原 attempt 若已取消，舊 key 重送仍回 `200` 且 `status: "cancelled"`，不重啟也不另建；讀取已取消 attempt 回 `404 ATTEMPT_NOT_FOUND`。新測驗需新 key。key 以 `(session userId, key)` 唯一，資料庫儲存本文 fingerprint；詳見[Idempotency-Key 使用說明](idempotency-key-guide.md)。
 
@@ -223,6 +227,70 @@ C 的讀題 route 不得回傳正解或解析；未作答時也不得回傳正�
 
 此 API 讀取 migration 010 的 `user_learning_activity_history` view，僅列已完成 attempt；不建立另一張測驗／學習歷史表，也不把永久通過摘要重複列成活動。使用 `completedAt DESC, activityId DESC` 的 keyset cursor，同時間的 attempt 仍有穩定順序。未來如需列出非測驗活動，由該活動的負責模組提供唯一來源，再擴充 view。
 
+### 提交測驗答案 API（C 開發中）
+
+- Method：POST
+- Path：`/api/quizzes/attempts/:attemptId/answers`
+- 認證：會員 Session Cookie
+- 權限：僅允許測驗所屬會員操作
+- Body：`{ ordinal, selectedChoices }`
+- ordinal：1～5 的整數
+- selectedChoices：恰好包含一個 0～2 的整數索引
+- 成功狀態：HTTP 200
+- Response data：`{ ordinal, answer: { selectedChoices, isCorrect } }`
+
+#### 作答規則
+
+- 僅允許 in_progress 的測驗提交答案。
+- 每題提交後不得修改。
+- 使用測驗正解快照進行判分。
+- 同時保存 selected_choice、selected_choices、answered_at。
+- 提交後僅回傳會員選取的答案及正誤結果。
+- 不得回傳正解索引或解析。
+- 單題提交不執行正式測驗結算。
+- 重複提交不得覆寫既有答案。
+
+#### 錯誤處理
+
+- 400 VALIDATION_ERROR：欄位格式不合法。
+- 401 UNAUTHENTICATED：未登入。
+- 403：沿用共用權限錯誤處理。
+- 404 ATTEMPT_NOT_FOUND：不存在、非本人或已取消。
+- 409 ATTEMPT_COMPLETED：測驗已完成。
+- 409 ALREADY_ANSWERED：該題已提交。
+- 500 INTERNAL_ERROR：題目快照異常。
+- 503：沿用共用資料庫錯誤處理。
+
+以上新增回應欄位與錯誤碼為 C 模組實作提案，待整合確認。
+
+#### 實作與驗收狀態
+
+- 後端 API：已實作。
+- 前端 API 串接：已實作。
+- 後端功能驗收：15 項通過、0 項失敗、1 項延期。
+- 前端整合驗收：11 項通過、1 項待確認（F02）。
+- 已驗證正確與錯誤答案判分、資料庫寫入、
+  重複提交防護、會員權限及欄位格式驗證。
+- 已驗證已取消測驗防護及並行請求防護。
+- 已驗證 API 02 恢復作答紀錄及回應欄位保密。
+- 已完成 React 正式 API 串接、即時正誤回饋、
+  作答狀態更新及答案鎖定。
+- 已測試離線錯誤處理、重新提交及提交中操作防護。
+- 已驗證重新整理後恢復作答紀錄。
+- 後端語法檢查：通過。
+- 前端 Production Build：通過。
+
+#### 待補驗與後續處理
+
+- F02：未選擇答案時禁止提交，待操作確認。
+- T13：已完成測驗防護，延至 Day 11 補驗。
+- 403、500、503 錯誤情境尚未實際驗收。
+- 跨測驗切換的非同步請求生命週期防護。
+- Disabled 按鈕視覺樣式。
+- OpenAPI 文件更新待與 E 模組協調。
+
+驗收日期：2026-12-01。
+
 ## D：XP 與遊戲資料
 
 會員詳情中的 XP 讀取 `xp_ledger`，進度讀取 `user_skill_completions`。首次完成與 `user_progress_revisions`、首通 XP event 必須同 transaction；C 在 completion service 回傳 `newlyCompleted: true` 時呼叫 E 的 backend-only `enqueueSkillFirstPassXpEvent()`。D 從資料列讀取的事件 envelope 是 `{ eventId, userId, sourceType: \"quiz_attempt\", sourceId: attemptId, eventType: \"skill.first_pass\", payload: { skillId, attemptId, catalogVersion, completedAt } }`。它只表示「某會員首次通過某技能」；新事件的 `amount` 為 `NULL`，由 D 依規則計算並把實際金額寫入 ledger。D 以 `event_id` 和 `(source_type, source_id, event_type)` 防重，重用自然鍵但內容不同視為衝突而不是覆寫。
@@ -247,22 +315,22 @@ P2-D-05 要求的 `GET /api/progress/achievements` 和 P2-D-06 指定的 `GET /a
 
 以下以 GitHub issue 的驗收條件對照目前程式；「程式已備妥」不代表已在共用資料庫或其他模組完成端對端驗收。Issue 狀態需在驗收完成後再更新。
 
-| Issue | 已交付／既有基礎 | 完成狀態與下一個驗收點 |
-| --- | --- | --- |
-| P2-E-01 環境與服務基礎 | Express app、環境驗證、Node 24、共用 middleware 和路由已建立；CORS 預檢包含實際支援的 HTTP 方法。 | 啟動、健康檢查、設定拒絕與 graceful shutdown 由 API 整合測試驗收。 |
-| P2-E-02 PostgreSQL 與共用 Schema | Migrations 001–012 定義身份、技能、題庫、測驗快照、進度、歷史投影、冪等、XP worker lease、管理員角色和重設碼嘗試次數；[Schema 概覽](database-schema.md)列出欄位、關聯和責任。 | 使用獨立 PostgreSQL 17 測試資料庫做乾淨套用、重跑、checksum 和查詢驗收；團隊仍需確認共用 PostgreSQL major version。 |
-| P2-E-03 會員登入與 Session | Session 身份推導、cookie、登出、停權、六位數碼重設密碼與 `requireMember` 已實作；忘記／重設密碼畫面改用共用 API。依 A 的測試流程，新註冊直接設定 `email_verified_at` 並建立 session，不確認信箱所有權。 | 資料庫整合測試驗證直接註冊、重設碼錯誤／過期／一次性及舊 session 失效；A review 欄位及 UI 提示。若公開上線或存放真實會員資料，需恢復信箱驗證或等效保護。 |
-| P2-E-04 技能目錄與進度 | `skillId` 為 B×C 已確認的標準 ID；skills/progress 共用目錄版本計算；內部 completion service 驗證通過測驗、冪等寫入並只在首次完成增加 revision。 | 使用 PostgreSQL 驗證目錄與進度一致、首次／重複完成及無效 attempt；正式技能資料由 B 提供。 |
-| P2-E-05 題庫資料與維護 | 管理員 CRUD 保持受管理員 session 保護；E backend-only service 可查正式題目與正解，並提供不含題目／答案的會員可用性 API；新增題目索引 DB constraints 和每技能題庫覆蓋檢查。C PR #93 尚未改用 E service，也未掛入本 app。 | 測試驗證正解不經公開 HTTP 端點提供、展示／草稿／刪除題被排除及每個正式技能至少 5 題。正式內容由 B/C 提供；C/E 接線和共用 app DB 整合仍待驗收。 |
-| P2-E-06 回應格式與驗證 | Success/error envelope、`error.fields`、request ID、狀態碼與前端 API client 統一；補上 `PUT` preflight。 | 測試驗證欄位錯誤、無效 JSON、CORS、認證錯誤與資料庫錯誤均遵守契約。 |
-| P2-E-07 跨模組整合與 API 測試 | 已建立獨立 test database runner；在隔離 PostgreSQL `skill_tree_test` 執行 `npm run test:api`，migrations 001–012 乾淨套用並成功重跑，33 項 API／session／profile／progress／question bank／admin 整合測試全數通過。 | E 自有 API 與資料庫整合已驗收；B/C/D 真實服務尚未全部接入同一 app，因此端對端串接和組員驗收仍待完成。 |
+| Issue                            | 已交付／既有基礎                                                                                                                                                                                                        | 完成狀態與下一個驗收點                                                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P2-E-01 環境與服務基礎           | Express app、環境驗證、Node 24、共用 middleware 和路由已建立；CORS 預檢包含實際支援的 HTTP 方法。                                                                                                                       | 啟動、健康檢查、設定拒絕與 graceful shutdown 由 API 整合測試驗收。                                                                                       |
+| P2-E-02 PostgreSQL 與共用 Schema | Migrations 001–012 定義身份、技能、題庫、測驗快照、進度、歷史投影、冪等、XP worker lease、管理員角色和重設碼嘗試次數；[Schema 概覽](database-schema.md)列出欄位、關聯和責任。                                           | 使用獨立 PostgreSQL 17 測試資料庫做乾淨套用、重跑、checksum 和查詢驗收；團隊仍需確認共用 PostgreSQL major version。                                      |
+| P2-E-03 會員登入與 Session       | Session 身份推導、cookie、登出、停權、六位數碼重設密碼與 `requireMember` 已實作；忘記／重設密碼畫面改用共用 API。依 A 的測試流程，新註冊直接設定 `email_verified_at` 並建立 session，不確認信箱所有權。                 | 資料庫整合測試驗證直接註冊、重設碼錯誤／過期／一次性及舊 session 失效；A review 欄位及 UI 提示。若公開上線或存放真實會員資料，需恢復信箱驗證或等效保護。 |
+| P2-E-04 技能目錄與進度           | `skillId` 為 B×C 已確認的標準 ID；skills/progress 共用目錄版本計算；內部 completion service 驗證通過測驗、冪等寫入並只在首次完成增加 revision。                                                                         | 使用 PostgreSQL 驗證目錄與進度一致、首次／重複完成及無效 attempt；正式技能資料由 B 提供。                                                                |
+| P2-E-05 題庫資料與維護           | 管理員 CRUD 保持受管理員 session 保護；E backend-only service 可查正式題目與正解，並提供不含題目／答案的會員可用性 API；新增題目索引 DB constraints 和每技能題庫覆蓋檢查。C PR #93 尚未改用 E service，也未掛入本 app。 | 測試驗證正解不經公開 HTTP 端點提供、展示／草稿／刪除題被排除及每個正式技能至少 5 題。正式內容由 B/C 提供；C/E 接線和共用 app DB 整合仍待驗收。           |
+| P2-E-06 回應格式與驗證           | Success/error envelope、`error.fields`、request ID、狀態碼與前端 API client 統一；補上 `PUT` preflight。                                                                                                                | 測試驗證欄位錯誤、無效 JSON、CORS、認證錯誤與資料庫錯誤均遵守契約。                                                                                      |
+| P2-E-07 跨模組整合與 API 測試    | 已建立獨立 test database runner；在隔離 PostgreSQL `skill_tree_test` 執行 `npm run test:api`，migrations 001–012 乾淨套用並成功重跑，33 項 API／session／profile／progress／question bank／admin 整合測試全數通過。     | E 自有 API 與資料庫整合已驗收；B/C/D 真實服務尚未全部接入同一 app，因此端對端串接和組員驗收仍待完成。                                                    |
 
 ## 後續功能想法收件清單
 
 使用者在實作期間提出的新功能先記在這裡，再決定是否納入本版契約。每筆記錄補上受影響模組、API／資料表、依賴及可驗收條件；尚未確認的想法不當作已核定需求。
 
-| ID | 提出日期 | 功能想法 | 影響範圍 | 驗收條件 | 決策狀態 |
-| --- | --- | --- | --- | --- | --- |
-| — | — | 等待新增 | — | — | 尚無項目 |
+| ID  | 提出日期 | 功能想法 | 影響範圍 | 驗收條件 | 決策狀態 |
+| --- | -------- | -------- | -------- | -------- | -------- |
+| —   | —        | 等待新增 | —        | —        | 尚無項目 |
 
 新想法依提出順序編號為 `FEAT-001`、`FEAT-002`……；先記原意，再補技術影響與驗收條件，不自行把建議改寫成已核定規格。

@@ -4,7 +4,7 @@ import { Xmark } from "iconoir-react";
 import { ArrowLeftTagSolid } from "iconoir-react";
 import { ArrowRightTagSolid } from "iconoir-react";
 import { useParams } from "react-router";
-import { getQuizAttempt } from "../../services/quizzes.js";
+import { getQuizAttempt, submitQuizAnswer } from "../../services/quizzes.js";
 
 function isValidAnswer(answer) {
   if (answer === null) {
@@ -55,6 +55,8 @@ function QuizPage() {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [requestAttemptId, setRequestAttemptId] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     let ignore = false;
@@ -66,6 +68,7 @@ function QuizPage() {
       setAttempt(null);
       setCurrentQuestionIndex(0);
       setSelectedAnswer(null);
+      setSubmitError("");
       try {
         if (!attemptId) {
           throw new Error("缺少測驗 ID");
@@ -182,6 +185,53 @@ function QuizPage() {
     ? question.answer?.selectedChoices?.[0]
     : selectedAnswer;
   const progress = (question.ordinal / attempt.totalCount) * 100;
+
+  async function handleSubmitAnswer() {
+    if (isSubmitting || isSubmitted || selectedAnswer === null) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const result = await submitQuizAnswer(attemptId, question.ordinal, [
+        selectedAnswer,
+      ]);
+
+      if (
+        result?.ordinal !== question.ordinal ||
+        result.answer === null ||
+        !isValidAnswer(result.answer) ||
+        result.answer.selectedChoices[0] !== selectedAnswer
+      ) {
+        throw new Error("作答回應資料格式不正確");
+      }
+      setAttempt((prev) => {
+        if (!prev || prev.attemptId !== attemptId) {
+          return prev;
+        }
+
+        const updatedQuestions = prev.questions.map((item) => {
+          if (item.ordinal === result.ordinal) {
+            return { ...item, answer: result.answer };
+          }
+          return item;
+        });
+        return {
+          ...prev,
+          questions: updatedQuestions,
+          answeredCount: updatedQuestions.filter((item) => item.answer !== null)
+            .length,
+        };
+      });
+    } catch (error) {
+      setSubmitError(error?.message || "提交答案錯誤，請稍後再試");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <>
       <section className="quiz-page">
@@ -207,7 +257,7 @@ function QuizPage() {
                 key={index}
                 className={`quiz-option ${displayedAnswer === index ? "selected" : ""} ${isSubmitted && displayedAnswer === index && isCorrect === false ? "wrong" : ""}`}
                 onClick={() => setSelectedAnswer(index)}
-                disabled={isSubmitted}
+                disabled={isSubmitting || isSubmitted}
                 aria-pressed={displayedAnswer === index}
               >
                 <span>{optionLabels[index]}</span>
@@ -220,6 +270,11 @@ function QuizPage() {
               {isCorrect ? "回答正確" : "回答錯誤"}
             </p>
           )}
+          {submitError && (
+            <p className="wrong-text" role="alert">
+              {submitError}
+            </p>
+          )}
           <div className="quiz-navigation">
             <button className="quiz-last-button" disabled>
               <ArrowLeftTagSolid />
@@ -229,8 +284,12 @@ function QuizPage() {
               下一題
               <ArrowRightTagSolid />
             </button>
-            <button className="quiz-submit-button" disabled>
-              提交測驗
+            <button
+              className="quiz-submit-button"
+              onClick={handleSubmitAnswer}
+              disabled={isSubmitting || isSubmitted || selectedAnswer === null}
+            >
+              {isSubmitting ? "提交中" : "提交答案"}
             </button>
           </div>
         </div>
