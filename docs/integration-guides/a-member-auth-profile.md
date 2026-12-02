@@ -10,7 +10,7 @@
 | 登入／登出 | `POST /api/auth/login`、`POST /api/auth/logout` | 登入成功設定 HttpOnly `sid` cookie；登出回 `204` |
 | 讀會員 | `GET /api/me` | 用 `sid` 識別會員；`userId` 是字串 |
 | 更新 profile | `PATCH /api/me/profile` | `{username,avatarId}`；會員 ID 由 session 決定 |
-| 申請密碼重設 | `POST /api/auth/forgot-password` | `{email}`；回 `{emailRegistered,codeSent}`；未註冊欄位提示「此帳號尚未註冊／前往註冊」，已註冊顯示彈窗及驗證碼入口 |
+| 申請密碼重設 | `POST /api/auth/forgot-password` | `{email}`；回 `{emailRegistered,codeSent}`，已註冊且通過節流時寄六位數碼 |
 | 驗證碼預檢（可選） | `POST /api/auth/reset-password/verify` | `{email,code}`；有效時 `204`，不消耗驗證碼 |
 | 重設密碼 | `POST /api/auth/reset-password` | `{email,code,password}`；成功 `204`，清除該會員全部 sessions |
 | 改密碼 | `POST /api/auth/change-password` | 會員 session；`{currentPassword,newPassword}`；撤銷其他 sessions |
@@ -28,11 +28,17 @@ const member = await registerMember({ email: "member@example.test", password: "N
 // apiRequest 使用 credentials: include；註冊回應同時設定 HttpOnly sid cookie。
 window.location.assign(member.nextStep); // /onboarding
 await getMe();
-await requestPasswordReset("member@example.test");
+const resetRequest = await requestPasswordReset("member@example.test");
+if (!resetRequest.emailRegistered) {
+  // 在 Email 欄位下方顯示「此帳號尚未註冊」及「前往註冊」。
+} else {
+  // 顯示寄送結果彈窗，再前往輸入驗證碼。
+  // codeSent 為 false 時，提示先查看近期信件或稍後重試。
+}
 await resetPassword("member@example.test", "004219", "NewPassword9");
 ```
 
-共用 API client 會攜帶 `sid` cookie 並將 API envelope 轉成 `ApiRequestError`。登入遇到 `401 INVALID_CREDENTIALS` 時顯示「Email 或密碼錯誤。」；系統 5xx／網路錯誤顯示「系統錯誤，請稍後再試。」。註冊欄位錯誤顯示在對應欄位，重複 Email 顯示在 Email 欄。忘記密碼用 `data.emailRegistered` 決定顯示未註冊欄位提示或已註冊彈窗，`data.codeSent` 決定彈窗文案；Email 透過 router state 帶往重設頁，不放進 URL。不要把 `sid`、密碼或驗證碼寫入 console、分析事件或截圖。
+共用 API client 會攜帶 `sid` cookie 並將 API envelope 轉成 `ApiRequestError`。顯示欄位錯誤時使用 `error.fields`；不要把 `sid`、密碼或驗證碼寫入 console、分析事件或截圖。
 
 ## 資料庫責任
 
@@ -44,6 +50,6 @@ await resetPassword("member@example.test", "004219", "NewPassword9");
 ## A 需要協助確認／交付的項目
 
 1. 對照登入、註冊、忘記密碼、重設密碼和 onboarding 畫面，確認欄位名稱、成功後導向和 loading/error/empty 狀態。正式 root routes 為 `/register`、`/login`、`/onboarding`。
-2. 確認登入／註冊的欄位與系統錯誤提示、忘記密碼已註冊／未註冊兩種狀態、六位數碼輸入提示和期限／次數限制文字；若要改限制，提出 API 契約變更。
+2. 確認六位數碼輸入提示和期限、次數限制文字能在 A 的畫面清楚呈現；若要改限制，提出 API 契約變更。
 3. 用專用 Email 測 `/register`：成功後應自動進入 `/onboarding`；確認瀏覽器已帶 `sid`，建立角色後進 `/skillmap`。不要在測試截圖或 log 顯示 cookie、密碼。
 4. 註冊後直接建立登入 session；不要再要求呼叫 `/api/auth/verify-email`。舊端點只保留相容，不是新註冊流程的一部分。A 仍需 review 成功提示、重複 Email 錯誤和 onboarding 導向。

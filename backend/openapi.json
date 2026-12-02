@@ -3,7 +3,7 @@
   "info": {
     "title": "Skill Tree Shared API",
     "version": "1.0.0",
-    "description": "Skill Tree 共用後端 HTTP API。此 OpenAPI 依目前 Express 路由整理；成功回應使用 success/data，錯誤使用 success/error。API Explorer 請從前端同源代理開啟（例如 http://localhost:5173/api/docs），先呼叫註冊或登入 API，再於同一個瀏覽器工作階段測試受保護端點。會員 sid 與管理員 admin_sid 為 HttpOnly cookie，無須也不可手動輸入 cookie 值。請只連開發資料庫；題庫新增、修改、刪除與會員停權操作會寫入資料。新註冊會建立可用 session 並導向 onboarding，不寄驗證信；忘記密碼會寄六位數一次性驗證碼。完成紀錄、XP event producer 和題庫查詢的內部服務不會暴露成瀏覽器端點。C 的建立測驗與取題 routes 已接入共用 Express；答案提交和結算 routes 尚待 C 完成；測驗歷史沿用 E 的 GET /api/progress/history。"
+    "description": "Skill Tree 共用後端 HTTP API。此 OpenAPI 列出目前 app 已掛載的 routes；成功回應使用 success/data，錯誤使用 success/error。API Explorer 請從前端同源代理開啟（例如 http://localhost:5173/api/docs），再於同一個瀏覽器工作階段測試受保護端點。會員 sid 與管理員 admin_sid 為 HttpOnly cookie，無須也不可手動輸入 cookie 值。請只連開發資料庫；題庫和會員管理寫入會變更資料。新註冊建立可用 session 並導向 onboarding，不寄驗證信；忘記密碼使用六位數一次性驗證碼。會員測驗建立與題目快照讀取已掛載；答案提交和結算尚未提供。題庫查詢、完成紀錄和 XP event producer 是 backend-only services。"
   },
   "servers": [
     {
@@ -107,9 +107,6 @@
           },
           "400": {
             "$ref": "#/components/responses/ValidationError"
-          },
-          "403": {
-            "$ref": "#/components/responses/ForbiddenRequest"
           },
           "409": {
             "$ref": "#/components/responses/Conflict"
@@ -266,7 +263,7 @@
         ],
         "summary": "申請密碼重設",
         "operationId": "requestPasswordReset",
-        "description": "回應 emailRegistered 供前端呈現已註冊／未註冊狀態；未註冊時不寄信。每個有效 Email 每 60 秒最多寄送一次，所有查詢都套用相同節流。驗證碼以 HMAC 雜湊儲存，10 分鐘有效，最多 5 次錯誤輸入。",
+        "description": "回傳 Email 是否已註冊及本次是否寄出驗證碼，供忘記密碼頁顯示相應結果。已註冊 Email 每 60 秒最多寄送一次；驗證碼以 HMAC 雜湊儲存，10 分鐘有效，最多 5 次錯誤輸入。",
         "requestBody": {
           "required": true,
           "content": {
@@ -279,7 +276,7 @@
         },
         "responses": {
           "200": {
-            "description": "回傳 Email 註冊狀態及本次是否寄出驗證碼。",
+            "description": "查詢結果與寄送狀態",
             "content": {
               "application/json": {
                 "schema": {
@@ -298,7 +295,7 @@
             "$ref": "#/components/responses/PayloadTooLarge"
           },
           "503": {
-            "$ref": "#/components/responses/EmailDeliveryUnavailable"
+            "$ref": "#/components/responses/DatabaseUnavailable"
           },
           "default": {
             "$ref": "#/components/responses/UnexpectedError"
@@ -1085,7 +1082,7 @@
                 "$ref": "#/components/schemas/QuestionWriteRequest"
               },
               "example": {
-                "skillId": "H01",
+                "skillId": "html-basics",
                 "prompt": "HTML 的全名是什麼？",
                 "choices": [
                   "HyperText Markup Language",
@@ -1351,177 +1348,6 @@
         }
       }
     },
-    "/api/quizzes/attempts": {
-      "post": {
-        "tags": [
-          "Quizzes"
-        ],
-        "summary": "建立五題測驗",
-        "description": "驗證會員、技能啟用狀態、先修條件和至少五道符合 C 首版規格的正式題目（單選、三個選項、一個正解）；在同一資料庫交易保存技能名稱、測驗和題目快照。Idempotency-Key 是前端為一次開始操作產生的 UUID，用來在逾時或回應遺失後安全重送；它不是登入憑證。第一次建立回 201；同一會員以相同 key 和相同本文重試回 200，並取得同一 attempt。相同 key 配不同本文回 409 IDEMPOTENCY_KEY_REUSED。同會員相同 key 的並行請求只建立一筆。新測驗會在同一交易把該會員同技能的舊 in_progress attempt 標為 cancelled，保留舊列和 key；舊 key 對應已取消 attempt 時回 409 ATTEMPT_CANCELLED。新的開始操作必須產生新 key。詳見 docs/idempotency-key-guide.md。",
-        "operationId": "createQuizAttempt",
-        "security": [
-          {
-            "memberSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "Idempotency-Key",
-            "in": "header",
-            "required": true,
-            "description": "每次明確開始新的測驗操作產生一個 UUID，放在此 HTTP header；不要放進 JSON body，也不要拿它當登入憑證。網路逾時或不確定第一次是否成功時，用完全相同的 key 和 skillId 重試。新的測驗操作使用新的 key。詳見 docs/idempotency-key-guide.md。",
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
-              "example": "db3ad4d3-614c-4a12-a01e-896f32086008"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/QuizAttemptCreateRequest"
-              },
-              "example": {
-                "skillId": "H01"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "冪等重送；回傳第一次建立的同一份快照。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QuizAttemptSuccessResponse"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "建立成功。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QuizAttemptSuccessResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/ValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/MemberUnauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/ForbiddenRequest"
-          },
-          "404": {
-            "description": "技能不存在或已停用。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelope"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "符合 C 首版規格的題數不足、key 已用於不同本文，或該 key 對應的 attempt 已取消。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelope"
-                }
-              }
-            }
-          },
-          "503": {
-            "$ref": "#/components/responses/DatabaseUnavailable"
-          },
-          "default": {
-            "$ref": "#/components/responses/UnexpectedError"
-          }
-        }
-      }
-    },
-    "/api/quizzes/attempts/{attemptId}": {
-      "parameters": [
-        {
-          "name": "attemptId",
-          "in": "path",
-          "required": true,
-          "description": "測驗 UUID。只允許建立該測驗的會員讀取。",
-          "schema": {
-            "type": "string",
-            "format": "uuid",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
-          }
-        }
-      ],
-      "get": {
-        "tags": [
-          "Quizzes"
-        ],
-        "summary": "讀取測驗題目快照",
-        "description": "回傳作答所需的三選一單選題、選項和目前選擇。無論答案是否已儲存，這支路由都不回傳正解或解析；已取消 attempt 不可讀取或繼續作答。",
-        "operationId": "getQuizAttempt",
-        "security": [
-          {
-            "memberSession": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "測驗與題目快照，不含正解和解析。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QuizAttemptSuccessResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/ValidationError"
-          },
-          "401": {
-            "$ref": "#/components/responses/MemberUnauthorized"
-          },
-          "404": {
-            "description": "測驗不存在或不屬於此會員。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelope"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "測驗已取消。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelope"
-                }
-              }
-            }
-          },
-          "503": {
-            "$ref": "#/components/responses/DatabaseUnavailable"
-          },
-          "default": {
-            "$ref": "#/components/responses/UnexpectedError"
-          }
-        }
-      }
-    },
     "/api/admin/team": {
       "get": {
         "tags": [
@@ -1685,6 +1511,242 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyAttempts"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/skills/{skillId}/quiz-availability": {
+      "parameters": [
+        {
+          "name": "skillId",
+          "in": "path",
+          "required": true,
+          "description": "技能目錄中的 skillId。",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Skills"
+        ],
+        "summary": "查詢會員是否可開始該技能測驗",
+        "description": "只回傳可用狀態、原因、缺少的先修技能 ID 和符合 C v1 題型的題數；不回傳題目或正解。開始測驗的 POST 必須在 transaction 內重新檢查。教材 ready 狀態目前沒有共用 schema 欄位。",
+        "operationId": "getQuizAvailability",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "目前會員的測驗可用狀態",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizAvailabilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "404": {
+            "description": "技能不存在或已停用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/quizzes/attempts": {
+      "post": {
+        "tags": [
+          "Quizzes"
+        ],
+        "summary": "建立會員測驗",
+        "description": "檢查會員資格與正式題庫後建立五題快照。相同會員以相同 Idempotency-Key 和本文重送會回既有測驗。答案提交與結算尚未提供。",
+        "operationId": "createQuizAttempt",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "每場測驗使用 UUID；重試相同請求時沿用原 key。",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "skillId"
+                ],
+                "properties": {
+                  "skillId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "建立新的測驗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizAttemptSummaryResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "冪等重試，回傳既有測驗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizAttemptSummaryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "403": {
+            "description": "技能先修條件尚未完成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "技能不存在或已停用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "題目數量不足，或 Idempotency-Key 已用於不同請求本文",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/quizzes/attempts/{attemptId}": {
+      "parameters": [
+        {
+          "name": "attemptId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Quizzes"
+        ],
+        "summary": "讀取會員測驗題目快照",
+        "description": "只讀取登入會員自己的測驗。未作答題目不回傳正解或解析；已作答題目只回傳本人選擇及答對／答錯。",
+        "operationId": "getQuizAttempt",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "測驗及題目快照",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizAttemptSnapshotResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "404": {
+            "description": "測驗不存在、已取消或不屬於目前會員",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
           },
           "default": {
             "$ref": "#/components/responses/UnexpectedError"
@@ -1972,24 +2034,6 @@
               "error": {
                 "code": "DATABASE_UNAVAILABLE",
                 "message": "資料庫暫時無法連線",
-                "requestId": "a7d2f8a4-8134-4c43-83cf-3092a0c2ef01"
-              }
-            }
-          }
-        }
-      },
-      "EmailDeliveryUnavailable": {
-        "description": "驗證碼郵件暫時無法寄出。",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/ErrorEnvelope"
-            },
-            "example": {
-              "success": false,
-              "error": {
-                "code": "EMAIL_DELIVERY_FAILED",
-                "message": "目前無法寄出驗證碼，請稍後再試",
                 "requestId": "a7d2f8a4-8134-4c43-83cf-3092a0c2ef01"
               }
             }
@@ -2469,32 +2513,6 @@
           }
         }
       },
-      "MessageResponse": {
-        "type": "object",
-        "required": [
-          "success",
-          "data"
-        ],
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "data": {
-            "type": "object",
-            "required": [
-              "message"
-            ],
-            "properties": {
-              "message": {
-                "type": "string"
-              }
-            }
-          }
-        }
-      },
       "ForgotPasswordResponse": {
         "type": "object",
         "required": [
@@ -2517,11 +2535,198 @@
             "properties": {
               "emailRegistered": {
                 "type": "boolean",
-                "description": "Email 是否已有會員帳號。"
+                "description": "Email 是否屬於已註冊帳號。"
               },
               "codeSent": {
                 "type": "boolean",
-                "description": "本次是否成功寄出驗證碼；若在 60 秒節流期間則為 false。"
+                "description": "本次是否已寄出驗證碼；已註冊但仍在 60 秒節流期間時為 false。"
+              }
+            }
+          }
+        }
+      },
+      "QuizAttemptSummaryResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "attemptId",
+              "skillId",
+              "totalCount",
+              "passingScore",
+              "status",
+              "createdAt"
+            ],
+            "properties": {
+              "attemptId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "skillId": {
+                "type": "string"
+              },
+              "totalCount": {
+                "type": "integer",
+                "enum": [
+                  5
+                ]
+              },
+              "passingScore": {
+                "type": "integer",
+                "enum": [
+                  80
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "in_progress",
+                  "completed",
+                  "cancelled"
+                ]
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "QuizAttemptSnapshotResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "attemptId",
+              "skillId",
+              "totalCount",
+              "passingScore",
+              "status",
+              "createdAt",
+              "answeredCount",
+              "questions"
+            ],
+            "properties": {
+              "attemptId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "skillId": {
+                "type": "string"
+              },
+              "totalCount": {
+                "type": "integer",
+                "enum": [
+                  5
+                ]
+              },
+              "passingScore": {
+                "type": "integer",
+                "enum": [
+                  80
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "in_progress",
+                  "completed",
+                  "cancelled"
+                ]
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "answeredCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "questions": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "ordinal",
+                    "prompt",
+                    "answerMode",
+                    "choices",
+                    "answer"
+                  ],
+                  "properties": {
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "answerMode": {
+                      "type": "string",
+                      "enum": [
+                        "single"
+                      ]
+                    },
+                    "choices": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "answer": {
+                      "type": "object",
+                      "nullable": true,
+                      "required": [
+                        "selectedChoices",
+                        "isCorrect"
+                      ],
+                      "properties": {
+                        "selectedChoices": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2
+                          }
+                        },
+                        "isCorrect": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -2746,8 +2951,7 @@
             "required": [
               "catalogVersion",
               "categories",
-              "skills",
-              "tracks"
+              "skills"
             ],
             "properties": {
               "catalogVersion": {
@@ -2765,12 +2969,6 @@
                 "items": {
                   "$ref": "#/components/schemas/Skill"
                 }
-              },
-              "tracks": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/SkillTrack"
-                }
               }
             }
           }
@@ -2781,11 +2979,7 @@
         "required": [
           "id",
           "name",
-          "sortOrder",
-          "description",
-          "goal",
-          "intro",
-          "introObjectives"
+          "sortOrder"
         ],
         "properties": {
           "id": {
@@ -2796,21 +2990,6 @@
           },
           "sortOrder": {
             "type": "integer"
-          },
-          "description": {
-            "type": "string"
-          },
-          "goal": {
-            "type": "string"
-          },
-          "intro": {
-            "type": "string"
-          },
-          "introObjectives": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
@@ -2823,11 +3002,6 @@
           "title",
           "description",
           "learningItems",
-          "unitId",
-          "unitTitle",
-          "unitSortOrder",
-          "type",
-          "topic",
           "catalogVersion",
           "sortOrder",
           "prerequisiteSkillIds",
@@ -2855,26 +3029,6 @@
               "type": "string"
             }
           },
-          "unitId": {
-            "type": "string"
-          },
-          "unitTitle": {
-            "type": "string"
-          },
-          "unitSortOrder": {
-            "type": "integer"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "lesson",
-              "unit-challenge",
-              "final-challenge"
-            ]
-          },
-          "topic": {
-            "type": "string"
-          },
           "catalogVersion": {
             "type": "integer"
           },
@@ -2901,89 +3055,6 @@
                 "type": "number"
               }
             }
-          }
-        }
-      },
-      "SkillTrack": {
-        "type": "object",
-        "required": [
-          "id",
-          "name",
-          "sortOrder",
-          "description",
-          "goal",
-          "intro",
-          "introObjectives",
-          "units"
-        ],
-        "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "sortOrder": { "type": "integer" },
-          "description": { "type": "string" },
-          "goal": { "type": "string" },
-          "intro": { "type": "string" },
-          "introObjectives": {
-            "type": "array",
-            "items": { "type": "string" }
-          },
-          "units": {
-            "type": "array",
-            "items": { "$ref": "#/components/schemas/SkillUnit" }
-          }
-        }
-      },
-      "SkillUnit": {
-        "type": "object",
-        "required": [ "id", "title", "sortOrder", "nodes" ],
-        "properties": {
-          "id": { "type": "string" },
-          "title": { "type": "string" },
-          "sortOrder": { "type": "integer" },
-          "nodes": {
-            "type": "array",
-            "items": { "$ref": "#/components/schemas/SkillNode" }
-          }
-        }
-      },
-      "SkillNode": {
-        "type": "object",
-        "required": [
-          "id",
-          "title",
-          "description",
-          "type",
-          "topic",
-          "position",
-          "sortOrder",
-          "prerequisite",
-          "prerequisiteSkillIds"
-        ],
-        "properties": {
-          "id": { "type": "string" },
-          "title": { "type": "string" },
-          "description": { "type": "string" },
-          "type": {
-            "type": "string",
-            "enum": [ "lesson", "unit-challenge", "final-challenge" ]
-          },
-          "topic": { "type": "string" },
-          "position": {
-            "type": "object",
-            "required": [ "x", "y" ],
-            "properties": {
-              "x": { "type": "integer" },
-              "y": { "type": "integer" }
-            }
-          },
-          "sortOrder": { "type": "integer" },
-          "prerequisite": {
-            "type": "string",
-            "nullable": true
-          },
-          "prerequisiteSkillIds": {
-            "type": "array",
-            "items": { "type": "string" }
           }
         }
       },
@@ -3776,6 +3847,62 @@
           },
           "password": {
             "$ref": "#/components/schemas/Password"
+          }
+        }
+      },
+      "QuizAvailabilityResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "skillId",
+              "available",
+              "reason",
+              "missingPrerequisiteSkillIds",
+              "availableQuestionCount",
+              "requiredQuestionCount"
+            ],
+            "properties": {
+              "skillId": {
+                "type": "string"
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  "SKILL_LOCKED",
+                  "INSUFFICIENT_QUESTIONS"
+                ]
+              },
+              "missingPrerequisiteSkillIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "availableQuestionCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "requiredQuestionCount": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
           }
         }
       }

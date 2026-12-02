@@ -1,3 +1,4 @@
+import avatarIcon from "../../assets/avatar-icon.png";
 import "./PageHeader.css";
 
 export default function PageHeader({
@@ -8,6 +9,7 @@ export default function PageHeader({
   mobileNavToggleRef,
   onNotificationClick,
   onAvatarClick,
+  avatarSrc, // 選填：會員角色圖；沒給就用預設頭像
 }) {
   return (
     <header className="st-page-header">
@@ -76,7 +78,7 @@ export default function PageHeader({
           onClick={onAvatarClick}
           disabled={!onAvatarClick}
         >
-          <span className="st-avatar-initials" aria-hidden="true">ST</span>
+          <img src={avatarSrc || avatarIcon} alt="" className="st-avatar-image" />
         </button>
       </div>
     </header>

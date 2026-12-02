@@ -17,7 +17,7 @@ const tag = randomUUID().replaceAll('-', '').slice(0, 16);
 const password = 'SkillTree9';
 const resetCode = '004219';
 const appOrigin = 'http://localhost:5173';
-const fixtures = { userIds: [], adminId: null, ownerId: null, categoryId: `it-${tag}`, unitId: '01', skillId: `it-${tag}`, extraSkillIds: [] };
+const fixtures = { userIds: [], adminId: null, ownerId: null, categoryId: `it-${tag}`, skillId: `it-${tag}`, extraSkillIds: [] };
 let server;
 let baseUrl;
 let member;
@@ -87,13 +87,9 @@ before(async () => {
     [fixtures.categoryId, `Integration ${tag}`, categoryOrder],
   );
   await pool.query(
-    'INSERT INTO skill_units(category_id, id, title, sort_order) VALUES ($1, $2, $3, 1)',
-    [fixtures.categoryId, fixtures.unitId, `Integration ${tag}`],
-  );
-  await pool.query(
-    `INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order)
-     VALUES ($1, $2, $3, $4, 7, 1)`,
-    [fixtures.skillId, fixtures.categoryId, fixtures.unitId, `Integration ${tag}`],
+    `INSERT INTO skills(id, category_id, title, catalog_version, sort_order)
+     VALUES ($1, $2, $3, 7, 1)`,
+    [fixtures.skillId, fixtures.categoryId, `Integration ${tag}`],
   );
 
   member = await createMember('member');
@@ -150,7 +146,6 @@ after(async () => {
       await pool.query('DELETE FROM skills WHERE id = ANY($1::text[])', [fixtures.extraSkillIds]);
     }
     await pool.query('DELETE FROM skills WHERE id = $1', [fixtures.skillId]);
-    await pool.query('DELETE FROM skill_units WHERE category_id = $1', [fixtures.categoryId]);
     await pool.query('DELETE FROM skill_categories WHERE id = $1', [fixtures.categoryId]);
     const subjects = [member?.email, otherMember?.email].filter(Boolean).map((email) => hashRateLimitSubject('member_login', email));
     subjects.push(hashRateLimitSubject('admin_login', admin?.username || ''));
@@ -167,8 +162,8 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(openApi.status, 200);
     const spec = await openApi.json();
     assert.ok(spec.paths['/api/progress/history']);
-    assert.ok(spec.paths['/api/quizzes/attempts'].post.parameters.some((parameter) => parameter.name === 'Idempotency-Key'));
-    assert.ok(spec.paths['/api/quizzes/attempts/{attemptId}'].get);
+    assert.ok(spec.paths['/api/skills/{skillId}/quiz-availability'].get);
+    assert.equal(spec.paths['/api/quizzes/attempts'], undefined);
     const explorer = await api('/api/docs/');
     assert.equal(explorer.status, 200);
     assert.match(await explorer.text(), /Skill Tree API Explorer/u);
@@ -190,7 +185,7 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(workbenchSource.status, 200);
     const sourceData = (await workbenchSource.json()).data;
     assert.equal(sourceData.path, 'backend/src/app.js');
-    assert.match(sourceData.content, /quizzesRouter/u);
+    assert.doesNotMatch(sourceData.content, /quizzesRouter/u);
     const unknownSource = await api('/api/dev/workbench/sources/../../.env');
     assert.equal(unknownSource.status, 404);
 
@@ -200,7 +195,7 @@ test('Skill Tree API integration contract', async (t) => {
     });
     assert.equal(preflight.status, 204);
     assert.match(preflight.headers.get('access-control-allow-methods'), /\bPUT\b/u);
-    const quizPreflight = await api('/api/quizzes/attempts', {
+    const quizPreflight = await api('/api/skills/any-skill/quiz-availability', {
       method: 'OPTIONS',
       origin: appOrigin,
     });
@@ -346,7 +341,7 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(memberCannotUseAdminApi.status, 401);
   });
 
-  await t.test('forgot-password reports registration and throttles all email lookups', async () => {
+  await t.test('forgot-password does not reveal whether an email exists', async () => {
     const subjectHash = hashRateLimitSubject('password_reset', member.email);
     await pool.query(
       `INSERT INTO auth_rate_limits(scope, subject_hash, failure_count, last_sent_at, updated_at)
@@ -362,14 +357,7 @@ test('Skill Tree API integration contract', async (t) => {
     });
     assert.equal(known.status, 200);
     assert.equal(unknown.status, 200);
-    assert.deepEqual((await known.json()).data, { emailRegistered: true, codeSent: false });
-    assert.deepEqual((await unknown.json()).data, { emailRegistered: false, codeSent: false });
-    const unknownThrottle = await pool.query(
-      `SELECT last_sent_at FROM auth_rate_limits
-       WHERE scope = 'password_reset' AND subject_hash = $1`,
-      [hashRateLimitSubject('password_reset', `missing-${tag}@example.test`)],
-    );
-    assert.equal(unknownThrottle.rowCount, 1);
+    assert.deepEqual(await known.json(), await unknown.json());
   });
 
   await t.test('reset code is rate-limited, single-use, and reset revokes all sessions', async () => {
@@ -466,8 +454,8 @@ test('Skill Tree API integration contract', async (t) => {
     const otherSkillId = `${fixtures.skillId}-history`;
     fixtures.extraSkillIds.push(otherSkillId);
     await pool.query(
-      'INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order) VALUES ($1, $2, $3, $4, 7, 2)',
-      [otherSkillId, fixtures.categoryId, fixtures.unitId, `Other history ${tag}`],
+      'INSERT INTO skills(id, category_id, title, catalog_version, sort_order) VALUES ($1, $2, $3, 7, 2)',
+      [otherSkillId, fixtures.categoryId, `Other history ${tag}`],
     );
     const otherSkillAttemptId = randomUUID();
     await pool.query(
@@ -632,114 +620,32 @@ test('Skill Tree API integration contract', async (t) => {
     );
   });
 
-  await t.test('quiz create filters to C v1 format and applies idempotency and cancellation rules', async () => {
-    const idempotencyKey = randomUUID();
-    const createRequest = () => api('/api/quizzes/attempts', {
-      method: 'POST',
-      cookie: memberCookie,
-      origin: appOrigin,
-      headers: { 'Idempotency-Key': idempotencyKey },
-      body: { skillId: fixtures.skillId },
+  await t.test('quiz availability is member-scoped and reports only safe eligibility data', async () => {
+    const available = await api(`/api/skills/${fixtures.skillId}/quiz-availability`, { cookie: memberCookie });
+    assert.equal(available.status, 200);
+    const availableData = (await available.json()).data;
+    assert.deepEqual(availableData, {
+      skillId: fixtures.skillId,
+      available: true,
+      reason: null,
+      missingPrerequisiteSkillIds: [],
+      availableQuestionCount: 5,
+      requiredQuestionCount: 5,
     });
-    const [first, concurrentRetry] = await Promise.all([createRequest(), createRequest()]);
-    assert.deepEqual([first.status, concurrentRetry.status].sort(), [200, 201]);
-    const firstData = (await first.json()).data;
-    const retryData = (await concurrentRetry.json()).data;
-    assert.equal(firstData.attemptId, retryData.attemptId);
-    assert.deepEqual(firstData, retryData);
-    assert.equal(firstData.skillId, fixtures.skillId);
-    assert.equal(firstData.skillTitle, `Integration ${tag}`);
-    assert.equal(firstData.totalQuestions, 5);
-    assert.deepEqual(firstData.questions.map((question) => question.ordinal), [1, 2, 3, 4, 5]);
-    assert.ok(firstData.questions.every((question) => question.answerMode === 'single' && question.choices.length === 3));
-    assert.ok(!firstData.questions.some((question) => question.prompt === `Multiple-choice fixture ${tag}`));
-    assert.ok(!firstData.questions.some((question) => question.prompt === `Four-choice fixture ${tag}`));
-    assert.ok(firstData.questions.every((question) => question.selectedChoices.length === 0));
-    assert.doesNotMatch(JSON.stringify(firstData), /correctChoice|choiceExplanations|"explanation"|isCorrect/u);
+    assert.doesNotMatch(JSON.stringify(availableData), /prompt|choices|correct/u);
 
-    const storedAttempt = await pool.query(
-      `SELECT skill_title_snapshot AS "skillTitle", idempotency_key::text AS "idempotencyKey",
-              octet_length(idempotency_fingerprint)::int AS "fingerprintBytes"
-       FROM quiz_attempts WHERE id = $1`,
-      [firstData.attemptId],
-    );
-    assert.equal(storedAttempt.rows[0].skillTitle, `Integration ${tag}`);
-    assert.equal(storedAttempt.rows[0].idempotencyKey, idempotencyKey);
-    assert.equal(storedAttempt.rows[0].fingerprintBytes, 32);
+    const insufficient = await api(`/api/skills/${fixtures.extraSkillIds[0]}/quiz-availability`, { cookie: memberCookie });
+    assert.equal(insufficient.status, 200);
+    const insufficientData = (await insufficient.json()).data;
+    assert.equal(insufficientData.available, false);
+    assert.equal(insufficientData.reason, 'INSUFFICIENT_QUESTIONS');
+    assert.equal(insufficientData.availableQuestionCount, 0);
 
-    const reusedKey = await api('/api/quizzes/attempts', {
-      method: 'POST', cookie: memberCookie, origin: appOrigin,
-      headers: { 'Idempotency-Key': idempotencyKey },
-      body: { skillId: `${fixtures.skillId}-different` },
-    });
-    assert.equal(reusedKey.status, 409);
-    assert.equal((await reusedKey.json()).error.code, 'IDEMPOTENCY_KEY_REUSED');
-
-    const missingKey = await api('/api/quizzes/attempts', {
-      method: 'POST', cookie: memberCookie, origin: appOrigin,
-      body: { skillId: fixtures.skillId },
-    });
-    assert.equal(missingKey.status, 400);
-    assert.equal((await missingKey.json()).error.code, 'VALIDATION_ERROR');
-
-    await pool.query(
-      `UPDATE quiz_attempt_questions
-       SET selected_choice = 0, selected_choices = '[0]'::jsonb, answered_at = now()
-       WHERE attempt_id = $1 AND ordinal = 1`,
-      [firstData.attemptId],
-    );
-    const fetched = await api(`/api/quizzes/attempts/${firstData.attemptId}`, { cookie: memberCookie });
-    assert.equal(fetched.status, 200);
-    const fetchedData = (await fetched.json()).data;
-    assert.equal(fetchedData.skillTitle, `Integration ${tag}`);
-    assert.deepEqual(fetchedData.questions[0].selectedChoices, [0]);
-    assert.ok(fetchedData.questions[0].answeredAt);
-    assert.doesNotMatch(JSON.stringify(fetchedData), /correctChoice|choiceExplanations|"explanation"|isCorrect/u);
-
-    const foreignRead = await api(`/api/quizzes/attempts/${firstData.attemptId}`, { cookie: cookieFrom(
-      await api('/api/auth/login', {
-        method: 'POST', origin: appOrigin,
-        body: { email: otherMember.email, password },
-      }),
-      'sid',
-    ) });
-    assert.equal(foreignRead.status, 404);
-    assert.equal((await api(`/api/quizzes/attempts/${firstData.attemptId}`)).status, 401);
-
-    const freshKey = randomUUID();
-    const freshAttempt = await api('/api/quizzes/attempts', {
-      method: 'POST', cookie: memberCookie, origin: appOrigin,
-      headers: { 'Idempotency-Key': freshKey },
-      body: { skillId: fixtures.skillId },
-    });
-    assert.equal(freshAttempt.status, 201);
-    const freshData = (await freshAttempt.json()).data;
-    assert.notEqual(freshData.attemptId, firstData.attemptId);
-    const previousAttemptStatus = await pool.query('SELECT status FROM quiz_attempts WHERE id = $1', [firstData.attemptId]);
-    assert.equal(previousAttemptStatus.rows[0].status, 'cancelled');
-    const cancelledRetry = await createRequest();
-    assert.equal(cancelledRetry.status, 409);
-    assert.equal((await cancelledRetry.json()).error.code, 'ATTEMPT_CANCELLED');
-    const previousAttemptStillExists = await api(`/api/quizzes/attempts/${firstData.attemptId}`, { cookie: memberCookie });
-    assert.equal(previousAttemptStillExists.status, 409);
-    assert.equal((await previousAttemptStillExists.json()).error.code, 'ATTEMPT_CANCELLED');
-
-    await pool.query(
-      `UPDATE questions SET status = 'draft', active = false
-       WHERE id = (
-         SELECT id FROM questions
-         WHERE skill_id = $1 AND active = true AND status = 'published' AND is_demo = false
-         ORDER BY id LIMIT 1
-       )`,
-      [fixtures.skillId],
-    );
-    const belowMinimum = await api('/api/quizzes/attempts', {
-      method: 'POST', cookie: memberCookie, origin: appOrigin,
-      headers: { 'Idempotency-Key': randomUUID() },
-      body: { skillId: fixtures.skillId },
-    });
-    assert.equal(belowMinimum.status, 409);
-    assert.equal((await belowMinimum.json()).error.code, 'INSUFFICIENT_QUESTIONS');
+    const unauthenticated = await api(`/api/skills/${fixtures.skillId}/quiz-availability`);
+    assert.equal(unauthenticated.status, 401);
+    const unknownSkill = await api('/api/skills/no-such-skill/quiz-availability', { cookie: memberCookie });
+    assert.equal(unknownSkill.status, 404);
+    assert.equal((await unknownSkill.json()).error.code, 'SKILL_NOT_FOUND');
   });
 
   await t.test('admin member actions use admin session and suspend invalidates member session', async () => {

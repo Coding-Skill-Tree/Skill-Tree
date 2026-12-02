@@ -1,285 +1,413 @@
-import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
-import { Router } from 'express';
-import { pool } from '../db/pool.js';
-import { sendSuccess } from '../lib/api-response.js';
-import { HttpError, validationError } from '../lib/http-error.js';
-import { requireMember } from '../middleware/require-member.js';
-import { listPublishedQuestionsForSkill } from '../services/question-bank.js';
-import { readActiveCatalogVersion } from '../services/progress-service.js';
-import { selectQuestions } from '../lib/quiz-utils.js';
-
-const QUIZ_QUESTION_COUNT = 5;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
+import { Router } from "express";
+import { sendSuccess } from "../lib/api-response.js";
+import { requireMember } from "../middleware/require-member.js";
+import { validationError, HttpError } from "../lib/http-error.js";
+import { pool } from "../db/pool.js";
+import { selectQuestions } from "../lib/quiz-utils.js";
+import { randomUUID, createHash } from "node:crypto";
+import { readActiveCatalogVersion } from "../services/progress-service.js";
+import { getQuizAvailability } from "../services/question-bank.js";
 
 export const quizzesRouter = Router();
 
-function readCreateRequest(request) {
-  const body = request.body;
-  if (!body || typeof body !== 'object' || Array.isArray(body)) {
-    throw validationError({ body: '本文必須是 JSON 物件' });
-  }
-  if (Object.keys(body).some((key) => key !== 'skillId')) {
-    throw validationError({ body: '本文只接受 skillId' });
-  }
-  if (
-    typeof body.skillId !== 'string'
-    || body.skillId.length === 0
-    || body.skillId.length > 80
-    || body.skillId !== body.skillId.trim()
-  ) {
-    throw validationError({ skillId: '技能 ID 必須是 1 到 80 個字元，且不可包含前後空白' });
-  }
+quizzesRouter.post(
+  "/quizzes/attempts",
+  requireMember,
+  async (request, response, next) => {
+    let client;
+    let transactionStarted = false;
+    let discardClient = false;
 
-  const idempotencyKey = request.get('Idempotency-Key');
-  if (typeof idempotencyKey !== 'string' || !UUID_PATTERN.test(idempotencyKey)) {
-    throw validationError({ idempotencyKey: '必須提供 UUID 格式的 Idempotency-Key header' });
-  }
+    try {
+      const body = request.body ?? {};
+      const skillId = body.skillId;
+      const idempotencyKey = request.get("Idempotency-Key");
+      const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-  const fingerprint = createHash('sha256')
-    .update(JSON.stringify({ skillId: body.skillId }), 'utf8')
-    .digest();
-  return { skillId: body.skillId, idempotencyKey, fingerprint };
-}
-
-function isUsableQuestion(question) {
-  if (
-    typeof question.prompt !== 'string'
-    || !question.prompt.trim()
-    || !Array.isArray(question.choices)
-    || question.choices.length < 2
-    || question.choices.length > 10
-    || !question.choices.every((choice) => typeof choice === 'string' && choice.trim())
-    || !['single', 'multiple'].includes(question.answerMode)
-    || !Array.isArray(question.correctChoices)
-    || !Array.isArray(question.choiceExplanations)
-    || question.choiceExplanations.length !== question.choices.length
-    || !question.choiceExplanations.every((explanation) => typeof explanation === 'string' && explanation.trim())
-    || typeof question.explanation !== 'string'
-    || !question.explanation.trim()
-  ) {
-    return false;
-  }
-
-  const correctChoices = question.correctChoices;
-  const requiredAnswerCount = question.answerMode === 'single' ? 1 : 2;
-  return correctChoices.length >= requiredAnswerCount
-    && correctChoices.length <= question.choices.length
-    && correctChoices.every((index) => Number.isSafeInteger(index) && index >= 0 && index < question.choices.length)
-    && new Set(correctChoices).size === correctChoices.length;
-}
-
-function isCQuizQuestion(question) {
-  return isUsableQuestion(question)
-    && question.answerMode === 'single'
-    && question.choices.length === 3
-    && question.correctChoices.length === 1;
-}
-
-async function loadAttempt(database, { attemptId, userId }) {
-  const attemptResult = await database.query(
-    `SELECT id::text AS "attemptId", skill_id AS "skillId",
-            skill_title_snapshot AS "skillTitle", catalog_version AS "catalogVersion",
-            status, total_questions AS "totalQuestions", started_at AS "startedAt"
-     FROM quiz_attempts
-     WHERE id = $1 AND user_id = $2`,
-    [attemptId, userId],
-  );
-  const attempt = attemptResult.rows[0];
-  if (!attempt) throw new HttpError(404, 'ATTEMPT_NOT_FOUND', '找不到此測驗');
-  if (attempt.status === 'cancelled') {
-    throw new HttpError(409, 'ATTEMPT_CANCELLED', '此測驗已取消');
-  }
-
-  // Keep correct-answer and explanation columns out of this query entirely.
-  const questionResult = await database.query(
-    `SELECT ordinal, prompt_snapshot AS prompt, choices_snapshot AS choices,
-            answer_mode_snapshot AS "answerMode", selected_choices AS "selectedChoices",
-            answered_at AS "answeredAt"
-     FROM quiz_attempt_questions
-     WHERE attempt_id = $1
-     ORDER BY ordinal`,
-    [attempt.attemptId],
-  );
-  if (
-    questionResult.rows.length !== attempt.totalQuestions
-    || questionResult.rows.some((question, index) => question.ordinal !== index + 1)
-  ) {
-    throw new HttpError(500, 'ATTEMPT_INTEGRITY_ERROR', '測驗題目快照資料不完整');
-  }
-
-  return {
-    attemptId: attempt.attemptId,
-    skillId: attempt.skillId,
-    skillTitle: attempt.skillTitle,
-    catalogVersion: attempt.catalogVersion,
-    status: attempt.status,
-    totalQuestions: attempt.totalQuestions,
-    startedAt: attempt.startedAt.toISOString(),
-    questions: questionResult.rows.map((question) => ({
-      ordinal: question.ordinal,
-      prompt: question.prompt,
-      choices: question.choices,
-      answerMode: question.answerMode,
-      selectedChoices: question.selectedChoices,
-      answeredAt: question.answeredAt?.toISOString() ?? null,
-    })),
-  };
-}
-
-quizzesRouter.post('/quizzes/attempts', requireMember, async (request, response, next) => {
-  let client;
-  let transactionStarted = false;
-  try {
-    const { skillId, idempotencyKey, fingerprint } = readCreateRequest(request);
-    const userId = request.member.id;
-    client = await pool.connect();
-    await client.query('BEGIN ISOLATION LEVEL READ COMMITTED');
-    transactionStarted = true;
-
-    const memberResult = await client.query(
-      `SELECT id FROM users
-       WHERE id = $1 AND suspended_at IS NULL
-       FOR UPDATE`,
-      [userId],
-    );
-    if (!memberResult.rowCount) throw new HttpError(401, 'UNAUTHENTICATED', '尚未登入');
-
-    const existingResult = await client.query(
-      `SELECT id::text AS "attemptId", idempotency_fingerprint AS fingerprint
-       FROM quiz_attempts
-       WHERE user_id = $1 AND idempotency_key = $2`,
-      [userId, idempotencyKey],
-    );
-    const existing = existingResult.rows[0];
-    if (existing) {
-      const existingFingerprint = Buffer.from(existing.fingerprint);
-      if (existingFingerprint.length !== fingerprint.length || !timingSafeEqual(existingFingerprint, fingerprint)) {
-        throw new HttpError(409, 'IDEMPOTENCY_KEY_REUSED', '此 Idempotency-Key 已用於不同請求');
+      if (
+        typeof idempotencyKey !== "string" ||
+        idempotencyKey.length !== 36 ||
+        !uuidPattern.test(idempotencyKey)
+      ) {
+        throw validationError({
+          idempotencyKey: "Idempotency-Key 格式不正確",
+        });
       }
 
-      const attempt = await loadAttempt(client, { attemptId: existing.attemptId, userId });
-      await client.query('COMMIT');
-      transactionStarted = false;
-      return sendSuccess(response, attempt);
-    }
+      if (
+        typeof skillId !== "string" ||
+        skillId.trim().length === 0 ||
+        skillId.length > 80 ||
+        skillId !== skillId.trim()
+      ) {
+        throw validationError({
+          skillId: "技能ID必須為非空字串、不得含前後空白，且不得超過80個字元",
+        });
+      }
+      const idempotencyFingerprint = createHash("sha256")
+        .update(JSON.stringify({ skillId }))
+        .digest();
 
-    const skillResult = await client.query(
-      `SELECT s.id AS "skillId",
-              COALESCE(NULLIF(btrim(s.title), ''), s.id) AS "skillTitle",
-              s.active AS "skillActive", c.active AS "categoryActive"
-       FROM skills s
-       JOIN skill_categories c ON c.id = s.category_id
-       WHERE s.id = $1`,
-      [skillId],
-    );
-    const skill = skillResult.rows[0];
-    if (!skill || !skill.skillActive || !skill.categoryActive) {
-      throw new HttpError(404, 'SKILL_NOT_FOUND', '技能不存在或已停用');
-    }
+      const userId = request.member.id;
+      client = await pool.connect();
 
-    const prerequisiteResult = await client.query(
-      `SELECT prerequisite.skill_id AS "skillId"
-       FROM skill_prerequisites prerequisite
-       LEFT JOIN user_skill_completions completion
-         ON completion.user_id = $1
-        AND completion.skill_id = prerequisite.prerequisite_skill_id
-       WHERE prerequisite.skill_id = $2
-         AND completion.skill_id IS NULL
-       ORDER BY prerequisite.prerequisite_skill_id`,
-      [userId, skillId],
-    );
-    if (prerequisiteResult.rowCount) {
-      throw new HttpError(403, 'SKILL_LOCKED', '尚未完成所有先修技能');
-    }
+      await client.query("BEGIN ISOLATION LEVEL READ COMMITTED");
+      transactionStarted = true;
 
-    const questionRows = await listPublishedQuestionsForSkill(client, skillId);
-    const eligibleQuestions = questionRows.filter(isCQuizQuestion);
-    if (eligibleQuestions.length < QUIZ_QUESTION_COUNT) {
-      throw new HttpError(409, 'INSUFFICIENT_QUESTIONS', '符合 C 首版三選一單選規格的正式題目不足五題');
-    }
+      const memberLockResult = await client.query(
+        `SELECT id
+   FROM users
+   WHERE id = $1
+     AND suspended_at IS NULL
+   FOR UPDATE`,
+        [userId],
+      );
 
-    const selectedQuestions = selectQuestions(eligibleQuestions, QUIZ_QUESTION_COUNT);
-    const catalogVersion = await readActiveCatalogVersion(client);
-    const attemptId = randomUUID();
-    // A new attempt replaces only this member's unfinished attempt for the same skill.
-    // Keep its row and idempotency key so delayed retries cannot create another attempt.
-    await client.query(
-      `UPDATE quiz_attempts
-       SET status = 'cancelled'
-       WHERE user_id = $1 AND skill_id = $2 AND status = 'in_progress'`,
-      [userId, skillId],
-    );
-    await client.query(
-      `INSERT INTO quiz_attempts (
-         id, user_id, skill_id, skill_title_snapshot, catalog_version, status,
-         total_questions, idempotency_key, idempotency_fingerprint
-       ) VALUES ($1, $2, $3, $4, $5, 'in_progress', $6, $7, $8)`,
-      [
-        attemptId,
+      if (!memberLockResult.rows[0]) {
+        throw new HttpError(401, "UNAUTHENTICATED", "尚未登入");
+      }
+
+      const existingAttemptResult = await client.query(
+        `SELECT id AS "attemptId",
+        skill_id AS "skillId",
+        total_questions AS "totalCount",
+        status,
+        started_at AS "createdAt",
+        idempotency_fingerprint AS "idempotencyFingerprint"
+        FROM quiz_attempts
+        WHERE user_id = $1
+        AND idempotency_key = $2`,
+        [userId, idempotencyKey],
+      );
+      const existingAttempt = existingAttemptResult.rows[0];
+      if (existingAttempt) {
+        if (
+          !existingAttempt.idempotencyFingerprint.equals(idempotencyFingerprint)
+        ) {
+          throw new HttpError(
+            409,
+            "IDEMPOTENCY_KEY_CONFLICT",
+            "相同 Idempotency-key 不可用於不同請求",
+          );
+        }
+        await client.query("COMMIT");
+        transactionStarted = false;
+        return sendSuccess(
+          response,
+          {
+            attemptId: existingAttempt.attemptId,
+            skillId: existingAttempt.skillId,
+            totalCount: existingAttempt.totalCount,
+            passingScore: 80,
+            status: existingAttempt.status,
+            createdAt: existingAttempt.createdAt,
+          },
+          200,
+        );
+      }
+
+      const skillResult = await client.query(
+        `SELECT s.id AS "skillId",
+        s.title,
+        s.active AS "skillActive",
+        c.active AS "categoryActive"
+        FROM skills s
+        JOIN skill_categories c ON c.id = s.category_id
+        WHERE s.id = $1`,
+        [skillId],
+      );
+
+      const skill = skillResult.rows[0];
+
+      if (!skill || !skill.skillActive || !skill.categoryActive) {
+        throw new HttpError(404, "SKILL_NOT_FOUND", "技能不存在或已停用");
+      }
+
+      const quizAvailability = await getQuizAvailability(client, {
         userId,
         skillId,
-        skill.skillTitle,
-        catalogVersion,
-        QUIZ_QUESTION_COUNT,
-        idempotencyKey,
-        fingerprint,
-      ],
-    );
+        requiredQuestionCount: 5,
+      });
+      if (quizAvailability.reason === "SKILL_NOT_FOUND") {
+        throw new HttpError(404, "SKILL_NOT_FOUND", "技能不存在或尚未啟用");
+      }
+      const missingPrerequisiteSkillIds =
+        quizAvailability.missingPrerequisiteSkillIds;
+      if (quizAvailability.reason === "SKILL_LOCKED") {
+        throw new HttpError(403, "SKILL_LOCKED", "尚未完成先修技能", {
+          missingPrerequisiteSkillIds,
+        });
+      }
 
-    for (const [index, question] of selectedQuestions.entries()) {
+      const questionResult = await client.query(
+        `SELECT id::text AS "questionId",
+          prompt,
+          choices,
+          answer_mode AS "answerMode",
+          correct_choice AS "correctChoice",
+          correct_choices AS "correctChoices",
+          explanation,
+          choice_explanations AS "choiceExplanations"
+   FROM questions
+   WHERE skill_id = $1
+     AND active = true
+     AND status = 'published'
+     AND deleted_at IS NULL
+     AND is_demo = false
+     AND answer_mode = 'single'
+     AND jsonb_array_length(choices) = 3
+     AND correct_choices IN (
+       '[0]'::jsonb,
+       '[1]'::jsonb,
+       '[2]'::jsonb
+     )
+     AND jsonb_array_length(choice_explanations) = 3
+     AND btrim(prompt) <> ''
+     AND btrim(explanation) <> ''
+     AND NOT EXISTS (
+       SELECT 1
+       FROM jsonb_array_elements(
+         choices || choice_explanations
+       ) AS item(value)
+       WHERE jsonb_typeof(item.value) <> 'string'
+          OR btrim(item.value #>> '{}') = ''
+     )`,
+        [skillId],
+      );
+
+      const availableCount = questionResult.rows.length;
+      const requiredQuestionCount = quizAvailability.requiredQuestionCount;
+
+      if (availableCount < requiredQuestionCount) {
+        throw new HttpError(409, "INSUFFICIENT_QUESTIONS", "有效題目數量不足", {
+          availableCount,
+          requiredCount: requiredQuestionCount,
+        });
+      }
+      const selectedQuestions = selectQuestions(
+        questionResult.rows,
+        requiredQuestionCount,
+      );
+
+      const catalogVersion = await readActiveCatalogVersion(client);
+
       await client.query(
-        `INSERT INTO quiz_attempt_questions (
-           attempt_id, question_id, ordinal, prompt_snapshot, choices_snapshot,
-           correct_choice_snapshot, explanation_snapshot, answer_mode_snapshot,
-           correct_choices_snapshot, choice_explanations_snapshot
-         ) VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9::jsonb, $10::jsonb)`,
+        `UPDATE quiz_attempts
+        SET status = 'cancelled'
+        WHERE user_id = $1
+        AND skill_id = $2
+        AND status = 'in_progress'`,
+        [userId, skillId],
+      );
+
+      const skillTitleSnapshot = skill.title?.trim() || skillId;
+      const attemptId = randomUUID();
+      const attemptResult = await client.query(
+        `INSERT INTO quiz_attempts (id, user_id, skill_id, catalog_version, status, total_questions, skill_title_snapshot, idempotency_key, idempotency_fingerprint)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        RETURNING id AS "attemptId", started_at AS "createdAt"`,
         [
           attemptId,
-          question.id,
-          index + 1,
-          question.prompt,
-          JSON.stringify(question.choices),
-          question.correctChoices[0],
-          question.explanation,
-          question.answerMode,
-          JSON.stringify(question.correctChoices),
-          JSON.stringify(question.choiceExplanations),
+          userId,
+          skillId,
+          catalogVersion,
+          "in_progress",
+          selectedQuestions.length,
+          skillTitleSnapshot,
+          idempotencyKey,
+          idempotencyFingerprint,
         ],
       );
+
+      for (let i = 0; i < selectedQuestions.length; i++) {
+        const question = selectedQuestions[i];
+        await client.query(
+          `INSERT INTO quiz_attempt_questions (
+        attempt_id, question_id, ordinal, prompt_snapshot, choices_snapshot, correct_choice_snapshot, explanation_snapshot, answer_mode_snapshot, correct_choices_snapshot, choice_explanations_snapshot)
+        VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9::jsonb, $10::jsonb)`,
+          [
+            attemptId,
+            question.questionId,
+            i + 1,
+            question.prompt,
+            JSON.stringify(question.choices),
+            question.correctChoice,
+            question.explanation,
+            question.answerMode,
+            JSON.stringify(question.correctChoices),
+            JSON.stringify(question.choiceExplanations),
+          ],
+        );
+      }
+
+      await client.query("COMMIT");
+      transactionStarted = false;
+
+      sendSuccess(
+        response,
+        {
+          attemptId: attemptResult.rows[0].attemptId,
+          skillId: skillId,
+          totalCount: selectedQuestions.length,
+          passingScore: 80,
+          status: "in_progress",
+          createdAt: attemptResult.rows[0].createdAt,
+        },
+        201,
+      );
+    } catch (error) {
+      if (client && transactionStarted) {
+        try {
+          await client.query("ROLLBACK");
+          transactionStarted = false;
+        } catch (rollbackError) {
+          console.error("Quiz transaction rollback failed:", rollbackError);
+          discardClient = true;
+        }
+      } else if (client) {
+        discardClient = true;
+      }
+      next(error);
+    } finally {
+      client?.release(discardClient);
     }
+  },
+);
 
-    const attempt = await loadAttempt(client, { attemptId, userId });
-    await client.query('COMMIT');
-    transactionStarted = false;
-    return sendSuccess(response, attempt, 201);
-  } catch (error) {
-    if (transactionStarted) await client.query('ROLLBACK').catch(() => {});
-    return next(error);
-  } finally {
-    client?.release();
-  }
-});
+// ===========================================================================
 
-quizzesRouter.get('/quizzes/attempts/:attemptId', requireMember, async (request, response, next) => {
-  const { attemptId } = request.params;
-  if (!UUID_PATTERN.test(attemptId)) {
-    return next(validationError({ attemptId: '必須是有效的 UUID' }));
-  }
+quizzesRouter.get(
+  "/quizzes/attempts/:attemptId",
+  requireMember,
 
-  let client;
-  let transactionStarted = false;
-  try {
-    client = await pool.connect();
-    await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    transactionStarted = true;
-    const attempt = await loadAttempt(client, { attemptId, userId: request.member.id });
-    await client.query('COMMIT');
-    transactionStarted = false;
-    return sendSuccess(response, attempt);
-  } catch (error) {
-    if (transactionStarted) await client.query('ROLLBACK').catch(() => {});
-    return next(error);
-  } finally {
-    client?.release();
-  }
-});
+  async (request, response, next) => {
+    let client;
+    let transactionStarted = false;
+    let discardClient = false;
+
+    try {
+      const attemptId = request.params.attemptId;
+      const userId = request.member.id;
+      const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      if (!uuidPattern.test(attemptId)) {
+        throw validationError({
+          attemptId: "attemptId 格式不正確",
+        });
+      }
+      client = await pool.connect();
+      await client.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
+      transactionStarted = true;
+
+      const attemptResult = await client.query(
+        `SELECT id AS "attemptId",
+        skill_id AS "skillId",
+        total_questions AS "totalCount",
+        status
+        FROM quiz_attempts
+        WHERE id = $1
+        AND user_id = $2`,
+        [attemptId, userId],
+      );
+
+      if (attemptResult.rows.length === 0) {
+        throw new HttpError(404, "ATTEMPT_NOT_FOUND", "找不到此測驗");
+      }
+      const attempt = attemptResult.rows[0];
+      if (attempt.status === "cancelled") {
+        throw new HttpError(404, "ATTEMPT_NOT_FOUND", "找不到此測驗");
+      }
+
+      const questionResult = await client.query(
+        `SELECT question_id::text AS "questionId",
+        ordinal,
+        prompt_snapshot AS "prompt",
+        choices_snapshot AS "choices",
+        answer_mode_snapshot AS "answerMode",
+        selected_choices AS "selectedChoices",
+        correct_choices_snapshot AS "correctChoices",
+        choice_explanations_snapshot AS "choiceExplanations",
+        explanation_snapshot AS "explanation",
+        answered_at AS "answeredAt"
+        FROM quiz_attempt_questions
+        WHERE attempt_id = $1
+        ORDER BY ordinal ASC`,
+        [attemptId],
+      );
+      const isOrdinalValid = questionResult.rows.every(
+        (question, index) => question.ordinal === index + 1,
+      );
+      if (
+        questionResult.rows.length !== attempt.totalCount ||
+        attempt.totalCount !== 5 ||
+        !isOrdinalValid
+      ) {
+        throw new HttpError(500, "INTERNAL_ERROR", "暫時無法取得測驗資料");
+      }
+
+      await client.query("COMMIT");
+      transactionStarted = false;
+
+      const questions = questionResult.rows.map((question) => {
+        const isAnswered = question.answeredAt != null;
+        let answer = null;
+
+        if (isAnswered) {
+          const isSelectedValid =
+            Array.isArray(question.selectedChoices) &&
+            question.selectedChoices.length === 1 &&
+            [0, 1, 2].includes(question.selectedChoices[0]);
+          const isCorrectValid =
+            Array.isArray(question.correctChoices) &&
+            question.correctChoices.length === 1 &&
+            [0, 1, 2].includes(question.correctChoices[0]);
+          if (!isSelectedValid || !isCorrectValid) {
+            throw new HttpError(500, "INTERNAL_ERROR", "暫時無法取得測驗資料");
+          }
+          const isCorrect =
+            question.selectedChoices[0] === question.correctChoices[0];
+
+          answer = {
+            selectedChoices: question.selectedChoices,
+            isCorrect: isCorrect,
+          };
+        }
+        return {
+          ordinal: question.ordinal,
+          prompt: question.prompt,
+          answerMode: question.answerMode,
+          choices: question.choices,
+          answer,
+        };
+      });
+      const answeredCount = questions.filter(
+        (question) => question.answer !== null,
+      ).length;
+      sendSuccess(response, {
+        attemptId: attempt.attemptId,
+        skillId: attempt.skillId,
+        totalCount: attempt.totalCount,
+        passingScore: 80,
+        status: attempt.status,
+        answeredCount: answeredCount,
+        questions: questions,
+      });
+    } catch (error) {
+      if (client && transactionStarted) {
+        try {
+          await client.query("ROLLBACK");
+          transactionStarted = false;
+        } catch (rollbackError) {
+          console.error("Quiz transaction rollback failed:", rollbackError);
+          discardClient = true;
+        }
+      } else if (client) {
+        discardClient = true;
+      }
+      next(error);
+    } finally {
+      client?.release(discardClient);
+    }
+  },
+);

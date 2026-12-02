@@ -1,6 +1,6 @@
 # Skill Tree｜題庫來源與展示題組規劃草案
 
-> 狀態：內容規劃草案，2026-12-01。展示題用來呈現題目情境與解析方式，不是正式課程題庫，也不計入正式題庫覆蓋率。
+> 狀態：內容規劃草案，2026-11-26。展示題用來呈現題目情境與解析方式，不是正式課程題庫，也不計入正式題庫覆蓋率。
 
 ## 1. 規劃目標
 
@@ -15,7 +15,7 @@
 
 ## 2. 目前專案基線
 
-- 目錄版本 2 已載入 B V2.1 的 5 條路徑、26 個單元與 132 個節點。`H01` 有 8 道 `is_demo=true` 的單選展示題；它們不算正式題庫。
+- 開發 seed 有 15 個技能節點。`html-basics` 已有 8 道 `is_demo=true` 的單選展示題；它們不算正式題庫。
 - 目前題目契約有 `skillId`、`prompt`、`answerMode`、`choices`、`choiceExplanations`、`correctChoices`、`explanation`、`difficulty`、`status`；選項數量為 2–10。
 - 題目來源、作者、授權和最後核對日期目前沒有題目欄位保存，擴正式題庫時需要另外保存來源紀錄。
 - C 已接受每個目標技能至少 5 道可用正式題、每次抽 5 題；建立 route 只會抽單選、三選項且一個正解的題目。題庫內容仍以每技能規劃 8 題為目標。五個 MVP `skillId`、ready 標記方式與通過分數仍須確認；一般題庫可存多選題，但不會進入 C 首版測驗。
@@ -26,7 +26,7 @@
 
 ### D-01｜表單標籤關聯
 
-- `skillId`: `H17`；情境：程式閱讀；方式：單選；難度：beginner
+- `skillId`: `html-forms`；情境：程式閱讀；方式：單選；難度：beginner
 - 題幹：以下哪段 HTML 以明確關聯方式，將標籤連到 Email 欄位？
 - 選項：
   1. `<label>Email</label><input id="email" type="email">`
@@ -39,7 +39,7 @@
 
 ### D-02｜辨認表單控制項
 
-- `skillId`: `H18`；情境：概念辨認；方式：多選；難度：beginner
+- `skillId`: `html-forms`；情境：概念辨認；方式：多選；難度：beginner
 - 題幹：下列哪些元素可作為使用者操作的表單控制項？（選出所有正確答案）
 - 選項：`<input>`、`<select>`、`<button>`、`<main>`
 - 正解：`<input>`、`<select>`、`<button>`
@@ -48,7 +48,7 @@
 
 ### D-03｜CSS 盒模型計算
 
-- `skillId`: `C01`；情境：程式結果推演；方式：單選；難度：intermediate
+- `skillId`: `css-basics`；情境：程式結果推演；方式：單選；難度：intermediate
 - 題幹：在預設 `content-box` 盒模型下，`.card` 的外框寬度是多少？
 - 程式碼：
 
@@ -68,7 +68,7 @@
 
 ### D-04｜響應式斷點判斷
 
-- `skillId`: `C25`；情境：版面需求判斷；方式：單選；難度：beginner
+- `skillId`: `rwd`；情境：版面需求判斷；方式：單選；難度：beginner
 - 題幹：需求是「瀏覽器視窗寬度為 640px 或更窄時套用手機版樣式」。哪個媒體查詢符合需求？
 - 選項：`@media (max-width: 640px)`、`@media (min-width: 640px)`、`@media (max-height: 640px)`、`@media (width: 640px)`
 - 正解：`@media (max-width: 640px)`
@@ -77,7 +77,7 @@
 
 ### D-05｜JavaScript nullish 預設值
 
-- `skillId`: `J07`；情境：程式結果推演；方式：單選；難度：beginner
+- `skillId`: `js-basics`；情境：程式結果推演；方式：單選；難度：beginner
 - 題幹：執行下列程式時，主控台會輸出什麼？
 - 程式碼：
 
@@ -93,7 +93,7 @@
 
 ### D-06｜除錯：保留 0 作為有效值
 
-- `skillId`: `J07`；情境：除錯；方式：多選；難度：intermediate
+- `skillId`: `js-basics`；情境：除錯；方式：多選；難度：intermediate
 - 題幹：`value` 可能是數字 `0`、空字串、`null` 或 `undefined`。若需求是只在 `null` 或 `undefined` 時顯示預設字串，哪些寫法符合需求？
 - 選項：`value ?? "未設定"`、`value || "未設定"`、`value === null || value === undefined ? "未設定" : value`、`value === 0 ? "未設定" : value`
 - 正解：第 1、3 項
@@ -102,7 +102,7 @@
 
 ### D-07｜建立並切換 Git 分支
 
-- `skillId`: `G12`；情境：工作流程判斷；方式：單選；難度：beginner
+- `skillId`: `git-branches`；情境：工作流程判斷；方式：單選；難度：beginner
 - 題幹：假設 `feature/login` 尚不存在於本機或遠端，要建立這個分支並立即切換過去，應使用哪個命令？
 - 選項：`git switch -c feature/login`、`git branch feature/login`、`git switch feature/login`、`git merge feature/login`
 - 正解：`git switch -c feature/login`
@@ -111,7 +111,7 @@
 
 ### D-08｜HTTP 認證與授權情境
 
-- `skillId`: `J34`；情境：API 情境判斷；方式：單選；難度：beginner
+- `skillId`: `http-basics`；情境：API 情境判斷；方式：單選；難度：beginner
 - 題幹：使用者請求受保護的 API，但請求沒有有效的認證憑證。最合適的狀態碼是哪一個？
 - 選項：`200`、`401`、`403`、`404`
 - 正解：`401`
@@ -177,15 +177,15 @@ MDN 的授權說明指出，文件文字採 CC BY-SA 2.5 或更新版本，並�
 
 ## 6. 正式題庫擴充流程
 
-1. B 提供的正式課程已由 E 以目錄版本 2 收錄：5 條路徑、26 個單元、132 個節點；穩定 `skillId` 範圍為 HTML `H01–H20`、CSS `C01–C28`、JavaScript `J01–J36`、React `R01–R28`、Git `G01–G20`。節點主題與先修關係以 `/api/skills` 為準。
-2. B/C 確認五個 MVP `skillId` 與每項技能的 ready 標記方式；C 已接受建立測驗以 5 道 C 首版相容題作為最低門檻，每次抽 5 題。題庫內容規劃的 8 題是供抽題輪替的建議，不是 API 最低門檻。通過分數仍需 C 確認；若調整最低門檻或題型，需同步更新契約、route、API Explorer 和測試。
+1. B 確認正式 15 個節點、每個節點的 learning items 和節點是否仍 active。
+2. 確認五個 MVP `skillId` 與每項技能的 ready 標記方式；C 已接受建立測驗以 5 道 C 首版相容題作為最低門檻，每次抽 5 題。題庫內容規劃的 8 題是供抽題輪替的建議，不是 API 最低門檻。通過分數仍需 C 確認；若調整最低門檻或題型，需同步更新契約、route、API Explorer 和測試。
 3. 為每個 learning item 建來源地圖；標記官方規格、教學參考和授權狀態。
 4. 先為每個技能寫 8 題規劃目標（建議分布：3 beginner、3 intermediate、2 advanced）；這是內容規劃目標，現行 API 建立測驗的最低題庫門檻仍為 5 題。
 5. 依學習目標寫原創題幹和干擾選項；每個選項都有清楚理由，程式題需手動推演並由第二人獨立核答。
 6. 審查技術正確、繁體中文清楚、無歧義、難度相符、來源可追溯與授權可用後，再標示 published。
 7. 發布後定期複核；來源頁更新、標準版本變更、使用者錯誤率異常或題目爭議都會觸發重審。
 
-五個 MVP 技能各 5 道 C 首版相容題，至少需要 25 道正式題；MVP 清單確認前，不能把此數字對應到具體節點。若日後把全部 132 個正式節點納入一般題庫最低檢查，則需 660 道；每節點規劃 8 道則是 1,056 道內容目標。以上都不包含展示 seed。
+五個 MVP 技能各 5 道 C 首版相容題，至少需要 25 道正式題；正式技能清單確認前，不能把此數字對應到具體節點。若未來把所有 15 個節點都納入一般題庫最低檢查，則需 75 道；每節點規劃 8 道則是 120 道內容目標。以上都不包含展示 seed。
 
 ## 7. 建議採用的審題清單
 

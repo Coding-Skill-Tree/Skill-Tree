@@ -83,10 +83,10 @@ Vite 會把瀏覽器的 `/api` 請求轉給本機 Express API。打開 Vite 終�
 import { createQuizIdempotencyKey, startQuizAttempt } from "./services/quizzes.js";
 
 const key = createQuizIdempotencyKey();
-const attempt = await startQuizAttempt("H01", key);
+const attempt = await startQuizAttempt("html-basics", key);
 ```
 
-`GET /api/quizzes/attempts/:attemptId` 只回題目與選項，不回正解或解析。答案提交和結算 routes 尚待 C 完成，所以目前還不能用此 API 完成整場測驗。已完成測驗的歷史可由共用 `GET /api/progress/history?skillId=...` 查詢。建立測驗要帶 `Idempotency-Key`；網路結果不確定時，沿用相同 key 和 `skillId` 重試，參考[操作說明](idempotency-key-guide.md)。管理員題庫 API 會回傳正解，不要拿它當會員作答 API。
+`POST /api/quizzes/attempts` 與 `GET /api/quizzes/attempts/:attemptId` 已掛載在共用 app，可建立測驗並讀取本人題目快照；答案提交與結算 routes 尚待完成，因此目前還不能用共用 app 完成整場測驗。`GET /api/skills/{skillId}/quiz-availability` 可檢查先修狀態與正式題數，`GET /api/progress/history?skillId=...` 可讀取完成後的學習歷史。建立測驗要帶 `Idempotency-Key`；網路結果不確定時，沿用相同 key 和 `skillId` 重試，參考[操作說明](idempotency-key-guide.md)。管理員題庫 API 會回傳正解，不要拿它當會員作答 API。
 
 ## 開始前端 API 測試
 

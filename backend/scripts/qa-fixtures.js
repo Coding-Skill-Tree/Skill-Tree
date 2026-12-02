@@ -29,7 +29,7 @@ if (!/^[^@\s]+@[^@\s]+\.test$/u.test(email)) {
 
     const skillId = QA_FIXTURE_SKILL_ID;
     const skillResult = await client.query('SELECT catalog_version AS version, title FROM skills WHERE id = $1 AND active = true', [skillId]);
-    if (!skillResult.rowCount) throw new Error('The H01 curriculum node is missing; run db:migrate and db:seed first.');
+    if (!skillResult.rowCount) throw new Error('The html-basics development skill is missing; run db:seed first.');
     const questionResult = await client.query(
       `SELECT id, prompt, choices, answer_mode AS "answerMode",
               correct_choices AS "correctChoices", choice_explanations AS "choiceExplanations",
@@ -105,7 +105,7 @@ if (!/^[^@\s]+@[^@\s]+\.test$/u.test(email)) {
       [member.id, skillId],
     );
     if (existingCompletion.rowCount && existingCompletion.rows[0].attemptId !== attemptId) {
-      throw new Error('Member already has a different official completion for H01; refusing to overwrite it.');
+      throw new Error('Member already has a different official completion for html-basics; refusing to overwrite it.');
     }
     await client.query(
       `INSERT INTO user_skill_completions(user_id, skill_id, first_passed_attempt_id)
@@ -143,7 +143,7 @@ if (!/^[^@\s]+@[^@\s]+\.test$/u.test(email)) {
       [eventId, member.id],
     );
     await client.query('COMMIT');
-    console.log(`QA fixture applied for ${email}: completed H01 attempt (4/5) and one clearly marked illustrative XP ledger entry.`);
+    console.log(`QA fixture applied for ${email}: completed html-basics attempt (4/5) and one clearly marked illustrative XP ledger entry.`);
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     console.error('QA fixture failed:', error.message);

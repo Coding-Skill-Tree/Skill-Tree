@@ -125,9 +125,9 @@ ORDER BY updated_at DESC;
 
 題庫 API 的正式欄位為 `answerMode`、`choices`、`choiceExplanations` 和 `correctChoices`。選項索引從 0 開始；單選題使用一個正確索引，多選題使用至少兩個。測驗模組 C 讀取 `correctChoices` 判定作答，使用 `selectedChoices` 保存使用者選取的索引；舊欄位 `correctChoice`／`selectedChoice` 僅為單選相容欄位。API 成功和錯誤 envelope、HTTP 狀態碼與錯誤欄位格式請依[API 契約](api-contract.md)使用。
 
-`GET /api/skills` 提供公開技能目錄；目錄版本 2 內含 5 條路徑、26 個單元、132 個節點。B 使用巢狀 `tracks[].units[].nodes[]`；C/D 可繼續使用平面 `skills[]`。兩者的節點識別值相同：巢狀欄位叫 `id`，平面欄位叫 `skillId`。回應也包含節點類型、主題、位置與前置節點。`GET /api/progress` 需登入，回傳 active 目錄中完成的相同 ID；B 負責依完成狀態呈現節點，D 負責進度統計。
+`GET /api/skills` 提供公開技能目錄；以 `skillId` 作為技能識別欄位，並回傳 `catalogVersion`、分類、學習項目、座標和 `prerequisiteSkillIds`。`GET /api/progress` 需登入，回傳同一組 `skillId` 值作為 `completedSkillIds`，B 負責依完成狀態呈現節點，D 負責進度統計。
 
-會員個人資料和 onboarding 使用 `GET /api/me` 與 `PATCH /api/me/profile`；兩者都以 `sid` session 決定會員身份。新註冊建立後寄送歡迎信，不寄 Email 驗證信。忘記密碼使用 `POST /api/auth/forgot-password`，回傳 `emailRegistered` 和 `codeSent`，讓前端依註冊狀態顯示提示；所有有效 Email 查詢每 60 秒節流一次。已註冊帳號會收到六位數驗證碼。重設頁以 Email、驗證碼及新密碼呼叫 `POST /api/auth/reset-password`；驗證碼 10 分鐘有效、成功使用一次，最多允許 5 次錯誤輸入，成功後撤銷該會員所有 sessions。`POST /api/auth/reset-password/verify` 可先檢查碼但不消耗它。
+會員個人資料和 onboarding 使用 `GET /api/me` 與 `PATCH /api/me/profile`；兩者都以 `sid` session 決定會員身份。新註冊建立後寄送歡迎信，不寄 Email 驗證信。忘記密碼使用 `POST /api/auth/forgot-password`，回傳 `emailRegistered` 與 `codeSent` 供前端呈現結果；已註冊且通過寄送節流的帳號會收到六位數驗證碼。重設頁以 Email、驗證碼及新密碼呼叫 `POST /api/auth/reset-password`；驗證碼 10 分鐘有效、成功使用一次，最多允許 5 次錯誤輸入，成功後撤銷該會員所有 sessions。`POST /api/auth/reset-password/verify` 可先檢查碼但不消耗它。
 
 C 的測驗路由應在伺服器內呼叫 E 提供的題庫資料服務及 `recordSkillCompletion()`；不要把正解送進瀏覽器，也不要新增可由用戶端指定 `userId` 的完成紀錄 API。C 首版的每個 MVP 技能至少需要 5 道正式發布、非示範、未刪除、三選一單選的題目，可用 `npm run db:question-coverage` 查看一般題數和 C 可用題數。正式技能清單與課程題由 B/C 確認提供。
 
@@ -143,7 +143,7 @@ C 的測驗路由應在伺服器內呼叫 E 提供的題庫資料服務及 `reco
 4. 從只讀 API 開始，例如 GET /api/me、GET /api/skills、GET /api/admin/members 或 GET /api/admin/questions。密碼重設需要本機信箱服務寄來的六位數驗證碼；若本機 SMTP 未設定，API 終端機會顯示測試寄送內容。
 5. POST /api/admin/questions、PUT、DELETE 以及會員停權／恢復會變更資料；請使用自己的本機開發資料庫和測試帳號，不要對共用或正式資料執行。
 
-題庫管理 API 會回傳正解，僅供管理員使用；不要把該回應當成學生作答 API。C 的 `POST /api/quizzes/attempts` 和 `GET /api/quizzes/attempts/:attemptId` 已接到共用 Express 和 API Explorer；答案提交與結算 routes 仍待 C 完成。題庫查詢、完成紀錄和 XP Outbox 服務是 backend-only，不會開成通用瀏覽器端點。會員的 `GET /api/progress/history?skillId=...` 已納入 Explorer，讀取已完成測驗的學習歷史投影。建立測驗時，新的操作使用新 UUID `Idempotency-Key`；網路結果不確定時，重試要沿用同一 key 和同一 `skillId`，詳見[操作說明](idempotency-key-guide.md)。各模組採用的共用欄位、身份和資料責任仍以[API 契約](api-contract.md)為準。
+題庫管理 API 會回傳正解，僅供管理員使用；不要把該回應當成學生作答 API。此分支已掛載 C 的建立／讀題 routes；答案提交與結算 routes 仍待完成。會員可用 `GET /api/skills/{skillId}/quiz-availability` 檢查先修狀態和合格題數；建立測驗時 POST 會在 transaction 內重驗。題庫查詢、完成紀錄和 XP Outbox services 是 backend-only，不開成通用瀏覽器寫入端點。會員的 `GET /api/progress/history?skillId=...` 已納入 Explorer，讀取已完成測驗的學習歷史投影。建立測驗時，新的操作使用新 UUID `Idempotency-Key`；網路結果不確定時，重試要沿用同一 key 和同一 `skillId`，詳見[操作說明](idempotency-key-guide.md)。各模組採用的共用欄位、身份和資料責任仍以[API 契約](api-contract.md)為準。
 
 本機還提供只讀的[前後端開發工作台](http://localhost:5173/workbench)：它會顯示 API/資料庫健康狀態、OpenAPI 端點、migration 套用清單，以及固定白名單內的程式碼。若要實際呼叫 API，使用 `/api/docs`；工作台不會建立或修改資料。
 

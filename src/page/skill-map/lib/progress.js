@@ -1,3 +1,5 @@
+import { skills } from "../data/skills.js";
+
 export const STORAGE_KEY = "skill-tree:progress:v1";
 export const statusText = {
   available: "可開始",
@@ -11,8 +13,14 @@ export const getNodes = (skill) =>
 
 export const getAllNodes = (skills = []) => skills.flatMap(getNodes);
 
+// Static data supports the existing profile, introduction preview, and legacy
+// callers. The live skill map passes its API catalog explicitly.
+export const allNodes = getAllNodes(skills);
+
 export const createNodeIndex = (nodes = []) =>
   new Map(nodes.map((node) => [node.id, node]));
+
+export const nodeById = createNodeIndex(allNodes);
 
 export const getPrerequisiteIds = (node) => {
   if (Array.isArray(node?.prerequisiteSkillIds)) {
@@ -44,16 +52,16 @@ export function getStatus(node, progress) {
       : "available";
 }
 
-export function startNode(progress, nodeId, nodeById) {
-  const node = nodeById.get(nodeId);
+export function startNode(progress, nodeId, index = nodeById) {
+  const node = index.get(nodeId);
   if (!node || getStatus(node, progress) !== "available") {
     return progress;
   }
   return { ...progress, [nodeId]: "in-progress" };
 }
 
-export function completeNode(progress, nodeId, nodeById) {
-  const node = nodeById.get(nodeId);
+export function completeNode(progress, nodeId, index = nodeById) {
+  const node = index.get(nodeId);
   if (!node || getStatus(node, progress) !== "in-progress") {
     return progress;
   }
@@ -87,7 +95,7 @@ export function nextNode(skill, progress) {
 }
 
 // Discard unknown IDs, invalid statuses, and records that skip prerequisites.
-export function sanitizeProgress(raw, nodes) {
+export function sanitizeProgress(raw, nodes = allNodes) {
   const clean = {};
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
   const knownIds = new Set(nodes.map((node) => node.id));

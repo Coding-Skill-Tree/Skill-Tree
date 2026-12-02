@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   STORAGE_KEY,
+  allNodes,
   completeNode,
+  createNodeIndex,
   sanitizeProgress,
   startNode,
 } from "../lib/progress.js";
+
+const defaultNodeById = createNodeIndex(allNodes);
 
 function loadProgress() {
   try {
@@ -17,7 +21,7 @@ function loadProgress() {
   }
 }
 
-export function useProgress(nodes, nodeById) {
+export function useProgress(nodes = allNodes, nodeById = defaultNodeById) {
   const [progress, setProgress] = useState(loadProgress);
   const [storageError, setStorageError] = useState(false);
 

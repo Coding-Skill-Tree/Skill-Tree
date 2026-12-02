@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" role="img" aria-labelledby="title description">
   <title id="title">Skill Tree 共用後端與跨模組整合狀態</title>
-  <desc id="description">A 到 D 使用共用 Express API 和 PostgreSQL。A 註冊歡迎信與六位數重設碼、B 技能目錄進度、C 測驗建立取題、D 的首通 XP event 與歷史 view 都有明確整合邊界；C 作答結算與 D worker 尚待模組負責人接入。資料庫 migrations 001 到 012。</desc>
+  <desc id="description">A 到 D 使用共用 Express API 和 PostgreSQL。C 的建立／讀題 API 已掛載，E 提供測驗 availability、migration、題庫與 history service。C 作答結算與 D worker 尚待模組負責人接入。資料庫 migrations 001 到 012。</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
       <path d="M0 0L10 5L0 10Z" fill="#52756A" />
@@ -42,10 +42,10 @@
   <text x="80" y="375" class="card-copy">技能目錄、會員進度、歷史 API 已提供</text>
   <text x="80" y="398" class="small">B 畫面串接與正式目錄資料仍待驗收</text>
 
-  <rect x="56" y="440" width="400" height="106" rx="16" class="api" />
+  <rect x="56" y="440" width="400" height="106" rx="16" class="pending" />
   <text x="80" y="476" class="card-title">C · 測驗流程</text>
-  <text x="80" y="505" class="card-copy">建立／取題已接共用 API 和冪等鍵</text>
-  <text x="80" y="528" class="small">作答／結算待 C 完成；history 共用 API 可用</text>
+  <text x="80" y="505" class="card-copy">建立／讀題已掛載；作答／結算待完成</text>
+  <text x="80" y="528" class="small">E availability／history 可用；作答結算待完成</text>
 
   <rect x="56" y="570" width="400" height="106" rx="16" class="pending" />
   <text x="80" y="606" class="card-title">D · XP 與遊戲化</text>
@@ -60,14 +60,15 @@
   <text x="552" y="340" class="section">已提供的 HTTP API</text>
   <text x="552" y="373" class="card-copy">/api/auth/* · /api/me · /api/admin/*</text>
   <text x="552" y="401" class="card-copy">GET /api/skills · /api/progress · history?skillId</text>
-  <text x="552" y="429" class="card-copy">POST /api/quizzes/attempts · GET attempt</text>
-  <line x1="552" y1="454" x2="988" y2="454" stroke="#c6ddd0" stroke-width="2" />
-  <text x="552" y="490" class="section">Backend-only services</text>
-  <text x="552" y="523" class="card-copy">正式題庫查詢 · recordSkillCompletion()</text>
-  <text x="552" y="551" class="card-copy">enqueueSkillFirstPassXpEvent()</text>
-  <rect x="552" y="578" width="436" height="66" rx="12" fill="#ffffff" stroke="#d7e5dd" />
-  <text x="572" y="606" class="small">API Explorer、驗收頁、程式碼工作台僅在開發環境提供</text>
-  <text x="572" y="628" class="small">公開 /demo 只讀取前端合成資料，不寫入會員資料</text>
+  <text x="552" y="429" class="card-copy">GET /skills/:id/quiz-availability</text>
+  <text x="552" y="454" class="small">C POST/GET 建立與讀題已掛載</text>
+  <line x1="552" y1="478" x2="988" y2="478" stroke="#c6ddd0" stroke-width="2" />
+  <text x="552" y="512" class="section">Backend-only services</text>
+  <text x="552" y="543" class="card-copy">正式題庫查詢 · recordSkillCompletion()</text>
+  <text x="552" y="571" class="card-copy">enqueueSkillFirstPassXpEvent()</text>
+  <rect x="552" y="592" width="436" height="52" rx="12" fill="#ffffff" stroke="#d7e5dd" />
+  <text x="572" y="614" class="small">API Explorer、驗收頁、程式碼工作台僅在開發環境提供</text>
+  <text x="572" y="634" class="small">公開 /demo 只讀取前端合成資料，不寫入會員資料</text>
 
   <rect x="1080" y="180" width="304" height="496" rx="20" class="database" />
   <text x="1112" y="222" class="card-title">PostgreSQL</text>
@@ -87,7 +88,7 @@
 
   <path d="M456 232H520" class="implemented-line" />
   <path d="M456 362H520" class="implemented-line" />
-  <path d="M456 492H520" class="implemented-line" />
+  <path d="M456 492H520" class="pending-line" />
   <path d="M456 622H520" class="pending-line" />
   <path d="M1020 428H1080" class="implemented-line" />
   <path d="M1020 610H1080" class="pending-line" />

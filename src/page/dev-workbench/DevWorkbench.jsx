@@ -5,14 +5,14 @@ const FLOW_STEPS = [
   {
     number: "01",
     title: "前端畫面",
-    description: "會員、技能地圖與測驗互動",
+    description: "會員、技能地圖與測驗前端介面",
     sourceIds: ["frontend-register-page", "frontend-login-page", "frontend-workbench", "auth-flow-doc"],
     firstSourceId: "frontend-register-page",
   },
   {
     number: "02",
     title: "前端 API adapter",
-    description: "會員 Session、共用請求與測驗冪等鍵",
+    description: "會員 Session、共用請求與 C 測驗冪等鍵 adapter",
     sourceIds: ["frontend-api", "frontend-auth-api", "frontend-quiz-api"],
     firstSourceId: "frontend-auth-api",
   },
@@ -26,9 +26,9 @@ const FLOW_STEPS = [
   {
     number: "04",
     title: "模組 routes 與 services",
-    description: "會員、管理、測驗、技能與歷史資料橋接",
+    description: "會員、管理、題庫、技能與歷史資料橋接",
     sourceIds: ["email-code-service", "admin-routes", "quiz-routes", "question-bank", "learning-history", "xp-event-producer"],
-    firstSourceId: "quiz-routes",
+    firstSourceId: "question-bank",
   },
   {
     number: "05",
@@ -44,7 +44,7 @@ const API_GROUPS = [
   { id: "all", label: "全部" },
   { id: "member", label: "會員" },
   { id: "learning", label: "目錄與歷史" },
-  { id: "quiz", label: "測驗" },
+  { id: "quiz", label: "測驗（建立／讀題已掛載）" },
   { id: "admin", label: "管理後台" },
 ];
 
@@ -95,7 +95,7 @@ function statusLabel(result, readyLabel) {
 function DevWorkbench() {
   const [snapshot, setSnapshot] = useState({ loading: true, error: null });
   const [sourceList, setSourceList] = useState([]);
-  const [selectedSourceId, setSelectedSourceId] = useState("quiz-routes");
+  const [selectedSourceId, setSelectedSourceId] = useState("question-bank");
   const [source, setSource] = useState({ loading: true, error: null });
   const [refreshKey, setRefreshKey] = useState(0);
   const [apiGroup, setApiGroup] = useState("quiz");
@@ -259,7 +259,15 @@ function DevWorkbench() {
               ))}
             </ul>
           ) : (
-            <p className="workbench-empty">{snapshot.error ? "OpenAPI 尚未載入。" : "目前讀取中；請確認 OpenAPI 已載入。"}</p>
+            <p className="workbench-empty">
+              {snapshot.error
+                ? "OpenAPI 尚未載入。"
+                : !snapshot.openApi
+                  ? "目前讀取中；請確認 OpenAPI 已載入。"
+                  : apiGroup === "quiz"
+                    ? "目前已掛載測驗建立、讀題、可用性與學習歷史 API；答案提交與結算尚未完成，請先看 C 串接指南。"
+                    : "此模組目前沒有已掛載的 API 端點。"}
+            </p>
           )}
           <p className="workbench-note">工作台不會送出建立、修改或刪除請求。請到 API 文件檢查 Cookie 驗證和實際回應；寫入測試只連本機測試資料。</p>
         </div>

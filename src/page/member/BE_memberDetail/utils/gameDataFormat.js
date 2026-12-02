@@ -4,7 +4,9 @@
 export const NO_DATA = "尚無資料";
 
 export function formatXp(xp) {
-  return typeof xp === "number" ? `${xp} XP` : NO_DATA;
+  // 後端的 xp 是十進位整數字串（沒有活動時是 "0"）；示範資料是數字
+  const valid = typeof xp === "number" || (typeof xp === "string" && /^\d+$/u.test(xp));
+  return valid ? `${xp} XP` : NO_DATA;
 }
 
 export function formatLevel(level) {

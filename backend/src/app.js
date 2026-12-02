@@ -50,9 +50,9 @@ export function createApp() {
   app.use('/api', authRouter);
   app.use('/api', progressRouter);
   app.use('/api', skillsRouter);
-  app.use('/api', quizzesRouter);
   app.use('/api/admin/questions', adminQuestionsRouter);
   app.use('/api/admin', adminRouter);
+  app.use('/api', quizzesRouter);
   app.use('/api', notFound);
   app.use(errorHandler);
   return app;

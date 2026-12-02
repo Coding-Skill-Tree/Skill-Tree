@@ -62,11 +62,11 @@
       "progressPercent": 62.5
     },
     "progress": {
-      "catalogVersion": 2,
+      "catalogVersion": 1,
       "revision": "7",
       "completedSkillCount": 8,
-      "totalActiveSkillCount": 132,
-      "completionRate": 6.1,
+      "totalActiveSkillCount": 24,
+      "completionRate": 33.3,
       "categories": []
     },
     "recentActivities": { "items": [], "nextCursor": null },
@@ -164,9 +164,9 @@ event 範例：
   "sourceId": "7dc16b30-54ef-4dda-a927-36028c0a9976",
   "eventType": "skill.first_pass",
   "payload": {
-    "skillId": "H01",
+    "skillId": "html-basics",
     "attemptId": "7dc16b30-54ef-4dda-a927-36028c0a9976",
-    "catalogVersion": 2,
+    "catalogVersion": 1,
     "completedAt": "2026-11-27T03:04:05.000Z"
   }
 }
@@ -257,12 +257,12 @@ WHERE event_id = $1 AND status = 'processing' AND lease_token = $2;
 
 ## D 可直接使用的 HTTP API：學習歷史
 
-`GET /api/progress/history?limit=20&skillId=H01` 需會員 `sid`。在 API Explorer 登入後由同一個瀏覽器工作階段測試：`http://localhost:5173/api/docs/`。每頁最多 50 筆；下一頁把 `nextCursor` 原樣帶回，並沿用相同 `skillId`。
+`GET /api/progress/history?limit=20&skillId=html-basics` 需會員 `sid`。在 API Explorer 登入後由同一個瀏覽器工作階段測試：`http://localhost:5173/api/docs/`。每頁最多 50 筆；下一頁把 `nextCursor` 原樣帶回，並沿用相同 `skillId`。
 
 ```js
-const first = await apiRequest("/progress/history?limit=20&skillId=H01");
+const first = await apiRequest("/progress/history?limit=20&skillId=html-basics");
 const next = first.nextCursor
-  ? await apiRequest(`/progress/history?limit=20&skillId=H01&cursor=${encodeURIComponent(first.nextCursor)}`)
+  ? await apiRequest(`/progress/history?limit=20&skillId=html-basics&cursor=${encodeURIComponent(first.nextCursor)}`)
   : null;
 ```
 

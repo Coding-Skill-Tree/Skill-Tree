@@ -18,6 +18,13 @@ export function getMe() {
   return apiRequest("/me");
 }
 
+export function updateMe({ username, avatarId }) {
+  return apiRequest("/me/profile", {
+    method: "PATCH",
+    body: JSON.stringify({ username, avatarId }),
+  });
+}
+
 export function logout() {
   return apiRequest("/auth/logout", { method: "POST" });
 }

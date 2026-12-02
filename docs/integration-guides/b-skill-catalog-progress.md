@@ -2,17 +2,17 @@
 
 E 提供技能目錄和會員進度的資料來源；B 負責節點呈現、解鎖規則和互動。前端只使用 API 回傳的 `skillId`，不要用 title 或節點陣列位置當識別碼。
 
-## E 整合分支交付狀態
+## 目前遠端頁面狀態
 
-E 的整合候選分支已加入 catalog version 2。先套用 `013_skill_map_curriculum.sql`，再使用同一分支的 `/api/skills`；migration 會建立正式 5-track 課程並保留舊展示紀錄。這些本機變更尚未推送到共用遠端，正式串接前請先同步包含 migration 與 API contract 的 E 變更。
+截至 2026-11-28，PR #90 已合併；E Draft PR #94 的 root `src/App.jsx` 將 `/skillmap` 指向 `src/page/skill-map/SkillMapPage.jsx`。新版頁面仍使用本機示範進度和內建 `data/skills.js`，尚未改接 E 的 `GET /api/skills`、會員進度與 `quiz-availability` API；B PR #84 仍開啟，實際整合前請對照最新分支。
 
-節點 ID 範圍：HTML `H01–H20`、CSS `C01–C28`、JavaScript `J01–J36`、React `R01–R28`、Git `G01–G20`。Unit ID 在每條路徑內排序，跨路徑會重複；以 `(track.id, unit.id)` 作為完整 unit key。
+E 的正式 API 在 E 整合候選分支，並非目前遠端 `main` 已經可用的服務。要測 E API，A–E 組員必須先切到同一個 E PR head SHA，並在自己的本機 DB 套用該分支 migrations。
 
 ## 讀取資料
 
 ### 技能目錄
 
-`GET /api/skills` 是公開唯讀 API，回傳 `{catalogVersion,categories,skills,tracks}`。B 地圖使用 `tracks`：5 條學習路徑，每條含路徑介紹和 `units`；每個 unit 含 `id`、`title`、`sortOrder`、`nodes`；每個 node 含 `id`、`title`、`type`、`topic`、`position`、`sortOrder`、`prerequisite`、`prerequisiteSkillIds`。`id` 與平面目錄中的 `skills[].skillId` 相同，C/D 繼續使用平面 `skills` 欄位。正式資料為 5 條路徑、26 個單元、132 個節點，版本 2。
+`GET /api/skills` 是公開唯讀 API，回傳 `{catalogVersion,categories,skills}`。每個技能包含 `skillId`、`categoryId`、title、description、learningItems、position、sortOrder 及 `prerequisiteSkillIds`。`catalogVersion` 表示這份 active catalog 的版本。
 
 ### 會員進度
 
@@ -20,13 +20,13 @@ E 的整合候選分支已加入 catalog version 2。先套用 `013_skill_map_cu
 
 ### 活動歷史
 
-`GET /api/progress/history?skillId=H01&limit=10` 需會員 `sid`。目前只列完成測驗；回傳 `{items,nextCursor}`。載入更多時帶上相同篩選的 `skillId` 和回傳的 `nextCursor`：
+`GET /api/progress/history?skillId=html-basics&limit=10` 需會員 `sid`。目前只列完成測驗；回傳 `{items,nextCursor}`。載入更多時帶上相同篩選的 `skillId` 和回傳的 `nextCursor`：
 
 ```js
-const first = await apiRequest("/progress/history?skillId=H01&limit=10");
+const first = await apiRequest("/progress/history?skillId=html-basics&limit=10");
 if (first.nextCursor) {
   const next = await apiRequest(
-    `/progress/history?skillId=H01&limit=10&cursor=${encodeURIComponent(first.nextCursor)}`
+    `/progress/history?skillId=html-basics&limit=10&cursor=${encodeURIComponent(first.nextCursor)}`
   );
 }
 ```
@@ -41,7 +41,7 @@ sequenceDiagram
   participant API as 共用 API
   participant DB as PostgreSQL
   Map->>API: GET /api/skills
-  API->>DB: 讀 active tracks / units / nodes / prerequisites
+  API->>DB: 讀 active categories / skills / prerequisites
   DB-->>API: catalogVersion + nodes
   API-->>Map: skillId / position / prerequisites
   Map->>API: GET /api/progress（sid cookie）
@@ -59,9 +59,9 @@ B 可以在前端依先修關係呈現 locked/current/completed，但完成資�
 - 現在 `GET /api/skills` 不回傳每技能測驗 ready 狀態；五個 MVP IDs 和 ready flag 尚待 B/C 對齊。不要在 client 自行推算 ready 後向使用者承諾測驗可開。
 - B 的 PR #84 與 E worktree 曾修改同一個 demo map App；先對照最新 `main` 和 PR #84 變更，再整合唯讀 `/demo`，避免覆寫 B 的地圖互動。
 
-## B 後續整合確認事項
+## B 需要協助確認／交付的項目
 
-1. 核對目錄版本 2 的正式 `skillId`、節點名稱和先修關係符合 Aiden 的 V2.1 計畫；未來資料異動需升版並保留歷史紀錄。
-2. 確認 `position`、learningItems 和 prerequisite 欄位符合地圖畫面需求；若有差異，先對齊 API/schema contract。
-3. 本候選分支的 map adapter 已接上 `/api/skills`；會員情境再接 `/api/progress` 和 `/api/progress/history`。完成紀錄由 C 的受信任測驗流程寫入，不由地圖前端自行寫入。
-4. 以測試會員驗證完成節點顯示、先修鎖定、沒有歷史的空狀態和登出後 401 狀態。
+1. 提供正式目錄 JSON／seed 資料和 stable `skillId`，確認 `catalogVersion` 更新方式。
+2. 確認 `position`、learningItems 和 prerequisite 欄位可支援正式地圖畫面；若缺欄位，先開 API/schema contract change。
+3. 把 B 的 map adapter 接到 `/api/skills`、`/api/progress`；真實會員情境再接 `/api/progress/history`。
+4. 以一位測試會員驗證完成節點顯示、先修鎖定、沒有歷史的空狀態和會員登出後 401 狀態。

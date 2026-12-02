@@ -1,6 +1,6 @@
 # Skill Tree 資安檢查與部署規則
 
-檢查日期：2026-11-27。這是依目前 `Skill-Tree-latest` 原始碼與設定進行的靜態檢查，不是對正式站或資料庫執行的滲透測試。未讀取或複製本機 `backend/.env`；該檔已由 Git 與 Docker 忽略。追蹤中的環境設定檔與目前程式碼未發現憑證值。GitHub 原始碼庫是公開的，請假設所有已追蹤檔案和歷史提交都能被任何人讀取。
+檢查日期：2026-11-28。這是依遠端 `main`（`c814544`）重播後的 `codex/e-integration-pr` 候選分支原始碼與設定進行的靜態檢查，不是對正式站或資料庫執行的滲透測試。未讀取或複製本機 `backend/.env`；該檔已由 Git 與 Docker 忽略。追蹤中的環境設定檔與目前程式碼未發現憑證值。GitHub 原始碼庫是公開的，請假設所有已追蹤檔案和歷史提交都能被任何人讀取。
 
 ## 本次已加入的防護
 
@@ -13,6 +13,8 @@
 - `backend/deploy/grant-runtime-role.sql` 建立非資料庫 owner 的 `skill_tree_runtime`，只授予目前 API 查詢所需的資料表及欄位權限；不可執行 DDL、修改 migration 紀錄、建立管理員、變更管理員角色、清空資料表，或存取未明確授權的新資料表。
 - 正式 SMTP 若使用 STARTTLS 連線，會強制升級為 TLS；若 SMTP 未支援 TLS，寄信會失敗，不會以明文傳送憑證或密碼重設碼。
 - 密碼重設使用 6 位數、10 分鐘有效的一次性碼；資料庫只存 `EMAIL_CODE_SECRET` HMAC 摘要，錯誤最多 5 次。production secret store 必須提供至少 32 字元的 `EMAIL_CODE_SECRET`。開發環境未設定 SMTP 時，驗證碼只會顯示在本機 API 終端機。
+- 依目前小組驗證流程，新註冊會直接把 `email_verified_at` 設為建立時間並建立 session，不寄驗證信；這表示系統沒有確認註冊者實際控制該信箱。此行為是本 PR 的明確需求，若要存放真實會員資料或公開招生，必須先恢復信箱所有權驗證或採用等效措施。
+- `backend/deploy/grant-runtime-role.sql` 已列出目前會員／管理 API 權限，以及測驗 attempt/snapshot 欄位權限；測驗建立／讀題 router 已掛到此 app。這份 SQL 只在部署者手動執行後才會影響資料庫，本次沒有執行或驗證線上 grants。D 的 XP worker 角色和資料庫權限尚未建立。
 
 ## 身份與權限
 
@@ -39,7 +41,7 @@
 ## 正式網站上線前必須完成
 
 1. 設定 `NODE_ENV=production`、`DATABASE_SSL=true`、只含 HTTPS 網址的 `APP_ORIGINS`、HTTPS `PUBLIC_APP_URL` 和 SMTP secrets。只有 API 確認只能經過指定可信任 proxy chain 存取時，才設定非零 `TRUST_PROXY_HOPS`。runtime 與 migration 資料庫帳密必須分開。
-2. 套用到 migration 012、建立或移交唯一 owner、逐一建立 editor，並以資料庫管理員執行 runtime role SQL。確認只有部署工作持有 migration credential，web 程序沒有該憑證。
+2. 套用到 migration 012、建立或移交唯一 owner、逐一建立 editor，並以資料庫管理員執行 runtime role SQL。確認只有部署工作持有 migration credential，web 程序沒有該憑證。C routes 合併前再次核對 attempt/snapshot 欄位 grants；D worker 上線前另設專用 worker role 和最小權限。
 3. 在 CDN 或反向代理另設跨程序／跨主機共用的頻率限制。程式內計數器只保護單一 Node 程序；多個副本不共用計數。proxy 應涵蓋全部 `/api/*`，並對 `/api/auth/*` 和 `/api/admin/auth/*` 設更嚴格限制。
 4. 在 GitHub repository settings 確認公開庫只給負責人 `Admin`、可信任組員 `Write`，其他人不給寫入權。保護 `main`：使用 PR、至少一人核准、必要 CI 檢查、禁止強推／刪除，並避免例行 bypass。請直接檢查 rulesets 與協作者名單；目前 GitHub connector 只提供 repository metadata，無法讀取這些設定。
 5. 啟用 dependency graph、Dependabot alerts／updates、secret scanning 與 push protection、code scanning。這次沒有執行依賴套件安全公告掃描，因為需要外部公告資料；上線前請檢查 GitHub alerts。若發現已提交的真實憑證，先撤銷／輪替，單純刪檔或改寫歷史不會讓憑證失效。
@@ -51,6 +53,7 @@
 - 程式內的頻率限制是單程序版本；正式環境仍需上游共用 limiter。
 - 本次只靜態檢查程式與設定，沒有連線正式站或資料庫。資料庫 grants、CDN policy、GitHub branch rules、協作者名單、secret-scanning 狀態和 CI 安全檢查結果，都沒有在此更改或驗證。
 - 會員 Email 和個人資料存在 PostgreSQL；目前沒有欄位層級加密或資料列層級 RLS。應用程式依 session／角色限制每位使用者可存取的資料，但 runtime role 本身能讀取 API 功能所需的整體資料集。正式資料庫需確認磁碟與備份加密、網路白名單、存取稽核；若要資料庫自行強制列級隔離，需另外設計並測試 RLS。
+- 新會員在沒有信箱驗證的情況下被標為已驗證。有人可用別人的 Email 建立帳號，可能造成冒名和密碼重設寄送問題；此決策目前服務於小組直接進入下一個測試環節，不應視為公開產品的安全預設。
 - 會員密碼目前允許 8–25 位英文字母／數字。真實會員帳號累積重要個資前，應改用較長密語政策並為管理員加入 MFA。
 - 追蹤檔案與此 checkout 可見的 Git refs 曾做有限 secret 檢查。仍需確認 GitHub secret scanning 的歷史結果；若掃描發現憑證，立即輪替。
 - 有一個未使用的舊通知 prototype 內含第三方 worker 網址，未被目前主應用路由載入。重新接回前，需重新審查其資料傳送目的並移除或明確核准該整合。

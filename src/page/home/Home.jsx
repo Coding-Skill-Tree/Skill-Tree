@@ -1,27 +1,28 @@
 import { NavLink } from "react-router-dom";
 import "./Home.css";
 
-const Home = ({ demo = false }) => {
-  return (
-    <div className="home">
-      <nav>
-        {demo ? <NavLink to="/demo" className="navList">老師展示（唯讀）</NavLink> : <>
+const Home = ({ demo = false }) => (
+  <div className="home">
+    <nav>
+      {demo ? (
+        <NavLink to="/demo" className="navList">老師展示（唯讀）</NavLink>
+      ) : (
+        <>
+          {/* 介紹頁是獨立入口（開發時由 vite 對應 /skilltree），要用一般連結整頁載入，不能用 NavLink */}
+          {import.meta.env.DEV && <a href="/skilltree" className="navList">Introduce</a>}
           <NavLink to="/profile" className="navList">Profile</NavLink>
           <NavLink to="/skillmap" className="navList">Skillmap</NavLink>
           <NavLink to="/quizs" className="navList">Quizs</NavLink>
           <NavLink to="/dashboard" className="navList">Dashboard</NavLink>
           <NavLink to="/admin" className="navList">Admin</NavLink>
-        </>}
-        {!demo && import.meta.env.DEV && (
-          <NavLink to="/acceptance" className="navList">
-            驗收實驗室
-          </NavLink>
-        )}
-        {!demo && <NavLink to="/login" className="navList">登入</NavLink>}
-        {!demo && <NavLink to="/register" className="navList">註冊會員</NavLink>}
-      </nav>
-    </div>
-  );
-};
+          {import.meta.env.DEV && <NavLink to="/acceptance" className="navList">驗收實驗室</NavLink>}
+          {import.meta.env.DEV && <NavLink to="/workbench" className="navList">開發工作台</NavLink>}
+          <NavLink to="/login" className="navList">登入</NavLink>
+          <NavLink to="/register" className="navList">註冊會員</NavLink>
+        </>
+      )}
+    </nav>
+  </div>
+);
 
 export default Home;

@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ADMIN_ROUTES, COMMON_TEXT } from "../BE_member/shared/adminContent.js";
-import { adminLogin, getAdminMe } from "../BE_member/shared/fakeAdminApi.js";
+import { adminLogin, getAdminMe } from "../BE_member/shared/adminApi.js";
 import AdminHeader from "../BE_member/shared/AdminHeader/AdminHeader.jsx";
 // 卡片、文字欄位、密碼欄位（眼睛圖示）、浮動通知、示範區塊沿用前台會員頁的元件
 import AuthCard from "../forget_pwd/components/AuthCard/AuthCard.jsx";
 import TextField from "../forget_pwd/components/TextField/TextField.jsx";
 import PasswordField from "../reset_pwd/components/PasswordField/PasswordField.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
-import DemoHint from "../forget_pwd/components/DemoHint/DemoHint.jsx";
 import "./AdminLoginPage.css";
 
 const TEXT = {
@@ -81,19 +80,6 @@ function AdminLoginPage() {
       <AuthCard
         title={TEXT.title}
         description={TEXT.description}
-        footer={
-          <DemoHint>
-            <ul className="demo-hint-list">
-              <li>
-                正確帳密：<code>site_admin</code> ／ <code>backoffice2026</code>
-              </li>
-              <li>錯誤密碼 → 帳號或密碼錯誤；同帳號錯 5 次後 → 嘗試次數過多</li>
-              <li>
-                帳號 <code>error</code> → 伺服器錯誤的浮動通知
-              </li>
-            </ul>
-          </DemoHint>
-        }
       >
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           <TextField

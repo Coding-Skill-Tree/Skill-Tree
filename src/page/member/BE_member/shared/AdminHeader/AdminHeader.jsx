@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ADMIN_ROUTES, ADMIN_SITE_NAME, COMMON_TEXT } from "../adminContent.js";
-import { adminLogout } from "../fakeAdminApi.js";
+import { adminLogout } from "../adminApi.js";
 import "./AdminHeader.css";
 
 // 後台頁首。有 admin 時顯示管理員帳號與「登出」（登入頁不傳 admin，只顯示名稱）。

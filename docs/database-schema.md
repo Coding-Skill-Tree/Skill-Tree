@@ -36,9 +36,8 @@
 | `admin_accounts`, `admin_sessions` | 獨立後台帳號與 session | `owner` 為唯一最高管理者；`editor` 為組員角色；管理員身份不與會員 session 混用 |
 | `admin_audit_log` | 管理員動作、目標及 metadata | 會員停權／恢復及題目維護操作留存稽核紀錄 |
 | `auth_rate_limits` | scope、雜湊 subject、失敗數、冷卻與寄送節流 | 不以 Email 明文作 rate-limit key |
-| `skill_categories` | 技能路徑名稱、介紹、目標、排序、啟用狀態 | B V2.1 路徑資料；E 維護版本化目錄 |
-| `skill_units` | 路徑中的單元 ID、標題與排序 | 組合鍵為 `(category_id, id)`；Unit ID 只在路徑內唯一，排序亦在同一路徑內唯一 |
-| `skills` | `skillId`、路徑／單元、節點類型、主題、學習內容、座標、catalog version、排序、啟用狀態 | B V2.1 提供正式節點資料；E 維護儲存與讀取契約；active 節點必須屬於一個 unit |
+| `skill_categories` | 技能分類名稱、排序、啟用狀態 | B 確認正式分類及排序 |
+| `skills` | `skillId`、分類、學習內容、座標、catalog version、排序、啟用狀態 | B 提供正式目錄；E 維護儲存與讀取契約 |
 | `skill_prerequisites` | 技能節點間先修關係 | 複合主鍵避免同一關係重複；B 負責畫面解鎖判斷 |
 | `questions` | 題目、技能、選項、答案索引、解析、難度、發布／刪除狀態 | E 管理題庫資料；C 確認取題及作答快照格式 |
 | `quiz_attempts` | attempt ID、會員、`skill_id`、技能名稱快照、目錄版本、狀態、答對數／總題數、通過狀態、開始／完成時間、建立冪等 key 與 request fingerprint | C 負責開始、抽題、判分與測驗歷史；正式技能識別欄位為 API 的 `skillId` |
@@ -87,7 +86,7 @@
 - 會員完成技能時，C 必須在同一 transaction 確認 attempt 屬於目前會員、技能一致且 `passed = true`，再呼叫 E 的 `recordSkillCompletion`。
 - 正式題庫查詢只取 `active`、`published`、未軟刪除、非展示題，且技能與分類都啟用的題目。
 - 題庫答案索引必須是選項範圍內不重複的整數。資料庫 constraints 與 API 驗證雙重保護；單選相容欄位不可取代 `correct_choices`。
-- `GET /api/skills` 與 `GET /api/progress` 使用相同條件計算 `catalogVersion`。目錄版本 2 是 B 的 5 路徑／26 單元／132 節點資料；會員 progress 只回目前會員在 active 目錄內的完成 ID 和 revision，舊版測驗歷史仍保留。
+- `GET /api/skills` 與 `GET /api/progress` 使用相同條件計算 `catalogVersion`。會員 progress 只回目前會員的完成 ID 和 revision。
 - `npm run db:question-coverage` 分別列出一般正式題數與 C 首版可用題數；C MVP 技能須至少有 5 道符合其單選三選項規格的題目。官方 MVP `skillId` 清單待 C 確認；展示 seed 不算正式題庫。
 
 ## 測驗、學習歷史與冪等規則
@@ -104,7 +103,7 @@
 
 | 操作 | 冪等規則 | 衝突與交易 |
 | --- | --- | --- |
-| 建立測驗 | `POST /api/quizzes/attempts` 必須帶 UUID 格式的 `Idempotency-Key`。資料庫以 `(user_id, idempotency_key)` 唯一；fingerprint 是 canonical 請求本文的 SHA-256 32-byte 值。相同會員、key 和 fingerprint 重送時回傳同一個 attempt 及原題目快照。 | 新建回 `201`，相同 key/body 重送回 `200`；相同 key 但 fingerprint 不同回 `409 IDEMPOTENCY_KEY_REUSED`。會員 ID 取 session；attempt、五題快照和 key 在同一 transaction 建立。key 隨 attempt 永久保留。前端重試與取消情境見[Idempotency-Key 使用說明](idempotency-key-guide.md)。 |
+| 建立測驗 | C 的 `POST /api/quizzes/attempts` 必須帶 UUID 格式的 `Idempotency-Key`。資料庫以 `(user_id, idempotency_key)` 唯一；fingerprint 是 canonical 請求本文的 SHA-256 32-byte 值。相同會員、key 和 fingerprint 重送時回傳同一個 attempt 及原題目快照。 | 此分支已掛載建立 router；首次建立回 `201`，相同 key/body 重送回 `200`；相同 key 但 fingerprint 不同回 `409 IDEMPOTENCY_KEY_CONFLICT`。會員 ID 取 session；attempt、五題快照和 key 在同一 transaction 建立。取消後沿用舊 key 仍回原 `cancelled` attempt；開始新測驗使用新 key。live DB 整合尚未驗收，詳見[Idempotency-Key 使用說明](idempotency-key-guide.md)。 |
 | 儲存答案 | 每題由 `(attempt_id, ordinal)` 唯一定位；C 確認提交後不可修改，返回前題僅供檢視。 | 答案提交 route 尚待 C 實作；只有 attempt 所屬會員可寫入，完成後不得再改答案。重複提交相同答案的回應仍需由 C route 契約明確定義。 |
 | 結算測驗 | 交易鎖定 attempt，只允許 `in_progress → completed` 一次；分數以資料庫快照和已保存答案重算。重送結算回傳既有結果，不重新判分。 | 完成狀態、分數、永久完成紀錄、revision 和首通 XP event 在同一 transaction 提交，避免只寫入其中一部分。 |
 | 建立首通 XP event | 只在 `user_skill_completions` 首次插入成功時呼叫 `enqueueSkillFirstPassXpEvent()`。event 自帶 UUID，固定 `source_type=quiz_attempt`、`source_id=attemptId`、`event_type=skill.first_pass`，payload 含 `skillId`、`attemptId`、`catalogVersion`、`completedAt`。 | 同自然鍵的同 payload 視為重送；同自然鍵但 user／skill／來源資料不一致屬資料衝突，不覆寫舊 event。事件與首次完成在同一 transaction。 |
