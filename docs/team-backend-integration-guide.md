@@ -1,8 +1,8 @@
 # Skill Tree 團隊後端整合與驗收手冊
 
-> **文件狀態：**依 2026-11-27 可讀取的遠端 GitHub 狀態和 `update/e-admin-db-contract` PR 候選版本整理。
+> **文件狀態：**依 2026-11-27 可讀取的遠端 GitHub 狀態和 `codex/e-integration-workbench` 本機候選版本整理。
 >
-> **版本核對：**團隊 `main` 為 `2a65e35`；本文件涵蓋本分支上的 E 後端工作。實際 review 版本以 GitHub PR 顯示的 head SHA 為準。
+> **版本核對：**截至 2026-11-27 最新可讀取的遠端 `main` 為 `f48092e`（PR #90 merge commit）。本工作副本從舊的 PR #88 head `6238707` 延伸，尚未實際整合 `main` 的 PR #85、#87、#89、#90；需先更新分支再作最終 PR review。本機 Git 目前無法解析 `github.com`，所以不能宣稱 merge 已完成。
 >
 > **適用對象：**A、B、C、D、E 組員，以及第一次使用本專案的組員。
 > **使用順序：**先看「版本與完成狀態」，再依「快速開始」啟動服務，最後按模組流程串接和驗收。
@@ -11,30 +11,32 @@
 
 ### 1.1 GitHub 與本機目前不相同
 
-截至 2026-11-27 可讀取的遠端狀態，團隊 repo [Coding-Skill-Tree/Skill-Tree](https://github.com/Coding-Skill-Tree/Skill-Tree) 的 `main` 為 `2a65e35`。先前的 [E 管理後台與 API 契約 PR #40](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/40)、[多選題 PR #80](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/80) 和 [C 答案解析 PR #83](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/83) 已合併；P2-E-01～07 [Issues #71–77](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/71) 仍開啟。遠端還有 [B 技能樹 PR #84](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/84)、[PageHeader PR #85](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/85)、[C 測驗建立／取題 PR #86](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/86) 和 [Auth 結構 PR #87](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/87) 尚未合併。A–D 的 P2 工作 [Issues #44–70](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/44) 仍在進行。
+截至 2026-11-27 的遠端狀態，團隊 repo [Coding-Skill-Tree/Skill-Tree](https://github.com/Coding-Skill-Tree/Skill-Tree) 的 `main` 最新可確認為 `f48092e`；[PR #40](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/40)、[#80](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/80)、[#83](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/83)、[PageHeader PR #85](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/85)、[Auth 結構 PR #87](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/87)、[PageHeader 樣式修正 PR #89](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/89) 和 [B SkillMap PR #90](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/90) 已合併。P2-E-01～07 [Issues #71–77](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/71) 仍開啟。
 
-PR 候選分支為 `update/e-admin-db-contract`，已整合團隊 `main` 的目前版本，也已提交本分支的程式、文件和圖片。GitHub `main` 尚未包含本文件所述的 E 後端增補。
+目前 [B 技能樹 PR #84](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/84) 仍開啟；[C 測驗 API PR #86](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/86) 與上一版 [E 共用契約 PR #88](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/88) 已關閉但未合併。PR #90 雖已合併新版 `src/page/skill-map/`，遠端 root `src/App.jsx` 的 `/skillmap` 仍指向 `practice/module-b-demo`；新頁面尚未接到 root route，也尚未改用正式 API。這個工作副本從 #88 head `6238707` 延伸，需以最新 `main` 做 merge-tree／建置核對後再開新的 PR；不可把 #88 當成仍開啟的草稿 PR。
 
 本 PR 候選的重點包含：
 
-- `backend/migrations/010_learning_history_and_idempotency.sql`
+- `backend/migrations/010_learning_history_and_idempotency.sql` 至 `012_email_reset_codes.sql`
 - `GET /api/progress/history` 的學習歷史 API 與資料庫 view
 - XP 首通事件 enqueue 服務與 Outbox lease 欄位
 - `backend/openapi.json`、`backend/docs-ui/` 與 API Explorer
 - 開發模式的 `/acceptance` 驗收頁面
-- 後端路由、整合測試與 `docs/` 契約文件的工作樹修改
+- owner/editor 權限、唯讀 `/demo`、安全 middleware 和最小權限 DB 設定
+- P2-E-01～07 文件、A–D 獨立後端串接指南、測驗冪等與會員 Email 流程圖
 
 近期遠端進度會影響整合順序：
 
-- PR #86 已新增 `POST /api/quizzes/attempts` 和 `GET /api/quizzes/attempts/:attemptId`，但作答、結算及 XP 消費尚未完成。該 PR 目前仍以 `main` 為基底。
-- PR #86 建立 attempt 時沒有寫入 `skill_title_snapshot`。本分支 migration 010 將該欄位設為 `NOT NULL`，因此兩邊直接合併後，PR #86 的建立測驗 API 會因缺少必填值而失敗；C 也需依 API 契約補上 `Idempotency-Key` 和請求 fingerprint。
-- 本分支和 PR #86 的雙分支合併模擬在 `backend/src/server.js` 有內容衝突；本分支和 PR #84 在 `src/page/practice/module-b-demo/src/App.jsx` 有 modify/delete 衝突。PR #85、#87 與本分支目前的合併模擬沒有檔案衝突。
+- PR #86 已關閉且未合併；本分支已採用並依共用契約改寫其 `POST /api/quizzes/attempts` 和 `GET /api/quizzes/attempts/:attemptId`；答案提交、結算及 XP 消費仍未完成。測驗歷史查詢沿用共用 `GET /api/progress/history`，不另建 C 專用歷史來源。
+- 對齊時已補上 `skill_title_snapshot`、`Idempotency-Key` 與 SHA-256 fingerprint。共用題庫仍支援 2–10 個選項及單／多選；C 首版建立測驗只抽三選一單選題，且每個目標技能至少要有 5 道符合條件的正式題。新測驗會保留舊 attempt 並標記取消；取消範圍列為 C review 項目。取題與讀取 routes 都不回正解或解析。
+- PR #86 的 `server.js` 是自行建立 Express app；本專案使用 `app.js` app factory 和 `server.js` launcher，因此 routes 已註冊到共用 `app.js`。原始 C branch 的 `server.js` 不應直接覆蓋本分支。PR #85、#87、#89、#90 已進 `main`，本 worktree 尚未更新到 `f48092e`；PR #90 新增的頁面路徑與 E 改動沒有相同路徑，但仍需在可 fetch 的環境更新並完成 build／diff 核對。
+- PR #86 和本分支的行為差異、遺留決策及 route 清單列在[測驗 API 整合紀錄](quiz-api-integration.md)。
 
 因此：
 
-1. 若你是從 GitHub `main` clone，請先使用 GitHub 上已合併的功能。PR #85–#87 的內容尚未進入 `main`。
+1. 若你是從 GitHub `main` clone，已合併的功能包含 PR #85、#87、#89、#90；PR #84 仍開啟，PR #86 和 #88 已關閉未合併。
 2. 若要一起驗收本手冊描述的 E 後端，請先切到 PR 顯示的 head SHA，確認所有組員用相同版本。
-3. 合併或標記 PR Ready 前，先和 C 對齊 PR #86 的 schema、建立冪等和 route 註冊方式；也要先解決 PR #84 的衝突，不要假設分支之間可以直接互相合併。
+3. 標記 PR Ready 前，請 A review 會員 Email 流程，B 核對正式目錄和 demo 檔案整合，C review 建立／取題及冪等行為，D review XP event／歷史橋接。尚未由 C/D 實作的路由與 worker 會清楚標示為待接線。
 
 ### 1.2 共同工作狀態表
 
@@ -42,11 +44,11 @@ PR 候選分支為 `update/e-admin-db-contract`，已整合團隊 `main` 的目�
 
 | 模組 | GitHub 上可確認的狀態 | 本機後端可供整合的內容 | 仍需完成／驗收 |
 | --- | --- | --- | --- |
-| A | 登入／註冊畫面 PR #79 已合併；P2-A-01～06 仍開啟。個人資料 PR #81 已關閉但未合併。 | 會員註冊、Email 驗證、登入／登出、session、個人資料及管理員查閱會員 API。 | 依正式 A 畫面逐一接 API，驗證 Email、onboarding、登入保護及失敗提示。 |
-| B | P2-B-01～07 仍開啟。技能樹 PR #84 仍是 Draft，學習歷史互動是模擬資料。 | `GET /api/skills`、`GET /api/progress`、`GET /api/progress/history`。 | 使用 B 的正式 `skillId` 目錄及會員進度；解決本分支和 PR #84 在 `module-b-demo/src/App.jsx` 的 modify/delete 衝突，再驗收畫面。 |
-| C | C 修正 PR #83 已合併；測驗 API PR #86 尚未合併。P2-C-01～07 仍開啟。 | 題庫 backend service、正式題數檢查、`recordSkillCompletion()` 和首次 XP event enqueue。 | PR #86 有建立／取題 routes，尚無作答、結算與 XP 消費；其 `server.js` 與本分支有合併衝突，且建立測驗需配合 migration 010 的必填 `skill_title_snapshot`、Idempotency-Key 與 transaction 契約。 |
+| A | 登入／註冊畫面 PR #79 已合併；P2-A-01～06 仍開啟。個人資料 PR #81 已關閉但未合併。 | E 共用後端已採用「註冊後寄歡迎信、不寄驗證信」及「忘記密碼寄六位數碼」流程；忘記／重設頁已改用共用 API。 | A review 六位數碼欄位、錯誤提示和期限／嘗試次數等 E 安全實作值；完整會員前端與 onboarding 仍由 A 驗收。 |
+| B | PR #84 仍開啟；P2-B-01～07 仍開啟。 | E migration 013 提供 V2.1 目錄版本 2；`GET /api/skills` 回傳巢狀 `tracks` 和相容平面 `skills`；進度與歷史 API 保留。 | B 直接使用 `tracks[].units[].nodes[]`；`node.id` 等於平面 `skillId`。B/C 仍需確認 MVP 測驗 ready 條件；串接前先同步 E migration/API contract。 |
+| C | C 修正 PR #83 已合併；PR #86 已關閉未合併；P2-C-01～07 仍開啟。 | 題庫 backend service、C 題型覆蓋檢查、`recordSkillCompletion()`、首次 XP event enqueue、測驗建立／取題 routes，以及可按 `skillId` 篩選的共用歷史 API。 | 答案提交與結算仍待 C；C review 建置／取題 route、冪等和舊測驗取消範圍。 |
 | D | 儀表板切版 PR #39 已合併；P2-D-01～07 仍開啟。 | 本機 migration 有 `xp_outbox`、`xp_ledger` 及 lease 欄位；本機有首通 XP event enqueue 服務。 | 尚無 D 的 XP 消費 worker／發獎規則完整實作。D 需定義 claim、lease 確認／失敗、重試、入帳與等級規則，再和 C 做真實流程驗收。 |
-| E | 管理後台 PR #40、題庫多選 PR #80 已合併；P2-E-01～07 仍開啟。 | 本 PR 候選包含 Express、PostgreSQL migrations、登入 session、題庫與會員管理 API、共用回應格式、測試 runner、API Explorer 和學習歷史 API。 | 使用獨立測試 DB；完成 PostgreSQL major version 決策、正式 B 題庫資料及 A/B/C/D 真實串接驗收後，才更新 issue 完成狀態。 |
+| E | 管理後台 PR #40、題庫多選 PR #80 已合併；P2-E-01～07 仍開啟。 | 本 PR 候選包含 Express、PostgreSQL migrations、登入 session、owner/editor 管理、唯讀 `/demo`、安全 middleware、題庫與會員管理 API、共用回應格式、API Explorer、開發工作台和學習歷史橋接。 | 使用獨立測試 DB；完成 PostgreSQL major version 決策、正式 B 題庫資料及 A/B/C/D 真實串接驗收後，才更新 issue 完成狀態。安全部署與共用資料庫尚未在線上環境驗收。 |
 
 ### 1.3 這是每個人自己的本機服務
 
@@ -65,8 +67,8 @@ flowchart LR
   API -->|pg pool| DB[(個人本機 PostgreSQL 17)]
   API --> Skills[技能目錄與會員進度]
   API --> Admin[管理員與題庫 API]
-  C[C 測驗 routes：PR #86 待合併與契約對齊] --> QB[題庫 backend service]
-  C --> Completion[recordSkillCompletion]
+  C[C 測驗建立／取題：本分支已整合] --> QB[題庫 backend service]
+  C -. 作答／結算／歷史待實作 .-> Completion[recordSkillCompletion]
   C -. 首次通過 .-> Outbox[XP Outbox enqueue]
   D[D XP worker：待整合] -. claim／入帳 .-> Outbox
 ```
@@ -210,14 +212,14 @@ Docker 範例資料庫的預設帳密可直接使用第一行。若用自己安�
 ```bash
 npm run db:migrate
 npm run db:seed
-npm run admin:create -- team-admin
+npm run admin:create -- your_name owner
 ```
 
 1. `db:migrate` 依序套用未執行的 SQL migration。重跑時會略過已套用且 checksum 相同的檔案；不要修改已套用的 migration，schema 變更要新增下一個序號。
 2. `db:seed` 載入本機展示分類、技能和示範題。示範題有 `is_demo=true`，不算正式題目覆蓋率；不要把展示資料當成正式課程內容。
-3. `admin:create` 的 `team-admin` 是本機後台帳號名稱，可改成自己喜歡的 3–32 字英數字／底線帳號。命令會要求輸入密碼，密碼不會顯示；需 12–72 字並同時包含英文字母和數字。
+3. `admin:create` 的 `your_name` 是本機最高管理者帳號；組員帳號另執行 `npm run admin:create -- <組員帳號> editor`。命令會要求輸入密碼，密碼不會顯示；需 12–72 字並同時包含英文字母和數字。正式服務的帳號建立需由可信任管理者使用 `DATABASE_MIGRATION_URL` 執行。
 
-若指令回報 `DATABASE_URL` 或連線錯誤，先確認 PostgreSQL 正在執行及 `backend/.env` 的主機、連接埠、資料庫名稱和帳密，再重跑 migration。**不要在共享／正式資料庫試跑 `db:seed` 或管理員建立命令。**
+若指令回報資料庫連線錯誤，先確認 PostgreSQL 正在執行及本機 `backend/.env` 的主機、連接埠、資料庫名稱和帳密，再重跑 migration。**不要在共享／正式資料庫試跑 `db:seed`；正式管理員帳號只能由授權管理者依安全部署流程建立。**
 
 ## 8. 啟動 API 與前端
 
@@ -335,35 +337,35 @@ API Explorer 和瀏覽器會保留 HttpOnly session cookie。登入成功後再�
 | 身份 | 方法與路由 | 用途 |
 | --- | --- | --- |
 | 公開 | `GET /api/health`、`GET /api/skills` | 檢查服務；讀取啟用的技能目錄。 |
-| 會員登入前 | `POST /api/auth/register`、`POST /api/auth/verify-email`、`POST /api/auth/login`、`POST /api/auth/forgot-password`、`POST /api/auth/reset-password/verify`、`POST /api/auth/reset-password` | 註冊、驗證、登入和密碼重設。 |
+| 會員登入前 | `POST /api/auth/register`、`POST /api/auth/login`、`POST /api/auth/forgot-password`、`POST /api/auth/reset-password/verify`、`POST /api/auth/reset-password` | 註冊後寄歡迎信；以六位數碼重設密碼。舊 `/verify-email` 只供仍有效的舊連結相容。 |
 | 會員 session | `POST /api/auth/logout`、`POST /api/auth/change-password`、`GET /api/me`、`PATCH /api/me/profile`、`GET /api/progress`、本機版 `GET /api/progress/history` | 會員本人操作／查詢；以 session cookie 決定身份。 |
 | 管理員登入前／session | `POST /api/admin/auth/login`、`GET /api/admin/me`、`POST /api/admin/auth/logout` | 獨立管理員登入狀態；管理員帳號由 `admin:create` 命令建立。 |
 | 管理員 session | `/api/admin/questions`、`/api/admin/members` | 題庫 CRUD、搜尋與摘要；會員查詢、詳情、停權／恢復。需管理員 session。 |
-| 尚未有公開 route | `/api/quizzes/...` | C 的測驗建立、作答、判分和歷史 API；目前要由 C 在共用 Express 實作。 |
+| 會員 session | `POST /api/quizzes/attempts`、`GET /api/quizzes/attempts/:attemptId`、`GET /api/progress/history` | 建立五題測驗、讀取本人題目快照，以及依 `skillId` 篩選已完成測驗歷史；題目快照不回正解或解析。答案提交與結算 routes 待 C 實作。 |
 
 ## 11. 組員依模組接線的步驟
 
 ### A：會員註冊、登入、個人資料
 
 1. 用 `POST /api/auth/register` 建立自己的測試會員。只用自己可控制的測試 Email。
-2. 預設 `.env.example` 沒有 SMTP 設定；API 終端機會輸出本機驗證連結。複製連結到瀏覽器完成 `POST /api/auth/verify-email` 流程，再用 `POST /api/auth/login` 登入。
+2. 註冊成功會立即建立可登入帳號並寄送歡迎信，不需要 Email 驗證步驟。開發環境沒有 SMTP 時，API 終端機會顯示歡迎信送出紀錄。
 3. 瀏覽器登入後，session cookie 由伺服器設定；以 `GET /api/me` 讀取目前會員。
 4. 以 `PATCH /api/me/profile` 儲存暱稱、頭像、學習路線或 onboarding 欄位。會員 ID 由 cookie 決定，不能在 request body 指定要改哪位會員。
 5. 用 `POST /api/auth/logout` 登出，之後呼叫受保護的 `GET /api/me` 應回 `401`。
-6. 忘記密碼：呼叫 `POST /api/auth/forgot-password`；本機無 SMTP 時在 API 終端機找重設連結，再依序呼叫 verify 與 reset endpoint。
+6. 忘記密碼：呼叫 `POST /api/auth/forgot-password`；本機無 SMTP 時在 API 終端機找六位數碼，再用相同 Email 和 code 呼叫 verify（可選）及 reset endpoint。驗證碼 10 分鐘有效、最多 5 次錯誤輸入、成功重設後撤銷所有會員 sessions。
 
 ### B：技能目錄、技能狀態和學習歷史
 
-1. 在 client adapter 呼叫 `GET /api/skills`，讀取 `catalogVersion`、`categories` 和 `skills`。
-2. 節點 key 一律採用正式 `skillId`，不要用 title、陣列位置或另造 `skillNodeId`。
+1. 在 client adapter 呼叫 `GET /api/skills`，B 地圖讀取 `catalogVersion` 和巢狀 `tracks`；C/D 可使用平面 `skills`。
+2. 節點 key 一律採用正式 ID：巢狀路徑為 `node.id`，平面目錄為 `skillId`；兩者值相同。不要用 title、陣列位置或另造 `skillNodeId`。
 3. 登入會員後呼叫 `GET /api/progress`。以相同的 `skillId` 比對 `completedSkillIds`，並依 B 的解鎖規則顯示節點狀態。
 4. 若要顯示測驗活動，在本機最新版呼叫 `GET /api/progress/history?limit=20`。有 `nextCursor` 時用它取得下一頁；沒有記錄可能是 C 尚未寫入真實完成測驗。
 5. 把資料載入、loading、空狀態、401/錯誤狀態都接到實際畫面，再以至少一筆登入會員的完成紀錄驗收。
-6. 不要把 `catalogVersion` 當技能 ID；正式課程目錄、分類排序和節點座標仍要跟 B 對齊。
+6. 不要把 `catalogVersion` 當技能 ID；正式節點座標與排序已由目錄版本 2 提供。ready 條件仍由 B/C 對齊。
 
 ### C：測驗流程、答案判定與首次完成
 
-目前本機後端尚未有公開的 `/api/quizzes/...` routes。C 可以沿用 Express app 新增 routes，並在後端匯入服務：
+本分支已接入建立測驗、題目快照讀取和共用學習歷史查詢；答案提交與結算 routes 尚待 C 完成。C 可在共用 Express app 延伸作答路由，並在後端匯入服務：
 
 ```js
 import { listPublishedQuestionsForSkill } from '../services/question-bank.js';
@@ -373,21 +375,24 @@ import { enqueueSkillFirstPassXpEvent } from '../services/xp-outbox.js';
 
 串接時依序處理：
 
-1. 測驗 route 使用 `requireMember`；會員身份由 session cookie 決定，不接受 client 傳入 `userId`。
-2. 從 `GET /api/skills` 的正式 `skillId` 驗證技能，再呼叫 `listPublishedQuestionsForSkill(database, skillId)`。此服務只取已發布、啟用、未軟刪除、非 demo 的題目，且包含答案索引，**只供可信任的後端判分，絕不能把 `correctChoices` 回傳瀏覽器**。
-3. 建立測驗時快照題目和選項，採用 `Idempotency-Key`，資料表以 `(user_id, idempotency_key)` 保護建立重送。依 API 契約固定每次 5 題。
-4. 儲存答案時用登入 session 限定 attempt 所屬會員；結算時伺服器用快照答案重新判分，不相信前端分數。
-5. 只有 `passed=true` 的完成 attempt 才可在同一 DB transaction 內呼叫 `recordSkillCompletion(database, { userId, skillId, attemptId })`。它會拒絕不屬於該會員／技能或未通過的 attempt；同技能重考不重複新增完成紀錄。
-6. 讀取 `recordSkillCompletion()` 的回傳值；只有 `newlyCompleted === true` 時，才在同一 transaction 呼叫 `enqueueSkillFirstPassXpEvent(database, { userId, skillId, attemptId })`。回滾時 attempt 結果、完成狀態、revision 和 XP event 要一起回滾。
+1. 測驗 routes 使用 `requireMember`；會員身份由 session cookie 決定，不接受 client 傳入 `userId`。
+2. `POST /api/quizzes/attempts` 驗證 active skill、先修條件及題庫最低題數，再由 `listPublishedQuestionsForSkill(database, skillId)` 取已發布、啟用、未軟刪除、非 demo 題。此服務包含答案索引，**只供可信任的後端判分，絕不能把 `correctChoices` 回傳瀏覽器**。
+3. 建立測驗會快照題目、選項、技能名稱和答案，採用 `Idempotency-Key`，資料表以 `(user_id, idempotency_key)` 保護建立重送。依目前 API 契約抽 5 題；新 attempt 會保留並標記同會員、同技能的舊進行中 attempt 為取消。每次新建立操作產生 UUID；逾時重試使用同一 key 和同一 `skillId`。詳見[操作說明](idempotency-key-guide.md)。
+4. `GET /api/quizzes/attempts/:attemptId` 只允許同一會員讀取；即使 attempt 還在進行中，也不會回正解或解析欄位。
+5. 待實作的答案 routes 應用登入 session 限定 attempt 所屬會員；結算時伺服器用快照答案重新判分，不相信前端分數。
+6. 只有 `passed=true` 的完成 attempt 才可在同一 DB transaction 內呼叫 `recordSkillCompletion(database, { userId, skillId, attemptId })`。它會拒絕不屬於該會員／技能或未通過的 attempt；同技能重考不重複新增完成紀錄。
+7. 讀取 `recordSkillCompletion()` 的回傳值；只有 `newlyCompleted === true` 時，才在同一 transaction 呼叫 `enqueueSkillFirstPassXpEvent(database, { userId, skillId, attemptId })`。回滾時 attempt 結果、完成狀態、revision 和 XP event 要一起回滾。
    ```js
    const completion = await recordSkillCompletion(client, { userId, skillId, attemptId });
    if (completion.newlyCompleted) {
      await enqueueSkillFirstPassXpEvent(client, { userId, skillId, attemptId });
    }
    ```
-7. 用 `GET /api/progress` 和 `GET /api/progress/history` 驗證 B、D 所讀到的結果；確認連續重送不會重複計分、完成紀錄或 XP event。
+8. 用 `GET /api/progress` 和 `GET /api/progress/history?skillId=...` 驗證 B、D 所讀到的結果；歷史游標後續頁要沿用相同 `skillId`。確認連續重送不會重複建立測驗、計分、完成紀錄或 XP event。
 
-完成測驗建立／作答／結算／歷史 endpoints 前，C 的前端畫面只能用清楚標示的 mock 資料；不可將管理員題庫 API 當成會員測驗 API。
+建立或擴充 route 時，請在 `backend/src/app.js` 註冊共用 router；`backend/src/server.js` 只負責啟動既有 app，不要另建第二個 Express instance。
+
+目前建立／取題 endpoints 和共用歷史查詢可由 C 前端使用；答案提交與結算 endpoints 尚待完成。尚未接上的畫面需明確標示 mock 資料；不可將管理員題庫 API 當成會員測驗 API。
 
 ### D：XP、等級、成就和儀表板
 
@@ -494,12 +499,12 @@ git diff --check
 | `/api/health` 200 但前端不能呼叫 API | 前端和 API 是否都啟動；網址是否是 Vite 顯示的 port；`APP_ORIGINS` 是否包含該 origin。 |
 | `ORIGIN_NOT_ALLOWED` | 在 `APP_ORIGINS` 加入瀏覽器實際網址後重啟 API；測試時優先用 Vite proxy／API Explorer。 |
 | `ADMIN_UNAUTHENTICATED` | 以自己的 `admin:create` 帳號登入 `/admin`，確認是 API Explorer 使用的同一個瀏覽器 origin。 |
-| 會員登入回 `INVALID_CREDENTIALS` | 確認 Email 已驗證、帳號未停權、密碼正確；無 SMTP 時從 API 終端機找本機驗證連結。 |
+| 會員登入回 `INVALID_CREDENTIALS` | 確認帳號存在、未停權且密碼正確；新註冊不需要 Email 驗證步驟。 |
 | progress API 回 401 | 先完成會員登入並保留該瀏覽器的 session cookie。 |
 | `/api/progress/history` 為空 | C 還沒建立／結算真實測驗，或 DB 沒有已完成 attempt；demo seed 不會產生會員歷史。 |
 | 題庫覆蓋率不是 ready | 檢查正式發布題數；demo、草稿、停用和軟刪除題不計入覆蓋率。 |
 | `npm ci` 版本或 engine 錯誤 | 切換至 Node 24.x，刪除舊終端機並開新終端機後再安裝。 |
-| 註冊／重設連結開錯 port | 將 `PUBLIC_APP_URL` 改成實際 Vite 網址，重啟 API 後重新申請連結。 |
+| 重設密碼頁面開錯 port | 將 `PUBLIC_APP_URL` 改成實際 Vite 網址，重啟 API 後重新申請驗證碼。 |
 
 ## 15. 組員回報格式
 
