@@ -171,6 +171,9 @@ B×C 在 [整合討論 #1](https://github.com/Coding-Skill-Tree/Skill-Tree/issue
 ### C 測驗 API 與資料規則
 
 C 的 [PR #93](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/93) 提供建立和讀取測驗 API，但目前仍未合併；E app 不重複實作 C 的 router，也不會在本分支 OpenAPI 假裝端點已掛載。migration 010、CORS `Idempotency-Key`、題庫可用性服務和 history projection 是 E 提供的整合依賴。答案提交與結算 endpoint 尚未出現在 PR #93。
+C 的 feature/quiz-tutorial 分支已完成測驗建立、讀題、單題答案提交及正式測驗結算。
+正式結果查詢 API 留待 Day 12 實作。
+上述功能為 C 開發分支目前狀態，不代表已合併至 main。
 
 | Method | Path                                       | 認證     | 實作狀態／用途                                                                                      |
 | ------ | ------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------- |

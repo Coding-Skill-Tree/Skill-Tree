@@ -3,8 +3,12 @@ import "./QuizPage.css";
 import { Xmark } from "iconoir-react";
 import { ArrowLeftTagSolid } from "iconoir-react";
 import { ArrowRightTagSolid } from "iconoir-react";
-import { useParams } from "react-router";
-import { getQuizAttempt, submitQuizAnswer } from "../../services/quizzes.js";
+import { useParams, Link } from "react-router";
+import {
+  getQuizAttempt,
+  submitQuizAnswer,
+  completeQuizAttempt,
+} from "../../services/quizzes.js";
 
 function isValidAnswer(answer) {
   if (answer === null) {
@@ -46,6 +50,24 @@ function isValidQuestion(question, index) {
   );
 }
 
+function isValidCompletion(result, attempt) {
+  return (
+    result?.attemptId === attempt.attemptId &&
+    result.skillId === attempt.skillId &&
+    result.status === "completed" &&
+    result.totalCount === attempt.totalCount &&
+    Number.isInteger(result.correctCount) &&
+    result.correctCount >= 0 &&
+    result.correctCount <= result.totalCount &&
+    result.passingScore === 80 &&
+    typeof result.passed === "boolean" &&
+    result.passed ===
+      result.correctCount * 100 >= result.totalCount * result.passingScore &&
+    typeof result.completedAt === "string" &&
+    Number.isFinite(Date.parse(result.completedAt))
+  );
+}
+
 function QuizPage() {
   const { attemptId } = useParams();
   const [attempt, setAttempt] = useState(null);
@@ -58,6 +80,7 @@ function QuizPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const requestVersionRef = useRef(0);
+  const [needsReload, setNeedsReload] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -71,6 +94,7 @@ function QuizPage() {
       setSelectedAnswer(null);
       setSubmitError("");
       setIsSubmitting(false);
+      setNeedsReload(false);
       try {
         if (!attemptId) {
           throw new Error("缺少測驗 ID");
@@ -170,11 +194,30 @@ function QuizPage() {
       </section>
     );
   }
-  if (attempt.status !== "in_progress") {
+  if (attempt.status === "completed") {
+    const result = attempt.completion;
+
     return (
       <section className="quiz-page">
         <div className="quiz-container">
-          <p>此測驗已無法繼續作答</p>
+          <h2>測驗已完成</h2>
+
+          {result && (
+            <>
+              <h2>{result.passed ? "測驗通過" : "測驗未通過"}</h2>
+
+              <p>
+                答對 {result.correctCount} / {result.totalCount} 題
+              </p>
+
+              <p>
+                答對率：
+                {(result.correctCount / result.totalCount) * 100}%
+              </p>
+            </>
+          )}
+
+          <Link to="/skillmap">返回技能樹</Link>
         </div>
       </section>
     );
@@ -197,50 +240,102 @@ function QuizPage() {
     : selectedAnswer;
   const progress = (question.ordinal / attempt.totalCount) * 100;
 
+  const isLastQuestion = currentQuestionIndex === attempt.totalCount - 1;
+
+  const isSubmitDisabled =
+    isSubmitting ||
+    needsReload ||
+    (isLastQuestion
+      ? !isSubmitted && selectedAnswer === null
+      : isSubmitted || selectedAnswer === null);
+
   //===============================================================================
   // 提交答案功能
 
   async function handleSubmitAnswer() {
-    if (isSubmitting || isSubmitted || selectedAnswer === null) {
+    if (isSubmitDisabled) {
       return;
     }
+
     const requestVersion = requestVersionRef.current;
+
+    let answerPending = !isSubmitted;
 
     setIsSubmitting(true);
     setSubmitError("");
 
     try {
-      const result = await submitQuizAnswer(attemptId, question.ordinal, [
-        selectedAnswer,
-      ]);
+      // 01. 尚未提交答案時才呼叫 API03
+      if (!isSubmitted) {
+        const result = await submitQuizAnswer(attemptId, question.ordinal, [
+          selectedAnswer,
+        ]);
+
+        if (requestVersion !== requestVersionRef.current) {
+          return;
+        }
+
+        // 02. 驗證作答 Response
+        if (
+          result?.ordinal !== question.ordinal ||
+          result.answer === null ||
+          !isValidAnswer(result.answer) ||
+          result.answer.selectedChoices[0] !== selectedAnswer
+        ) {
+          throw new Error("作答回應資料格式不正確");
+        }
+
+        // 03. 更新前端作答紀錄
+        setAttempt((prev) => {
+          if (!prev || prev.attemptId !== attemptId) {
+            return prev;
+          }
+
+          const updatedQuestions = prev.questions.map((item) => {
+            if (item.ordinal === result.ordinal) {
+              return { ...item, answer: result.answer };
+            }
+
+            return item;
+          });
+
+          return {
+            ...prev,
+            questions: updatedQuestions,
+            answeredCount: updatedQuestions.filter(
+              (item) => item.answer !== null,
+            ).length,
+          };
+        });
+
+        answerPending = false;
+      }
+      if (!isLastQuestion) {
+        return;
+      }
+
+      // 05. 呼叫 API04 正式結算
+      const result = await completeQuizAttempt(attemptId);
+
       if (requestVersion !== requestVersionRef.current) {
         return;
       }
 
-      if (
-        result?.ordinal !== question.ordinal ||
-        result.answer === null ||
-        !isValidAnswer(result.answer) ||
-        result.answer.selectedChoices[0] !== selectedAnswer
-      ) {
-        throw new Error("作答回應資料格式不正確");
+      // 06. 驗證正式結算結果
+      if (!isValidCompletion(result, attempt)) {
+        throw new Error("正式結算資料格式不正確");
       }
+
+      // 07. 更新測驗狀態與正式成績
       setAttempt((prev) => {
         if (!prev || prev.attemptId !== attemptId) {
           return prev;
         }
 
-        const updatedQuestions = prev.questions.map((item) => {
-          if (item.ordinal === result.ordinal) {
-            return { ...item, answer: result.answer };
-          }
-          return item;
-        });
         return {
           ...prev,
-          questions: updatedQuestions,
-          answeredCount: updatedQuestions.filter((item) => item.answer !== null)
-            .length,
+          status: result.status,
+          completion: result,
         };
       });
     } catch (error) {
@@ -248,7 +343,14 @@ function QuizPage() {
         return;
       }
 
-      setSubmitError(error?.message || "提交答案錯誤，請稍後再試");
+      // 08. 區分作答失敗與結算失敗
+      if (answerPending) {
+        setNeedsReload(true);
+
+        setSubmitError("無法確認答案是否已保存，請重新載入測驗。");
+      } else {
+        setSubmitError(error?.message || "測驗結算失敗，請重新提交測驗。");
+      }
     } finally {
       if (requestVersion === requestVersionRef.current) {
         setIsSubmitting(false);
@@ -259,7 +361,7 @@ function QuizPage() {
   //===============================================================================
   // 上一題切換函式
   function handlePrevQuestion() {
-    if (isSubmitting || currentQuestionIndex === 0) {
+    if (isSubmitting || needsReload || currentQuestionIndex === 0) {
       return;
     }
     setCurrentQuestionIndex((prev) => prev - 1);
@@ -272,16 +374,17 @@ function QuizPage() {
   function handleNextQuestion() {
     if (
       isSubmitting ||
+      needsReload ||
       currentQuestionIndex === attempt.totalCount - 1 ||
       !isSubmitted
     ) {
       return;
     }
+
     setCurrentQuestionIndex((prev) => prev + 1);
     setSelectedAnswer(null);
     setSubmitError("");
   }
-
   return (
     <>
       <section className="quiz-page">
@@ -307,7 +410,7 @@ function QuizPage() {
                 key={index}
                 className={`quiz-option ${displayedAnswer === index ? "selected" : ""} ${isSubmitted && displayedAnswer === index && isCorrect === false ? "wrong" : ""}`}
                 onClick={() => setSelectedAnswer(index)}
-                disabled={isSubmitting || isSubmitted}
+                disabled={isSubmitting || needsReload || isSubmitted}
                 aria-pressed={displayedAnswer === index}
               >
                 <span>{optionLabels[index]}</span>
@@ -325,11 +428,22 @@ function QuizPage() {
               {submitError}
             </p>
           )}
+          {needsReload && (
+            <button
+              type="button"
+              className="quiz-submit-button"
+              onClick={handleRetry}
+            >
+              重新載入測驗
+            </button>
+          )}
           <div className="quiz-navigation">
             <button
               className="quiz-last-button"
               onClick={handlePrevQuestion}
-              disabled={isSubmitting || currentQuestionIndex === 0}
+              disabled={
+                isSubmitting || needsReload || currentQuestionIndex === 0
+              }
             >
               <ArrowLeftTagSolid />
               上一題
@@ -339,6 +453,7 @@ function QuizPage() {
               onClick={handleNextQuestion}
               disabled={
                 isSubmitting ||
+                needsReload ||
                 currentQuestionIndex === attempt.totalCount - 1 ||
                 !isSubmitted
               }
@@ -349,9 +464,15 @@ function QuizPage() {
             <button
               className="quiz-submit-button"
               onClick={handleSubmitAnswer}
-              disabled={isSubmitting || isSubmitted || selectedAnswer === null}
+              disabled={isSubmitDisabled}
             >
-              {isSubmitting ? "提交中" : "提交答案"}
+              {isSubmitting
+                ? isLastQuestion
+                  ? "結算中..."
+                  : "提交中..."
+                : isLastQuestion
+                  ? "提交測驗"
+                  : "提交答案"}
             </button>
           </div>
         </div>

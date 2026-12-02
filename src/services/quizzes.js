@@ -45,3 +45,12 @@ export function submitQuizAnswer(attemptId, ordinal, selectedChoices) {
     },
   );
 }
+
+export function completeQuizAttempt(attemptId) {
+  return apiRequest(
+    `/quizzes/attempts/${encodeURIComponent(attemptId)}/complete`,
+    {
+      method: "POST",
+    },
+  );
+}
