@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import PageHeader from "../shared-components/PageHeader.jsx";
 import Sidebar from "../shared-components/Sidebar.jsx";
-import SkillTreeMap from "./components/SkillTreeMap.jsx";
+import CatalogSkillMap from "./components/CatalogSkillMap.jsx";
 import SkillMapEmptyState from "./components/SkillMapEmptyState.jsx";
 import DemoSkillMapPage from "./DemoSkillMapPage.jsx";
 import { useSkillCatalog } from "./hooks/useSkillCatalog.js";
@@ -32,9 +32,9 @@ function OfficialSkillMapPage() {
       />
       <main className="main-content" id="main-content">
         <PageHeader
-          title="技能樹地圖"
-          description="查看技能節點、位置與先修關係。"
-          eyebrow="SKILL TREE MAP"
+          title="選擇前端學習技能"
+          description="從技能分類查看學習節點、位置與先修關係。"
+          eyebrow="CHOOSE YOUR SKILL"
           onOpenMobileNav={() => setIsMobileNavOpen(true)}
           mobileNavToggleRef={mobileNavToggleRef}
         />
@@ -58,13 +58,7 @@ function OfficialSkillMapPage() {
           />
         )}
         {catalogStatus === "ready" && (
-          <>
-            <p className="catalog-notice" role="status">
-              {catalog.categories.length} 個分類、{skillNodes.length} 個技能節點
-              （目錄版本 {catalog.catalogVersion}）
-            </p>
-            <SkillTreeMap nodes={skillNodes} />
-          </>
+          <CatalogSkillMap catalog={catalog} nodes={skillNodes} />
         )}
       </main>
     </div>

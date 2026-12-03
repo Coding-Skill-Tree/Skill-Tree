@@ -1,7 +1,7 @@
 import { getNodeLayout, NODE_HEIGHT, NODE_WIDTH } from "../lib/nodeLayout.js";
 import { getNodeRelations } from "../lib/nodeRelations.js";
 
-export default function SkillTreeMap({ nodes }) {
+export default function SkillTreeMap({ nodes, selectedId, onSelect }) {
   const layout = getNodeLayout(nodes);
   const { relations, unresolved } = getNodeRelations(layout);
 
@@ -54,15 +54,29 @@ export default function SkillTreeMap({ nodes }) {
           <ul className="catalog-node-list">
             {layout.items.map(({ node, left, top }) => (
               <li
-                className="catalog-node"
+                className={`catalog-node${selectedId === node.skillId ? " is-selected" : ""}`}
                 data-skill-id={node.skillId}
                 data-position-x={node.position.x}
                 data-position-y={node.position.y}
                 key={node.skillId}
                 style={{ left, top, width: NODE_WIDTH, height: NODE_HEIGHT }}
               >
-                <strong>{node.title}</strong>
-                <span className="catalog-node-category">{node.categoryName}</span>
+                {onSelect ? (
+                  <button
+                    className="catalog-node-button"
+                    type="button"
+                    aria-pressed={selectedId === node.skillId}
+                    onClick={() => onSelect(node.skillId)}
+                  >
+                    <strong>{node.title}</strong>
+                    <span className="catalog-node-category">{node.categoryName}</span>
+                  </button>
+                ) : (
+                  <>
+                    <strong>{node.title}</strong>
+                    <span className="catalog-node-category">{node.categoryName}</span>
+                  </>
+                )}
               </li>
             ))}
           </ul>
