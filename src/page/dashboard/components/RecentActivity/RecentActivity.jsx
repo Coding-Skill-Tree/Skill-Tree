@@ -1,34 +1,46 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./RecentActivity.css";
+import { searchLearningRecord } from "../../service/learningService.js";
+import { activityItems } from "../../data/activityItems";
+import { xpRewards } from "../../data/xpReward.js";
+import { mockUsers } from "../../data/mockData.js";
 
 const RecentActivity = () => {
-  // 假資料：學習紀錄
-  const learningData = [
-    {
-      id: 1,
-      content: "完成 CSS Grid 版面練習",
-      category: "CSS",
-      date: "今天 10:42",
-      xp: `+${25} XP`,
-    },
-    {
-      id: 2,
-      content: "複習 Flexbox 對齊方式",
-      category: "CSS",
-      date: "昨天 19:15",
-      xp: `+${20} XP`,
-    },
-    {
-      id: 1,
-      content: "完成 HTML 表單挑戰",
-      category: "HTML",
-      date: "11 月 17 日",
-      xp: `+${30} XP`,
-    },
-  ];
+  // 取得目前登入會員
+  const member = mockUsers["Alice"];
+  // 如果 member 存在，就讀取 member.userId
+  // 如果 member 是 null 或 undefined，就直接回傳 undefined
+  const userId = member?.userId;
+  // 保存學習紀錄的查詢
+  const [data, setData] = useState([]);
+  // 保存錯誤訊息
+  const [errorMsg, setErrorMsg] = useState("");
 
-  // 有紀錄／空紀錄控制設定
-  const [haveRecords, setHaveRecords] = useState(true);
+  useEffect(() => {
+    // 會員不存在時，不執行查詢
+    if (!userId) {
+      setData([]);
+      setErrorMsg("此會員不存在");
+      return;
+    }
+    const result = searchLearningRecord(userId);
+    if (result.success) {
+      setData(result.data);
+      setErrorMsg("");
+    } else {
+      setErrorMsg(result.message || "學習紀錄查詢失敗");
+      setData([]);
+    }
+  }, [userId]);
+
+  // 顯示會員不存在：undefined 是 Falsy（假值），所以加上 ! 之後就變成 true
+  if (!member) {
+    return (
+      <article className="panel-card activity-panel">
+        <div>Error: 此會員不存在</div>
+      </article>
+    );
+  }
 
   return (
     <article className="panel-card activity-panel">
@@ -40,31 +52,27 @@ const RecentActivity = () => {
           <span className="text-link">本週</span>
         </header>
         <ol className="activity-list">
-          {haveRecords ? (
-            learningData.map(({ id, content, category, date, xp }) => (
-              <li key={id}>
+          {errorMsg ? (
+            <li>{errorMsg}</li>
+          ) : data.length > 0 ? (
+            data.map(({ eventId, activityId, skillNodeId, completedAt }) => (
+              <li key={eventId}>
                 <span className="activity-marker" aria-hidden="true" />
                 <div className="activity-item">
-                  <strong>{content}</strong>
+                  <strong>{activityItems[activityId]}</strong>
                   <span>
-                    {category}・{date}
+                    {skillNodeId}・{completedAt.toLocaleDateString("zh-TW")}
                   </span>
                 </div>
-                <span className="activity-xp">{xp}</span>
+                <span className="activity-xp">+{xpRewards[skillNodeId]}XP</span>
               </li>
             ))
           ) : (
-            <div className="empty-activity">
-              <span>沒有任何學習紀錄</span>
-            </div>
+            <div>沒有任何紀錄，趕快去挑戰吧！👻</div>
           )}
         </ol>
       </div>
-      <a
-        href="#"
-        className="watch-all-activity"
-        onClick={() => setHaveRecords(!haveRecords)}
-      >
+      <a href="#" className="watch-all-activity">
         → 查看全部
       </a>
     </article>

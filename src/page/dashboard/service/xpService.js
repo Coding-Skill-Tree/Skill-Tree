@@ -136,9 +136,9 @@ export function addXP(event) {
   // 7. 保存事件處理結果
   recordEvent(event, "success", xp);
 
-  console.log("使用者資料：", mockUsers);
-  console.log("XP 紀錄：", xpRecords);
-  console.log("事件紀錄：", eventRecords);
+  // console.log("使用者資料：", mockUsers);
+  // console.log("XP 紀錄：", xpRecords);
+  // console.log("事件紀錄：", eventRecords);
 
   // 8. 通知其他元件 XP 資料已更新
   if (typeof window !== "undefined") {

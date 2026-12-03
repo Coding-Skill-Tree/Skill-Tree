@@ -20,7 +20,7 @@ const XpOverview = () => {
   }, []);
   // 取得目前使用者的累積 XP
   // 1. 從 mockUsers 找到 alice
-  const currentId = "alice";
+  const currentId = "Alice";
   const user = mockUsers[currentId];
   // 2. 找到 alice 後，取得她的 totalXp
   // 3. 如果找不到使用者，顯示 0

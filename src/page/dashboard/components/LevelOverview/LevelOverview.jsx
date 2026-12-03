@@ -12,7 +12,7 @@ const LevelOverview = () => {
   const levelUpCount = useRef(0);
 
   // 目前使用者
-  const currentId = "alice";
+  const currentId = "Alice";
   const user = mockUsers[currentId];
 
   // 重新渲染用的狀態
