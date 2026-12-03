@@ -10,7 +10,7 @@
 | 登入／登出 | `POST /api/auth/login`、`POST /api/auth/logout` | 登入成功設定 HttpOnly `sid` cookie；登出回 `204` |
 | 讀會員 | `GET /api/me` | 用 `sid` 識別會員；`userId` 是字串 |
 | 更新 profile | `PATCH /api/me/profile` | `{username,avatarId}`；會員 ID 由 session 決定 |
-| 申請密碼重設 | `POST /api/auth/forgot-password` | `{email}`；不揭露該 Email 是否註冊，已註冊會員收六位數碼 |
+| 申請密碼重設 | `POST /api/auth/forgot-password` | `{email}`；回 `{emailRegistered,codeSent}`，已註冊且通過節流時寄六位數碼 |
 | 驗證碼預檢（可選） | `POST /api/auth/reset-password/verify` | `{email,code}`；有效時 `204`，不消耗驗證碼 |
 | 重設密碼 | `POST /api/auth/reset-password` | `{email,code,password}`；成功 `204`，清除該會員全部 sessions |
 | 改密碼 | `POST /api/auth/change-password` | 會員 session；`{currentPassword,newPassword}`；撤銷其他 sessions |
@@ -28,7 +28,13 @@ const member = await registerMember({ email: "member@example.test", password: "N
 // apiRequest 使用 credentials: include；註冊回應同時設定 HttpOnly sid cookie。
 window.location.assign(member.nextStep); // /onboarding
 await getMe();
-await requestPasswordReset("member@example.test");
+const resetRequest = await requestPasswordReset("member@example.test");
+if (!resetRequest.emailRegistered) {
+  // 在 Email 欄位下方顯示「此帳號尚未註冊」及「前往註冊」。
+} else {
+  // 顯示寄送結果彈窗，再前往輸入驗證碼。
+  // codeSent 為 false 時，提示先查看近期信件或稍後重試。
+}
 await resetPassword("member@example.test", "004219", "NewPassword9");
 ```
 

@@ -80,7 +80,7 @@ A–E 共用的正式路由、欄位名稱、回應格式、認證方式及資�
 - `/api/admin/members`、`/api/admin/members/:id`：A09 會員搜尋與分頁、A10 會員詳情；詳情提供角色、Google 綁定、XP、等級、學習進度及停權／恢復操作。
 - `GET /api/skills`：公開唯讀技能目錄，提供分類、技能節點、學習項目、位置、先修關係與 `catalogVersion`。
 - `GET /api/progress`：登入會員讀取 `catalogVersion`、`revision`、`completedSkillIds`。C 後端在 transaction 中呼叫 E 的 completion service 寫入通過的技能；沒有瀏覽器可傳入 `userId` 的通用寫入端點。
-- `GET /api/skills/{skillId}/quiz-availability`：會員檢查先修狀態及符合 C v1 規格的正式題數，不會回傳題目或答案。C 的建立／讀題 API 在 [PR #93](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/93)，尚未掛載到本分支；作答與結算 routes 也尚未完成。E 提供的學習歷史查詢為 `GET /api/progress/history?skillId=...`。冪等重試規則見[操作說明](docs/idempotency-key-guide.md)。
+- `GET /api/skills/{skillId}/quiz-availability`：會員檢查先修狀態及符合 C v1 規格的正式題數，不會回傳題目或答案。`POST /api/quizzes/attempts` 與 `GET /api/quizzes/attempts/:attemptId` 已掛載測驗建立與讀題；答案提交、結算 routes 尚未完成。E 提供的學習歷史查詢為 `GET /api/progress/history?skillId=...`。冪等重試規則見[操作說明](docs/idempotency-key-guide.md)。
 
 成功回應使用 `{ "success": true, "data": ... }`，錯誤使用 `{ "success": false, "error": { "code", "message", "requestId", "fields?" } }`。BIGINT ID 以字串傳送，時間使用 UTC ISO 8601。管理員會員 API 對齊 A 組第一階段假 API 欄位；角色和等級存於會員資料，等級公式仍待小組確認；Google 綁定資料由 `member_auth_identities` 保存，但 OAuth 串接尚未實作。XP 與分類進度分別讀取帳本和完成紀錄。前端共用 API client 在 `src/services/api.js`；管理員登入和題庫 adapter 分別在 `src/services/adminAuth.js`、`src/services/adminQuestions.js`。
 
@@ -122,6 +122,6 @@ A–E 共用的正式路由、欄位名稱、回應格式、認證方式及資�
 
 資料庫進度表使用 `user_skill_completions`，migration 006 將舊 scaffold 表名 `completed_skills` 遷移至共用名稱；migration 007 增加會員角色、等級與 Google 綁定資料。等級計算規則和 Google OAuth 流程仍待小組確認，既有 migration 保持不變。
 
-C 負責測驗開始、作答和評分；建立／讀題 routes 目前在 PR #93，尚未合併到 E app。E 提供題庫 repository、會員測驗可用性查詢、完成 service、XP event enqueue 和共用歷史 API。作答與結算 endpoints 尚待 C 完成；不得把管理員題庫 API 或正解欄位提供給瀏覽器。C 的 MVP 技能每項至少需 5 道符合首版題型的正式已發布題目；`npm run db:question-coverage` 會分列一般正式題數與 C 可用題數，展示 seed 不算正式題目。C 的五個 MVP `skillId` 和教材 ready 資料來源仍待確認；8 題是題庫內容規劃目標，不是建立測驗的最低門檻。
+C 負責測驗開始、作答和評分；本分支已掛載建立／讀題 routes，並採用 E 的題庫可用性服務。答案提交與結算 endpoints 尚待完成；不得把管理員題庫 API 或正解欄位提供給瀏覽器。C 的 MVP 技能每項至少需 5 道符合首版題型的正式已發布題目；`npm run db:question-coverage` 會分列一般正式題數與 C 可用題數，展示 seed 不算正式題目。正式技能清單仍待 B/C 確認；8 題是題庫內容規劃目標，不是建立測驗的最低門檻。
 
 後端整合測試使用獨立 PostgreSQL test database，設定 `TEST_DATABASE_URL` 後執行 `npm run test:api`。runner 只接受名稱包含 `test` 的資料庫，會拒絕與 `DATABASE_URL` 指到相同資料庫，並且不會 drop 資料庫。正式部署、production SMTP 和共用資料庫仍需由團隊另外驗收。

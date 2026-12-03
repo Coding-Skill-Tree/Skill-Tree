@@ -191,62 +191,67 @@ authRouter.post('/auth/login', async (request, response, next) => {
 
 authRouter.post('/auth/forgot-password', async (request, response, next) => {
   const email = normalizeEmail(request.body?.email);
-  const genericMessage = '若此 Email 已註冊，我們已寄出密碼重設驗證碼';
   if (!isValidEmail(email)) {
     return next(validationError({ email: '請輸入有效的 Email' }));
   }
 
   try {
     const userResult = await pool.query('SELECT id FROM users WHERE email_normalized = $1', [email]);
-    if (userResult.rows[0]) {
-      const subjectHash = hashRateLimitSubject('password_reset', email);
-      const resetCode = generateEmailCode();
-      const client = await pool.connect();
-      let shouldSend = false;
-      try {
-        await client.query('BEGIN');
-        const throttle = await client.query(
-          `INSERT INTO auth_rate_limits(scope, subject_hash, failure_count, last_sent_at, updated_at)
-           VALUES ('password_reset', $1, 0, now(), now())
-           ON CONFLICT (scope, subject_hash) DO UPDATE SET last_sent_at = now(), updated_at = now()
-           WHERE auth_rate_limits.last_sent_at IS NULL
-              OR auth_rate_limits.last_sent_at <= now() - interval '60 seconds'
-           RETURNING scope`,
-          [subjectHash],
+    const user = userResult.rows[0];
+    const subjectHash = hashRateLimitSubject('password_reset', email);
+    const client = await pool.connect();
+    let shouldSend = false;
+    let resetCode = null;
+    try {
+      await client.query('BEGIN');
+      const throttle = await client.query(
+        `INSERT INTO auth_rate_limits(scope, subject_hash, failure_count, last_sent_at, updated_at)
+         VALUES ('password_reset', $1, 0, now(), now())
+         ON CONFLICT (scope, subject_hash) DO UPDATE SET last_sent_at = now(), updated_at = now()
+         WHERE auth_rate_limits.last_sent_at IS NULL
+            OR auth_rate_limits.last_sent_at <= now() - interval '60 seconds'
+         RETURNING scope`,
+        [subjectHash],
+      );
+      shouldSend = throttle.rowCount === 1;
+      if (user && shouldSend) {
+        resetCode = generateEmailCode();
+        await client.query(
+          `UPDATE email_tokens SET used_at = now()
+           WHERE user_id = $1 AND purpose = 'reset_password' AND used_at IS NULL`,
+          [user.id],
         );
-        shouldSend = throttle.rowCount === 1;
-        if (shouldSend) {
-          await client.query(
-            `UPDATE email_tokens SET used_at = now()
-             WHERE user_id = $1 AND purpose = 'reset_password' AND used_at IS NULL`,
-            [userResult.rows[0].id],
-          );
-          await client.query(
-            `INSERT INTO email_tokens(user_id, token_hash, purpose, expires_at)
-             VALUES ($1, $2, 'reset_password', now() + make_interval(mins => $3::int))`,
-            [userResult.rows[0].id, digestEmailCode(userResult.rows[0].id, resetCode), EMAIL_CODE_TTL_MINUTES],
-          );
-        }
-        await client.query('COMMIT');
-      } catch (error) {
-        await client.query('ROLLBACK').catch(() => {});
-        throw error;
-      } finally {
-        client.release();
+        await client.query(
+          `INSERT INTO email_tokens(user_id, token_hash, purpose, expires_at)
+           VALUES ($1, $2, 'reset_password', now() + make_interval(mins => $3::int))`,
+          [user.id, digestEmailCode(user.id, resetCode), EMAIL_CODE_TTL_MINUTES],
+        );
       }
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
 
-      if (shouldSend) {
-        try {
-          await sendPasswordResetCodeEmail({ to: email, code: resetCode });
-        } catch (error) {
-          console.error('Password reset code email delivery failed', {
-            requestId: response.locals.requestId,
-            message: error.message,
-          });
-        }
+    if (!user) {
+      sendSuccess(response, { emailRegistered: false, codeSent: false });
+      return;
+    }
+
+    if (resetCode) {
+      try {
+        await sendPasswordResetCodeEmail({ to: email, code: resetCode });
+      } catch (error) {
+        console.error('Password reset code email delivery failed', {
+          requestId: response.locals.requestId,
+          message: error.message,
+        });
+        throw new HttpError(503, 'EMAIL_DELIVERY_FAILED', '目前無法寄出驗證碼，請稍後再試');
       }
     }
-    sendSuccess(response, { message: genericMessage });
+    sendSuccess(response, { emailRegistered: true, codeSent: Boolean(resetCode) });
   } catch (error) {
     next(error);
   }

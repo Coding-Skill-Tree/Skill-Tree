@@ -46,8 +46,10 @@ export default function LoginPage() {
         (error.code === "TOO_MANY_ATTEMPTS" || error.code === "ACCOUNT_SUSPENDED")
       ) {
         setNotice({ id: Date.now(), text: error.message });
+      } else if (error instanceof ApiRequestError && error.code === "INVALID_CREDENTIALS") {
+        setNotice({ id: Date.now(), text: "Email 或密碼錯誤。" });
       } else {
-        setNotice({ id: Date.now(), text: "Email 或密碼錯誤，或目前無法登入。" });
+        setNotice({ id: Date.now(), text: "系統錯誤，請稍後再試。" });
       }
     } finally {
       setSubmitting(false);

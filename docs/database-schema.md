@@ -103,7 +103,7 @@
 
 | 操作 | 冪等規則 | 衝突與交易 |
 | --- | --- | --- |
-| 建立測驗 | C 的 `POST /api/quizzes/attempts` 必須帶 UUID 格式的 `Idempotency-Key`。資料庫以 `(user_id, idempotency_key)` 唯一；fingerprint 是 canonical 請求本文的 SHA-256 32-byte 值。相同會員、key 和 fingerprint 重送時回傳同一個 attempt 及原題目快照。 | E migration 提供欄位／唯一索引；C PR #93 的首次建立回 `201`，相同 key/body 重送回 `200`；相同 key 但 fingerprint 不同回 `409 IDEMPOTENCY_KEY_CONFLICT`。會員 ID 取 session；attempt、五題快照和 key 在同一 transaction 建立。取消後沿用舊 key 仍回原 `cancelled` attempt；開始新測驗使用新 key。C router 尚待合併至 E app 並做 live DB 整合，詳見[Idempotency-Key 使用說明](idempotency-key-guide.md)。 |
+| 建立測驗 | C 的 `POST /api/quizzes/attempts` 必須帶 UUID 格式的 `Idempotency-Key`。資料庫以 `(user_id, idempotency_key)` 唯一；fingerprint 是 canonical 請求本文的 SHA-256 32-byte 值。相同會員、key 和 fingerprint 重送時回傳同一個 attempt 及原題目快照。 | 此分支已掛載建立 router；首次建立回 `201`，相同 key/body 重送回 `200`；相同 key 但 fingerprint 不同回 `409 IDEMPOTENCY_KEY_CONFLICT`。會員 ID 取 session；attempt、五題快照和 key 在同一 transaction 建立。取消後沿用舊 key 仍回原 `cancelled` attempt；開始新測驗使用新 key。live DB 整合尚未驗收，詳見[Idempotency-Key 使用說明](idempotency-key-guide.md)。 |
 | 儲存答案 | 每題由 `(attempt_id, ordinal)` 唯一定位；C 確認提交後不可修改，返回前題僅供檢視。 | 答案提交 route 尚待 C 實作；只有 attempt 所屬會員可寫入，完成後不得再改答案。重複提交相同答案的回應仍需由 C route 契約明確定義。 |
 | 結算測驗 | 交易鎖定 attempt，只允許 `in_progress → completed` 一次；分數以資料庫快照和已保存答案重算。重送結算回傳既有結果，不重新判分。 | 完成狀態、分數、永久完成紀錄、revision 和首通 XP event 在同一 transaction 提交，避免只寫入其中一部分。 |
 | 建立首通 XP event | 只在 `user_skill_completions` 首次插入成功時呼叫 `enqueueSkillFirstPassXpEvent()`。event 自帶 UUID，固定 `source_type=quiz_attempt`、`source_id=attemptId`、`event_type=skill.first_pass`，payload 含 `skillId`、`attemptId`、`catalogVersion`、`completedAt`。 | 同自然鍵的同 payload 視為重送；同自然鍵但 user／skill／來源資料不一致屬資料衝突，不覆寫舊 event。事件與首次完成在同一 transaction。 |

@@ -298,7 +298,7 @@
   color: #c0cbbd;
 }
 .skill-map-page .node-list {
-  --step: 113px;
+  --step: 132px;
   --offset: 42px;
   padding: 17px 0 3px;
   position: relative;
@@ -326,7 +326,7 @@
   --x: calc(-1 * var(--offset));
   --skew: 20.4deg;
 }
-.skill-map-page .skill-node:not(:last-child)::after {
+.skill-map-page .skill-node.has-map-edge::after {
   content: "";
   position: absolute;
   top: 38px;
@@ -337,16 +337,6 @@
   transform-origin: top;
   pointer-events: none;
 }
-/* A final short connector toward the next unit header. */
-.skill-map-page .skill-unit:not(:last-child) .skill-node:last-child::after {
-  content: "";
-  position: absolute;
-  top: 38px;
-  bottom: -24px;
-  left: calc(var(--anchor) + var(--x));
-  border-left: 2px dashed #626e70;
-  pointer-events: none;
-}
 .skill-map-page .node-button {
   position: absolute;
   z-index: 1;
@@ -355,13 +345,13 @@
   right: 0;
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto auto auto auto;
   column-gap: 14px;
   text-align: left;
   align-items: center;
 }
 .skill-map-page .node-icon {
-  grid-row: 1/4;
+  grid-row: 1/5;
   display: grid;
   place-items: center;
   width: 60px;
@@ -384,6 +374,12 @@
   line-height: 1.3;
   overflow-wrap: anywhere;
   color: var(--text);
+}
+.skill-map-page .node-relation {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 .skill-map-page .node-stars {
   font-size: 15px;
@@ -771,7 +767,7 @@
     font-size: 11px;
   }
   .skill-map-page .node-list {
-    --step: 100px;
+    --step: 116px;
     --offset: 25px;
   }
   .skill-map-page .skill-node {
@@ -785,7 +781,7 @@
 .skill-map-page .skill-node:nth-child(4n + 3) {
     --skew: -14deg;
   }
-  .skill-map-page .skill-node:not(:last-child)::after {
+  .skill-map-page .skill-node.has-map-edge::after {
     top: 34px;
   }
   .skill-map-page .skill-node:last-child::after {
@@ -832,7 +828,7 @@
   .skill-map-page .task-panel {
     scroll-margin-top: 12px;
   }
-  
+
 }
 @media (max-width: 360px) {
   .skill-map-page .map-stats dt {
@@ -948,6 +944,30 @@
   font-size: 12px;
   color: var(--muted);
   margin: 0 0 12px;
+}
+.skill-map-page .catalog-state {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 680px;
+  margin: 36px auto;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+}
+.skill-map-page .catalog-state h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.skill-map-page .catalog-state p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.skill-map-page .catalog-state .start-learning {
+  margin-top: 8px;
 }
 .skill-map-page .learning-dialog {
   width: min(480px, calc(100% - 28px));

@@ -27,7 +27,7 @@ const FLOW_STEPS = [
     number: "04",
     title: "模組 routes 與 services",
     description: "會員、管理、題庫、技能與歷史資料橋接",
-    sourceIds: ["email-code-service", "admin-routes", "question-bank", "learning-history", "xp-event-producer"],
+    sourceIds: ["email-code-service", "admin-routes", "quiz-routes", "question-bank", "learning-history", "xp-event-producer"],
     firstSourceId: "question-bank",
   },
   {
@@ -44,7 +44,7 @@ const API_GROUPS = [
   { id: "all", label: "全部" },
   { id: "member", label: "會員" },
   { id: "learning", label: "目錄與歷史" },
-  { id: "quiz", label: "測驗（C PR #93 未合併）" },
+  { id: "quiz", label: "測驗（建立／讀題已掛載）" },
   { id: "admin", label: "管理後台" },
 ];
 
@@ -265,7 +265,7 @@ function DevWorkbench() {
                 : !snapshot.openApi
                   ? "目前讀取中；請確認 OpenAPI 已載入。"
                   : apiGroup === "quiz"
-                    ? "目前 E app 只有會員測驗可用性與學習歷史 API；C 的建立與讀題 API 在 PR #93，尚未掛載。答案提交與結算也尚未完成，請先看 C 串接指南。"
+                    ? "目前已掛載測驗建立、讀題、可用性與學習歷史 API；答案提交與結算尚未完成，請先看 C 串接指南。"
                     : "此模組目前沒有已掛載的 API 端點。"}
             </p>
           )}
