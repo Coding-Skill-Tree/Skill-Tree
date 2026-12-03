@@ -9,7 +9,7 @@ export function createQuizIdempotencyKey() {
   }
   return globalThis.crypto.randomUUID();
 }
-
+// ============ API01 建立測驗 ============
 export function startQuizAttempt(skillId, idempotencyKey) {
   if (
     typeof skillId !== "string" ||
@@ -32,10 +32,12 @@ export function startQuizAttempt(skillId, idempotencyKey) {
   });
 }
 
+// ============ API02 取得測驗題目與作答 ============
 export function getQuizAttempt(attemptId) {
   return apiRequest(`/quizzes/attempts/${encodeURIComponent(attemptId)}`);
 }
 
+// ============ API03 提交單題答案 ============
 export function submitQuizAnswer(attemptId, ordinal, selectedChoices) {
   return apiRequest(
     `/quizzes/attempts/${encodeURIComponent(attemptId)}/answers`,
@@ -46,11 +48,22 @@ export function submitQuizAnswer(attemptId, ordinal, selectedChoices) {
   );
 }
 
+// ============ API04 正式測驗結算 ============
 export function completeQuizAttempt(attemptId) {
   return apiRequest(
     `/quizzes/attempts/${encodeURIComponent(attemptId)}/complete`,
     {
       method: "POST",
+    },
+  );
+}
+
+// ============ API05 正式成績與解析 ============
+export function getQuizResult(attemptId) {
+  return apiRequest(
+    `/quizzes/attempts/${encodeURIComponent(attemptId)}/result`,
+    {
+      method: "GET",
     },
   );
 }

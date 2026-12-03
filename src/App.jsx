@@ -1,9 +1,9 @@
-import { Route, Routes, useLocation } from "react-router";
+import { Route, Routes, useLocation, Navigate } from "react-router";
 import Profile from "./page/member/profile/ProfilePage.jsx";
 import SkillMap from "./page/skill-map/SkillMapPage.jsx";
-import Quizs from "./page/quiz/QuizResultPage.jsx";
 import QuizTutorialPage from "./page/quiz/QuizTutorialPage.jsx";
 import QuizPage from "./page/quiz/QuizPage.jsx";
+import QuizResultPage from "./page/quiz/QuizResultPage.jsx";
 import Dashboard from "./page/dashboard/Dashboard.jsx";
 import AdminApp from "./page/admin/AdminApp.jsx";
 import Home from "./page/home/Home.jsx";
@@ -18,8 +18,9 @@ import DevWorkbench from "./page/dev-workbench/DevWorkbench.jsx";
 
 function App() {
   const { pathname } = useLocation();
-  const isDeveloperPage = import.meta.env.DEV
-    && (pathname.startsWith("/acceptance") || pathname === "/workbench");
+  const isDeveloperPage =
+    import.meta.env.DEV &&
+    (pathname.startsWith("/acceptance") || pathname === "/workbench");
   const isAccountPage = [
     "/login",
     "/register",
@@ -30,7 +31,9 @@ function App() {
 
   return (
     <div>
-      {!isDeveloperPage && !isAccountPage && <Home demo={pathname === "/demo"} />}
+      {!isDeveloperPage && !isAccountPage && (
+        <Home demo={pathname === "/demo"} />
+      )}
       <Routes>
         <Route path="/profile" element={<Profile />} />
         <Route path="/login" element={<MemberLoginPage />} />
@@ -40,13 +43,24 @@ function App() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/skillmap" element={<SkillMap />} />
         <Route path="/demo" element={<DemoPage />} />
-        <Route path="/quizs" element={<Quizs />} />
         <Route path="/learn/:skillId" element={<QuizTutorialPage />} />
         <Route path="/quiz/attempts/:attemptId" element={<QuizPage />} />
+        <Route
+          path="/quiz/attempts/:attemptId/result"
+          element={<QuizResultPage />}
+        />
+        <Route
+          path="/quizs"
+          element={<Navigate to="/learn/html-basics" replace />}
+        />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/admin/*" element={<AdminApp />} />
-        {import.meta.env.DEV && <Route path="/acceptance" element={<AcceptanceLab />} />}
-        {import.meta.env.DEV && <Route path="/workbench" element={<DevWorkbench />} />}
+        {import.meta.env.DEV && (
+          <Route path="/acceptance" element={<AcceptanceLab />} />
+        )}
+        {import.meta.env.DEV && (
+          <Route path="/workbench" element={<DevWorkbench />} />
+        )}
       </Routes>
     </div>
   );

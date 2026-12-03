@@ -3,7 +3,7 @@ import "./QuizPage.css";
 import { Xmark } from "iconoir-react";
 import { ArrowLeftTagSolid } from "iconoir-react";
 import { ArrowRightTagSolid } from "iconoir-react";
-import { useParams, Link } from "react-router";
+import { useParams, useNavigate, Navigate } from "react-router";
 import {
   getQuizAttempt,
   submitQuizAnswer,
@@ -81,7 +81,7 @@ function QuizPage() {
   const [submitError, setSubmitError] = useState("");
   const requestVersionRef = useRef(0);
   const [needsReload, setNeedsReload] = useState(false);
-
+  const navigate = useNavigate();
   useEffect(() => {
     let ignore = false;
 
@@ -195,32 +195,7 @@ function QuizPage() {
     );
   }
   if (attempt.status === "completed") {
-    const result = attempt.completion;
-
-    return (
-      <section className="quiz-page">
-        <div className="quiz-container">
-          <h2>測驗已完成</h2>
-
-          {result && (
-            <>
-              <h2>{result.passed ? "測驗通過" : "測驗未通過"}</h2>
-
-              <p>
-                答對 {result.correctCount} / {result.totalCount} 題
-              </p>
-
-              <p>
-                答對率：
-                {(result.correctCount / result.totalCount) * 100}%
-              </p>
-            </>
-          )}
-
-          <Link to="/skillmap">返回技能樹</Link>
-        </div>
-      </section>
-    );
+    return <Navigate to={`/quiz/attempts/${attemptId}/result`} replace />;
   }
   const question = attempt.questions[currentQuestionIndex];
   if (!question) {
@@ -249,8 +224,7 @@ function QuizPage() {
       ? !isSubmitted && selectedAnswer === null
       : isSubmitted || selectedAnswer === null);
 
-  //===============================================================================
-  // 提交答案功能
+  // ============== 提交答案功能 ==============
 
   async function handleSubmitAnswer() {
     if (isSubmitDisabled) {
@@ -265,7 +239,6 @@ function QuizPage() {
     setSubmitError("");
 
     try {
-      // 01. 尚未提交答案時才呼叫 API03
       if (!isSubmitted) {
         const result = await submitQuizAnswer(attemptId, question.ordinal, [
           selectedAnswer,
@@ -275,7 +248,6 @@ function QuizPage() {
           return;
         }
 
-        // 02. 驗證作答 Response
         if (
           result?.ordinal !== question.ordinal ||
           result.answer === null ||
@@ -285,7 +257,6 @@ function QuizPage() {
           throw new Error("作答回應資料格式不正確");
         }
 
-        // 03. 更新前端作答紀錄
         setAttempt((prev) => {
           if (!prev || prev.attemptId !== attemptId) {
             return prev;
@@ -314,36 +285,24 @@ function QuizPage() {
         return;
       }
 
-      // 05. 呼叫 API04 正式結算
       const result = await completeQuizAttempt(attemptId);
 
       if (requestVersion !== requestVersionRef.current) {
         return;
       }
 
-      // 06. 驗證正式結算結果
       if (!isValidCompletion(result, attempt)) {
         throw new Error("正式結算資料格式不正確");
       }
 
-      // 07. 更新測驗狀態與正式成績
-      setAttempt((prev) => {
-        if (!prev || prev.attemptId !== attemptId) {
-          return prev;
-        }
-
-        return {
-          ...prev,
-          status: result.status,
-          completion: result,
-        };
+      navigate(`/quiz/attempts/${attemptId}/result`, {
+        replace: true,
       });
     } catch (error) {
       if (requestVersion !== requestVersionRef.current) {
         return;
       }
 
-      // 08. 區分作答失敗與結算失敗
       if (answerPending) {
         setNeedsReload(true);
 
@@ -358,8 +317,7 @@ function QuizPage() {
     }
   }
 
-  //===============================================================================
-  // 上一題切換函式
+  // ============== 上一題切換函式 ==============
   function handlePrevQuestion() {
     if (isSubmitting || needsReload || currentQuestionIndex === 0) {
       return;
@@ -369,8 +327,7 @@ function QuizPage() {
     setSubmitError("");
   }
 
-  //===============================================================================
-  // 下一題切換函式
+  // ============== 下一題切換函式 ==============
   function handleNextQuestion() {
     if (
       isSubmitting ||

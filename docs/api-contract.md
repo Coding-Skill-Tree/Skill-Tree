@@ -198,6 +198,9 @@ C PR #93 的冪等結果為：第一次建題 `201`；相同會員、相同 key 
 - **完成與 XP：** C 負責 eligibility、抽題、作答及判分；E 的 completion service 維護永久通過狀態與 revision，只有首次通過才 enqueue XP Outbox。已通過技能是否允許重考仍待 C 確認。
 - **歷史：** 沿用 E 的 `GET /api/progress/history`，不另建重複的 C history API。C 首次載入 10 筆，後續使用 `nextCursor`；每頁沿用相同的選填 `skillId` 篩選。
 
+C 開發分支已完成單題答案提交、正式測驗結算、永久技能通過紀錄及首次通過 XP Outbox 事件的整合。
+核心後端批次驗收共 18 項通過。
+D Worker 實際 XP 發放及強制寫入失敗的Transaction ROLLBACK 情境仍待後續驗收。
 E 的 `getQuizAvailability(database, { userId, skillId })` 和 `GET /api/skills/{skillId}/quiz-availability` 檢查 active skill、會員先修完成和符合單選三選項一個正解、內容完整的正式題數；至少五題才可開始。此服務沒有教材 ready 判斷，因為目前共用 schema 沒有 lesson publication 欄位。C PR #93 的 `tutorials.js` 只有一筆 `draft` 樣本，該 gate 會擋住所有尚未列入靜態清單的技能；C/E 對齊時應改用共用服務，或先決定教材狀態的正式 schema/API 來源。建立測驗的 POST 必須在 transaction 內重做可用性檢查，不能只信任之前的 GET。
 
 C 的讀題 route 不得回傳正解或解析；未作答時也不得回傳正確性。讀取已作答題目時可回傳會員自己的 `selectedChoices` 和 `isCorrect`，讓前端呈現本題對錯，但不得回傳正解索引或解析。正解只由 E 的 backend-only `listPublishedQuestionsForSkill()` 提供給可信任的 server code。測驗建立和讀題雖在 C PR #93 有實作，答案提交、結果結算、永久通過和 XP 事件的真實端到端流程仍待 C/E/D 對齊；PR #93 的獨立測試不是 E app 的 live DB 整合驗收。
@@ -298,9 +301,183 @@ C 的讀題 route 不得回傳正解或解析；未作答時也不得回傳正�
 - 跨測驗非同步請求版本防護實際測試。
 - 零題作答時的初始位置驗收。
 - Disabled 視覺樣式調整暫緩。
-- 正式測驗結算留待 Day 11 實作。
 
-驗收日期：2026-12-01。
+### API04｜正式測驗結算
+
+- Method：POST
+- Path：`/api/quizzes/attempts/:attemptId/complete`
+- 身分驗證：會員 Session Cookie
+- 權限：僅限測驗擁有者
+- Request Body：無
+- Idempotency-Key：不需要
+
+**結算規則**
+
+- 必須完成全部五題作答。
+- 由後端依據題目 Snapshot 進行正式判分。
+- 通過門檻為 80%，至少答對四題。
+- 不論通過或未通過，皆保存正式成績。
+- 首次通過時建立永久技能完成紀錄。
+- 首次通過時增加 Progress Revision。
+- 首次通過時建立 XP Outbox 事件。
+- 所有結算資料異動使用同一個 Transaction。
+- 已完成測驗再次結算時，回傳既有成績。
+- 重複通過不得重複建立 XP 獎勵事件。
+- 再次挑戰失敗不得取消永久通過紀錄。
+
+**成功 Response：HTTP 200**
+
+```json
+{
+  "success": true,
+  "data": {
+    "attemptId": "8e31f78b-8235-47ac-9907-72a76f0d105d",
+    "skillId": "html-basics",
+    "status": "completed",
+    "totalCount": 5,
+    "correctCount": 1,
+    "passingScore": 80,
+    "passed": false,
+    "completedAt": "2026-12-02T12:56:20.807Z"
+  }
+}
+```
+
+**錯誤處理**
+
+| HTTP Status | Error Code                  | 說明                       |
+| ----------- | --------------------------- | -------------------------- |
+| 400         | 依共用 validationError 格式 | attemptId 格式錯誤         |
+| 401         | UNAUTHENTICATED             | 尚未登入                   |
+| 403         | ORIGIN_NOT_ALLOWED          | 請求來源不合法             |
+| 404         | ATTEMPT_NOT_FOUND           | 測驗不存在、非本人或已取消 |
+| 409         | ATTEMPT_INCOMPLETE          | 尚未完成全部題目作答       |
+| 500         | INTERNAL_ERROR              | 測驗資料異常或成績更新失敗 |
+
+**Day 11 驗收紀錄**
+
+- 後端核心批次測試：18/18 PASS。
+- 正式成績 PostgreSQL 持久化驗證通過。
+- 首次通過紀錄、Progress Revision、XP Outbox 驗證通過。
+- 並行及重複結算冪等性驗證通過。
+- React 正式結算與 Network 請求順序驗證通過。
+- Vite Production Build 通過。
+
+**待後續完善**
+
+- 強制寫入失敗的 Transaction ROLLBACK 驗收。
+- D Worker 實際 XP 發放驗收。
+
+### API05｜正式測驗結果與題目解析
+
+- Method：GET
+- Path：`/api/quizzes/attempts/:attemptId/result`
+- Auth：會員 Session Cookie
+- 權限：僅限測驗擁有者
+- Request Body：無
+
+#### 功能說明
+
+- 僅允許查詢已完成的測驗。
+- 讀取正式成績與題目 Snapshot。
+- 回傳作答結果、正確答案及題目解析。
+- 重複查詢不修改測驗紀錄、技能進度及 XP Outbox。
+
+#### Response：HTTP 200
+
+```json
+{
+  "success": true,
+  "data": {
+    "attemptId": "UUID",
+    "skillId": "html-basics",
+    "skillTitle": "HTML 基礎",
+    "catalogVersion": 1,
+    "status": "completed",
+    "totalCount": 5,
+    "correctCount": 5,
+    "passingScore": 80,
+    "passed": true,
+    "completedAt": "2026-12-03T08:00:00.000Z",
+    "questions": [
+      {
+        "ordinal": 1,
+        "prompt": "題目內容",
+        "answerMode": "single",
+        "choices": ["選項 A", "選項 B", "選項 C"],
+        "answer": {
+          "selectedChoices": [0],
+          "isCorrect": true
+        },
+        "correctChoices": [0],
+        "explanation": "整題解析",
+        "choiceExplanations": ["選項 A 解析", "選項 B 解析", "選項 C 解析"]
+      }
+    ]
+  }
+}
+```
+
+> Response 為結構示意，正式回傳包含完整五題。
+
+#### Error Response
+
+| Status | 說明                       |
+| ------ | -------------------------- |
+| 400    | attemptId 格式錯誤         |
+| 401    | 尚未登入                   |
+| 404    | 測驗不存在、非本人或已取消 |
+| 409    | 測驗尚未完成               |
+| 500    | 正式結果資料異常           |
+
+#### 前端整合
+
+- 正式結算後自動跳轉至結果頁。
+- 支援 Loading、Error 及重新載入。
+- 支援正式成績、作答紀錄與題目解析。
+- 支援重新挑戰及返回技能樹。
+- 防止跨測驗資料混用及舊請求更新。
+
+#### 快速驗收
+
+啟動前後端服務、準備測試題庫並登入測試會員。
+
+入口：`http://127.0.0.1:5173/quizs`
+
+流程：
+
+教學 → 開始測驗 → 五題作答 → 正式結算 → 結果與解析
+
+目前 `/quizs` 暫時導向 `/learn/html-basics`，
+供 C 模組獨立驗收使用。
+
+#### 驗收結果
+
+| 測試項目              | 結果       |
+| --------------------- | ---------- |
+| API05 後端測試        | 13/13 PASS |
+| 通過及未通過 API 測試 | 18/18 PASS |
+| React DOM 測試        | 18/18 PASS |
+| 例外情境與補充整合    | 13/13 PASS |
+| 累計                  | 62/62 PASS |
+
+- ESLint：PASS
+- Production Build：PASS
+- Backend Syntax：PASS
+
+以上為教學入口調整前的驗收結果。
+原 T14 不再使用 `/quizs` 驗收缺少 ID 的情境。
+
+#### 待後續整合
+
+- 歷史紀錄正式串接。
+- B/C 技能樹入口整合。
+- C/E 教材與題庫整合。
+- C/D XP Outbox 事件交接驗收。
+- 重新挑戰規則確認。
+- UI 樣式調整。
+
+驗收日期：2026-12-03。
 
 ## D：XP 與遊戲資料
 
