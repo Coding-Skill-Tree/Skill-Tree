@@ -20,6 +20,7 @@ const SOURCE_FILES = Object.freeze([
   { id: 'member-session-service', label: '會員 Session 建立與 Cookie', path: 'backend/src/services/session-service.js' },
   { id: 'email-code-service', label: '密碼重設驗證碼 service', path: 'backend/src/services/email-code.js' },
   { id: 'admin-routes', label: '管理員與組員 routes', path: 'backend/src/routes/admin.js' },
+  { id: 'quiz-routes', label: '會員測驗建立與讀題 routes', path: 'backend/src/routes/quizzes.js' },
   { id: 'question-bank', label: '已發布題庫 service', path: 'backend/src/services/question-bank.js' },
   { id: 'learning-history', label: '學習歷史 API', path: 'backend/src/routes/progress.js' },
   { id: 'xp-event-producer', label: '首通 XP Outbox event producer', path: 'backend/src/services/xp-outbox.js' },

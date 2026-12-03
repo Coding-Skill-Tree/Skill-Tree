@@ -93,7 +93,12 @@ progressRouter.get('/progress', requireMember, async (request, response, next) =
       [request.member.id],
     );
     const completionResult = await client.query(
-      'SELECT skill_id AS "skillId" FROM user_skill_completions WHERE user_id = $1 ORDER BY skill_id',
+      `SELECT completion.skill_id AS "skillId"
+       FROM user_skill_completions completion
+       JOIN skills s ON s.id = completion.skill_id AND s.active = true
+       JOIN skill_categories c ON c.id = s.category_id AND c.active = true
+       WHERE completion.user_id = $1
+       ORDER BY completion.skill_id`,
       [request.member.id],
     );
     const catalogVersion = await readActiveCatalogVersion(client);

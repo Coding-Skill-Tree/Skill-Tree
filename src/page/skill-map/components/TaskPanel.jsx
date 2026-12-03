@@ -1,22 +1,32 @@
 import Icon from "./Icon.jsx";
-import { nodeById, statusText, xpFor } from "../lib/progress.js";
+import { getPrerequisiteIds, statusText, xpFor } from "../lib/progress.js";
 export default function TaskPanel({
   skill,
   node,
   status,
+  nodeById,
   onStart,
   onNext,
   hasNext,
   onShowHistory,
 }) {
-  const first = skill.units[0].nodes[0].id === node.id;
+  const first = skill.units[0]?.nodes[0]?.id === node.id;
   const typeLabel = {
     lesson: "一般節點",
     "unit-challenge": "單元挑戰",
     "final-challenge": "最終挑戰",
   }[node.type];
   const done = status === "completed";
-  const goals = first ? skill.introObjectives : [node.topic];
+  const goals = first
+    ? skill.introObjectives.length
+      ? skill.introObjectives
+      : node.topic
+        ? [node.topic]
+        : []
+    : node.topic
+      ? [node.topic]
+      : [];
+  const prerequisites = getPrerequisiteIds(node);
 
   return (
     <aside
@@ -47,11 +57,19 @@ export default function TaskPanel({
           <div>
             <dt>前置條件</dt>
             <dd>
-              {node.prerequisite
-                ? `${node.prerequisite} ${nodeById.get(node.prerequisite).title}`
+              {prerequisites.length
+                ? prerequisites
+                    .map((id) => `${id} ${nodeById.get(id)?.title ?? "（目錄外節點）"}`)
+                    .join("、")
                 : "無"}
             </dd>
           </div>
+          {node.position && (
+            <div>
+              <dt>地圖位置</dt>
+              <dd>({node.position.x}, {node.position.y})</dd>
+            </div>
+          )}
           <div>
             <dt>示範獎勵</dt>
             <dd>{xpFor(node)} XP</dd>

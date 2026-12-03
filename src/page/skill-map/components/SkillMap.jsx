@@ -6,6 +6,7 @@ export default function SkillMap({
   skill,
   stats,
   progress,
+  nodeById,
   selectedId,
   onSelect,
   view,
@@ -102,6 +103,7 @@ export default function SkillMap({
               unit={unit}
               skillId={skill.id}
               progress={progress}
+              nodeById={nodeById}
               selectedId={selectedId}
               onSelect={onSelect}
             />
