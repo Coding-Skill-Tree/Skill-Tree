@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" role="img" aria-labelledby="title description">
   <title id="title">Skill Tree 共用後端與跨模組整合狀態</title>
-  <desc id="description">A 到 D 使用共用 Express API 和 PostgreSQL。C 的建立／讀題 API 在 PR 93 尚未合入；E 提供測驗 availability、migration、題庫與 history service。C 作答結算與 D worker 尚待模組負責人接入。資料庫 migrations 001 到 012。</desc>
+  <desc id="description">A 到 D 使用共用 Express API 和 PostgreSQL。C 的建立／讀題 API 已掛載，E 提供測驗 availability、migration、題庫與 history service。C 作答結算與 D worker 尚待模組負責人接入。資料庫 migrations 001 到 012。</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
       <path d="M0 0L10 5L0 10Z" fill="#52756A" />
@@ -44,7 +44,7 @@
 
   <rect x="56" y="440" width="400" height="106" rx="16" class="pending" />
   <text x="80" y="476" class="card-title">C · 測驗流程</text>
-  <text x="80" y="505" class="card-copy">建立／取題在 C PR #93，尚未合併</text>
+  <text x="80" y="505" class="card-copy">建立／讀題已掛載；作答／結算待完成</text>
   <text x="80" y="528" class="small">E availability／history 可用；作答結算待完成</text>
 
   <rect x="56" y="570" width="400" height="106" rx="16" class="pending" />
@@ -61,7 +61,7 @@
   <text x="552" y="373" class="card-copy">/api/auth/* · /api/me · /api/admin/*</text>
   <text x="552" y="401" class="card-copy">GET /api/skills · /api/progress · history?skillId</text>
   <text x="552" y="429" class="card-copy">GET /skills/:id/quiz-availability</text>
-  <text x="552" y="454" class="small">C POST/GET 建立與讀題：PR #93 尚未掛載</text>
+  <text x="552" y="454" class="small">C POST/GET 建立與讀題已掛載</text>
   <line x1="552" y1="478" x2="988" y2="478" stroke="#c6ddd0" stroke-width="2" />
   <text x="552" y="512" class="section">Backend-only services</text>
   <text x="552" y="543" class="card-copy">正式題庫查詢 · recordSkillCompletion()</text>

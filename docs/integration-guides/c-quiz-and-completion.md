@@ -1,10 +1,10 @@
 # C｜測驗 API、冪等、永久通過與歷史
 
-這份指南區分 C 目前自己的 PR 與 E 已準備的共用依賴。**C 的 PR #93 尚未合併到 E app；答案提交與結算也還沒有 API。**請在同一個 E integration branch 上確認 migration 後再做 live DB 驗收。
+此分支已掛載測驗建立與題目快照讀取 route，並使用 E 提供的可用性與題庫服務；**答案提交與結算仍沒有 API**，所以目前還不能完成端到端作答。live DB 驗收需使用隔離的測試資料庫。
 
-## C 的 PR #93 已提供什麼
+## 目前已掛載的測驗 route
 
-PR #93 提供 `POST /api/quizzes/attempts` 建立測驗，以及 `GET /api/quizzes/attempts/:attemptId` 取得本人題目快照。建立時需要 UUID `Idempotency-Key`，依 C v1 篩選正式題庫並抽五題，寫入技能標題和題目快照；同會員、同技能的舊進行中測驗會標成 `cancelled`。目前 router 還在 C 的 PR branch，E 的 `backend/src/app.js` 尚未掛載它。
+`POST /api/quizzes/attempts` 建立測驗，以及 `GET /api/quizzes/attempts/:attemptId` 取得本人題目快照。建立時需要 UUID `Idempotency-Key`，依 C v1 篩選正式題庫並抽五題，寫入技能標題和題目快照；同會員、同技能的舊進行中測驗會標成 `cancelled`。`backend/src/app.js` 已掛載 router；OpenAPI 契約在 `backend/openapi.json`。
 
 | 情境 | C PR #93 現行結果 |
 | --- | --- |
@@ -46,12 +46,11 @@ PR #93 提供 `POST /api/quizzes/attempts` 建立測驗，以及 `GET /api/quizz
 
 `database` 參數應傳同一個 PostgreSQL transaction client。會員身份只能取自已驗證的 `request.member.id`，不要讀取瀏覽器提供的 `userId`。
 
-## PR #93 合併前要一起對齊
+## 端到端完成前仍要對齊
 
-1. 把 `tutorials.js` 的靜態 `isTutorialReady()` gate 換成可共用資料來源。該檔目前只有一筆 `draft` 範例；它會使該技能也回 `TUTORIAL_NOT_READY`，其他技能因不存在而一樣不能開始。共用 DB 目前沒有教材 ready 欄位，E availability service 不假裝知道教材狀態；若產品確實需要此 gate，請先確立其 schema/API owner。
-2. 讓 C route 使用 E 的題庫和 availability service，避免兩邊各維護一份啟用／發布／刪除／題型篩選 SQL。若仍在 route 中查資料，請至少確保其條件與服務完全一致。
-3. 維持 `skill_title_snapshot` 非空。migration 010 對舊列以技能名稱回填，沒有有效名稱時使用 `skill_id`；新的 attempt 應採相同 fallback，避免被非空限制擋下。
-4. 在同一 Express app 裝入 C router 後，補做 live PostgreSQL 回歸：migration 套用、Idempotency-Key CORS、同 key 併發、不同會員隔離、取消後重送、快照和 transaction rollback。
+1. **確認正式技能與題庫資料已就緒。** route 會依 active skill、會員先修狀態及符合條件的已發布正式題數判斷可開始性；`tutorials.js` 是靜態樣本，不會當作 runtime ready gate。
+2. **補上答案提交與結算 route。** 按照上方產品流程完成答案鎖定、伺服器端判分、首次通過紀錄與 XP Outbox，並更新 OpenAPI。
+3. **做隔離 DB 的整合驗收。** 驗證 migrations、Idempotency-Key CORS／併發、會員資料隔離、取消後重送、題目快照和 transaction rollback；目前未執行此 live DB 驗收。
 
 ## 還未提供的 C endpoints
 

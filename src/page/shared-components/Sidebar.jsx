@@ -16,7 +16,7 @@ import { Xmark } from "iconoir-react";
 const navItems = [
   {
     label: "學習地圖",
-    path: "/skill-tree",
+    path: "/skillmap",
     icon: Map,
   },
   {

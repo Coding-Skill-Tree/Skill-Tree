@@ -14,7 +14,7 @@
 - 正式 SMTP 若使用 STARTTLS 連線，會強制升級為 TLS；若 SMTP 未支援 TLS，寄信會失敗，不會以明文傳送憑證或密碼重設碼。
 - 密碼重設使用 6 位數、10 分鐘有效的一次性碼；資料庫只存 `EMAIL_CODE_SECRET` HMAC 摘要，錯誤最多 5 次。production secret store 必須提供至少 32 字元的 `EMAIL_CODE_SECRET`。開發環境未設定 SMTP 時，驗證碼只會顯示在本機 API 終端機。
 - 依目前小組驗證流程，新註冊會直接把 `email_verified_at` 設為建立時間並建立 session，不寄驗證信；這表示系統沒有確認註冊者實際控制該信箱。此行為是本 PR 的明確需求，若要存放真實會員資料或公開招生，必須先恢復信箱所有權驗證或採用等效措施。
-- `backend/deploy/grant-runtime-role.sql` 已列出目前會員／管理 API 權限，以及 C 測驗路由整合預備所需的 attempt/snapshot 欄位權限；C PR #93 尚未掛到此 app。這份 SQL 只在部署者手動執行後才會影響資料庫，本次沒有執行或驗證線上 grants。D 的 XP worker 角色和資料庫權限尚未建立。
+- `backend/deploy/grant-runtime-role.sql` 已列出目前會員／管理 API 權限，以及測驗 attempt/snapshot 欄位權限；測驗建立／讀題 router 已掛到此 app。這份 SQL 只在部署者手動執行後才會影響資料庫，本次沒有執行或驗證線上 grants。D 的 XP worker 角色和資料庫權限尚未建立。
 
 ## 身份與權限
 
