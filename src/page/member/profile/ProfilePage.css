@@ -33,10 +33,16 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  /* 上、左、右留白和 skill-map 的 .main-content 一致，頁首的鈴鐺與頭像才會在同一位置 */
+  padding: 24px var(--space, 16px) 40px;
+}
+
+/* 頁首撐滿整欄，卡片維持置中、不超過 848px */
+.profile-main > .profile-card {
   width: 100%;
-  max-width: 880px;
+  max-width: 848px;
   margin: 0 auto;
-  padding: 20px 16px 40px;
 }
 
 /* 整站（src/main.jsx）會一起載入 dashboard 的 .profile-card（align-items: center），
@@ -77,12 +83,14 @@
 }
 
 
+@media (max-width: 600px) {
+  .profile-main {
+    padding-top: 20px;
+  }
+}
+
 /* 640px 以上：卡片內距加大 */
 @media (min-width: 640px) {
-  .profile-main {
-    padding: 32px 24px 56px;
-  }
-
   .profile-card {
     gap: 28px;
     padding: 32px 28px;
@@ -95,10 +103,6 @@
 
 /* 1024px 以上：桌機 */
 @media (min-width: 1024px) {
-  .profile-main {
-    padding-top: 48px;
-  }
-
   .profile-card {
     padding: 36px 40px;
   }
