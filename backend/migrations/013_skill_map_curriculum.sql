@@ -45,11 +45,11 @@ UPDATE skill_categories SET active = false WHERE active = true;
 INSERT INTO skill_categories
   (id, name, sort_order, description, goal, intro, intro_objectives, active)
 VALUES
-  ('html', 'HTML', 1, '網頁結構與基礎', '能夠獨立撰寫具有正確結構、語意及表單功能的網頁。', '認識 HTML、CSS、JavaScript 的差異，以及瀏覽器的基本角色。', '["認識 HTML 的基本用途。","區分 HTML、CSS、JavaScript 的角色。","了解瀏覽器的基本功能。"]'::jsonb),
-  ('css', 'CSS', 2, '樣式設計與排版', '能夠將 HTML 結構轉換為美觀、易用且符合響應式需求的網頁。', '認識 CSS 樣式規則、屬性和值，以及 CSS 的引入方式。', '["了解 CSS 的用途。","區分屬性與屬性值。","認識 CSS 的引入方式。"]'::jsonb),
-  ('javascript', 'JavaScript', 3, '互動功能與程式邏輯', '建立程式思維，具備資料處理、網頁互動及 API 串接能力。', '了解 JavaScript 在網頁中的角色、script 標籤與基本執行方式。', '["認識 JavaScript 的用途。","了解 script 的基本使用。","使用 console.log 查看輸出。"]'::jsonb),
-  ('react', 'React', 4, '元件化前端開發', '具備獨立開發 React 小型應用程式的能力。', '認識 React、SPA、npm、Vite 與基本專案結構。', '["了解 React 與 SPA 的概念。","認識 npm 與 Vite 的用途。","辨識基本專案結構。"]'::jsonb),
-  ('git', 'Git', 5, '版本控制與團隊協作', '具備獨立管理專案版本、處理分支及參與團隊開發的能力。', '認識版本控制、儲存庫以及 Git 與 GitHub 的差異。', '["了解版本控制的用途。","認識 Repository。","區分 Git 與 GitHub。"]'::jsonb)
+  ('html', 'HTML', 1, '網頁結構與基礎', '能夠獨立撰寫具有正確結構、語意及表單功能的網頁。', '認識 HTML、CSS、JavaScript 的差異，以及瀏覽器的基本角色。', '["認識 HTML 的基本用途。","區分 HTML、CSS、JavaScript 的角色。","了解瀏覽器的基本功能。"]'::jsonb, true),
+  ('css', 'CSS', 2, '樣式設計與排版', '能夠將 HTML 結構轉換為美觀、易用且符合響應式需求的網頁。', '認識 CSS 樣式規則、屬性和值，以及 CSS 的引入方式。', '["了解 CSS 的用途。","區分屬性與屬性值。","認識 CSS 的引入方式。"]'::jsonb, true),
+  ('javascript', 'JavaScript', 3, '互動功能與程式邏輯', '建立程式思維，具備資料處理、網頁互動及 API 串接能力。', '了解 JavaScript 在網頁中的角色、script 標籤與基本執行方式。', '["認識 JavaScript 的用途。","了解 script 的基本使用。","使用 console.log 查看輸出。"]'::jsonb, true),
+  ('react', 'React', 4, '元件化前端開發', '具備獨立開發 React 小型應用程式的能力。', '認識 React、SPA、npm、Vite 與基本專案結構。', '["了解 React 與 SPA 的概念。","認識 npm 與 Vite 的用途。","辨識基本專案結構。"]'::jsonb, true),
+  ('git', 'Git', 5, '版本控制與團隊協作', '具備獨立管理專案版本、處理分支及參與團隊開發的能力。', '認識版本控制、儲存庫以及 Git 與 GitHub 的差異。', '["了解版本控制的用途。","認識 Repository。","區分 Git 與 GitHub。"]'::jsonb, true)
 ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name, sort_order = EXCLUDED.sort_order,
   description = EXCLUDED.description, goal = EXCLUDED.goal,

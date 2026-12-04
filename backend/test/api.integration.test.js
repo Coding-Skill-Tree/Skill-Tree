@@ -87,8 +87,12 @@ before(async () => {
     [fixtures.categoryId, `Integration ${tag}`, categoryOrder],
   );
   await pool.query(
-    `INSERT INTO skills(id, category_id, title, catalog_version, sort_order)
-     VALUES ($1, $2, $3, 7, 1)`,
+    'INSERT INTO skill_units(category_id, id, title, sort_order) VALUES ($1, $2, $3, 1)',
+    [fixtures.categoryId, '01', `Integration ${tag}`],
+  );
+  await pool.query(
+    `INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order)
+     VALUES ($1, $2, '01', $3, 7, 1)`,
     [fixtures.skillId, fixtures.categoryId, `Integration ${tag}`],
   );
 
@@ -146,6 +150,7 @@ after(async () => {
       await pool.query('DELETE FROM skills WHERE id = ANY($1::text[])', [fixtures.extraSkillIds]);
     }
     await pool.query('DELETE FROM skills WHERE id = $1', [fixtures.skillId]);
+    await pool.query('DELETE FROM skill_units WHERE category_id = $1', [fixtures.categoryId]);
     await pool.query('DELETE FROM skill_categories WHERE id = $1', [fixtures.categoryId]);
     const subjects = [member?.email, otherMember?.email].filter(Boolean).map((email) => hashRateLimitSubject('member_login', email));
     subjects.push(hashRateLimitSubject('admin_login', admin?.username || ''));
@@ -454,7 +459,7 @@ test('Skill Tree API integration contract', async (t) => {
     const otherSkillId = `${fixtures.skillId}-history`;
     fixtures.extraSkillIds.push(otherSkillId);
     await pool.query(
-      'INSERT INTO skills(id, category_id, title, catalog_version, sort_order) VALUES ($1, $2, $3, 7, 2)',
+      'INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order) VALUES ($1, $2, \'01\', $3, 7, 2)',
       [otherSkillId, fixtures.categoryId, `Other history ${tag}`],
     );
     const otherSkillAttemptId = randomUUID();
