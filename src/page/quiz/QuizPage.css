@@ -109,12 +109,13 @@
   font-weight: bolder;
   transition: transform 0.2s ease;
   gap: 10px;
+  color: var(--color-bg);
 }
-.quiz-last-button:hover,
-.quiz-next-button:hover {
+.quiz-last-button:active,
+.quiz-next-button:active {
   background-color: #9ac17c;
 }
-.quiz-submit-button:hover {
+.quiz-submit-button:active {
   transform: translateY(-4px);
 }
 @media (max-width: 768px) {
