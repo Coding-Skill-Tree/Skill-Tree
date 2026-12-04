@@ -1,8 +1,8 @@
 # C 測驗 API 與 E 共用後端對齊
 
-本文件依 2026-11-28 的遠端狀態整理。C 的 [PR #93](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/93) 仍未合併；E 分支不複製 C 的 `quizzes.js` router。C 的 router、抽題 helper 和靜態教材資料仍由 C 的 PR 維護。E 提供合併後所需的 migration、CORS header、題庫查詢／可用性服務、完成紀錄、XP Outbox 和學習歷史投影。
+本文件原先依 2026-11-28 的遠端狀態整理。現在的整合分支已掛載測驗建立與讀題 route，並使用 E 的可用性服務；答案提交與結算尚未提供。下方 PR #93 討論保留作為規格沿革，不能代表目前掛載狀態或 live DB 驗收結果。
 
-## PR #93 與 E 分支的界線
+## PR #93 與 E 分支的歷史界線（2026-11-28 快照）
 
 | 項目 | C PR #93 | E 提供／對齊結果 |
 | --- | --- | --- |

@@ -14,7 +14,7 @@ const TEXT = {
   passwordHint: "8 到 25 個英文字母與數字，且至少各包含一個。",
   submit: "註冊",
   submitting: "建立中…",
-  genericError: "目前無法建立帳號，請稍後再試。",
+  genericError: "系統錯誤，請稍後再試。",
 };
 
 export default function RegisterPage() {

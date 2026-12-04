@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 
 const DNS_NAMESPACE = Buffer.from('6ba7b8109dad11d180b400c04fd430c8', 'hex');
 
-export const QA_FIXTURE_SKILL_ID = 'html-basics';
+export const QA_FIXTURE_SKILL_ID = 'H01';
 
 export function qaFixtureUuid(name) {
   const digest = createHash('sha1').update(DNS_NAMESPACE).update(name).digest();
