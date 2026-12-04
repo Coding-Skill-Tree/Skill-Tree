@@ -6,15 +6,16 @@ function QuizAnswerItem({
   questionText,
   userAnswer,
   correctAnswer,
+  isCorrect,
+  explanation,
   options,
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const isCorrect = userAnswer === correctAnswer;
   return (
     <div className="quiz-answer-item">
       <button
         className="quiz-answer-header"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
       >
         {isCorrect ? (
@@ -26,8 +27,12 @@ function QuizAnswerItem({
         <span>{questionText}</span>
         <span>{isOpen ? "▲" : "▼"}</span>
       </button>
+
       {isOpen && (
         <div className="quiz-answer-detail">
+          <p className="quiz-answer-question-explanation">
+            整題解析：{explanation}
+          </p>
           {options.map((option) => (
             <div key={option.id} className="quiz-answer-option">
               <div className="quiz-answer-option-header">

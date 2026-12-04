@@ -1,6 +1,7 @@
 import { apiRequest } from "./api.js";
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
 
 export function createQuizIdempotencyKey() {
   if (typeof globalThis.crypto?.randomUUID !== "function") {
@@ -8,12 +9,19 @@ export function createQuizIdempotencyKey() {
   }
   return globalThis.crypto.randomUUID();
 }
-
+// ============ API01 建立測驗 ============
 export function startQuizAttempt(skillId, idempotencyKey) {
-  if (typeof skillId !== "string" || !skillId.trim() || skillId !== skillId.trim()) {
+  if (
+    typeof skillId !== "string" ||
+    !skillId.trim() ||
+    skillId !== skillId.trim()
+  ) {
     throw new TypeError("skillId 必須是沒有前後空白的非空字串。");
   }
-  if (typeof idempotencyKey !== "string" || !UUID_PATTERN.test(idempotencyKey)) {
+  if (
+    typeof idempotencyKey !== "string" ||
+    !UUID_PATTERN.test(idempotencyKey)
+  ) {
     throw new TypeError("請提供 UUID 格式的 Idempotency-Key。");
   }
 
@@ -24,6 +32,38 @@ export function startQuizAttempt(skillId, idempotencyKey) {
   });
 }
 
+// ============ API02 取得測驗題目與作答 ============
 export function getQuizAttempt(attemptId) {
   return apiRequest(`/quizzes/attempts/${encodeURIComponent(attemptId)}`);
+}
+
+// ============ API03 提交單題答案 ============
+export function submitQuizAnswer(attemptId, ordinal, selectedChoices) {
+  return apiRequest(
+    `/quizzes/attempts/${encodeURIComponent(attemptId)}/answers`,
+    {
+      method: "POST",
+      body: JSON.stringify({ ordinal, selectedChoices }),
+    },
+  );
+}
+
+// ============ API04 正式測驗結算 ============
+export function completeQuizAttempt(attemptId) {
+  return apiRequest(
+    `/quizzes/attempts/${encodeURIComponent(attemptId)}/complete`,
+    {
+      method: "POST",
+    },
+  );
+}
+
+// ============ API05 正式成績與解析 ============
+export function getQuizResult(attemptId) {
+  return apiRequest(
+    `/quizzes/attempts/${encodeURIComponent(attemptId)}/result`,
+    {
+      method: "GET",
+    },
+  );
 }
