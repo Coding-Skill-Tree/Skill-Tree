@@ -5,10 +5,17 @@ import { validationError, HttpError } from "../lib/http-error.js";
 import { pool } from "../db/pool.js";
 import { selectQuestions } from "../lib/quiz-utils.js";
 import { randomUUID, createHash } from "node:crypto";
-import { readActiveCatalogVersion } from "../services/progress-service.js";
+import {
+  readActiveCatalogVersion,
+  recordSkillCompletion,
+} from "../services/progress-service.js";
 import { getQuizAvailability } from "../services/question-bank.js";
+import { enqueueSkillFirstPassXpEvent } from "../services/xp-outbox.js";
 
 export const quizzesRouter = Router();
+
+// ===========================================================================
+//1. 建立測驗API
 
 quizzesRouter.post(
   "/quizzes/attempts",
@@ -276,6 +283,7 @@ quizzesRouter.post(
 );
 
 // ===========================================================================
+//2. 取得測驗題目API
 
 quizzesRouter.get(
   "/quizzes/attempts/:attemptId",
@@ -408,6 +416,586 @@ quizzesRouter.get(
       next(error);
     } finally {
       client?.release(discardClient);
+    }
+  },
+);
+
+// ===========================================================================
+//3. 提交測驗答案API
+
+quizzesRouter.post(
+  "/quizzes/attempts/:attemptId/answers",
+  requireMember,
+
+  async (request, response, next) => {
+    let client;
+    let transactionStarted = false;
+    let discardClient = false;
+
+    try {
+      const attemptId = request.params.attemptId;
+      const userId = request.member.id;
+      const body = request.body ?? {};
+      const ordinal = body.ordinal;
+      const selectedChoices = body.selectedChoices;
+      const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+      if (!uuidPattern.test(attemptId)) {
+        throw validationError({
+          attemptId: "attemptId 格式不正確",
+        });
+      }
+
+      if (!Number.isInteger(ordinal) || ordinal < 1 || ordinal > 5) {
+        throw validationError({
+          ordinal: "必須為 1~5 的整數",
+        });
+      }
+      if (
+        !Array.isArray(selectedChoices) ||
+        selectedChoices.length !== 1 ||
+        ![0, 1, 2].includes(selectedChoices[0])
+      ) {
+        throw validationError({
+          selectedChoices: "必須包含一個 0~2 的整數索引",
+        });
+      }
+      client = await pool.connect();
+      await client.query("BEGIN ISOLATION LEVEL READ COMMITTED");
+      transactionStarted = true;
+      const memberLockResult = await client.query(
+        `SELECT id
+   FROM users
+   WHERE id = $1
+     AND suspended_at IS NULL
+   FOR UPDATE`,
+        [userId],
+      );
+
+      if (!memberLockResult.rows[0]) {
+        throw new HttpError(401, "UNAUTHENTICATED", "尚未登入");
+      }
+
+      const attemptResult = await client.query(
+        `SELECT id AS "attemptId",
+            status,
+            total_questions AS "totalCount"
+            FROM quiz_attempts
+            WHERE id = $1
+            AND user_id = $2
+            FOR UPDATE`,
+        [attemptId, userId],
+      );
+
+      const attempt = attemptResult.rows[0];
+      if (!attempt) {
+        throw new HttpError(404, "ATTEMPT_NOT_FOUND", "找不到此測驗");
+      }
+      if (attempt.status === "cancelled") {
+        throw new HttpError(404, "ATTEMPT_NOT_FOUND", "找不到此測驗");
+      }
+      if (attempt.status === "completed") {
+        throw new HttpError(409, "ATTEMPT_COMPLETED", "此測驗已完成");
+      }
+      if (attempt.totalCount !== 5) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗題目數量異常");
+      }
+
+      const questionResult = await client.query(
+        `SELECT ordinal,
+        answer_mode_snapshot AS "answerMode",
+        choices_snapshot AS "choices",
+        correct_choices_snapshot AS "correctChoices",
+        selected_choices AS "selectedChoices",
+        answered_at AS "answeredAt"
+        FROM quiz_attempt_questions
+        WHERE attempt_id = $1
+        AND ordinal = $2
+        FOR UPDATE`,
+        [attemptId, ordinal],
+      );
+
+      const question = questionResult.rows[0];
+      if (!question) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
+      }
+      if (
+        question.answerMode !== "single" ||
+        !Array.isArray(question.choices) ||
+        question.choices.length !== 3 ||
+        !Array.isArray(question.correctChoices) ||
+        question.correctChoices.length !== 1 ||
+        ![0, 1, 2].includes(question.correctChoices[0])
+      ) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
+      }
+      if (question.answeredAt !== null) {
+        throw new HttpError(409, "ALREADY_ANSWERED", "此題已提交答案");
+      }
+      if (
+        !Array.isArray(question.selectedChoices) ||
+        question.selectedChoices.length !== 0
+      ) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
+      }
+
+      const selectedChoice = selectedChoices[0];
+      const correctChoice = question.correctChoices[0];
+      const isCorrect = selectedChoice === correctChoice;
+      const updateResult = await client.query(
+        `UPDATE quiz_attempt_questions
+        SET selected_choice = $1,
+        selected_choices = $2::jsonb,
+        answered_at = NOW()
+        WHERE attempt_id = $3
+        AND ordinal = $4
+        AND answered_at IS NULL`,
+        [selectedChoice, JSON.stringify(selectedChoices), attemptId, ordinal],
+      );
+      if (updateResult.rowCount !== 1) {
+        throw new HttpError(409, "ALREADY_ANSWERED", "此題已提交答案");
+      }
+      await client.query("COMMIT");
+      transactionStarted = false;
+
+      sendSuccess(response, {
+        ordinal,
+        answer: {
+          selectedChoices,
+          isCorrect,
+        },
+      });
+    } catch (error) {
+      if (client && transactionStarted) {
+        try {
+          await client.query("ROLLBACK");
+          transactionStarted = false;
+        } catch (rollbackError) {
+          console.error("Quiz transaction rollback failed:", rollbackError);
+          discardClient = true;
+        }
+      } else if (client) {
+        discardClient = true;
+      }
+      next(error);
+    } finally {
+      client?.release(discardClient);
+    }
+  },
+);
+
+// ===========================================================================
+//API04. 正式測驗
+quizzesRouter.post(
+  "/quizzes/attempts/:attemptId/complete",
+  requireMember,
+  async (request, response, next) => {
+    let client;
+    let transactionStarted = false;
+    let discardClient = false;
+    try {
+      const attemptId = request.params.attemptId;
+      const userId = request.member.id;
+      const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      if (!uuidPattern.test(attemptId)) {
+        throw validationError({
+          attemptId: "attemptId 格式錯誤",
+        });
+      }
+
+      client = await pool.connect();
+      await client.query("BEGIN ISOLATION LEVEL READ COMMITTED");
+      transactionStarted = true;
+
+      const memberLockResult = await client.query(
+        `SELECT id
+        FROM users
+        WHERE id = $1
+        AND suspended_at IS NULL
+        FOR UPDATE`,
+        [userId],
+      );
+      if (!memberLockResult.rows[0]) {
+        throw new HttpError(401, "UNAUTHENTICATED", "尚未登入");
+      }
+
+      const attemptResult = await client.query(
+        `SELECT id AS "attemptId",
+        skill_id AS "skillId",
+        status,
+        total_questions AS "totalCount",
+        correct_count AS "correctCount",
+        passed,
+        completed_at AS "completedAt"
+        FROM quiz_attempts
+        WHERE id = $1
+        AND user_id = $2
+        FOR UPDATE`,
+        [attemptId, userId],
+      );
+      const attempt = attemptResult.rows[0];
+      if (!attempt) {
+        throw new HttpError(404, "ATTEMPT_NOT_FOUND", "找不到此測驗");
+      }
+      if (attempt.status === "cancelled") {
+        throw new HttpError(404, "ATTEMPT_NOT_FOUND", "找不到此測驗");
+      }
+      if (attempt.totalCount !== 5) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗題目異常");
+      }
+      if (attempt.status === "completed") {
+        if (
+          !Number.isInteger(attempt.correctCount) ||
+          attempt.correctCount < 0 ||
+          attempt.correctCount > attempt.totalCount ||
+          typeof attempt.passed !== "boolean" ||
+          !(attempt.completedAt instanceof Date) ||
+          !Number.isFinite(attempt.completedAt.getTime()) ||
+          attempt.passed !==
+            attempt.correctCount * 100 >= attempt.totalCount * 80
+        ) {
+          throw new HttpError(500, "INTERNAL_ERROR", "測驗成績資料異常");
+        }
+
+        await client.query("COMMIT");
+        transactionStarted = false;
+
+        return sendSuccess(response, {
+          attemptId: attempt.attemptId,
+          skillId: attempt.skillId,
+          status: attempt.status,
+          totalCount: attempt.totalCount,
+          correctCount: attempt.correctCount,
+          passingScore: 80,
+          passed: attempt.passed,
+          completedAt: attempt.completedAt,
+        });
+      }
+      if (attempt.status !== "in_progress") {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗狀態異常");
+      }
+
+      //============= 取得五題正式作答紀錄 =============
+      const questionResult = await client.query(
+        `SELECT ordinal,
+        answer_mode_snapshot AS "answerMode",
+        choices_snapshot AS "choices",
+        correct_choices_snapshot AS "correctChoices",
+        selected_choices AS "selectedChoices",
+        answered_at AS "answeredAt"
+        FROM quiz_attempt_questions
+        WHERE attempt_id = $1
+        ORDER BY ordinal ASC
+        FOR UPDATE`,
+        [attemptId],
+      );
+      const questions = questionResult.rows;
+      if (questions.length !== attempt.totalCount) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗題目數量異常");
+      }
+
+      //============= 建立 for...of 迴圈驗證實際題目資料 =============
+      let expectedOrdinal = 1;
+      let correctCount = 0;
+      for (const question of questions) {
+        if (
+          question.ordinal !== expectedOrdinal ||
+          question.answerMode !== "single" ||
+          !Array.isArray(question.choices) ||
+          question.choices.length !== 3 ||
+          !Array.isArray(question.correctChoices) ||
+          question.correctChoices.length !== 1 ||
+          ![0, 1, 2].includes(question.correctChoices[0])
+        ) {
+          throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
+        }
+
+        //============= 驗證五題作答完整性 =============
+        if (question.answeredAt === null) {
+          if (
+            !Array.isArray(question.selectedChoices) ||
+            question.selectedChoices.length !== 0
+          ) {
+            throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
+          }
+          throw new HttpError(
+            409,
+            "ATTEMPT_INCOMPLETE",
+            "尚未完成全部題目作答",
+          );
+        }
+
+        //============ 驗證使用者答案資料格式 =============
+        if (
+          !(question.answeredAt instanceof Date) ||
+          !Number.isFinite(question.answeredAt.getTime()) ||
+          !Array.isArray(question.selectedChoices) ||
+          question.selectedChoices.length !== 1 ||
+          ![0, 1, 2].includes(question.selectedChoices[0])
+        ) {
+          throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
+        }
+
+        //============ 取得使用者答案與正確答案，正式成績計算=============
+        const selectedChoice = question.selectedChoices[0];
+        const correctChoice = question.correctChoices[0];
+        if (selectedChoice === correctChoice) {
+          correctCount++;
+        }
+        expectedOrdinal++;
+      }
+      const passed = correctCount * 100 >= attempt.totalCount * 80;
+
+      //============ 建立UPDATE正式成績SQL =============
+      const updateResult = await client.query(
+        `UPDATE quiz_attempts
+        SET status = 'completed',
+        correct_count = $1,
+        passed = $2,
+        completed_at = NOW()
+        WHERE id = $3
+        AND user_id = $4
+        AND status = 'in_progress'
+        RETURNING id AS "attemptId",
+        skill_id AS "skillId",
+        status,
+        total_questions AS "totalCount",
+        correct_count AS "correctCount",
+        passed,
+        completed_at AS "completedAt"`,
+        [correctCount, passed, attemptId, userId],
+      );
+
+      //============ 驗證資料更新結果 =============
+
+      const completedAttempt = updateResult.rows[0];
+      if (updateResult.rowCount !== 1 || !completedAttempt) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗成績更新失敗");
+      }
+      if (passed) {
+        const completion = await recordSkillCompletion(client, {
+          userId,
+          skillId: completedAttempt.skillId,
+          attemptId: completedAttempt.attemptId,
+        });
+        if (completion.newlyCompleted) {
+          await enqueueSkillFirstPassXpEvent(client, {
+            userId,
+            skillId: completedAttempt.skillId,
+            attemptId: completedAttempt.attemptId,
+          });
+        }
+      }
+
+      await client.query("COMMIT");
+      transactionStarted = false;
+
+      return sendSuccess(response, {
+        attemptId: completedAttempt.attemptId,
+        skillId: completedAttempt.skillId,
+        status: completedAttempt.status,
+        totalCount: completedAttempt.totalCount,
+        correctCount: completedAttempt.correctCount,
+        passingScore: 80,
+        passed: completedAttempt.passed,
+        completedAt: completedAttempt.completedAt,
+      });
+    } catch (error) {
+      if (client && transactionStarted) {
+        try {
+          await client.query("ROLLBACK");
+          transactionStarted = false;
+        } catch (rollbackError) {
+          console.error("Quiz transaction rollback failed:", rollbackError);
+          discardClient = true;
+        }
+      } else if (client) {
+        discardClient = true;
+      }
+      next(error);
+    } finally {
+      client?.release(discardClient);
+    }
+  },
+);
+
+// ===========================================================================
+// 5. 正式結果查詢API
+
+quizzesRouter.get(
+  "/quizzes/attempts/:attemptId/result",
+  requireMember,
+  async (request, response, next) => {
+    try {
+      const attemptId = request.params.attemptId;
+      const userId = request.member.id;
+      const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      if (!uuidPattern.test(attemptId)) {
+        throw validationError({
+          attemptId: "attemptId 格式錯誤",
+        });
+      }
+
+      const attemptResult = await pool.query(
+        `SELECT id AS "attemptId",
+        skill_id AS "skillId",
+        skill_title_snapshot AS "skillTitle",
+        catalog_version AS "catalogVersion",
+        status,
+        total_questions AS "totalCount",
+        correct_count AS "correctCount",
+        passed,
+        completed_at AS "completedAt"
+        FROM quiz_attempts
+        WHERE id = $1
+        AND user_id = $2`,
+        [attemptId, userId],
+      );
+      const attempt = attemptResult.rows[0];
+      if (!attempt || attemptResult.rowCount !== 1) {
+        throw new HttpError(404, "ATTEMPT_NOT_FOUND", "找不到測驗紀錄");
+      }
+      if (attempt.status === "cancelled") {
+        throw new HttpError(404, "ATTEMPT_NOT_FOUND", "找不到測驗紀錄");
+      }
+      if (attempt.status !== "completed") {
+        throw new HttpError(409, "ATTEMPT_NOT_COMPLETED", "測驗尚未完成");
+      }
+      if (
+        attempt.totalCount !== 5 ||
+        !Number.isInteger(attempt.correctCount) ||
+        attempt.correctCount < 0 ||
+        attempt.correctCount > attempt.totalCount ||
+        typeof attempt.passed !== "boolean" ||
+        attempt.passed !==
+          attempt.correctCount * 100 >= attempt.totalCount * 80 ||
+        !(attempt.completedAt instanceof Date) ||
+        !Number.isFinite(attempt.completedAt.getTime())
+      ) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗成績資料異常");
+      }
+
+      const questionsResult = await pool.query(
+        `SELECT ordinal,
+        prompt_snapshot AS "prompt",
+        answer_mode_snapshot AS "answerMode",
+        choices_snapshot AS "choices",
+        selected_choices AS "selectedChoices",
+        correct_choices_snapshot AS "correctChoices",
+        explanation_snapshot AS "explanation",
+        choice_explanations_snapshot AS "choiceExplanations",
+        answered_at AS "answeredAt"
+        FROM quiz_attempt_questions
+        WHERE attempt_id = $1
+        ORDER BY ordinal ASC`,
+        [attemptId],
+      );
+      const questions = questionsResult.rows;
+      if (
+        !Array.isArray(questions) ||
+        questions.length !== attempt.totalCount ||
+        questionsResult.rowCount !== attempt.totalCount
+      ) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗題目數量異常");
+      }
+      // 題目數量與迴圈 --> 題號、題目及選項 --> 使用者答案與正解 --> 解析及作答時間
+      for (let index = 0; index < questions.length; index++) {
+        const question = questions[index];
+        if (
+          question.ordinal !== index + 1 ||
+          typeof question.prompt !== "string" ||
+          question.prompt.trim() === "" ||
+          question.answerMode !== "single" ||
+          !Array.isArray(question.choices) ||
+          question.choices.length !== 3 ||
+          !question.choices.every(
+            (choice) => typeof choice === "string" && choice.trim() !== "",
+          )
+        ) {
+          throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
+        }
+        if (
+          !Array.isArray(question.selectedChoices) ||
+          question.selectedChoices.length !== 1 ||
+          !Array.isArray(question.correctChoices) ||
+          question.correctChoices.length !== 1
+        ) {
+          throw new HttpError(500, "INTERNAL_ERROR", "測驗答案資料異常");
+        }
+        const selectedIndex = question.selectedChoices[0];
+        const correctIndex = question.correctChoices[0];
+        if (
+          !Number.isInteger(selectedIndex) ||
+          selectedIndex < 0 ||
+          selectedIndex >= question.choices.length ||
+          !Number.isInteger(correctIndex) ||
+          correctIndex < 0 ||
+          correctIndex >= question.choices.length
+        ) {
+          throw new HttpError(500, "INTERNAL_ERROR", "測驗答案索引異常");
+        }
+        if (
+          typeof question.explanation !== "string" ||
+          question.explanation.trim() === "" ||
+          !Array.isArray(question.choiceExplanations) ||
+          question.choices.length !== question.choiceExplanations.length ||
+          !question.choiceExplanations.every(
+            (explanation) =>
+              typeof explanation === "string" && explanation.trim() !== "",
+          ) ||
+          !(question.answeredAt instanceof Date) ||
+          !Number.isFinite(question.answeredAt.getTime())
+        ) {
+          throw new HttpError(500, "INTERNAL_ERROR", "測驗解析資料異常");
+        }
+      }
+
+      const resultQuestions = questions.map((question) => {
+        const selectedIndex = question.selectedChoices[0];
+        const correctIndex = question.correctChoices[0];
+        const isCorrect = selectedIndex === correctIndex;
+
+        return {
+          ordinal: question.ordinal,
+          prompt: question.prompt,
+          answerMode: question.answerMode,
+          choices: question.choices,
+          answer: {
+            selectedChoices: question.selectedChoices,
+            isCorrect: isCorrect,
+          },
+          correctChoices: question.correctChoices,
+          explanation: question.explanation,
+          choiceExplanations: question.choiceExplanations,
+        };
+      });
+
+      const verifiedCorrectCount = resultQuestions.filter(
+        (question) => question.answer.isCorrect,
+      ).length;
+      if (verifiedCorrectCount !== attempt.correctCount) {
+        throw new HttpError(500, "INTERNAL_ERROR", "測驗成績與作答紀錄不一致");
+      }
+
+      const result = {
+        attemptId: attempt.attemptId,
+        skillId: attempt.skillId,
+        skillTitle: attempt.skillTitle,
+        catalogVersion: attempt.catalogVersion,
+        status: attempt.status,
+        totalCount: attempt.totalCount,
+        correctCount: attempt.correctCount,
+        passingScore: 80,
+        passed: attempt.passed,
+        completedAt: attempt.completedAt,
+        questions: resultQuestions,
+      };
+      return sendSuccess(response, result);
+    } catch (error) {
+      next(error);
     }
   },
 );

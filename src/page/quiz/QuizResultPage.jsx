@@ -2,12 +2,225 @@ import QuizAnswerList from "./components/QuizAnswerList.jsx";
 import "./QuizResultPage.css";
 import { Refresh } from "iconoir-react";
 import { ArrowRight } from "iconoir-react";
+import { useState, useEffect } from "react";
+import { getQuizResult } from "../../services/quizzes.js";
+import { useParams, useNavigate } from "react-router";
+
+function isValidQuizResult(data, attemptId) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return false;
+  }
+  if (
+    typeof data.attemptId !== "string" ||
+    data.attemptId.trim() === "" ||
+    data.attemptId !== attemptId ||
+    typeof data.skillId !== "string" ||
+    data.skillId.trim() === "" ||
+    typeof data.skillTitle !== "string" ||
+    data.skillTitle.trim() === "" ||
+    !Number.isInteger(data.catalogVersion) ||
+    data.catalogVersion < 1 ||
+    data.status !== "completed"
+  ) {
+    return false;
+  }
+  if (
+    data.totalCount !== 5 ||
+    !Number.isInteger(data.correctCount) ||
+    data.correctCount < 0 ||
+    data.correctCount > data.totalCount ||
+    data.passingScore !== 80 ||
+    typeof data.passed !== "boolean" ||
+    data.passed !==
+      data.correctCount * 100 >= data.totalCount * data.passingScore ||
+    typeof data.completedAt !== "string" ||
+    !Number.isFinite(Date.parse(data.completedAt))
+  ) {
+    return false;
+  }
+  if (
+    !Array.isArray(data.questions) ||
+    data.questions.length !== data.totalCount
+  ) {
+    return false;
+  }
+  for (let index = 0; index < data.questions.length; index++) {
+    const question = data.questions[index];
+    if (!question || typeof question !== "object" || Array.isArray(question)) {
+      return false;
+    }
+    if (
+      question.ordinal !== index + 1 ||
+      typeof question.prompt !== "string" ||
+      question.prompt.trim() === "" ||
+      question.answerMode !== "single" ||
+      !Array.isArray(question.choices) ||
+      question.choices.length !== 3 ||
+      !question.choices.every(
+        (choice) => typeof choice === "string" && choice.trim() !== "",
+      )
+    ) {
+      return false;
+    }
+    const answer = question.answer;
+    if (!answer || typeof answer !== "object" || Array.isArray(answer)) {
+      return false;
+    }
+    if (
+      !Array.isArray(answer.selectedChoices) ||
+      answer.selectedChoices.length !== 1 ||
+      ![0, 1, 2].includes(answer.selectedChoices[0]) ||
+      !Array.isArray(question.correctChoices) ||
+      question.correctChoices.length !== 1 ||
+      ![0, 1, 2].includes(question.correctChoices[0])
+    ) {
+      return false;
+    }
+    const selectedIndex = answer.selectedChoices[0];
+    const correctIndex = question.correctChoices[0];
+    const isCorrect = selectedIndex === correctIndex;
+    if (
+      typeof answer.isCorrect !== "boolean" ||
+      answer.isCorrect !== isCorrect
+    ) {
+      return false;
+    }
+    if (
+      typeof question.explanation !== "string" ||
+      question.explanation.trim() === "" ||
+      !Array.isArray(question.choiceExplanations) ||
+      question.choiceExplanations.length !== question.choices.length ||
+      !question.choiceExplanations.every(
+        (explanations) =>
+          typeof explanations === "string" && explanations.trim() !== "",
+      )
+    ) {
+      return false;
+    }
+  }
+  const verifiedCorrectCount = data.questions.filter(
+    (question) => question.answer.isCorrect,
+  ).length;
+  if (verifiedCorrectCount !== data.correctCount) {
+    return false;
+  }
+  return true;
+}
 
 function QuizResultPage() {
-  const correctCount = 3;
-  const totalQuestions = 5;
-  const isPassed = correctCount >= 4;
-  const canRetry = true;
+  const { attemptId } = useParams();
+
+  return <QuizResultContent key={attemptId ?? ""} attemptId={attemptId} />;
+}
+
+function QuizResultContent({ attemptId }) {
+  const navigate = useNavigate();
+  const [result, setResult] = useState(null);
+  const [isLoading, setIsLoading] = useState(Boolean(attemptId));
+  const [loadError, setLoadError] = useState(attemptId ? "" : "缺少測驗識別碼");
+  const [retryCount, setRetryCount] = useState(0);
+
+  // ============= 建立 useEffect 與依賴陣列 =============
+  useEffect(() => {
+    let ignore = false;
+
+    if (!attemptId) {
+      return;
+    }
+
+    async function loadResult() {
+      try {
+        const data = await getQuizResult(attemptId);
+        if (ignore) {
+          return;
+        }
+        if (!isValidQuizResult(data, attemptId)) {
+          throw new Error("正式測驗結果資料格式不正確");
+        }
+        setResult(data);
+      } catch (error) {
+        if (ignore) {
+          return;
+        }
+        setLoadError(error?.message || "載入測驗結果失敗");
+      } finally {
+        if (!ignore) {
+          setIsLoading(false);
+        }
+      }
+    }
+    loadResult();
+    return () => {
+      ignore = true;
+    };
+  }, [attemptId, retryCount]);
+
+  function handleRetry() {
+    if (!attemptId) {
+      return;
+    }
+    setResult(null);
+    setIsLoading(true);
+    setLoadError("");
+    setRetryCount((prev) => prev + 1);
+  }
+
+  function handleRestart() {
+    if (!result) {
+      return;
+    }
+    navigate(`/learn/${encodeURIComponent(result.skillId)}`);
+  }
+
+  if (isLoading) {
+    return (
+      <section className="quiz-result-page">
+        <div className="quiz-result-container">
+          <h2 className="quiz-result-title">正在載入測驗結果...</h2>
+          <p className="quiz-result-description">正在取得正式成績與解析</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (loadError || !result) {
+    return (
+      <section className="quiz-result-page">
+        <div className="quiz-result-container">
+          <h2 className="quiz-result-title">無法載入測驗結果</h2>
+          <p className="quiz-result-description">
+            {loadError || "載入測驗結果失敗"}
+          </p>
+          <div className="quiz-result-change">
+            {attemptId && (
+              <button
+                type="button"
+                className="quiz-result-retry-button"
+                onClick={handleRetry}
+              >
+                重新載入
+                <Refresh />
+              </button>
+            )}
+            <button
+              type="button"
+              className="quiz-result-back-button"
+              onClick={() => navigate("/skillmap")}
+            >
+              返回技能樹
+              <ArrowRight />
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  const correctCount = result.correctCount;
+  const totalQuestions = result.totalCount;
+  const isPassed = result.passed;
+  const canRetry = !isPassed;
+
   return (
     <section className="quiz-result-page">
       <div className="quiz-result-container">
@@ -15,7 +228,7 @@ function QuizResultPage() {
           ✧
         </div>
         <p className="quiz-result-response">
-          {isPassed ? "SKII UNLOCKED" : "CHALLENGE FAILED"}
+          {isPassed ? "SKILL UNLOCKED" : "CHALLENGE FAILED"}
         </p>
         <h2 className="quiz-result-title">
           {isPassed ? "技能掌握，前進一步" : "挑戰未完成，再接再厲"}
@@ -30,16 +243,24 @@ function QuizResultPage() {
               : "尚未達到通過標準，可以重新挑戰"}
           </p>
         </div>
-        <p className="quiz-result-xpCount">{"+ 0 XP"}</p>
-        <QuizAnswerList />
+        {/* <p className="quiz-result-xpCount">{"+ 0 XP"}</p> */}
+        <QuizAnswerList questions={result.questions} />
         <div className="quiz-result-change">
           {canRetry && (
-            <button className="quiz-result-retry-button">
+            <button
+              className="quiz-result-retry-button"
+              type="button"
+              onClick={handleRestart}
+            >
               重新挑戰
               <Refresh />
             </button>
           )}
-          <button className="quiz-result-back-button">
+          <button
+            type="button"
+            className="quiz-result-back-button"
+            onClick={() => navigate("/skillmap")}
+          >
             返回技能樹
             <ArrowRight />
           </button>
