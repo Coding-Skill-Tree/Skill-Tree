@@ -122,6 +122,7 @@ export default function DemoSkillMapPage({ onShowHistory }) {
               skill={skill}
               stats={stats}
               progress={progress}
+              nodeById={nodeById}
               selectedId={node.id}
               onSelect={(id) => selectNode(id, true)}
               view={view}
@@ -133,6 +134,7 @@ export default function DemoSkillMapPage({ onShowHistory }) {
             skill={skill}
             node={node}
             status={status}
+            nodeById={nodeById}
             onStart={openLearning}
             hasNext={Boolean(upcoming)}
             onNext={() => upcoming && selectNode(upcoming.id)}
