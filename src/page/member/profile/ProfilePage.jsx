@@ -88,7 +88,7 @@ function ProfilePage() {
         />
 
         <main className="profile-main">
-        <PageHeader title={PROFILE_TEXT.title} avatarSrc={avatar?.image} />
+        <PageHeader title={PROFILE_TEXT.title} avatarSrc={avatar?.image ?? null} />
         <div className="profile-card">
           {status === "ready" ? (
             <>

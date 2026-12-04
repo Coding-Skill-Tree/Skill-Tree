@@ -92,6 +92,7 @@ export default function DemoSkillMapPage({ onShowHistory }) {
       />
       <main className="main-content" id="main-content">
         <PageHeader
+          avatarSrc={null}
           title="選擇前端學習技能"
           description="挑選一個你想精進的前端技能，展開專屬的學習地圖。"
           eyebrow="CHOOSE YOUR SKILL"

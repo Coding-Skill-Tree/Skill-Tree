@@ -1,5 +1,6 @@
 import avatarIcon from "../../assets/avatar-icon.png";
 import "./PageHeader.css";
+import { useMemberAvatar } from "./useMemberAvatar.js";
 
 export default function PageHeader({
   title = "選擇前端學習技能",
@@ -9,8 +10,10 @@ export default function PageHeader({
   mobileNavToggleRef,
   onNotificationClick,
   onAvatarClick,
-  avatarSrc, // 選填：會員角色圖；沒給就用預設頭像
+  avatarSrc, // 選填：不給就自動抓登入會員的角色圖；給 null 則用預設頭像、不呼叫 API
 }) {
+  const memberAvatar = useMemberAvatar(avatarSrc === undefined);
+
   return (
     <header className="st-page-header">
       {/* 左側：標題 */}
@@ -78,7 +81,7 @@ export default function PageHeader({
           onClick={onAvatarClick}
           disabled={!onAvatarClick}
         >
-          <img src={avatarSrc || avatarIcon} alt="" className="st-avatar-image" />
+          <img src={avatarSrc || memberAvatar || avatarIcon} alt="" className="st-avatar-image" />
         </button>
       </div>
     </header>
