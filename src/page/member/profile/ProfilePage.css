@@ -76,27 +76,6 @@
   font-weight: 700;
 }
 
-/* ---------- 底部：登出（回到地圖用頁首的「技能樹地圖」） ---------- */
-.profile-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.profile-logout-error {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--color-danger);
-  font-size: 14px;
-}
-
-.profile-logout-error {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--color-danger);
-  font-size: 14px;
-}
-
-/* ---------- 斷點 ---------- */
 
 /* 640px 以上：卡片內距加大 */
 @media (min-width: 640px) {
