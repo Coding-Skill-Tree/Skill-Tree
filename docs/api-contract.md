@@ -244,6 +244,37 @@ C 已完成核心測驗流程的獨立驗收；最新 main 合併後的 live DB 
 
 此 API 讀取 migration 010 的 `user_learning_activity_history` view，僅列已完成 attempt；不建立另一張測驗／學習歷史表，也不把永久通過摘要重複列成活動。使用 `completedAt DESC, activityId DESC` 的 keyset cursor，同時間的 attempt 仍有穩定順序。未來如需列出非測驗活動，由該活動的負責模組提供唯一來源，再擴充 view。
 
+#### C 模組前端整合
+
+- Service：`src/services/progress.js`
+- Function：`getMemberHistory(skillId, limit = 10, cursor = null)`
+- 沿用共用 `apiRequest()`，不重複建立後端 API。
+- 使用 `URLSearchParams` 組合查詢參數。
+- 第一頁預設取得 10 筆。
+- 後續使用 `nextCursor` 載入更多紀錄。
+- 回傳 `{ items, nextCursor }`。
+
+#### Day 13 驗收結果
+
+| 驗收項目            | 結果       |
+| ------------------- | ---------- |
+| Service 與 Response | 2/2 PASS   |
+| 查詢、篩選與排序    | 4/4 PASS   |
+| Cursor 分頁         | 2/2 PASS   |
+| 例外情境與其他查詢  | 4/4 PASS   |
+| 累計                | 12/12 PASS |
+
+使用既有五筆正式測驗紀錄進行驗收。
+
+待後續整合：
+
+- 側邊欄正式歷史紀錄。
+- History Modal 與 Cursor 載入更多。
+- Loading、Error、Empty State。
+- 正式技能 ID 相容性確認。
+
+驗收日期：2026-12-05。
+
 ### 提交測驗答案 API（C 開發中）
 
 - Method：POST
