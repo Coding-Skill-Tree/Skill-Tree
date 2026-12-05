@@ -94,6 +94,35 @@
   object-fit: contain;
   border-radius: 50%;
 }
+.st-avatar-button:not(:disabled) {
+  cursor: pointer;
+}
+.st-avatar-menu {
+  position: relative;
+}
+.st-avatar-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+/* 按鈕外觀沿用共用的 button.css；浮在內容上方，補底色避免透出後面的卡片 */
+.st-avatar-dropdown .btn-secondary:not(:disabled) {
+  background: var(--color-bg);
+  white-space: nowrap;
+}
+.st-avatar-dropdown .btn-secondary:not(:disabled):hover {
+  background: var(--color-surface-raised);
+}
+.st-avatar-dropdown p {
+  margin: 6px 4px 2px;
+  color: #ff8a73;
+  font-size: 12px;
+  white-space: nowrap;
+}
 .st-notification-button:not(:disabled):hover {
   color: #b3e77c;
 }
