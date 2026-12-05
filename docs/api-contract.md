@@ -256,16 +256,6 @@ C 已完成核心測驗流程的獨立驗收；最新 main 合併後的 live DB 
 
 #### Day 13 驗收結果
 
-| 驗收項目            | 結果       |
-| ------------------- | ---------- |
-| Service 與 Response | 2/2 PASS   |
-| 查詢、篩選與排序    | 4/4 PASS   |
-| Cursor 分頁         | 2/2 PASS   |
-| 例外情境與其他查詢  | 4/4 PASS   |
-| 累計                | 12/12 PASS |
-
-使用既有五筆正式測驗紀錄進行驗收。
-
 待後續整合：
 
 - 側邊欄正式歷史紀錄。
@@ -273,9 +263,45 @@ C 已完成核心測驗流程的獨立驗收；最新 main 合併後的 live DB 
 - Loading、Error、Empty State。
 - 正式技能 ID 相容性確認。
 
-驗收日期：2026-12-05。
+### Day 14 — 歷史測驗紀錄 Modal 正式整合
 
-### 提交測驗答案 API（C 開發中）
+#### 已完成功能
+
+- QuizHistoryModal 移除 Mock Data。
+- 支援 skillId、skillTitle、onClose Props。
+- 串接 getMemberHistory() 正式歷史紀錄 API。
+- 每次取得 10 筆歷史紀錄。
+- 使用 nextCursor 進行 Cursor 分頁。
+- 載入更多時保留既有紀錄。
+- 最後一頁自動隱藏載入更多按鈕。
+- 載入期間停用載入更多按鈕。
+- 支援 Loading、Error、Empty State。
+- 載入更多失敗時保留既有資料並允許重試。
+- 顯示正式測驗日期、答對題數、總題數及通過狀態。
+
+#### 驗收紀錄
+
+- 正式 API 歷史紀錄畫面顯示。
+- Cursor 分頁：2 → 4 → 6 筆。
+- 最後一頁按鈕正常消失。
+- Empty State 正常顯示。
+- 首次 API 請求失敗處理。
+- ESLint PASS。
+- Vite Build PASS。
+- Git Diff Check PASS。
+- 已移除臨時測試 Route。
+- 已恢復正式每頁 10 筆設定。
+
+#### 跨模組整合待辦
+
+- B 模組傳入正式 skillId 與 skillTitle。
+- 父元件負責 Modal 開啟與關閉。
+- 切換技能時使用 key={skillId} 重新掛載。
+- 側邊欄最近 10 筆歷史紀錄整合。
+- 正式技能樹入口與 Modal 串接。
+- 驗證新版技能目錄的相容性。
+
+### 提交測驗答案 API
 
 - Method：POST
 - Path：`/api/quizzes/attempts/:attemptId/answers`
@@ -384,17 +410,6 @@ C 已完成核心測驗流程的獨立驗收；最新 main 合併後的 live DB 
   }
 }
 ```
-
-**錯誤處理**
-
-| HTTP Status | Error Code                  | 說明                       |
-| ----------- | --------------------------- | -------------------------- |
-| 400         | 依共用 validationError 格式 | attemptId 格式錯誤         |
-| 401         | UNAUTHENTICATED             | 尚未登入                   |
-| 403         | ORIGIN_NOT_ALLOWED          | 請求來源不合法             |
-| 404         | ATTEMPT_NOT_FOUND           | 測驗不存在、非本人或已取消 |
-| 409         | ATTEMPT_INCOMPLETE          | 尚未完成全部題目作答       |
-| 500         | INTERNAL_ERROR              | 測驗資料異常或成績更新失敗 |
 
 **Day 11 驗收紀錄**
 
