@@ -92,6 +92,8 @@ export default function DemoSkillMapPage({ onShowHistory }) {
       />
       <main className="main-content" id="main-content">
         <PageHeader
+          avatarSrc={null}
+          showLogout={false}
           title="選擇前端學習技能"
           description="挑選一個你想精進的前端技能，展開專屬的學習地圖。"
           eyebrow="CHOOSE YOUR SKILL"
@@ -122,6 +124,7 @@ export default function DemoSkillMapPage({ onShowHistory }) {
               skill={skill}
               stats={stats}
               progress={progress}
+              nodeById={nodeById}
               selectedId={node.id}
               onSelect={(id) => selectNode(id, true)}
               view={view}
@@ -133,6 +136,7 @@ export default function DemoSkillMapPage({ onShowHistory }) {
             skill={skill}
             node={node}
             status={status}
+            nodeById={nodeById}
             onStart={openLearning}
             hasNext={Boolean(upcoming)}
             onNext={() => upcoming && selectNode(upcoming.id)}

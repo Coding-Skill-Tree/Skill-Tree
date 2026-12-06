@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { PROFILE_TEXT, ROUTES } from "./data/profileContent.js";
 import { ApiRequestError } from "../../../services/api.js";
-import { getMe, logout } from "../../../services/memberAuth.js";
+import { getMe } from "../../../services/memberAuth.js";
 import PageStatus from "./components/PageStatus/PageStatus.jsx";
 import BasicInfo from "./components/BasicInfo/BasicInfo.jsx";
 import Sidebar from "../../shared-components/sidebar/Sidebar.jsx";
@@ -25,7 +25,6 @@ function ProfilePage() {
   const [status, setStatus] = useState("loading"); // loading | error | ready
   const [user, setUser] = useState(null);
   const [attempt, setAttempt] = useState(0);
-  const [loggingOut, setLoggingOut] = useState(false);
   // 等級與經驗值：和 skill-map 頁同一份本機示範進度，正式 XP API 完成後再換成會員端資料
   const { progress } = useProgress();
   const totalStats = getStats(allNodes, progress);
@@ -63,17 +62,6 @@ function ProfilePage() {
     setAttempt((n) => n + 1);
   }
 
-  async function handleLogout() {
-    setLoggingOut(true);
-    try {
-      await logout();
-      window.location.assign(ROUTES.introduce);
-    } catch {
-      showNotice(PROFILE_TEXT.logoutFailed);
-      setLoggingOut(false);
-    }
-  }
-
   const avatar = AVATARS.find((a) => a.id === user?.avatarId) ?? null;
 
   return (
@@ -88,7 +76,7 @@ function ProfilePage() {
         />
 
         <main className="profile-main">
-        <PageHeader title={PROFILE_TEXT.title} avatarSrc={avatar?.image} />
+        <PageHeader title={PROFILE_TEXT.title} avatarSrc={avatar?.image ?? null} />
         <div className="profile-card">
           {status === "ready" ? (
             <>
@@ -99,19 +87,6 @@ function ProfilePage() {
             <PageStatus state={status} onRetry={handleRetry} />
           )}
         </div>
-
-        {status === "ready" && (
-          <div className="profile-actions">
-            <button
-              type="button"
-              className="btn btn-secondary btn-small"
-              onClick={handleLogout}
-              disabled={loggingOut}
-            >
-              {loggingOut ? PROFILE_TEXT.loggingOut : PROFILE_TEXT.logout}
-            </button>
-          </div>
-        )}
 
         </main>
       </div>

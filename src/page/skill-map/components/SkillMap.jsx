@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+  import { useEffect, useRef } from "react";
 import Icon from "./Icon.jsx";
 import SkillUnit from "./SkillUnit.jsx";
 import ProgressBar from "./ProgressBar.jsx";
