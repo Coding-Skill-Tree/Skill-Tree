@@ -1,5 +1,5 @@
-// 註冊、重設密碼等頁共用的欄位元件（外觀是 auth/RegisterPage.css 的 st-register-* 樣式）。
-// 頁面要自己引入 "../../auth/RegisterPage.css"。
+// 註冊、重設密碼等頁共用的欄位元件（外觀是 member/register/RegisterPage.css 的 st-register-* 樣式）。
+// 頁面要自己引入 "../../member/register/RegisterPage.css"。
 import { useState } from "react";
 import { Eye, EyeClosed } from "iconoir-react";
 
