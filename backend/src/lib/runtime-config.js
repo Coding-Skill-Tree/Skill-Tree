@@ -84,4 +84,5 @@ export const runtimeConfig = Object.freeze({
   appOrigins: originSetting(),
   databaseSsl: databaseSslSetting(),
   emailCodeSecret: emailCodeSecretSetting(),
+  googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || '',
 });

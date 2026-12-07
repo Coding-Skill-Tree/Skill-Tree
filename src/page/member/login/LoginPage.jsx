@@ -4,7 +4,8 @@ import { Eye, EyeClosed } from "iconoir-react";
 import AuthLayout from "../../auth/components/AuthLayout.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
 import { ApiRequestError } from "../../../services/api.js";
-import { loginMember } from "../../../services/memberAuth.js";
+import GoogleButton from "../../auth/components/GoogleButton.jsx";
+import { googleAuth, loginMember } from "../../../services/memberAuth.js";
 import { normalizeEmail, validateEmail } from "../forget_pwd/utils/validators.js";
 import { ROUTES } from "../forget_pwd/data/authContent.js";
 import "./LoginPage.css";
@@ -24,6 +25,20 @@ export default function LoginPage() {
   const passwordError = passwordTouched && !password ? "請輸入密碼" : "";
   const toggleText = showPassword ? "隱藏密碼" : "顯示密碼";
   const ToggleIcon = showPassword ? EyeClosed : Eye;
+
+  async function handleGoogle(credential) {
+    setSubmitting(true);
+    setNotice(null);
+    try {
+      const member = await googleAuth(credential);
+      navigate(member.onboardingCompleted ? ROUTES.learn : ROUTES.onboarding, { replace: true });
+    } catch (error) {
+      const known = error instanceof ApiRequestError && ["ACCOUNT_SUSPENDED", "GOOGLE_ACCOUNT_MISMATCH", "GOOGLE_EMAIL_UNVERIFIED", "INVALID_GOOGLE_CREDENTIAL"].includes(error.code);
+      setNotice({ id: Date.now(), text: known ? error.message : "系統錯誤，請稍後再試。" });
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -64,10 +79,7 @@ export default function LoginPage() {
           <fieldset className="st-login__panel" disabled={submitting}>
             <legend className="st-login__title" id="login-title">登入</legend>
             <p className="st-login__description">登入後繼續建立角色或回到你的學習進度。</p>
-            {/* Google 登入僅預留畫面，尚未串接 OAuth。 */}
-            <button className="st-login__button st-login__google" type="button">
-              使用 Google 登入
-            </button>
+            <GoogleButton mode="signin" onCredential={handleGoogle} disabled={submitting} fallbackClassName="st-login__button st-login__google" />
             <div className="st-login__divider">或</div>
 
             <div className="st-login__field">

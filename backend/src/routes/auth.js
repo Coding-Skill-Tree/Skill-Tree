@@ -9,6 +9,7 @@ import { isValidEmail, normalizeEmail, validateLogin, validateMemberProfile, val
 import { assertLoginNotBlocked, clearLoginFailures, hashRateLimitSubject, recordLoginFailure } from '../services/auth-rate-limit.js';
 import { sendPasswordResetCodeEmail, sendWelcomeEmail } from '../services/email-service.js';
 import { digestEmailCode, EMAIL_CODE_MAX_ATTEMPTS, EMAIL_CODE_TTL_MINUTES, generateEmailCode } from '../services/email-code.js';
+import { verifyGoogleCredential } from '../services/google-auth.js';
 import { clearMemberSessionCookie, createMemberSession, createMemberSessionRecord, revokeMemberSession } from '../services/session-service.js';
 
 export const authRouter = Router();
@@ -114,6 +115,75 @@ authRouter.post('/auth/register', async (request, response, next) => {
       }),
       nextStep: '/onboarding',
     }, 201);
+  } catch (error) {
+    next(error);
+  }
+});
+
+authRouter.post('/auth/google', async (request, response, next) => {
+  try {
+    const credential = request.body?.credential;
+    const google = await verifyGoogleCredential(credential);
+
+    const client = await pool.connect();
+    let member;
+    let isNew = false;
+    let session;
+    try {
+      await client.query('BEGIN');
+      const memberSql = `SELECT u.id, u.email_normalized AS email, u.suspended_at AS "suspendedAt",
+              u.created_at AS "createdAt", p.nickname, p.avatar_id AS "avatarId", p.route,
+              COALESCE(p.onboarding_completed, false) AS "onboardingCompleted",
+              u.password_hash IS NOT NULL AS "hasPassword"
+       FROM users u LEFT JOIN member_profiles p ON p.user_id = u.id`;
+
+      const byIdentity = await client.query(
+        `${memberSql} JOIN member_auth_identities i ON i.user_id = u.id
+         WHERE i.provider = 'google' AND i.provider_subject = $1 FOR UPDATE OF u`,
+        [google.subject],
+      );
+      member = byIdentity.rows[0];
+
+      if (!member) {
+        const byEmail = await client.query(`${memberSql} WHERE u.email_normalized = $1 FOR UPDATE OF u`, [google.email]);
+        member = byEmail.rows[0];
+        if (member) {
+          // Google verified this address, so an existing account with the same email may be linked.
+          const existing = await client.query(
+            "SELECT 1 FROM member_auth_identities WHERE user_id = $1 AND provider = 'google'",
+            [member.id],
+          );
+          if (existing.rowCount) throw new HttpError(409, 'GOOGLE_ACCOUNT_MISMATCH', '此帳號已綁定另一個 Google 帳號');
+        } else {
+          const created = await client.query(
+            `INSERT INTO users(email_normalized, email_verified_at) VALUES ($1, now())
+             RETURNING id, email_normalized AS email, created_at AS "createdAt"`,
+            [google.email],
+          );
+          await client.query('INSERT INTO member_profiles(user_id) VALUES ($1)', [created.rows[0].id]);
+          member = { ...created.rows[0], nickname: null, avatarId: null, route: null, onboardingCompleted: false, hasPassword: false, suspendedAt: null };
+          isNew = true;
+        }
+        await client.query(
+          `INSERT INTO member_auth_identities(user_id, provider, provider_subject, email_at_link)
+           VALUES ($1, 'google', $2, $3)`,
+          [member.id, google.subject, google.email],
+        );
+        await client.query('UPDATE users SET email_verified_at = COALESCE(email_verified_at, now()), updated_at = now() WHERE id = $1', [member.id]);
+      }
+
+      if (member.suspendedAt) throw new HttpError(403, 'ACCOUNT_SUSPENDED', '此帳號已被停權');
+      session = await createMemberSessionRecord(client, member.id);
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+
+    session.attachCookie(response);
+    sendSuccess(response, { ...memberPayload(member), isNew }, isNew ? 201 : 200);
   } catch (error) {
     next(error);
   }
