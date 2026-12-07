@@ -26,6 +26,21 @@ function getCatalogNodeStatus(node, completedSkillIds) {
   return meetsPrerequisites ? "available" : "locked";
 }
 
+function getCatalogProgress(nodes, completedSkillIds) {
+  const total = nodes.length;
+  if (!completedSkillIds) return { total, completed: null, percent: null };
+  const completed = nodes.filter((node) => completedSkillIds.has(node.skillId)).length;
+  const percent = total ? Math.round(completed / total * 100) : 0;
+  return { total, completed, percent };
+}
+
+function getCatalogCardSummary({ total, completed, percent }) {
+  return {
+    summary: `${completed ?? "—"} / ${total} 節點 · ${percent ?? "—"}%`,
+    summaryLabel: completed === null ? `共 ${total} 個節點，學習進度尚未取得` : undefined,
+  };
+}
+
 function CatalogNodeDetails({ node, nodesById, completedSkillIds }) {
   const prerequisites = node.prerequisiteSkillIds.map((id) => ({
     id,
@@ -99,8 +114,58 @@ function CatalogNodeDetails({ node, nodesById, completedSkillIds }) {
   );
 }
 
+function CatalogRouteGroup({ group, number, selectedId, onSelectNode, completedSkillIds }) {
+  const { category, nodes } = group;
+
+  return (
+    <section className="catalog-route-group" aria-labelledby={`catalog-group-${category.id}`}>
+      <header className="unit-header">
+        <p>CATEGORY {String(number).padStart(2, "0")}</p>
+        <h3 id={`catalog-group-${category.id}`}>{category.name}</h3>
+        <p>{nodes.length} 個節點</p>
+      </header>
+      <ol className="node-list catalog-route-nodes">
+        {nodes.map((node, index) => {
+          const next = nodes[index + 1];
+          const connectsToNext = next?.prerequisiteSkillIds.includes(node.skillId);
+          const horizontalStep = connectsToNext ? next.position.x - node.position.x : 0;
+          const nodeNumber = node.skillId.match(/^[A-Z](\d{2})$/u)?.[1]
+            ?? String(index + 1).padStart(2, "0");
+          const status = getCatalogNodeStatus(node, completedSkillIds);
+          return (
+            <li
+              className={`skill-node catalog-route-node is-${status}${connectsToNext ? " has-map-edge" : ""}`}
+              data-position-x={node.position.x}
+              data-position-y={node.position.y}
+              data-connects-to={connectsToNext ? next.skillId : undefined}
+              style={{
+                "--catalog-x": `${node.position.x * 42}px`,
+                "--catalog-mobile-x": `${node.position.x * 25}px`,
+                "--catalog-skew": `${horizontalStep * 20.4}deg`,
+                "--catalog-mobile-skew": `${horizontalStep * 14}deg`,
+              }}
+              key={node.skillId}
+            >
+              <button type="button" className="node-button" aria-pressed={selectedId === node.skillId} onClick={() => onSelectNode(node.skillId)}>
+                <span className="node-icon">{nodeNumber}</span>
+                <span className="node-title">{node.title}</span>
+                <span className="node-stars">{node.categoryName}</span>
+                <span className="node-status">
+                  {status === "locked" && <Icon name="lock" />}
+                  {CATALOG_STATUS_TEXT[status]}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
 export default function CatalogSkillMap({ catalog, nodes }) {
   const [selectedId, setSelectedId] = useState(null);
+  const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
   const [completedSkillIds, setCompletedSkillIds] = useState(null);
 
@@ -124,34 +189,47 @@ export default function CatalogSkillMap({ catalog, nodes }) {
 
   const nodesById = new Map(nodes.map((node) => [node.skillId, node]));
   const selectedNode = nodesById.get(selectedId) ?? nodes[0];
-  const groups = catalog.categories.map((category) => ({
-    category,
-    nodes: nodes
+  const groups = catalog.categories.map((category) => {
+    const categoryNodes = nodes
       .filter((node) => node.categoryId === category.id)
-      .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title)),
-  }));
-  const categoryCards = groups.map(({ category, nodes: categoryNodes }) => {
-    const completed = categoryNodes.filter((node) => completedSkillIds?.has(node.skillId)).length;
-    const percent = categoryNodes.length ? Math.round(completed / categoryNodes.length * 100) : 0;
-    return {
-      id: category.id,
-      name: category.name,
-      description: DEMO_SKILLS_BY_ID.get(category.id)?.description ?? category.description?.trim() ?? `探索${category.name}的學習內容`,
-      summary: `${completedSkillIds ? completed : "—"} / ${categoryNodes.length} 節點 · ${completedSkillIds ? percent : "—"}%`,
-      summaryLabel: completedSkillIds ? undefined : `共 ${categoryNodes.length} 個節點，學習進度尚未取得`,
-      iconName: CATEGORY_ICONS[category.id] ?? "map",
-      disabled: categoryNodes.length === 0,
-    };
+      .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
+    return { category, nodes: categoryNodes, progress: getCatalogProgress(categoryNodes, completedSkillIds) };
   });
+  const populatedGroups = groups.filter((group) => group.nodes.length > 0);
+  const totalProgress = getCatalogProgress(nodes, completedSkillIds);
+  const allSkillsCard = {
+    id: null,
+    name: "全部技能",
+    description: `${populatedGroups.length} 個分類`,
+    iconName: "map",
+    ...getCatalogCardSummary(totalProgress),
+  };
+  const categoryCards = groups.map(({ category, progress }) => ({
+    id: category.id,
+    name: category.name,
+    description: DEMO_SKILLS_BY_ID.get(category.id)?.description ?? category.description?.trim() ?? `探索${category.name}的學習內容`,
+    iconName: CATEGORY_ICONS[category.id] ?? "map",
+    disabled: progress.total === 0,
+    ...getCatalogCardSummary(progress),
+  }));
   const activeGroup = groups.find((group) => group.category.id === selectedNode.categoryId);
-  const activeGroupIndex = groups.indexOf(activeGroup) + 1;
-  const activeCompleted = activeGroup.nodes.filter((node) => completedSkillIds?.has(node.skillId)).length;
-  const activePercent = activeGroup.nodes.length
-    ? Math.round(activeCompleted / activeGroup.nodes.length * 100)
-    : 0;
+  const visibleGroups = showAllSkills ? populatedGroups : [activeGroup];
+  const visibleProgress = showAllSkills ? totalProgress : activeGroup.progress;
+  const categoryName = activeGroup.category.name;
+  const mapTitle = showAllSkills ? "全部技能" : `${categoryName} 學習地圖`;
+  const mapIcon = showAllSkills ? "map" : CATEGORY_ICONS[activeGroup.category.id] ?? "map";
+
   function selectCategory(categoryId) {
+    if (categoryId === null) {
+      if (!showAllSkills) {
+        setShowAllSkills(true);
+        setView("list");
+      }
+      return;
+    }
     const group = groups.find(({ category }) => category.id === categoryId);
     if (!group?.nodes.length) return;
+    setShowAllSkills(false);
     setSelectedId(group.nodes[0].skillId);
     setView("route");
   }
@@ -159,81 +237,60 @@ export default function CatalogSkillMap({ catalog, nodes }) {
   return (
     <>
       <SkillSelector
-        skills={categoryCards}
-        activeSkill={selectedNode.categoryId}
+        skills={[allSkillsCard, ...categoryCards]}
+        activeSkill={showAllSkills ? null : selectedNode.categoryId}
         onSelect={selectCategory}
         className="catalog-skill-selector"
         label="選擇學習技能分類"
+        controls="catalog-map"
       />
       <div className="learning-layout catalog-learning-layout">
-        <section className="learning-map catalog-learning-map" aria-labelledby="catalog-map-title">
+        <section id="catalog-map" className="learning-map catalog-learning-map" aria-labelledby="catalog-map-title">
           <header className="map-header">
             <div className="map-intro">
-              <p>{activeGroup.category.name.toUpperCase()} LEARNING MAP</p>
+              {!showAllSkills && <p>{categoryName.toUpperCase()} LEARNING MAP</p>}
               <h2 id="catalog-map-title">
-                <Icon name={CATEGORY_ICONS[activeGroup.category.id] ?? "map"} className="map-icon" />
-                {activeGroup.category.name} 學習地圖
+                <Icon name={mapIcon} className="map-icon" />
+                {mapTitle}
               </h2>
-              <p>{DEMO_SKILLS_BY_ID.get(activeGroup.category.id)?.goal ?? activeGroup.category.description?.trim() ?? `探索${activeGroup.category.name}的學習內容。`}</p>
+              {showAllSkills ? (
+                <p>{visibleGroups.length} 個分類 · {visibleProgress.total} 個節點</p>
+              ) : (
+                <p>{DEMO_SKILLS_BY_ID.get(activeGroup.category.id)?.goal ?? activeGroup.category.description?.trim() ?? `探索${categoryName}的學習內容。`}</p>
+              )}
             </div>
             <dl className="map-stats">
               <div><dt>目前等級</dt><dd>Lv. —</dd></div>
-              <div><dt>已完成節點</dt><dd>{completedSkillIds ? activeCompleted : "—"} / {activeGroup.nodes.length}</dd></div>
+              <div><dt>已完成節點</dt><dd>{visibleProgress.completed ?? "—"} / {visibleProgress.total}</dd></div>
               <div><dt>總獲得經驗</dt><dd>— XP</dd></div>
-              <div><dt>學習進度</dt><dd>{completedSkillIds ? activePercent : "—"}%</dd></div>
+              <div><dt>學習進度</dt><dd>{visibleProgress.percent ?? "—"}%</dd></div>
             </dl>
           </header>
           <div className="map-toolbar">
-            <p><Icon name="map" />學習路線：{activeGroup.category.name}</p>
+            <p><Icon name="map" />{showAllSkills ? "依分類瀏覽" : `學習路線：${categoryName}`}</p>
             <div className="view-switch" role="group" aria-label="地圖檢視方式">
               <button type="button" aria-pressed={view === "route"} onClick={() => setView("route")}>地圖總覽</button>
               <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>節點清單</button>
             </div>
           </div>
-          <div className={`map-viewport catalog-route-viewport${view === "list" ? " map-list" : ""}`} role="region" aria-label={`${activeGroup.category.name}學習節點路線`} tabIndex={0}>
-            <div className="skill-path catalog-route" key={activeGroup.category.id}>
-              <section className="catalog-route-group" aria-labelledby={`catalog-group-${activeGroup.category.id}`}>
-                <header className="unit-header">
-                  <p>CATEGORY {String(activeGroupIndex).padStart(2, "0")}</p>
-                  <h3 id={`catalog-group-${activeGroup.category.id}`}>{activeGroup.category.name}</h3>
-                  <p>{activeGroup.nodes.length} 個節點</p>
-                </header>
-                <ol className="node-list catalog-route-nodes">
-                  {activeGroup.nodes.map((node, index) => {
-                    const next = activeGroup.nodes[index + 1];
-                    const connectsToNext = next?.prerequisiteSkillIds.includes(node.skillId);
-                    const horizontalStep = connectsToNext ? next.position.x - node.position.x : 0;
-                    const nodeNumber = node.skillId.match(/^[A-Z](\d{2})$/u)?.[1]
-                      ?? String(index + 1).padStart(2, "0");
-                    const status = getCatalogNodeStatus(node, completedSkillIds);
-                    return (
-                      <li
-                        className={`skill-node catalog-route-node is-${status}${connectsToNext ? " has-map-edge" : ""}`}
-                        data-position-x={node.position.x}
-                        data-position-y={node.position.y}
-                        data-connects-to={connectsToNext ? next.skillId : undefined}
-                        style={{
-                          "--catalog-x": `${node.position.x * 42}px`,
-                          "--catalog-mobile-x": `${node.position.x * 25}px`,
-                          "--catalog-skew": `${horizontalStep * 20.4}deg`,
-                          "--catalog-mobile-skew": `${horizontalStep * 14}deg`,
-                        }}
-                        key={node.skillId}
-                      >
-                        <button type="button" className="node-button" aria-pressed={selectedNode.skillId === node.skillId} onClick={() => setSelectedId(node.skillId)}>
-                          <span className="node-icon">{nodeNumber}</span>
-                          <span className="node-title">{node.title}</span>
-                          <span className="node-stars">{node.categoryName}</span>
-                          <span className="node-status">
-                            {status === "locked" && <Icon name="lock" />}
-                            {CATALOG_STATUS_TEXT[status]}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </section>
+          <div
+            key={showAllSkills ? "all" : `category:${activeGroup.category.id}`}
+            className={`map-viewport catalog-route-viewport${view === "list" ? " map-list" : ""}`}
+            role="region"
+            aria-label={`${mapTitle}節點`}
+            tabIndex={0}
+          >
+            <div className="skill-path catalog-route">
+              {visibleGroups.map((group) => (
+                <CatalogRouteGroup
+                  key={group.category.id}
+                  group={group}
+                  number={groups.indexOf(group) + 1}
+                  selectedId={selectedNode.skillId}
+                  onSelectNode={setSelectedId}
+                  completedSkillIds={completedSkillIds}
+                />
+              ))}
             </div>
           </div>
           <p className="catalog-map-footer">節點位置與先修連線來自正式技能目錄。</p>

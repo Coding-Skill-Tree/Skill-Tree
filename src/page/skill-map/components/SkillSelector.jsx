@@ -7,6 +7,7 @@ export default function SkillSelector({
   onSelect,
   className = "",
   label = "選擇學習技能",
+  controls,
 }) {
   return (
     <nav className={`skill-selector${className ? ` ${className}` : ""}`} aria-label={label}>
@@ -16,11 +17,16 @@ export default function SkillSelector({
             ? getStats(getNodes(skill), progress)
             : null;
           return (
-            <li className="skill-item" data-skill={skill.id} key={skill.id}>
+            <li
+              className="skill-item"
+              data-skill={skill.id}
+              key={skill.id === null ? "all-skills" : `skill:${skill.id}`}
+            >
               <button
                 type="button"
                 className="skill-card"
                 aria-pressed={activeSkill === skill.id}
+                aria-controls={controls}
                 disabled={skill.disabled}
                 onClick={() => onSelect(skill.id)}
               >
