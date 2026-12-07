@@ -32,7 +32,7 @@
 | `member_profiles` | 暱稱、頭像、學習路線、onboarding、角色及等級 | 一位 user 對一筆 profile；會員只能由 `sid` 對應的 user 更新 |
 | `member_sessions` | session token 雜湊、會員及到期時間 | token 只保存雜湊；停權或登出撤銷 session |
 | `email_tokens` | 舊 Email 驗證／密碼重設碼用途、HMAC 雜湊、到期、失敗次數與使用時間 | 不保存原始驗證碼；重設碼 10 分鐘有效、一次性使用，錯誤 5 次後失效 |
-| `member_auth_identities` | Google provider subject 與會員關聯 | OAuth 流程尚未實作；此表只記錄已確認的 identity link |
+| `member_auth_identities` | Google provider subject 與會員關聯 | `POST /api/auth/google` 首次登入或綁定時寫入 |
 | `admin_accounts`, `admin_sessions` | 獨立後台帳號與 session | `owner` 為唯一最高管理者；`editor` 為組員角色；管理員身份不與會員 session 混用 |
 | `admin_audit_log` | 管理員動作、目標及 metadata | 會員停權／恢復及題目維護操作留存稽核紀錄 |
 | `auth_rate_limits` | scope、雜湊 subject、失敗數、冷卻與寄送節流 | 不以 Email 明文作 rate-limit key |

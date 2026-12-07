@@ -52,6 +52,7 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 | POST   | `/api/auth/register`              | 無             | 同交易建立會員、profile、session；`{email,password}`，成功 `201` 設定 `sid` 並回 `nextStep: "/onboarding"` |
 | POST   | `/api/auth/verify-email`          | 無             | 舊版 Email 驗證連結相容端點；新註冊不再寄送驗證連結                                                        |
 | POST   | `/api/auth/login`                 | 無             | 登入；`{email,password}`，建立 `sid` cookie                                                                |
+| POST   | `/api/auth/google`                | 無             | Google 登入／註冊；`{credential}`，建立 `sid` cookie；新會員回 `201`                                       |
 | POST   | `/api/auth/logout`                | `sid` 可有可無 | 撤銷目前會員 session，回 `204`                                                                             |
 | GET    | `/api/me`                         | 會員           | 讀取目前登入會員資料                                                                                       |
 | POST   | `/api/auth/forgot-password`       | 無             | 申請密碼重設；回 `{emailRegistered,codeSent}`，供前端顯示註冊狀態及寄送結果                                |
@@ -65,6 +66,10 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 忘記密碼回應提供 `emailRegistered` 與 `codeSent`，讓前端依已註冊／未註冊情境呈現指定畫面；每個 Email 寄送節流為 60 秒。驗證碼以密鑰 HMAC 儲存，不保存明碼；有效期限 10 分鐘、成功重設後即消耗，每個驗證碼最多 5 次錯誤輸入。production 必須在 secret store 設定至少 32 字元的 `EMAIL_CODE_SECRET`。期限、嘗試次數與寄送節流是 E 的安全實作值，A 可在 review 提出一致性調整。
 
 `POST /api/auth/login` 與 `GET /api/me` 的會員資料欄位一致：`userId`（字串）、`username`（即會員暱稱，可為 `null`）、`email`、`createdAt`、`avatarId`、`route`、`onboardingCompleted`、`hasPassword`。`userId`、`username` 對齊 A 模組第一階段會員 profile API；不要另外建立 `id`／`nickname` 別名。
+
+`POST /api/auth/google` 的 `credential` 是 Google Identity Services 發出的 ID Token，後端驗證簽章、期限與 audience，並要求 Google Email 已驗證。比對順序：先以 Google `sub` 查 `member_auth_identities`；查不到時以 Email 比對既有會員並自動綁定；仍查不到則建立沒有密碼的新會員。回應欄位同 `/api/auth/login`，另加 `isNew`。錯誤代碼：`INVALID_GOOGLE_CREDENTIAL`（400／401）、`GOOGLE_EMAIL_UNVERIFIED`（401）、`ACCOUNT_SUSPENDED`（403）、`GOOGLE_ACCOUNT_MISMATCH`（409）、`GOOGLE_NOT_CONFIGURED`（503）。Email 相同即自動綁定的行為仍請小組 review。
+
+本機設定：`backend/.env` 的 `GOOGLE_CLIENT_ID` 與專案根目錄 `.env` 的 `VITE_GOOGLE_CLIENT_ID` 填同一個 OAuth Client ID（網頁應用程式類型），在 Google Cloud Console 的「已授權的 JavaScript 來源」加入前端網址（例如 `http://localhost:5173`），並重啟前後端。不需要 Client Secret。
 
 ### A-08 管理員登入
 
