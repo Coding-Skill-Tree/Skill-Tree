@@ -1,9 +1,14 @@
 -- Run once as a database owner after migrations have created the tables.
 -- Set the runtime password interactively with `\password skill_tree_runtime` in psql.
+-- Set the XP worker password interactively with `\password skill_tree_xp_worker` in psql.
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'skill_tree_runtime') THEN
     CREATE ROLE skill_tree_runtime
+      LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'skill_tree_xp_worker') THEN
+    CREATE ROLE skill_tree_xp_worker
       LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
   END IF;
 END
@@ -11,14 +16,20 @@ $$;
 
 ALTER ROLE skill_tree_runtime
   LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+ALTER ROLE skill_tree_xp_worker
+  LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
 
 -- Re-running this script removes this role's old direct grants before
 -- applying the current allowlist, so revoked access does not survive a change.
 REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM skill_tree_runtime;
 REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM skill_tree_runtime;
+REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM skill_tree_xp_worker;
+REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM skill_tree_xp_worker;
 
 SELECT format('GRANT CONNECT ON DATABASE %I TO skill_tree_runtime', current_database()) \gexec
+SELECT format('GRANT CONNECT ON DATABASE %I TO skill_tree_xp_worker', current_database()) \gexec
 GRANT USAGE ON SCHEMA public TO skill_tree_runtime;
+GRANT USAGE ON SCHEMA public TO skill_tree_xp_worker;
 
 -- Runtime queries and mutations used by the current API.
 GRANT SELECT (id, email_normalized, password_hash, email_verified_at, suspended_at, created_at)
@@ -51,6 +62,7 @@ GRANT UPDATE (failure_count, first_failure_at, blocked_until, last_sent_at, upda
 GRANT DELETE ON TABLE auth_rate_limits TO skill_tree_runtime;
 GRANT SELECT (user_id, provider) ON TABLE member_auth_identities TO skill_tree_runtime;
 GRANT SELECT ON TABLE skill_categories, skills, skill_prerequisites TO skill_tree_runtime;
+GRANT SELECT ON TABLE skill_catalog_versions, skill_catalog_node_types, skill_catalog_state TO skill_tree_runtime;
 GRANT SELECT, INSERT, UPDATE ON TABLE questions TO skill_tree_runtime;
 GRANT SELECT ON TABLE quiz_attempts, quiz_attempt_questions, user_skill_completions,
   user_progress_revisions, xp_ledger TO skill_tree_runtime;
@@ -73,6 +85,16 @@ GRANT UPDATE (revision, updated_at) ON TABLE user_progress_revisions TO skill_tr
 GRANT SELECT (event_id, user_id, source_type, source_id, event_type, amount, payload), INSERT
   (event_id, user_id, source_type, source_id, event_type, amount, payload)
   ON TABLE xp_outbox TO skill_tree_runtime;
+
+-- Dedicated least-privilege credential for the D XP Outbox worker.
+GRANT SELECT ON TABLE xp_outbox TO skill_tree_xp_worker;
+GRANT UPDATE (
+  status, attempts, available_at, processed_at, amount, last_error,
+  last_error_code, last_failed_at, terminal_at, lease_token, lease_expires_at
+) ON TABLE xp_outbox TO skill_tree_xp_worker;
+GRANT SELECT ON TABLE xp_ledger TO skill_tree_xp_worker;
+GRANT INSERT (event_id, user_id, amount, reason) ON TABLE xp_ledger TO skill_tree_xp_worker;
+GRANT SELECT ON TABLE skill_catalog_node_types TO skill_tree_xp_worker;
 GRANT SELECT ON TABLE user_learning_activity_history TO skill_tree_runtime;
 -- The development workbench exposes only migration names/timestamps, never checksums or SQL.
 GRANT SELECT (name, applied_at) ON TABLE schema_migrations TO skill_tree_runtime;
@@ -80,6 +102,7 @@ GRANT SELECT (name, applied_at) ON TABLE schema_migrations TO skill_tree_runtime
 -- Identity sequences needed by the runtime. Admin account creation stays on the migration credential.
 GRANT USAGE, SELECT ON SEQUENCE users_id_seq, member_sessions_id_seq, email_tokens_id_seq,
   admin_sessions_id_seq, admin_audit_log_id_seq, questions_id_seq TO skill_tree_runtime;
+GRANT USAGE, SELECT ON SEQUENCE xp_ledger_id_seq TO skill_tree_xp_worker;
 
 -- Deliberately do not grant schema_migrations checksums, DDL, TRUNCATE, or future tables here.
 -- Add explicit grants when a reviewed migration introduces a new runtime data path.
