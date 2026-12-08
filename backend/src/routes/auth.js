@@ -9,6 +9,7 @@ import { isValidEmail, normalizeEmail, validateLogin, validateMemberProfile, val
 import { assertLoginNotBlocked, clearLoginFailures, hashRateLimitSubject, recordLoginFailure } from '../services/auth-rate-limit.js';
 import { sendPasswordResetCodeEmail, sendWelcomeEmail } from '../services/email-service.js';
 import { digestEmailCode, EMAIL_CODE_MAX_ATTEMPTS, EMAIL_CODE_TTL_MINUTES, generateEmailCode } from '../services/email-code.js';
+import { getMemberXpTotal } from '../services/xp-service.js';
 import { clearMemberSessionCookie, createMemberSession, createMemberSessionRecord, revokeMemberSession } from '../services/session-service.js';
 
 export const authRouter = Router();
@@ -371,6 +372,15 @@ authRouter.post('/auth/change-password', requireMember, async (request, response
 
 authRouter.get('/me', requireMember, (request, response) => {
   sendSuccess(response, memberPayload(request.member));
+});
+
+authRouter.get('/me/xp', requireMember, async (request, response, next) => {
+  try {
+    const totalXp = await getMemberXpTotal(pool, request.member.id);
+    return sendSuccess(response, { totalXp });
+  } catch (error) {
+    return next(error);
+  }
 });
 
 authRouter.patch('/me/profile', requireMember, async (request, response, next) => {
