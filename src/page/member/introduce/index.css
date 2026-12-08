@@ -1,70 +1,95 @@
 /* ==========================================================
-   Skill Tree 歡迎頁面（模組 A，第一階段切版）
+   Skill Tree 歡迎頁面（模組 A）
    依《Skill Tree｜團隊共用開發規範 v1》第 7 節：
    - 顏色只用共用 CSS Variables（7-1）
    - CSS class 使用 kebab-case（7-2）
-   - Mobile-first，斷點 640／768／941／1024／1280（7-3）
+   - Mobile-first（7-3）：767px 以下手機、768–1023px 平板、1024px 以上桌機
    - 按鈕至少 44px、focus 狀態、不只靠顏色、支援減少動態效果（7-4）
-   視覺參考「HTML 學習地圖」設計稿：品牌標誌、技能卡、學習地圖節點、進度條、山丘旗子。
+   共用樣式在 main.jsx 依序引入：reset.css、variables.css、App.css、button.css。
    ========================================================== */
-
-/* ---------- 共用樣式 ----------
-   在 main.jsx 依序引入：
-   - src/style/reset.css：清除預設的邊距、清單符號，標題粗細也會被清掉（下方各標題再補回）
-   - src/style/variables.css：顏色變數，這裡不再重複定義
-   - src/App.css：box-sizing、body 背景／文字色／字型／行高、按鈕與連結的 focus 外框
-   - src/style/button.css：.btn、.btn-primary、.btn-secondary、.btn-large
-   以下只放歡迎頁自己用的尺寸、字型與補充。 */
 :root {
-  --radius-card: 12px;
-  --space-card: 16px;
+  --radius-card: 10px;
+  --header-height: 65px;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
   color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
   -webkit-font-smoothing: antialiased;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-}
-
-/* reset.css 沒有設定連結顏色，補回主題綠 */
-a {
-  color: var(--color-primary);
-}
-
-/* 非按鈕／連結的元素（例如 tabindex 元素）focus 外框也用黃色，和 App.css 一致 */
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+/* reset.css 會清掉標題的粗體，這裡補回來 */
+.welcome-page h1,
+.welcome-page h2,
+.welcome-page h3,
+.welcome-page strong {
+  font-weight: 700;
 }
 
-/* ---------- 版面 ---------- */
-.welcome-main {
+.welcome-page progress {
+  appearance: none;
+  height: 8px;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.welcome-page progress::-webkit-progress-bar {
+  background: var(--color-bg);
+}
+
+.welcome-page progress::-webkit-progress-value {
+  border-radius: 99px;
+  background: var(--color-accent);
+}
+
+.welcome-page progress::-moz-progress-bar {
+  background: var(--color-accent);
+}
+
+.icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+}
+
+.tone-primary {
+  color: var(--color-primary);
+}
+
+.tone-accent {
+  color: var(--color-accent);
+}
+
+.tone-info {
+  color: var(--color-info);
+}
+
+.site-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 16px 16px 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  padding: 0 16px;
+}
+
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }
 
 /* ---------- 頁首 ---------- */
@@ -72,13 +97,16 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.site-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 16px;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  min-height: calc(var(--header-height) - 1px);
 }
 
 .site-brand {
@@ -93,24 +121,41 @@ a {
 
 .brand-logo {
   flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
 }
 
 .site-brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .site-brand-name {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
 }
 
-/* 副標題：手機先隱藏，避免和登入／註冊擠在一起 */
 .site-brand-tagline {
-  display: none;
   color: var(--color-text-muted);
   font-size: 12px;
+}
+
+.site-anchor-nav {
+  display: none;
+}
+
+.site-anchor-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.site-anchor-nav a:hover {
+  color: var(--color-primary);
 }
 
 .site-header-nav {
@@ -122,23 +167,17 @@ a {
 .hero-banner {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding: 32px 20px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  padding: 40px 0 8px;
 }
 
-/* 右上角的山丘＋旗子（裝飾）：手機會壓到標題，所以 640px 以上才顯示 */
-.hero-decoration {
-  display: none;
+/* 手機：插圖淡淡地鋪在上方當背景 */
+.hero-art {
   position: absolute;
-  top: 24px;
+  top: 0;
   right: 0;
-  width: 220px;
-  height: auto;
+  width: 100%;
+  height: 180px;
+  opacity: 0.3;
   pointer-events: none;
 }
 
@@ -146,318 +185,824 @@ a {
   position: relative;
 }
 
-/* 小標：等寬字＋字距＋右側短線 */
-.hero-eyebrow,
-.section-eyebrow {
-  display: flex;
+.hero-eyebrow {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 4px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  background: var(--color-surface);
   color: var(--color-primary);
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
-.hero-eyebrow::after {
+.hero-eyebrow::before {
   content: "";
-  width: 32px;
-  height: 1px;
-  background: var(--color-primary);
-}
-
-.hero-eyebrow {
-  margin-bottom: 8px;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
 }
 
 .hero-title {
-  font-size: 28px;
-  font-weight: 800; /* reset.css 會清掉標題的粗體，這裡補回來（以下各標題同） */
+  font-size: clamp(26px, 8vw, 32px);
   line-height: 1.3;
 }
 
-.hero-title::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 4px;
-  margin-top: 12px;
-  border-radius: 2px;
-  background: var(--color-primary);
-}
-
 .hero-description {
-  margin: 14px 0 20px;
+  max-width: 560px;
+  margin: 14px 0 22px;
   color: var(--color-text-muted);
-  font-size: 17px;
+  font-size: 15px;
+  line-height: 1.8;
 }
 
-/* ---------- 技能卡（沿用 skill-map 頁的技能選擇卡） ---------- */
-.skill-cards {
-  position: relative;
+.hero-cta {
+  display: flex;
 }
 
-.skill-cards-title {
-  margin-bottom: 12px;
-  color: var(--color-text);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-/* skill-map.css 的所有規則都限定在 .skill-map-page 底下；這裡只調整嵌進介紹頁需要的部分 */
-.skill-map-page.intro-sm {
-  background: transparent;
-}
-
-.skill-map-page .skill-list.skill-cards-list {
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-/* 純展示用的卡片（div）：不是按鈕，滑過不要有互動外觀 */
-.skill-map-page.intro-sm .skill-card {
-  cursor: default;
-}
-
-.skill-map-page.intro-sm .skill-card:hover {
-  border-color: #454d50;
-}
-
-.skill-map-page.intro-sm .skill-card[aria-pressed="true"]:hover {
-  border-color: var(--accent);
-}
-
-/* 學習地圖示意：高度由內容決定，不用捲動 */
-.skill-map-page.intro-sm .map-viewport {
-  flex: none;
-  height: auto;
-  min-height: 0;
-  overflow: visible;
-}
-
-.skill-map-page.intro-sm .node-button {
-  cursor: default;
-}
-
-/* 卡片裡的縮圖：固定 16:9，只露出上半部，下緣淡出 */
-.illustration-preview {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-bottom: 1px solid var(--color-border);
-  background: #191d20;
-  pointer-events: none;
-}
-
-.illustration-preview::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 40%;
-  background: linear-gradient(to bottom, transparent, #191d20);
-}
-
-/* 縮小 skill-map 的畫面，讓縮圖裡能看到更多內容（用 transform 縮放，寬度補償成 1 / 縮放比例） */
-.skill-map-page.intro-sm-thumb > * {
-  width: 166.67%;
-  transform: scale(0.6);
-  transform-origin: top left;
-}
-
-.skill-map-page.intro-sm-thumb .map-viewport {
-  border: 0;
-  background-image: none;
-  background-color: transparent;
-  padding: 14px 16px 0;
-}
-
-.skill-map-page.intro-sm-thumb .task-panel {
-  position: static;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 14px 18px 0;
+.hero-stats {
+  display: none;
 }
 
 /* ---------- 區塊 ---------- */
 .welcome-section {
-  padding: 20px var(--space-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  padding: 32px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.section-heading {
+  margin-bottom: 18px;
 }
 
 .section-eyebrow {
   margin-bottom: 4px;
+  font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .section-title {
-  margin-bottom: 16px;
-  color: var(--color-primary);
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.35;
 }
 
-/* ---------- 卡片（網站介紹、獎勵機制） ---------- */
-.card-grid {
+/* ---------- 技能卡 ---------- */
+/* 手機：接在 Banner 下方，不分隔線、標題縮小 */
+.skill-section {
+  padding-top: 20px;
+  border-top: 0;
+}
+
+.skill-section .section-heading {
+  margin-bottom: 10px;
+}
+
+.skill-section .section-title {
+  font-size: 14px;
+}
+
+.skill-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.illustration-card {
+.skill-tile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+  width: 100%;
   height: 100%;
-  overflow: hidden;
+  min-height: 86px;
+  padding: 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.illustration-image {
+.skill-tile:hover {
+  border-color: var(--color-primary);
+}
+
+.skill-tile[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.skill-tile[aria-pressed="true"] .skill-tile-description {
+  color: var(--color-bg);
+}
+
+/* 圖示外觀和 skill-map 頁的技能選擇卡一致：文字色、無底框 */
+.skill-tile-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.skill-tile-description {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+/* ---------- 這是什麼網站 ---------- */
+.feature-grid,
+.reward-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.feature-art {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-bg);
 }
 
-.illustration-body {
-  padding: var(--space-card);
+/* 技能樹地圖卡：把 skill-map 的地圖縮小放進 16:9 的框，只露出上半部。
+   寬高放大成 1 / 縮放比例（0.64），縮小後剛好填滿。 */
+.skill-map-page.map-thumbnail,
+.skill-map-page.task-thumbnail {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  pointer-events: none;
 }
 
-.illustration-title {
-  margin-bottom: 6px;
-  font-size: 18px;
+.skill-map-page.map-thumbnail .map-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 156.25%;
+  height: 156.25%;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  transform: scale(0.64);
+  transform-origin: top left;
+}
+
+/* 闖關學習卡：任務面板同樣縮小放進 16:9 的框（縮放比例 0.7） */
+.skill-map-page.task-thumbnail .task-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 142.857%;
+  height: 142.857%;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  transform: scale(0.7);
+  transform-origin: top left;
+}
+
+/* skill-map 在 850px 以下會把任務內容排成兩欄，縮圖固定維持直排 */
+.skill-map-page.task-thumbnail .task-content {
+  display: block;
+}
+
+.skill-map-page.task-thumbnail .task-meta {
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+
+.feature-body {
+  padding: 16px;
+}
+
+.feature-body h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.feature-body p {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ---------- 關卡示意 ---------- */
+.level-map-header {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.level-map-eyebrow {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.level-map-header h3 {
+  font-size: 19px;
+}
+
+.level-map-goal {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.level-map-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.level-map-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+.level-map-stats dt {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.level-map-stats dd {
+  margin: 0;
+  font-family: var(--font-mono);
   font-weight: 700;
 }
 
-.illustration-description {
+.level-map-body {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 664px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.level-unit,
+.level-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-raised);
+}
+
+.level-unit {
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.level-unit-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.level-unit-count {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.level-node-list {
+  display: grid;
+  gap: 10px;
+}
+
+.level-node {
+  min-height: 54px;
+  padding: 8px 12px;
+}
+
+.level-node.is-done {
+  border-color: var(--color-accent);
+}
+
+.level-node.is-current {
+  border: 2px solid var(--color-primary);
+}
+
+.level-node.is-locked {
+  background: var(--color-surface);
   color: var(--color-text-muted);
 }
 
-/* ---------- 敬請期待（頁面最下面） ---------- */
+.level-node-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.is-done .level-node-mark {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.is-current .level-node-mark {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.level-node-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.level-node-text > span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.level-node-text > .level-node-stars {
+  color: var(--color-accent);
+}
+
+.level-node-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.level-node-badge .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.is-done .level-node-badge {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.is-current .level-node-badge {
+  padding-block: 5px;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.level-map-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.level-map-footer progress {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- 獎勵機制 ---------- */
+.reward-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 16px;
+}
+
+.reward-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reward-medallion {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+}
+
+.reward-medallion .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.reward-value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.reward-note {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.reward-chip {
+  width: fit-content;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.reward-percent {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.reward-percent progress {
+  width: 100px;
+}
+
+.reward-detail {
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.reward-detail h3 {
+  margin-bottom: 4px;
+}
+
+.reward-detail p {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.reward-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.reward-badges li {
+  padding: 2px 12px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-size: 12px;
+}
+
+/* ---------- 敬請期待 ---------- */
 .coming-soon {
-  position: relative;
-  overflow: hidden;
-  padding: 32px 20px 48px;
-  border: 1px dashed var(--color-accent);
+  padding: 28px 20px;
+  border: 1px dashed var(--color-text-subtle);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   text-align: center;
 }
 
-.coming-soon-decoration {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 200px;
-  height: auto;
-  pointer-events: none;
-}
-
-.coming-soon-title,
-.coming-soon-description,
-.coming-soon .btn {
-  position: relative;
-}
-
 .coming-soon-title {
-  color: var(--color-accent);
-  font-size: 22px;
-  font-weight: 700;
+  margin: 8px 0 18px;
+  font-size: 17px;
 }
 
-.coming-soon-description {
-  margin: 6px 0 18px;
+.coming-soon-cta {
+  display: flex;
+}
+
+/* ---------- 頁尾 ---------- */
+.site-footer {
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
+  font-size: 12px;
 }
 
-/* ---------- 斷點（Mobile-first） ---------- */
+.site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
 
-/* 640px 以上：大手機 */
-@media (min-width: 640px) {
-  .card-grid-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.site-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 800;
+}
 
-  .skill-map-page .skill-list.skill-cards-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.site-footer-brand .brand-logo {
+  width: 24px;
+  height: 24px;
+}
 
-  .hero-title {
-    font-size: 34px;
-  }
-
+/* ---------- 手機／桌機內容切換 ---------- */
+/* 用 !important：要蓋過各元件自己的 display */
+@media (max-width: 767.98px) {
+  .only-desktop,
   .site-brand-tagline {
-    display: block;
-  }
-
-  .hero-decoration {
-    display: block;
-    width: 300px;
+    display: none !important;
   }
 }
 
-/* 768px 以上：平板直向 */
+/* ---------- 768px 以上：平板與桌機（文字內容用桌機版） ---------- */
 @media (min-width: 768px) {
-  .welcome-main {
-    padding: 24px 24px 64px;
-    gap: 28px;
+  .only-mobile {
+    display: none !important;
   }
 
-  .site-header {
-    padding: 12px 24px;
+  .site-container {
+    padding: 0 22px;
   }
 
   .hero-banner {
-    padding: 44px 36px;
+    padding: 56px 0 40px;
+    background: var(--color-surface);
   }
 
-  .coming-soon-decoration {
-    width: 280px;
-  }
-}
-
-/* 941px 以上：平板橫向 */
-@media (min-width: 941px) {
-  .card-grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .hero-art {
+    width: 55%;
+    height: 100%;
+    opacity: 0.6;
   }
 
-  .skill-map-page .skill-list.skill-cards-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .level-unit p {
+    display: flex;
+    flex-direction: column;
   }
-}
 
-/* 1024px 以上：桌機。關卡改成橫向一排，節點之間用橫線連接 */
-@media (min-width: 1024px) {
+  .hero-content {
+    max-width: 600px;
+  }
+
   .hero-title {
     font-size: 40px;
   }
 
-  .hero-decoration {
-    width: 380px;
+  .hero-cta {
+    display: inline-flex;
   }
 
-  .skill-map-page .skill-list.skill-cards-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hero-stats strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 19px;
+  }
+
+  .hero-stats span {
+    color: var(--color-text-muted);
+    font-size: 12px;
   }
 
   .welcome-section {
-    padding: 24px;
+    padding: 52px 0;
+  }
+
+  .section-heading,
+  .skill-section .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .section-title,
+  .skill-section .section-title {
+    font-size: 30px;
+  }
+
+  .skill-section {
+    padding-top: 52px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .skill-tile {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: start;
+    min-height: 124px;
+  }
+
+  .skill-tile-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 8px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .level-map-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 20px 22px;
+  }
+
+  .level-map-stats {
+    grid-template-columns: repeat(4, minmax(96px, auto));
+  }
+
+  .level-map-body {
+    padding: 28px 16px;
+  }
+
+  .level-node {
+    min-height: 70px;
+    padding: 10px 14px;
+  }
+
+  .level-node-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .reward-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .reward-card {
+    padding: 28px;
+  }
+
+  .reward-value {
+    font-size: 32px;
+  }
+
+  .coming-soon {
+    padding: 40px 20px;
+  }
+
+  .coming-soon-title {
+    margin-bottom: 8px;
+    font-size: 28px;
+  }
+
+  .coming-soon-description {
+    margin-bottom: 18px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+
+  .coming-soon-cta {
+    display: inline-flex;
+  }
+
+  .site-footer-inner {
+    justify-content: space-between;
   }
 }
 
-/* 1280px 以上：大桌機 */
-@media (min-width: 1280px) {
-  .welcome-main {
+/* ---------- 1023px 以下（手機、平板）：技能卡左右滑動 ---------- */
+@media (max-width: 1023.98px) {
+  /* 負邊距讓卡片可以滑到螢幕邊緣；上下留白給 focus 外框 */
+  .skill-grid {
+    display: flex;
+    gap: 10px;
+    margin: 0 -16px;
+    padding: 6px 16px 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--color-border) transparent;
+    scrollbar-width: thin;
+  }
+
+  /* 露出下一張的一部分，提示可以滑 */
+  .skill-grid > li {
+    flex: 0 0 max(42%, 160px);
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- 768–1023px：平板 ---------- */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .skill-grid {
+    margin: 0 -22px;
+    padding-inline: 22px;
+    scroll-padding-inline: 22px;
+  }
+
+  .skill-grid > li {
+    flex-basis: max(28%, 190px);
+  }
+
+  /* 插圖淡化，避免壓到左側文字 */
+  .hero-art {
+    width: 50%;
+    opacity: 0.3;
+  }
+
+  /* 特色卡改單欄：左圖右文 */
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .feature-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .feature-card > :first-child {
+    border-right: 1px solid var(--color-border);
+    border-bottom: 0;
+  }
+
+  .feature-body {
+    padding: 20px;
+  }
+
+  .level-map-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .level-map-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .reward-card {
+    padding: 20px;
+  }
+}
+
+/* 頁首錨點導覽：寬度夠才放得下 */
+@media (min-width: 941px) {
+  .site-anchor-nav {
+    display: flex;
     gap: 32px;
   }
 }
 
 /* 尊重減少動態效果的設定 */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
