@@ -10,7 +10,6 @@ export const RESET_TEXT = {
   description: "輸入 Email 中的六位數驗證碼，再設定新密碼。驗證碼 10 分鐘內有效。",
   emailLabel: "Email",
   codeLabel: "六位數驗證碼",
-  codeHint: "驗證碼只可使用一次；連續輸入錯誤 5 次後需重新申請。",
   codeFormat: "請輸入 6 位數字",
   invalidCode: "驗證碼無效、已過期或已達輸入次數上限。請重新申請驗證碼。",
   passwordLabel: "新密碼",

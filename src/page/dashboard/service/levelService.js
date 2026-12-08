@@ -1,59 +1,47 @@
 import { levelConfig } from "../data/levelConfig.js";
 
-// 邏輯：取得使用者目前等級
-export function getCurrentLevel(totalXp) {
-  // 邊界限制：若發現totalXp是負數、NaN、非數字、Infinity，就立即停止計算
-  if (totalXp < 0 || !Number.isFinite(totalXp)) return;
-  // 篩選符合條件的等級
-  const filteredLevel = levelConfig.filter((level) => level.minXp <= totalXp);
-  // 回傳最接近xp的等級
-  return filteredLevel.at(-1);
+function isValidXp(totalXp) {
+  return Number.isSafeInteger(totalXp) && totalXp >= 0;
 }
 
-// 邏輯：計算升級進度
+// Return the highest configured level whose XP threshold has been reached.
+export function getCurrentLevel(totalXp) {
+  if (!isValidXp(totalXp) || levelConfig.length === 0) return undefined;
+
+  return levelConfig.reduce((current, level) => (
+    level.minXp <= totalXp ? level : current
+  ), undefined);
+}
+
+// Return level progress, or undefined when XP is invalid or no level is configured.
 export function getLevelProgress(totalXp) {
-  // 如果totalXp是負數、NaN、非數字、Infinity就不執行
-  if (totalXp < 0 || !Number.isFinite(totalXp)) return;
+  if (!isValidXp(totalXp) || levelConfig.length === 0) return undefined;
 
-  // 最高等級
-  const maxLevel = levelConfig.at(-1);
-
-  // 取得目前等級
   const currentLevel = getCurrentLevel(totalXp);
+  if (!currentLevel) return undefined;
 
-  // 取得下一個等級
-  const nextLevel = levelConfig.find((lv) => {
-    if (currentLevel.level === maxLevel.level) {
-      return lv.level === currentLevel.level;
-    } else {
-      return lv.level === currentLevel.level + 1;
-    }
-  });
+  const currentIndex = levelConfig.indexOf(currentLevel);
+  const isMaxLevel = currentIndex === levelConfig.length - 1;
+  const nextLevel = isMaxLevel ? currentLevel : levelConfig[currentIndex + 1];
+  const levelPercent = isMaxLevel
+    ? 100
+    : Math.floor(
+      ((totalXp - currentLevel.minXp)
+        / (nextLevel.minXp - currentLevel.minXp)) * 100,
+    );
 
-  // 計算距離升級還需要多少 XP
-  const requiredXp = totalXp >= nextLevel.minXp ? 0 : nextLevel.minXp - totalXp;
-
-  // 計算升級進度百分比
-  const levelPercent =
-    totalXp >= maxLevel.minXp
-      ? 100
-      : Math.floor(
-          ((totalXp - currentLevel.minXp) /
-            (nextLevel.minXp - currentLevel.minXp)) *
-            100,
-        );
-
-  // 顯示最高等級訊息
-  const highestLevelMsg =
-    totalXp >= maxLevel.minXp ? "已達到最高等級" : undefined;
-
-  // 將結果放進進度條物件，並回傳
-  const levelProgress = {
+  return {
     currentLevel,
     nextLevel,
-    requiredXp,
+    requiredXp: isMaxLevel ? 0 : nextLevel.minXp - totalXp,
     levelPercent,
-    ...(highestLevelMsg ? { highestLevelMsg } : {}),
+    ...(isMaxLevel ? { highestLevelMsg: "已達到最高等級" } : {}),
   };
-  return levelProgress;
+}
+
+export function hasLeveledUp(previousXp, currentXp) {
+  const previousLevel = getCurrentLevel(previousXp);
+  const currentLevel = getCurrentLevel(currentXp);
+
+  return Boolean(previousLevel && currentLevel && currentLevel.level > previousLevel.level);
 }

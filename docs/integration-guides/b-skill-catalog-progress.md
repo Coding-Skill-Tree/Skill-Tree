@@ -14,6 +14,10 @@ E 的正式 API 在 E 整合候選分支，並非目前遠端 `main` 已經可�
 
 `GET /api/skills` 是公開唯讀 API，回傳 `{catalogVersion,categories,skills}`。每個技能包含 `skillId`、`categoryId`、title、description、learningItems、position、sortOrder 及 `prerequisiteSkillIds`。`catalogVersion` 表示這份 active catalog 的版本。
 
+### 發布新目錄版本
+
+目錄版本的技能分類快照由資料庫不可覆寫保存。新增目錄的 Migration 必須先更新 `skill_categories`／`skills`，再於同一個 Migration transaction 呼叫 `SELECT publish_skill_catalog_version(<新版本號>);`。此函式會鎖住目前版本指標、將所有啟用技能標記為新版本、保存完整 `node_type` 快照並更新 active catalog version。版本號必須大於目前版本；已發布快照不可更新或刪除。XP Worker 以事件的 `catalogVersion` 和 `skillId` 查詢當時分類。舊版本若沒有歷史快照，不可用現行分類代替。
+
 ### 會員進度
 
 `GET /api/progress` 需會員 `sid`，回傳 `{catalogVersion,revision,completedSkillIds}`。`revision` 是字串，初始為 `"0"`；`completedSkillIds` 使用目錄相同的 `skillId`。E 不提供瀏覽器可任意寫完成狀態的 endpoint。

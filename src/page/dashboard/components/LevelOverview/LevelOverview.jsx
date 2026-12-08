@@ -1,75 +1,81 @@
 import { useEffect, useRef, useState } from "react";
 import "./LevelOverview.css";
-import { getLevelProgress } from "../../service/levelService.js";
-import { addXP } from "../../service/xpService.js";
-import { mockUsers, testEvent } from "../../data/mockData.js";
+import {
+  getLevelProgress,
+  hasLeveledUp,
+} from "../../service/levelService.js";
+import { getMemberXp } from "../../service/memberXpService.js";
 
 const LevelOverview = () => {
   //========升級通知關閉控制=========
   const [isVisible, setIsVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
+  const [levelUpCount, setLevelUpCount] = useState(0);
+  const [totalXp, setTotalXp] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [reloadCount, setReloadCount] = useState(0);
+  const previousXp = useRef(null);
 
-  const levelUpCount = useRef(0);
-
-  // 目前使用者
-  const currentId = "alice";
-  const user = mockUsers[currentId];
-
-  // 重新渲染用的狀態
-  const [refreshCount, setRefreshCount] = useState(0);
-
-  // 監聽 XP 更新事件
   useEffect(() => {
-    const handleXpUpdate = () => {
-      // 讓元件重新渲染
-      setRefreshCount((prev) => prev + 1);
-    };
+    let isMounted = true;
 
+    async function loadXp() {
+      setIsLoading(true);
+      setErrorMessage("");
+      try {
+        const currentXp = await getMemberXp();
+        if (!isMounted) return;
+        if (previousXp.current !== null && hasLeveledUp(previousXp.current, currentXp)) {
+          setLevelUpCount((count) => count + 1);
+          setIsVisible(true);
+          setIsClosing(false);
+        }
+        previousXp.current = currentXp;
+        setTotalXp(currentXp);
+      } catch {
+        if (isMounted) setErrorMessage("等級資料暫時無法載入，請稍後重試。");
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    }
+
+    function handleXpUpdate() {
+      void loadXp();
+    }
+
+    void loadXp();
     window.addEventListener("xp-updated", handleXpUpdate);
-
     return () => {
+      isMounted = false;
       window.removeEventListener("xp-updated", handleXpUpdate);
     };
-  }, []);
+  }, [reloadCount]);
 
-  // 增加 XP
-  function handleAddXp() {
-    const previousXp = user ? user.totalXp : 0;
-
-    // 建立新的事件，避免 eventId 重複
-    const newEvent = {
-      ...testEvent,
-      eventId: `event-${Date.now()}`,
-    };
-
-    // 發放 XP
-    const newTotalXp = addXP(newEvent);
-
-    // 發放失敗就不執行升級判斷
-    if (newTotalXp === 0) return;
-
-    // 判斷更新前後的等級
-    const previousLevel = getLevelProgress(previousXp).currentLevel.level;
-    const afterLevel = getLevelProgress(newTotalXp).currentLevel.level;
-
-    // 判斷是否升級
-    if (afterLevel > previousLevel) {
-      levelUpCount.current += 1;
-      setIsVisible(true);
-      setIsClosing(false);
-    }
+  if (errorMessage) {
+    return (
+      <article className="summary-card level-card error-message">
+        <p role="alert">{errorMessage}</p>
+        <button type="button" onClick={() => setReloadCount((count) => count + 1)}>
+          重新載入
+        </button>
+      </article>
+    );
   }
 
-  //========顯示等級資訊=============
-  // 用mockUser的totalXp來測試
-  const totalXp = user ? user.totalXp : 0;
-  // 回傳等級進度表所需的物件
+  if (isLoading && totalXp === null) {
+    return (
+      <article className="summary-card level-card">
+        <p role="status">正在載入等級資料…</p>
+      </article>
+    );
+  }
+
   const levelProgress = getLevelProgress(totalXp);
-  // 如果沒有取得有效的等級資料，顯示錯誤畫面
   if (!levelProgress) {
     return (
       <article className="summary-card level-card error-message">
-        <p>等級資料異常，請稍後再試</p>
+        <p role="alert">等級資料異常，請稍後再試</p>
       </article>
     );
   }
@@ -120,10 +126,8 @@ const LevelOverview = () => {
           </>
         )}
       </p>
-      <button onClick={handleAddXp}>測試增加 XP</button>
-
       {isVisible && (
-        <div className="level-up-notification-bg" key={levelUpCount.current}>
+        <div className="level-up-notification-bg" key={levelUpCount}>
           <div
             className={`level-up-notification ${isClosing ? "closing" : ""}`}
             onAnimationEnd={(event) => {

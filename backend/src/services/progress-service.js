@@ -1,14 +1,15 @@
 import { HttpError, validationError } from '../lib/http-error.js';
+import { grantEligibleAchievements } from './achievement-service.js';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
 
 export async function readActiveCatalogVersion(database) {
   const result = await database.query(
-    `SELECT COALESCE(MAX(s.catalog_version), 1)::int AS version
-     FROM skills s
-     JOIN skill_categories c ON c.id = s.category_id
-     WHERE s.active = true AND c.active = true`,
+    `SELECT active_catalog_version AS version
+     FROM skill_catalog_state
+     WHERE singleton_id = 1`,
   );
+  if (!result.rows[0]) throw new Error('技能目錄版本尚未初始化');
   return result.rows[0].version;
 }
 
@@ -44,6 +45,13 @@ export async function recordSkillCompletion(database, { userId, skillId, attempt
     [userId, skillId, attemptId],
   );
   const wasAdded = inserted.rowCount === 1;
+  if (wasAdded) {
+    await grantEligibleAchievements(database, {
+      userId,
+      sourceType: 'skill_completion',
+      sourceId: attemptId,
+    });
+  }
 
   const revision = wasAdded
     ? await database.query(

@@ -585,6 +585,42 @@
         }
       }
     },
+    "/api/me/xp": {
+      "get": {
+        "tags": [
+          "Member Auth"
+        ],
+        "summary": "讀取目前會員累積 XP",
+        "description": "加總 xp_ledger 中目前 sid session 會員已入帳的 XP；不包含尚未處理的 Outbox 事件，也不接受 userId 參數。",
+        "operationId": "getCurrentMemberXp",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "累積 XP，以十進位整數字串回傳；尚無紀錄時為 0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberXpResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
     "/api/me/profile": {
       "patch": {
         "tags": [
@@ -1009,6 +1045,42 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProgressResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/progress/achievements": {
+      "get": {
+        "tags": [
+          "Member Progress"
+        ],
+        "summary": "讀取會員成就",
+        "description": "回傳所有成就定義及目前會員已持久化的取得狀態。會員 ID 僅由 sid session 決定；未取得者以 locked 顯示，不回傳 eligible。",
+        "operationId": "getMemberAchievements",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "依定義順序回傳成就；未取得者 earnedAt 為 null。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberAchievementsResponse"
                 }
               }
             }
@@ -2340,6 +2412,33 @@
           }
         }
       },
+      "MemberXpResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "totalXp"
+            ],
+            "properties": {
+              "totalXp": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            }
+          }
+        }
+      },
       "RegisterRequest": {
         "type": "object",
         "required": [
@@ -3242,6 +3341,94 @@
                 "type": "array",
                 "items": {
                   "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AchievementCriterion": {
+        "type": "object",
+        "required": [
+          "type",
+          "threshold"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "total_xp",
+              "completed_skills"
+            ]
+          },
+          "threshold": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "MemberAchievementItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "criterion",
+          "status",
+          "earnedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string"
+          },
+          "criterion": {
+            "$ref": "#/components/schemas/AchievementCriterion"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "locked",
+              "earned"
+            ]
+          },
+          "earnedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "MemberAchievementsResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MemberAchievementItem"
                 }
               }
             }

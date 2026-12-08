@@ -18,6 +18,7 @@ const password = 'SkillTree9';
 const resetCode = '004219';
 const appOrigin = 'http://localhost:5173';
 const fixtures = { userIds: [], adminId: null, ownerId: null, categoryId: `it-${tag}`, skillId: `it-${tag}`, extraSkillIds: [] };
+let activeCatalogVersion;
 let server;
 let baseUrl;
 let member;
@@ -81,15 +82,23 @@ async function api(path, { method = 'GET', body, cookie, origin, headers: extraH
 }
 
 before(async () => {
+  const catalogState = await pool.query('SELECT active_catalog_version FROM skill_catalog_state WHERE singleton_id = 1');
+  activeCatalogVersion = catalogState.rows[0]?.active_catalog_version;
+  assert.ok(activeCatalogVersion, 'test requires an active skill catalog version');
+
   const categoryOrder = Math.floor(Math.random() * 2_000_000_000) + 1;
   await pool.query(
     'INSERT INTO skill_categories(id, name, sort_order) VALUES ($1, $2, $3)',
     [fixtures.categoryId, `Integration ${tag}`, categoryOrder],
   );
   await pool.query(
-    `INSERT INTO skills(id, category_id, title, catalog_version, sort_order)
-     VALUES ($1, $2, $3, 7, 1)`,
-    [fixtures.skillId, fixtures.categoryId, `Integration ${tag}`],
+    'INSERT INTO skill_units(category_id, id, title, sort_order) VALUES ($1, $2, $3, 1)',
+    [fixtures.categoryId, '01', `Integration ${tag}`],
+  );
+  await pool.query(
+    `INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order)
+     VALUES ($1, $2, '01', $3, $4, 1)`,
+    [fixtures.skillId, fixtures.categoryId, `Integration ${tag}`, activeCatalogVersion],
   );
 
   member = await createMember('member');
@@ -146,6 +155,7 @@ after(async () => {
       await pool.query('DELETE FROM skills WHERE id = ANY($1::text[])', [fixtures.extraSkillIds]);
     }
     await pool.query('DELETE FROM skills WHERE id = $1', [fixtures.skillId]);
+    await pool.query('DELETE FROM skill_units WHERE category_id = $1', [fixtures.categoryId]);
     await pool.query('DELETE FROM skill_categories WHERE id = $1', [fixtures.categoryId]);
     const subjects = [member?.email, otherMember?.email].filter(Boolean).map((email) => hashRateLimitSubject('member_login', email));
     subjects.push(hashRateLimitSubject('admin_login', admin?.username || ''));
@@ -161,7 +171,9 @@ test('Skill Tree API integration contract', async (t) => {
     const openApi = await api('/api/openapi.json');
     assert.equal(openApi.status, 200);
     const spec = await openApi.json();
+    assert.ok(spec.paths['/api/me/xp'].get);
     assert.ok(spec.paths['/api/progress/history']);
+    assert.ok(spec.paths['/api/progress/achievements'].get);
     assert.ok(spec.paths['/api/skills/{skillId}/quiz-availability'].get);
     assert.equal(spec.paths['/api/quizzes/attempts'], undefined);
     const explorer = await api('/api/docs/');
@@ -341,6 +353,98 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(memberCannotUseAdminApi.status, 401);
   });
 
+  await t.test('member achievements are session-scoped and do not expose eligible state', async () => {
+    const anonymous = await api('/api/progress/achievements');
+    assert.equal(anonymous.status, 401);
+
+    const response = await api('/api/progress/achievements', { cookie: memberCookie });
+    assert.equal(response.status, 200);
+    const data = (await response.json()).data;
+    assert.equal(data.items.length, 5);
+    assert.deepEqual(data.items.map((item) => item.id), [
+      'first-steps',
+      'learning-beginner',
+      'steady-growth',
+      'keep-improving',
+      'skill-explorer',
+    ]);
+    assert.ok(data.items.every((item) => item.status === 'locked' && item.earnedAt === null));
+    assert.ok(data.items.every((item) => !Object.hasOwn(item, 'eligible')));
+
+    const spoofedUserId = await api(`/api/progress/achievements?userId=${otherMember.id}`, { cookie: memberCookie });
+    assert.equal(spoofedUserId.status, 200);
+    assert.deepEqual((await spoofedUserId.json()).data, data);
+  });
+
+  await t.test('member XP is session-scoped and sums posted ledger entries only', async () => {
+    const anonymous = await api('/api/me/xp');
+    assert.equal(anonymous.status, 401);
+
+    const emptyBalance = await api('/api/me/xp', { cookie: memberCookie });
+    assert.equal(emptyBalance.status, 200);
+    assert.deepEqual((await emptyBalance.json()).data, { totalXp: '0' });
+
+    const ledgerRows = [
+      [randomUUID(), member.id, 30],
+      [randomUUID(), member.id, 20],
+      [randomUUID(), otherMember.id, 91],
+    ];
+    for (const [eventId, userId, amount] of ledgerRows) {
+      await pool.query(
+        `INSERT INTO xp_outbox(event_id, user_id, source_type, source_id, event_type, amount, status)
+         VALUES ($1, $2, 'xp_api_test', $3, 'test.award', NULL, 'completed')`,
+        [eventId, userId, eventId],
+      );
+      await pool.query(
+        'INSERT INTO xp_ledger(event_id, user_id, amount, reason) VALUES ($1, $2, $3, \'test.award\')',
+        [eventId, userId, amount],
+      );
+    }
+
+    const spoofedUserId = await api(`/api/me/xp?userId=${otherMember.id}`, { cookie: memberCookie });
+    assert.equal(spoofedUserId.status, 200);
+    assert.deepEqual((await spoofedUserId.json()).data, { totalXp: '50' });
+
+    const otherLogin = await api('/api/auth/login', {
+      method: 'POST',
+      origin: appOrigin,
+      body: { email: otherMember.email, password },
+    });
+    assert.equal(otherLogin.status, 200);
+    const otherCookie = cookieFrom(otherLogin, 'sid');
+    const otherBalance = await api('/api/me/xp', { cookie: otherCookie });
+    assert.equal(otherBalance.status, 200);
+    assert.deepEqual((await otherBalance.json()).data, { totalXp: '91' });
+  });
+
+  await t.test('pending XP Outbox is excluded from member XP total', async () => {
+    const pendingMember = await createMember('pending-xp');
+    const login = await api('/api/auth/login', {
+      method: 'POST',
+      origin: appOrigin,
+      body: { email: pendingMember.email, password },
+    });
+    assert.equal(login.status, 200);
+    const pendingCookie = cookieFrom(login, 'sid');
+
+    const postedEventId = randomUUID();
+    const pendingEventId = randomUUID();
+    await pool.query(
+      `INSERT INTO xp_outbox(event_id, user_id, source_type, source_id, event_type, amount, status)
+       VALUES ($1, $2, 'xp_api_test', $4, 'test.award', 100, 'completed'),
+              ($3, $2, 'xp_api_test', $5, 'test.pending', 75, 'pending')`,
+      [postedEventId, pendingMember.id, pendingEventId, `posted-${postedEventId}`, `pending-${pendingEventId}`],
+    );
+    await pool.query(
+      'INSERT INTO xp_ledger(event_id, user_id, amount, reason) VALUES ($1, $2, 100, \'test.award\')',
+      [postedEventId, pendingMember.id],
+    );
+
+    const balance = await api('/api/me/xp', { cookie: pendingCookie });
+    assert.equal(balance.status, 200);
+    assert.deepEqual((await balance.json()).data, { totalXp: '100' });
+  });
+
   await t.test('forgot-password does not reveal whether an email exists', async () => {
     const subjectHash = hashRateLimitSubject('password_reset', member.email);
     await pool.query(
@@ -439,7 +543,7 @@ test('Skill Tree API integration contract', async (t) => {
     const catalog = await api('/api/skills');
     const catalogData = (await catalog.json()).data;
     assert.equal(catalog.status, 200);
-    assert.equal(catalogData.catalogVersion, 7);
+    assert.equal(catalogData.catalogVersion, activeCatalogVersion);
     assert.ok(catalogData.skills.some((skill) => skill.skillId === fixtures.skillId));
 
     const initial = await api('/api/progress', { cookie: memberCookie });
@@ -454,22 +558,22 @@ test('Skill Tree API integration contract', async (t) => {
     const otherSkillId = `${fixtures.skillId}-history`;
     fixtures.extraSkillIds.push(otherSkillId);
     await pool.query(
-      'INSERT INTO skills(id, category_id, title, catalog_version, sort_order) VALUES ($1, $2, $3, 7, 2)',
-      [otherSkillId, fixtures.categoryId, `Other history ${tag}`],
+      'INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order) VALUES ($1, $2, \'01\', $3, $4, 2)',
+      [otherSkillId, fixtures.categoryId, `Other history ${tag}`, activeCatalogVersion],
     );
     const otherSkillAttemptId = randomUUID();
     await pool.query(
       `INSERT INTO quiz_attempts(id, user_id, skill_id, skill_title_snapshot, catalog_version, status, total_questions,
                                  correct_count, passed, completed_at)
-       VALUES ($1, $2, $3, $4, 7, 'completed', 5, 3, false, $5::timestamptz)`,
-      [otherSkillAttemptId, member.id, otherSkillId, `Other history ${tag}`, '2026-11-25T10:31:00.123456Z'],
+       VALUES ($1, $2, $3, $4, $5, 'completed', 5, 3, false, $6::timestamptz)`,
+      [otherSkillAttemptId, member.id, otherSkillId, `Other history ${tag}`, activeCatalogVersion, '2026-11-25T10:31:00.123456Z'],
     );
     for (const attemptId of attemptIds) {
       await pool.query(
         `INSERT INTO quiz_attempts(id, user_id, skill_id, skill_title_snapshot, catalog_version, status, total_questions,
                                    correct_count, passed, completed_at)
-         VALUES ($1, $2, $3, $4, 7, 'completed', 5, 5, true, $5::timestamptz)`,
-        [attemptId, member.id, fixtures.skillId, skillTitle, historyTimestamp],
+         VALUES ($1, $2, $3, $4, $5, 'completed', 5, 5, true, $6::timestamptz)`,
+        [attemptId, member.id, fixtures.skillId, skillTitle, activeCatalogVersion, historyTimestamp],
       );
     }
     const attemptId = attemptIds[0];
@@ -477,8 +581,8 @@ test('Skill Tree API integration contract', async (t) => {
     await pool.query(
       `INSERT INTO quiz_attempts(id, user_id, skill_id, skill_title_snapshot, catalog_version, status, total_questions,
                                  correct_count, passed, completed_at)
-       VALUES ($1, $2, $3, $4, 7, 'completed', 5, 4, true, $5::timestamptz)`,
-      [otherAttemptId, otherMember.id, fixtures.skillId, skillTitle, historyTimestamp],
+       VALUES ($1, $2, $3, $4, $5, 'completed', 5, 4, true, $6::timestamptz)`,
+      [otherAttemptId, otherMember.id, fixtures.skillId, skillTitle, activeCatalogVersion, historyTimestamp],
     );
     let client = await pool.connect();
     let first;
@@ -511,7 +615,7 @@ test('Skill Tree API integration contract', async (t) => {
     assert.deepEqual(outbox.rows[0].payload, {
       skillId: fixtures.skillId,
       attemptId,
-      catalogVersion: 7,
+      catalogVersion: activeCatalogVersion,
       completedAt: new Date(historyTimestamp).toISOString(),
     });
 
@@ -529,6 +633,11 @@ test('Skill Tree API integration contract', async (t) => {
     }
     assert.equal(duplicate.newlyCompleted, false);
     assert.equal(duplicate.revision, '1');
+    const awardCount = await pool.query(
+      'SELECT count(*)::int AS count FROM member_achievements WHERE user_id = $1',
+      [member.id],
+    );
+    assert.equal(awardCount.rows[0].count, 1);
     const eventCount = await pool.query('SELECT count(*)::int AS count FROM xp_outbox WHERE user_id = $1', [member.id]);
     assert.equal(eventCount.rows[0].count, 1);
 
@@ -536,6 +645,23 @@ test('Skill Tree API integration contract', async (t) => {
     const afterData = (await afterCompletion.json()).data;
     assert.equal(afterData.revision, '1');
     assert.deepEqual(afterData.completedSkillIds, [fixtures.skillId]);
+
+    const achievementResponse = await api('/api/progress/achievements', { cookie: memberCookie });
+    assert.equal(achievementResponse.status, 200);
+    const achievementItems = (await achievementResponse.json()).data.items;
+    assert.equal(achievementItems.find((item) => item.id === 'learning-beginner').status, 'earned');
+    assert.equal(achievementItems.find((item) => item.id === 'learning-beginner').earnedAt !== null, true);
+    assert.ok(achievementItems.filter((item) => item.id !== 'learning-beginner').every((item) => item.status === 'locked'));
+    const storedAchievement = await pool.query(
+      `SELECT source_type, source_id, rule_version
+       FROM member_achievements WHERE user_id = $1 AND achievement_id = 'learning-beginner'`,
+      [member.id],
+    );
+    assert.deepEqual(storedAchievement.rows, [{
+      source_type: 'skill_completion',
+      source_id: attemptId,
+      rule_version: 1,
+    }]);
 
     await assert.rejects(
       recordSkillCompletion(pool, { userId: member.id, skillId: fixtures.skillId, attemptId: randomUUID() }),
@@ -578,6 +704,48 @@ test('Skill Tree API integration contract', async (t) => {
     const invalidCursor = await api(`/api/progress/history?cursor=${invalidTimestampCursor}`, { cookie: memberCookie });
     assert.equal(invalidCursor.status, 400);
     assert.equal((await invalidCursor.json()).error.code, 'VALIDATION_ERROR');
+  });
+
+  await t.test('learning history is member-scoped and ordered by completion time', async () => {
+    const newerAttemptId = randomUUID();
+    const olderAttemptId = randomUUID();
+    const otherMemberAttemptId = randomUUID();
+    const historySkillId = `${fixtures.skillId}-history-isolation`;
+    const historySkillTitle = `History isolation ${tag}`;
+    fixtures.extraSkillIds.push(historySkillId);
+    await pool.query(
+      'INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order) VALUES ($1, $2, \'01\', $3, $4, 3)',
+      [historySkillId, fixtures.categoryId, historySkillTitle, activeCatalogVersion],
+    );
+    const historyRows = [
+      [newerAttemptId, member.id, '2026-12-04T03:00:00.000Z'],
+      [olderAttemptId, member.id, '2026-12-03T03:00:00.000Z'],
+      [otherMemberAttemptId, otherMember.id, '2026-12-05T03:00:00.000Z'],
+    ];
+
+    for (const [attemptId, userId, completedAt] of historyRows) {
+      await pool.query(
+        `INSERT INTO quiz_attempts(id, user_id, skill_id, skill_title_snapshot, catalog_version,
+                                   status, total_questions, correct_count, passed, completed_at)
+         VALUES ($1, $2, $3, $4, $5, 'completed', 5, 4, true, $6::timestamptz)`,
+        [attemptId, userId, historySkillId, historySkillTitle, activeCatalogVersion, completedAt],
+      );
+    }
+
+    const unauthenticated = await api('/api/progress/history');
+    assert.equal(unauthenticated.status, 401);
+
+    const response = await api(`/api/progress/history?skillId=${historySkillId}`, { cookie: memberCookie });
+    assert.equal(response.status, 200);
+    const data = (await response.json()).data;
+    assert.deepEqual(data.items.map((item) => item.activityId), [newerAttemptId, olderAttemptId]);
+    assert.ok(data.items.every((item) => item.result.passed === true));
+    assert.equal(data.nextCursor, null);
+    assert.ok(!data.items.some((item) => item.activityId === otherMemberAttemptId));
+
+    const empty = await api('/api/progress/history?skillId=missing-history-skill', { cookie: memberCookie });
+    assert.equal(empty.status, 200);
+    assert.deepEqual((await empty.json()).data.items, []);
   });
 
   await t.test('C question readiness filters general bank formats and counts only three-choice single questions', async () => {

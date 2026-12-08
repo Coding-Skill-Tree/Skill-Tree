@@ -1,34 +1,78 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./RecentActivity.css";
+import { getMemberLearningHistory } from "../../../../services/progress.js";
+
+function normalizeHistoryItems(response) {
+  if (!Array.isArray(response?.items)) {
+    throw new Error("學習紀錄回應格式無效");
+  }
+
+  const items = response.items;
+  if (
+    items.some(
+      (item) =>
+        typeof item?.activityId !== "string" ||
+        typeof item?.skillTitle !== "string" ||
+        typeof item?.completedAt !== "string" ||
+        !Number.isFinite(Date.parse(item.completedAt)),
+    )
+  ) {
+    throw new Error("學習紀錄內容格式無效");
+  }
+
+  return [...items].sort(
+    (left, right) =>
+      Date.parse(right.completedAt) - Date.parse(left.completedAt) ||
+      right.activityId.localeCompare(left.activityId),
+  );
+}
+
+function formatActivityDate(value) {
+  return new Intl.DateTimeFormat("zh-TW", { dateStyle: "medium" }).format(
+    new Date(value),
+  );
+}
 
 const RecentActivity = () => {
-  // 假資料：學習紀錄
-  const learningData = [
-    {
-      id: 1,
-      content: "完成 CSS Grid 版面練習",
-      category: "CSS",
-      date: "今天 10:42",
-      xp: `+${25} XP`,
-    },
-    {
-      id: 2,
-      content: "複習 Flexbox 對齊方式",
-      category: "CSS",
-      date: "昨天 19:15",
-      xp: `+${20} XP`,
-    },
-    {
-      id: 1,
-      content: "完成 HTML 表單挑戰",
-      category: "HTML",
-      date: "11 月 17 日",
-      xp: `+${30} XP`,
-    },
-  ];
+  // 保存學習紀錄的查詢
+  const [data, setData] = useState([]);
+  // 保存錯誤訊息
+  const [errorMsg, setErrorMsg] = useState("");
+  // 紀錄Loading 狀態
+  const [loading, setLoading] = useState(true);
 
-  // 有紀錄／空紀錄控制設定
-  const [haveRecords, setHaveRecords] = useState(true);
+  useEffect(() => {
+    let isMounted = true;
+
+    async function getLearningRecords() {
+      setLoading(true);
+
+      try {
+        const response = await getMemberLearningHistory();
+
+        if (!isMounted) return;
+
+        setData(normalizeHistoryItems(response));
+        setErrorMsg("");
+      } catch (err) {
+        if (!isMounted) return;
+
+        console.error("取得資料失敗：", err.message);
+        setErrorMsg("取得資料失敗");
+        setData([]);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    getLearningRecords();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <article className="panel-card activity-panel">
@@ -39,32 +83,64 @@ const RecentActivity = () => {
           </div>
           <span className="text-link">本週</span>
         </header>
-        <ol className="activity-list">
-          {haveRecords ? (
-            learningData.map(({ id, content, category, date, xp }) => (
-              <li key={id}>
-                <span className="activity-marker" aria-hidden="true" />
-                <div className="activity-item">
-                  <strong>{content}</strong>
-                  <span>
-                    {category}・{date}
+        <ol className="activity-list" aria-busy={loading}>
+          {loading ? (
+            <li className="activity-message" role="status">
+              載入中...
+            </li>
+          ) : errorMsg ? (
+            <li className="activity-message" role="alert">
+              {errorMsg}
+            </li>
+          ) : data.length > 0 ? (
+            data.map(
+              ({
+                activityId,
+                activityType,
+                skillTitle,
+                completedAt,
+                result,
+              }) => (
+                <li key={activityId}>
+                  <span className="activity-marker" aria-hidden="true" />
+                  <div className="activity-item">
+                    <strong>{skillTitle}</strong>
+                    <span>
+                      {activityType === "quiz_attempt" ? "測驗" : activityType}
+                      ・{formatActivityDate(completedAt)}
+                      {Number.isInteger(result?.correctCount) &&
+                      Number.isInteger(result?.totalQuestions)
+                        ? `・答對 ${result.correctCount}/${result.totalQuestions}`
+                        : ""}
+                    </span>
+                  </div>
+                  <span
+                    className="activity-status"
+                    data-status={
+                      result?.passed === true
+                        ? "passed"
+                        : result?.passed === false
+                          ? "failed"
+                          : "complete"
+                    }
+                  >
+                    {result?.passed === true
+                      ? "通過"
+                      : result?.passed === false
+                        ? "未通過"
+                        : "已完成"}
                   </span>
-                </div>
-                <span className="activity-xp">{xp}</span>
-              </li>
-            ))
+                </li>
+              ),
+            )
           ) : (
-            <div className="empty-activity">
-              <span>沒有任何學習紀錄</span>
+            <div className="activity-message">
+              沒有任何紀錄，趕快去挑戰吧！👻
             </div>
           )}
         </ol>
       </div>
-      <a
-        href="#"
-        className="watch-all-activity"
-        onClick={() => setHaveRecords(!haveRecords)}
-      >
+      <a href="#" className="watch-all-activity">
         → 查看全部
       </a>
     </article>
