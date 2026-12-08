@@ -1,34 +1,48 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./RecentActivity.css";
+import { getMemberLearningHistory } from "../../../../services/progress.js";
+import { xpRewards } from "../../data/xpReward.js";
 
 const RecentActivity = () => {
-  // 假資料：學習紀錄
-  const learningData = [
-    {
-      id: 1,
-      content: "完成 CSS Grid 版面練習",
-      category: "CSS",
-      date: "今天 10:42",
-      xp: `+${25} XP`,
-    },
-    {
-      id: 2,
-      content: "複習 Flexbox 對齊方式",
-      category: "CSS",
-      date: "昨天 19:15",
-      xp: `+${20} XP`,
-    },
-    {
-      id: 1,
-      content: "完成 HTML 表單挑戰",
-      category: "HTML",
-      date: "11 月 17 日",
-      xp: `+${30} XP`,
-    },
-  ];
+  // 保存學習紀錄的查詢
+  const [data, setData] = useState([]);
+  // 保存錯誤訊息
+  const [errorMsg, setErrorMsg] = useState("");
+  // 紀錄Loading 狀態
+  const [loading, setLoading] = useState(true);
 
-  // 有紀錄／空紀錄控制設定
-  const [haveRecords, setHaveRecords] = useState(true);
+  useEffect(() => {
+    let isMounted = true;
+
+    async function getLearningRecords() {
+      setLoading(true);
+
+      try {
+        const response = await getMemberLearningHistory();
+
+        if (!isMounted) return;
+
+        setData(response.items);
+        setErrorMsg("");
+      } catch (err) {
+        if (!isMounted) return;
+
+        console.error("取得資料失敗：", err.message);
+        setErrorMsg("取得資料失敗");
+        setData([]);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    getLearningRecords();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <article className="panel-card activity-panel">
@@ -40,31 +54,38 @@ const RecentActivity = () => {
           <span className="text-link">本週</span>
         </header>
         <ol className="activity-list">
-          {haveRecords ? (
-            learningData.map(({ id, content, category, date, xp }) => (
-              <li key={id}>
-                <span className="activity-marker" aria-hidden="true" />
-                <div className="activity-item">
-                  <strong>{content}</strong>
-                  <span>
-                    {category}・{date}
-                  </span>
-                </div>
-                <span className="activity-xp">{xp}</span>
-              </li>
-            ))
+          {loading ? (
+            <div>載入中...</div>
+          ) : errorMsg ? (
+            <div>{errorMsg}</div>
+          ) : data.length > 0 ? (
+            data.map(
+              ({
+                activityId,
+                activityType,
+                skillId,
+                skillTitle,
+                completedAt,
+              }) => (
+                <li key={activityId}>
+                  <span className="activity-marker" aria-hidden="true" />
+                  <div className="activity-item">
+                    <strong>{skillTitle}</strong>
+                    <span>
+                      {activityType}・
+                      {new Date(completedAt).toLocaleDateString("zh-TW")}
+                    </span>
+                  </div>
+                  <span className="activity-xp">+{xpRewards[skillId]}XP</span>
+                </li>
+              ),
+            )
           ) : (
-            <div className="empty-activity">
-              <span>沒有任何學習紀錄</span>
-            </div>
+            <div>沒有任何紀錄，趕快去挑戰吧！👻</div>
           )}
         </ol>
       </div>
-      <a
-        href="#"
-        className="watch-all-activity"
-        onClick={() => setHaveRecords(!haveRecords)}
-      >
+      <a href="#" className="watch-all-activity">
         → 查看全部
       </a>
     </article>
