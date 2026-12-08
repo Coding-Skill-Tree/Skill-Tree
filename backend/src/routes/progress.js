@@ -4,6 +4,7 @@ import { requireMember } from '../middleware/require-member.js';
 import { sendSuccess } from '../lib/api-response.js';
 import { validationError } from '../lib/http-error.js';
 import { readActiveCatalogVersion } from '../services/progress-service.js';
+import { listMemberAchievements } from '../services/achievement-service.js';
 
 const DEFAULT_HISTORY_LIMIT = 20;
 const MAX_HISTORY_LIMIT = 50;
@@ -84,6 +85,16 @@ function encodeHistoryCursor(item, skillId) {
 }
 
 export const progressRouter = Router();
+
+progressRouter.get('/progress/achievements', requireMember, async (request, response, next) => {
+  try {
+    const items = await listMemberAchievements(pool, request.member.id);
+    return sendSuccess(response, { items });
+  } catch (error) {
+    return next(error);
+  }
+});
+
 progressRouter.get('/progress', requireMember, async (request, response, next) => {
   const client = await pool.connect();
   try {

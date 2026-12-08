@@ -1,0 +1,3 @@
+backend/migrations/014_skill_catalog_history.sql text eol=lf
+backend/migrations/015_xp_outbox_retry_terminal_state.sql text eol=lf
+backend/migrations/016_d05_achievements.sql text eol=lf

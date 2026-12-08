@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
+    "worker:xp": "node src/workers/xp-worker-process.js",
     "db:migrate": "node scripts/migrate.js",
     "db:seed": "node scripts/seed.js",
     "db:qa-fixtures": "node scripts/qa-fixtures.js",
@@ -18,6 +19,7 @@
   "dependencies": {
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
+    "google-auth-library": "^11.3.4",
     "nodemailer": "^10.6.0",
     "pg": "^8.23.1"
   },

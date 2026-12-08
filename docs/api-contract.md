@@ -2,7 +2,7 @@
 
 這份文件是 A、B、C、D、E 共用的 API 對齊基準。路由以目前 Express 後端為準；沒有標示「已實作」的端點不得由前端假設存在。
 
-互動式 API Explorer：啟動本機前端及 API 後開啟 [API Explorer](http://localhost:5173/api/docs)；機器可讀的 OpenAPI 3.0 定義在 [backend/openapi.json](../backend/openapi.json)，非 production 環境提供 `/api/openapi.json`。Explorer 直接讀取 OpenAPI，不另維護第二份路由清單；production 不提供 Explorer 或 OpenAPI HTTP 路由。此整合分支已掛載會員學習歷史、測驗可用性、測驗建立及題目快照讀取；答案提交與測驗結果尚未提供。題庫寫入和會員停權等 Explorer 操作會修改資料，請只連本機測試資料庫。
+互動式 API Explorer：啟動本機前端及 API 後開啟 [API Explorer](http://localhost:5173/api/docs)；機器可讀的 OpenAPI 3.0 定義在 [backend/openapi.json](../backend/openapi.json)，非 production 環境提供 `/api/openapi.json`。Explorer 直接讀取 OpenAPI，不另維護第二份路由清單；production 不提供 Explorer 或 OpenAPI HTTP 路由。此整合分支已掛載會員學習歷史、會員成就、測驗可用性、測驗建立及題目快照讀取。題庫寫入和會員停權等 Explorer 操作會修改資料，請只連本機測試資料庫。
 
 ## 共通規則
 
@@ -28,7 +28,7 @@
 
 資料庫無法連線時回傳 `503 DATABASE_UNAVAILABLE`。
 
-Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migrations 為唯一來源，目前為 001–012。每位組員使用獨立本機資料庫；migration runner 會鎖定、檢查 checksum，並以 transaction 套用單一 migration。開發基線為 PostgreSQL 17；團隊仍需確認共用 PostgreSQL major version。
+Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migrations 為唯一來源，目前為 001–016。每位組員使用獨立本機資料庫；migration runner 會鎖定、檢查 checksum，並以 transaction 套用單一 migration。開發基線為 PostgreSQL 17；團隊仍需確認共用 PostgreSQL major version。
 
 目前的資料責任對照如下；C、D 的業務規則和寫入流程由該模組負責人確認，E 維護共用 Schema 與 migration，不替其他模組決定業務邏輯。
 
@@ -52,19 +52,27 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 | POST   | `/api/auth/register`              | 無             | 同交易建立會員、profile、session；`{email,password}`，成功 `201` 設定 `sid` 並回 `nextStep: "/onboarding"` |
 | POST   | `/api/auth/verify-email`          | 無             | 舊版 Email 驗證連結相容端點；新註冊不再寄送驗證連結                                                        |
 | POST   | `/api/auth/login`                 | 無             | 登入；`{email,password}`，建立 `sid` cookie                                                                |
+| POST   | `/api/auth/google`                | 無             | Google 登入／註冊；`{credential}`，建立 `sid` cookie；新會員回 `201`                                       |
 | POST   | `/api/auth/logout`                | `sid` 可有可無 | 撤銷目前會員 session，回 `204`                                                                             |
 | GET    | `/api/me`                         | 會員           | 讀取目前登入會員資料                                                                                       |
+| GET    | `/api/me/xp`                      | 會員           | 讀取目前登入會員已入帳的累積 XP（`xp_ledger` 加總）                                                         |
 | POST   | `/api/auth/forgot-password`       | 無             | 申請密碼重設；回 `{emailRegistered,codeSent}`，供前端顯示註冊狀態及寄送結果                                |
 | POST   | `/api/auth/reset-password/verify` | 無             | `{email,code}`；檢查六位數驗證碼但不消耗，成功 `204`                                                       |
 | POST   | `/api/auth/reset-password`        | 無             | `{email,code,password}`；驗證碼一次性使用，回 `204` 並撤銷既有 sessions                                    |
 | POST   | `/api/auth/change-password`       | 會員           | `{currentPassword,newPassword}`；回 `204`，撤銷其他 sessions                                               |
 | PATCH  | `/api/me/profile`                 | 會員           | `{username,avatarId}`；更新目前會員 onboarding profile，成功回傳會員資料                                   |
 
+`GET /api/me/xp` 需會員 session，會員 ID 僅取自已驗證的 `sid`，不接受 request 指定 `userId`。成功回傳 `{totalXp}`，`totalXp` 為非負十進位整數字串；沒有 Ledger 紀錄時回傳 `"0"`。數值只加總 `xp_ledger.amount`，不包含尚未由 D Worker 處理的 XP Outbox 事件。
+
 會員識別一律來自驗證過的 `sid`。新註冊會在建立 user/profile 的同一個 transaction 建立登入 session，成功回應後即可呼叫會員 API 並接續 `/onboarding`；不寄驗證信，另寄歡迎信。舊的未驗證帳號仍可透過成功的密碼重設流程補上 Email 驗證時間。停權帳號不可登入或使用會員 API。密碼只保存雜湊，session token 只以雜湊保存。
 
 忘記密碼回應提供 `emailRegistered` 與 `codeSent`，讓前端依已註冊／未註冊情境呈現指定畫面；每個 Email 寄送節流為 60 秒。驗證碼以密鑰 HMAC 儲存，不保存明碼；有效期限 10 分鐘、成功重設後即消耗，每個驗證碼最多 5 次錯誤輸入。production 必須在 secret store 設定至少 32 字元的 `EMAIL_CODE_SECRET`。期限、嘗試次數與寄送節流是 E 的安全實作值，A 可在 review 提出一致性調整。
 
 `POST /api/auth/login` 與 `GET /api/me` 的會員資料欄位一致：`userId`（字串）、`username`（即會員暱稱，可為 `null`）、`email`、`createdAt`、`avatarId`、`route`、`onboardingCompleted`、`hasPassword`。`userId`、`username` 對齊 A 模組第一階段會員 profile API；不要另外建立 `id`／`nickname` 別名。
+
+`POST /api/auth/google` 的 `credential` 是 Google Identity Services 發出的 ID Token，後端驗證簽章、期限與 audience，並要求 Google Email 已驗證。比對順序：先以 Google `sub` 查 `member_auth_identities`；查不到時以 Email 比對既有會員並自動綁定；仍查不到則建立沒有密碼的新會員。回應欄位同 `/api/auth/login`，另加 `isNew`。錯誤代碼：`INVALID_GOOGLE_CREDENTIAL`（400／401）、`GOOGLE_EMAIL_UNVERIFIED`（401）、`ACCOUNT_SUSPENDED`（403）、`GOOGLE_ACCOUNT_MISMATCH`（409）、`GOOGLE_NOT_CONFIGURED`（503）。Email 相同即自動綁定的行為仍請小組 review。
+
+本機設定：`backend/.env` 的 `GOOGLE_CLIENT_ID` 與專案根目錄 `.env` 的 `VITE_GOOGLE_CLIENT_ID` 填同一個 OAuth Client ID（網頁應用程式類型），在 Google Cloud Console 的「已授權的 JavaScript 來源」加入前端網址（例如 `http://localhost:5173`），並重啟前後端。不需要 Client Secret。
 
 ### A-08 管理員登入
 
@@ -150,11 +158,14 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------------------ |
 | GET    | `/api/skills`                             | 無   | 讀取啟用中的分類與技能目錄                                               |
 | GET    | `/api/progress`                           | 會員 | 讀取目前會員完成的技能及版本                                             |
+| GET    | `/api/progress/achievements`              | 會員 | 依登入 session 讀取所有成就定義及本人已取得狀態                         |
 | GET    | `/api/skills/{skillId}/quiz-availability` | 會員 | 只讀取可否開始 C v1 測驗、原因、缺少的先修 ID 和合格題數；不回題目或正解 |
 
 `GET /api/skills` 回傳 `{catalogVersion,categories,skills}`。每個 skill 的正式識別欄位為 `skillId`，並包含 `categoryId`、`category`、`title`、`description`、`learningItems`、`position:{x,y}`、`catalogVersion`、`sortOrder`、`prerequisiteSkillIds`。
 
 `GET /api/progress` 回傳 `{catalogVersion,revision,completedSkillIds}`。`revision` 為十進位字串，首次為 `"0"`；完成清單中的 ID 與技能目錄 `skillId` 完全相同。技能目錄與進度使用同一個 active catalog version 計算方式。
+
+`GET /api/progress/achievements` 需會員 session，會員 ID 只取自已驗證的 session，不接受 request 指定 `userId`。回傳所有成就定義並依定義順序排列；狀態只有 `locked`、`earned`，未取得者 `earnedAt` 為 `null`，不公開尚未持久化的 `eligible`，初版不分頁。每筆包含 `id`、`name`、`description`、`criterion:{type,threshold}`、`status`、`earnedAt`。
 
 B×C 在 [整合討論 #1](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/1) 定案統一採 B 的 `skillId`。這是唯一公開 JSON 欄位名稱；資料庫欄位用 `skill_id`。C issue 舊文中的 `skillNodeId` 應由 C adapter 對齊此契約，不另開一套欄位。
 
@@ -662,11 +673,11 @@ C 已完成核心測驗流程的獨立驗收；最新 main 合併後的 live DB 
 
 會員詳情中的 XP 讀取 `xp_ledger`，進度讀取 `user_skill_completions`。首次完成與 `user_progress_revisions`、首通 XP event 必須同 transaction；C 在 completion service 回傳 `newlyCompleted: true` 時呼叫 E 的 backend-only `enqueueSkillFirstPassXpEvent()`。D 從資料列讀取的事件 envelope 是 `{ eventId, userId, sourceType: \"quiz_attempt\", sourceId: attemptId, eventType: \"skill.first_pass\", payload: { skillId, attemptId, catalogVersion, completedAt } }`。它只表示「某會員首次通過某技能」；新事件的 `amount` 為 `NULL`，由 D 依規則計算並把實際金額寫入 ledger。D 以 `event_id` 和 `(source_type, source_id, event_type)` 防重，重用自然鍵但內容不同視為衝突而不是覆寫。
 
-D worker 預期使用 `FOR UPDATE SKIP LOCKED` 搭配 `lease_token`／`lease_expires_at` claim 工作。確認或回報失敗必須帶當前 token；過期事件可重領，舊 worker 不能確認新 worker 的 lease。Migration 已提供欄位和索引，但 worker SQL 尚待 D 實作與 review。full-jitter 指數退避（5 秒起、上限 1 小時）及最多 12 次是待 D review 的候選值，尚未定案。ledger insert 和 Outbox completed 標記應在同一 DB transaction；`xp_ledger.event_id` unique 保證重試不重複入帳。
+D worker 使用 `FOR UPDATE SKIP LOCKED` 搭配 `lease_token`／`lease_expires_at` claim 工作。確認或回報失敗必須帶當前 token；過期事件可重領，舊 worker 不能確認新 worker 的 lease。Worker 以事件 `catalogVersion` 和 `skillId` 查詢不可覆寫的 `skill_catalog_node_types` 快照，不能以現行 `skills.node_type` 代替歷史分類。`publish_skill_catalog_version()` 由 B/E 目錄發布 Migration 在同一交易中呼叫。採用最多 5 次（含首次）、60 秒 Lease、單筆批次，以及失敗退避 30／60／120／300 秒；永久錯誤立即終止，Ledger insert 和 Outbox completed 標記同一 DB transaction。
 
-D 可先用 `GET /api/me`、`GET /api/skills`、`GET /api/progress` 和 `GET /api/progress/history` 串會員資料、目錄、完成狀態及近期測驗活動。這些 API 只透過 session 查目前會員；`GET /api/progress/history` 目前只含已完成的測驗，不含 XP 入帳明細。
+D 可使用 `GET /api/me`、`GET /api/me/xp`、`GET /api/skills`、`GET /api/progress` 和 `GET /api/progress/history` 串會員資料、已入帳 XP、目錄、完成狀態及近期測驗活動。會員端資料 API 只透過 session 查目前會員；`GET /api/progress/history` 目前只含已完成的測驗，不含 XP 入帳明細。
 
-P2-D-05 要求的 `GET /api/progress/achievements` 和 P2-D-06 指定的 `GET /api/progress/dashboard` 目前尚未加入 Express/OpenAPI；XP worker 的 claim／ack／fail 也不是公開 HTTP API。P2-D-01 的 XP 餘額以 `xp_ledger` 加總，管理員 API 內雖有 XP 欄位，會員端不得使用管理員身份路由。請 D 先提供 XP 等級門檻、成就資料模型、Dashboard 欄位和必要的逐筆 XP 查詢需求，再由 D/E 一起定義會員 session-scoped response 與新增 migration；不可依照尚未存在的 endpoint 開發正式 client。
+P2-D-05 的 `GET /api/progress/achievements` 已加入 Express/OpenAPI，依會員 session 限定資料範圍。P2-D-06 的 `GET /api/progress/dashboard` 尚未加入。XP worker 的 claim／ack／fail 仍是 backend-only，不是公開 HTTP API；會員 XP 餘額以 `xp_ledger` 加總，會員端不得使用管理員身份路由。
 
 ## 管理後端與資料責任
 

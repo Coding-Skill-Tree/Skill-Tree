@@ -23,6 +23,10 @@
 | `010_learning_history_and_idempotency.sql` | 測驗建立冪等鍵、技能名稱快照、學習歷史唯讀 view、XP Outbox worker lease |
 | `011_admin_roles.sql` | 管理員 `owner`／`editor` 角色及唯一啟用最高管理者限制 |
 | `012_email_reset_codes.sql` | 密碼重設碼失敗次數欄位，限制單一驗證碼最多 5 次錯誤輸入 |
+| `013_skill_map_curriculum.sql` | 正式技能目錄與 `skills.node_type` 課程分類 |
+| `014_skill_catalog_history.sql` | 不可覆寫的技能分類版本快照與目錄發布函式 |
+| `015_xp_outbox_retry_terminal_state.sql` | XP 失敗診斷、終止狀態、五次重試上限與過期 Lease 復原欄位 |
+| `016_d05_achievements.sql` | 版本化成就定義與會員成就授予紀錄 |
 
 ## 資料表與關聯
 
@@ -32,12 +36,13 @@
 | `member_profiles` | 暱稱、頭像、學習路線、onboarding、角色及等級 | 一位 user 對一筆 profile；會員只能由 `sid` 對應的 user 更新 |
 | `member_sessions` | session token 雜湊、會員及到期時間 | token 只保存雜湊；停權或登出撤銷 session |
 | `email_tokens` | 舊 Email 驗證／密碼重設碼用途、HMAC 雜湊、到期、失敗次數與使用時間 | 不保存原始驗證碼；重設碼 10 分鐘有效、一次性使用，錯誤 5 次後失效 |
-| `member_auth_identities` | Google provider subject 與會員關聯 | OAuth 流程尚未實作；此表只記錄已確認的 identity link |
+| `member_auth_identities` | Google provider subject 與會員關聯 | `POST /api/auth/google` 首次登入或綁定時寫入 |
 | `admin_accounts`, `admin_sessions` | 獨立後台帳號與 session | `owner` 為唯一最高管理者；`editor` 為組員角色；管理員身份不與會員 session 混用 |
 | `admin_audit_log` | 管理員動作、目標及 metadata | 會員停權／恢復及題目維護操作留存稽核紀錄 |
 | `auth_rate_limits` | scope、雜湊 subject、失敗數、冷卻與寄送節流 | 不以 Email 明文作 rate-limit key |
 | `skill_categories` | 技能分類名稱、排序、啟用狀態 | B 確認正式分類及排序 |
 | `skills` | `skillId`、分類、學習內容、座標、catalog version、排序、啟用狀態 | B 提供正式目錄；E 維護儲存與讀取契約 |
+| `skill_catalog_versions`, `skill_catalog_node_types`, `skill_catalog_state` | 目錄發布版本、完整技能分類快照及目前發布版本 | B/E 目錄發布流程新增版本快照；快照不可更新或刪除；D 依事件版本查詢 XP 分類 |
 | `skill_prerequisites` | 技能節點間先修關係 | 複合主鍵避免同一關係重複；B 負責畫面解鎖判斷 |
 | `questions` | 題目、技能、選項、答案索引、解析、難度、發布／刪除狀態 | E 管理題庫資料；C 確認取題及作答快照格式 |
 | `quiz_attempts` | attempt ID、會員、`skill_id`、技能名稱快照、目錄版本、狀態、答對數／總題數、通過狀態、開始／完成時間、建立冪等 key 與 request fingerprint | C 負責開始、抽題、判分與測驗歷史；正式技能識別欄位為 API 的 `skillId` |
@@ -47,6 +52,8 @@
 | `user_learning_activity_history` | 由已完成測驗投影出的唯讀學習歷史 | View，不複製測驗資料；D 的歷史 API 依 session 會員讀取 |
 | `xp_outbox` | 首次通過事件、來源 key、狀態、重試與 worker lease | C 在首次完成交易中產生事件；D 定義獎勵並消費事件 |
 | `xp_ledger` | 已發放 XP 的不可重複帳本 | event ID 唯一；D 擁有遊戲化規則，E 提供持久化 |
+| `achievements` | 成就定義、門檻、顯示順序與 rule version | D 確認規則；E 以版本化 migration 管理定義 |
+| `member_achievements` | 會員首次取得時間、來源與規則版本 | 複合主鍵防重；會員刪除時 cascade；D/E 同交易授予 |
 | `schema_migrations` | migration 檔名、checksum、套用時間 | migration runner 管理，不由應用程式直接寫入 |
 
 ## 核心欄位字典
@@ -77,8 +84,10 @@
 | `xp_outbox.payload` | JSONB | 只放 `skillId`、`attemptId`、`catalogVersion`、`completedAt` |
 | `xp_outbox.status`, `attempts`, `available_at` | VARCHAR(20), INTEGER, TIMESTAMPTZ | pending／processing／completed／failed、已 claim 次數與下次可處理時間 |
 | `xp_outbox.lease_token`, `lease_expires_at` | UUID NULL, TIMESTAMPTZ NULL | processing worker fence；兩欄必須同時為 NULL 或同時有值 |
+| `xp_outbox.last_failed_at`, `last_error_code`, `terminal_at` | TIMESTAMPTZ, VARCHAR(80), TIMESTAMPTZ | 最近失敗時間、安全錯誤代碼；`terminal_at` 有值代表不再自動 claim |
 | `xp_ledger.event_id` | UUID UNIQUE FK | 一個 outbox event 最多一筆實際入帳 |
 | `xp_ledger.amount` | INTEGER | D 計算的實際獎勵，必須大於 0 |
+| `skill_catalog_node_types.catalog_version`, `skill_id`, `node_type` | INTEGER, VARCHAR(80), VARCHAR(24) | 複合主鍵；每個已發布版本保存完整且不可覆寫的分類快照 |
 
 ## 重要資料不變條件
 
@@ -87,6 +96,7 @@
 - 正式題庫查詢只取 `active`、`published`、未軟刪除、非展示題，且技能與分類都啟用的題目。
 - 題庫答案索引必須是選項範圍內不重複的整數。資料庫 constraints 與 API 驗證雙重保護；單選相容欄位不可取代 `correct_choices`。
 - `GET /api/skills` 與 `GET /api/progress` 使用相同條件計算 `catalogVersion`。會員 progress 只回目前會員的完成 ID 和 revision。
+- XP Worker 必須使用 Outbox payload 的 `catalogVersion` 與 `skillId` 查 `skill_catalog_node_types`；不得改用現行 `skills.node_type`。新目錄 Migration 完成技能資料更新後，須在同一交易呼叫 `publish_skill_catalog_version(new_version)`；該函式更新 active version 並寫入完整分類快照。過往已被覆寫的分類無法回填，找不到快照的舊事件不得猜測獎勵。
 - `npm run db:question-coverage` 分別列出一般正式題數與 C 首版可用題數；C MVP 技能須至少有 5 道符合其單選三選項規格的題目。官方 MVP `skillId` 清單待 C 確認；展示 seed 不算正式題庫。
 
 ## 測驗、學習歷史與冪等規則
@@ -113,7 +123,7 @@ XP Outbox 是「首通事件」，不預先假設獎勵點數。新事件的 `am
 
 Outbox 消費端讀取欄位時組成 `{ eventId, userId, sourceType, sourceId, eventType, payload }`；`userId` 來自資料列，payload 僅含 `skillId`、`attemptId`、`catalogVersion`、`completedAt`。會員 Email、姓名、cookie、答案和題目正解不進入事件 payload。
 
-Worker 每次 claim 都增加 `attempts`。D 尚需和 E 定案重試間隔、lease 長度與最大嘗試次數；目前的候選方案是 full-jitter 指數退避（5 秒起、上限 1 小時）、最多 claim 12 次。定案前，候選值不可視為正式契約。到達上限的事件須保留供管理員檢查；過期 processing lease 若已到上限，不再自動執行發獎。
+XP Worker 每次 claim 都增加 `attempts`；目前設定為最多 5 次（首次包含）、60 秒 Lease、批次 1 筆。暫時性錯誤在前四次失敗後分別等待 30、60、120、300 秒；永久性錯誤立即標記 terminal `failed`。第五次失敗及已達上限的過期 Lease 會寫入 `terminal_at`，停止自動 claim；`last_failed_at` 與 `last_error_code` 保留查詢線索。失敗重排使用既有 `available_at`。
 
 `quiz_attempts_completed_result_required` 以 `NOT VALID` 加入，確保新建立或更新成 completed 的 attempt 一定有完成時間、答對數和通過結果；舊資料不會因 migration 自動中斷。正式驗收前需盤點舊 completed rows，再修復或驗證此 constraint。
 
@@ -129,5 +139,5 @@ Worker 每次 claim 都增加 `attempts`。D 尚需和 E 定案重試間隔、le
 
 - B 已確認標準識別名稱為 `skillId`；正式技能清單、分類、排序、目錄版本更新方式及停用技能的進度顯示仍由 B 提供。
 - C 負責在共用 Express 實作測驗 endpoints；必須遵守本文件的 attempt 快照、答案不可外洩、結算交易和建立冪等 key 規則。
-- D 負責 XP event 消費、獎勵金額、重試上限／間隔、等級計算及展示欄位；Outbox 已提供 lease 與 fencing 欄位。`member_profiles.level` 目前只有預設值 `1`，尚無等級門檻資料；目前也沒有成就定義／取得紀錄表。需要這些資料時由 D 提 migration 與唯一性規則，避免拿既有表存放不同業務概念。
+- D 負責 XP event 消費、獎勵金額、重試上限／間隔、等級計算及展示欄位；Outbox 已提供 lease 與 fencing 欄位。`member_profiles.level` 目前只有預設值 `1`，尚無等級門檻資料。D-05 成就定義與會員取得紀錄已由 migration 016 建立。
 - A 確認會員 profile 欄位、註冊後直接進 onboarding、歡迎信及密碼重設畫面行為。新註冊不經 Email 驗證連結。

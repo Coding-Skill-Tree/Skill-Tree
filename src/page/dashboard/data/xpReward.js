@@ -1,5 +1,5 @@
 export const xpRewards = {
-  "HTML-001": 5,
-  "CSS-001": 10,
-  "JS-001": 15,
+  HTML: 5,
+  CSS: 10,
+  JS: 15,
 };

@@ -232,6 +232,124 @@
         }
       }
     },
+    "/api/auth/google": {
+      "post": {
+        "tags": [
+          "Member Auth"
+        ],
+        "summary": "Google 登入／註冊",
+        "operationId": "authenticateWithGoogle",
+        "description": "以 Google Identity Services 取得的 ID Token 登入或註冊。已綁定的 Google 帳號直接登入；Email 與既有會員相同時自動綁定；否則建立沒有密碼的新會員。成功時設定 HttpOnly sid cookie。後端需設定 GOOGLE_CLIENT_ID。credential 只能由前端的 Google 按鈕取得，無法在 API Explorer 手動編造。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoogleAuthRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "既有會員登入成功",
+            "headers": {
+              "Set-Cookie": {
+                "$ref": "#/components/headers/MemberSessionCookie"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoogleAuthResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "建立新會員並登入",
+            "headers": {
+              "Set-Cookie": {
+                "$ref": "#/components/headers/MemberSessionCookie"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoogleAuthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_GOOGLE_CREDENTIAL：缺少 credential 或格式不符",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_GOOGLE_CREDENTIAL：Token 驗證失敗；GOOGLE_EMAIL_UNVERIFIED：Google Email 未驗證",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCOUNT_SUSPENDED：帳號已停權；或請求來源不被允許",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "GOOGLE_ACCOUNT_MISMATCH：此會員已綁定另一個 Google 帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "429": {
+            "description": "RATE_LIMITED：請求過於頻繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "GOOGLE_NOT_CONFIGURED：後端未設定 GOOGLE_CLIENT_ID；或資料庫無法使用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
     "/api/auth/logout": {
       "post": {
         "tags": [
@@ -451,6 +569,42 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MemberResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/me/xp": {
+      "get": {
+        "tags": [
+          "Member Auth"
+        ],
+        "summary": "讀取目前會員累積 XP",
+        "description": "加總 xp_ledger 中目前 sid session 會員已入帳的 XP；不包含尚未處理的 Outbox 事件，也不接受 userId 參數。",
+        "operationId": "getCurrentMemberXp",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "累積 XP，以十進位整數字串回傳；尚無紀錄時為 0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberXpResponse"
                 }
               }
             }
@@ -891,6 +1045,42 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProgressResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/progress/achievements": {
+      "get": {
+        "tags": [
+          "Member Progress"
+        ],
+        "summary": "讀取會員成就",
+        "description": "回傳所有成就定義及目前會員已持久化的取得狀態。會員 ID 僅由 sid session 決定；未取得者以 locked 顯示，不回傳 eligible。",
+        "operationId": "getMemberAchievements",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "依定義順序回傳成就；未取得者 earnedAt 為 null。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberAchievementsResponse"
                 }
               }
             }
@@ -2222,6 +2412,33 @@
           }
         }
       },
+      "MemberXpResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "totalXp"
+            ],
+            "properties": {
+              "totalXp": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            }
+          }
+        }
+      },
       "RegisterRequest": {
         "type": "object",
         "required": [
@@ -2238,6 +2455,40 @@
             "$ref": "#/components/schemas/Password"
           }
         }
+      },
+      "GoogleAuthRequest": {
+        "type": "object",
+        "required": [
+          "credential"
+        ],
+        "properties": {
+          "credential": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Google ID Token"
+          }
+        }
+      },
+      "GoogleAuthResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MemberResponse"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "isNew": {
+                    "type": "boolean",
+                    "description": "本次是否建立新會員"
+                  }
+                }
+              }
+            }
+          }
+        ]
       },
       "MemberLoginRequest": {
         "type": "object",
@@ -3090,6 +3341,94 @@
                 "type": "array",
                 "items": {
                   "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AchievementCriterion": {
+        "type": "object",
+        "required": [
+          "type",
+          "threshold"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "total_xp",
+              "completed_skills"
+            ]
+          },
+          "threshold": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "MemberAchievementItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "criterion",
+          "status",
+          "earnedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string"
+          },
+          "criterion": {
+            "$ref": "#/components/schemas/AchievementCriterion"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "locked",
+              "earned"
+            ]
+          },
+          "earnedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "MemberAchievementsResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MemberAchievementItem"
                 }
               }
             }

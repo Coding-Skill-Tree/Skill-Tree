@@ -8,17 +8,17 @@ const ProfileInfo = () => {
       <img
         className="profile-avatar"
         src={ImageExample}
-        alt={mockUsers["alice"].name}
+        alt={mockUsers["Alice"].name}
       />
       <div className="profile-info-text">
-        <h2>{mockUsers["alice"].name}</h2>
+        <h2>{mockUsers["Alice"].name}</h2>
         <p className="profile-detail">
           <span aria-hidden="true">✉</span>
-          {mockUsers["alice"].email}
+          {mockUsers["Alice"].email}
         </p>
         <p className="profile-detail">
           <span aria-hidden="true">◷</span>加入時間：
-          {mockUsers["alice"].startDate}
+          {mockUsers["Alice"].startDate}
         </p>
       </div>
     </article>

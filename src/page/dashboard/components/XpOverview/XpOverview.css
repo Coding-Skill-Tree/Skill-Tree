@@ -16,13 +16,21 @@
   font-weight: 550;
   letter-spacing: 0;
 }
-.xp-recent {
+.xp-message {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-accent);
+  color: var(--color-text-muted);
   font-size: 13px;
 }
-.xp-recent span:last-child {
-  color: var(--color-text-muted);
+.xp-message[role="alert"] {
+  color: var(--color-danger, #b54747);
+}
+.xp-message button {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  background: transparent;
+  cursor: pointer;
 }
