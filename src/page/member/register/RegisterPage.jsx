@@ -4,7 +4,8 @@ import AuthLayout from "../../auth/components/AuthLayout.jsx";
 import { Field, PasswordField } from "../../auth/components/AuthFields.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
 import { ApiRequestError } from "../../../services/api.js";
-import { registerMember } from "../../../services/memberAuth.js";
+import GoogleButton from "../../auth/components/GoogleButton.jsx";
+import { googleAuth, registerMember } from "../../../services/memberAuth.js";
 import { normalizeEmail, validateEmail } from "../forget_pwd/utils/validators.js";
 import { validateConfirm, validatePassword } from "../reset_pwd/utils/validators.js";
 import { ROUTES } from "../forget_pwd/data/authContent.js";
@@ -30,6 +31,20 @@ export default function RegisterPage() {
   const emailError = serverErrors.email || (touched.email ? validateEmail(email) : "");
   const passwordError = serverErrors.password || (touched.password ? validatePassword(password) : "");
   const confirmError = touched.confirm ? validateConfirm(password, confirmPassword) : "";
+
+  async function handleGoogle(credential) {
+    setSubmitting(true);
+    setNotice(null);
+    try {
+      const member = await googleAuth(credential);
+      navigate(member.onboardingCompleted ? ROUTES.learn : ROUTES.onboarding, { replace: true });
+    } catch (error) {
+      const known = error instanceof ApiRequestError && ["ACCOUNT_SUSPENDED", "GOOGLE_ACCOUNT_MISMATCH", "GOOGLE_EMAIL_UNVERIFIED", "INVALID_GOOGLE_CREDENTIAL"].includes(error.code);
+      setNotice({ id: Date.now(), text: known ? error.message : TEXT.genericError });
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -68,8 +83,7 @@ export default function RegisterPage() {
           <form className="st-register-form" onSubmit={handleSubmit} noValidate>
             <fieldset className="st-register-card">
               <legend>註冊</legend>
-              {/* Google 註冊僅預留畫面，尚未串接 OAuth。 */}
-              <button type="button" className="st-register-button st-register-google">使用 Google 註冊</button>
+              <GoogleButton mode="signup" onCredential={handleGoogle} disabled={submitting} fallbackClassName="st-register-button st-register-google" />
               <div className="st-register-divider">或</div>
               <Field
                 id="register-email"

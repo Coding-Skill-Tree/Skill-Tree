@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 註冊 | `POST /api/auth/register` | `{email,password}`；同一 transaction 建立 user、profile、session；`201` 設定 `sid` 並回 `nextStep: "/onboarding"`，不寄驗證信 |
 | 登入／登出 | `POST /api/auth/login`、`POST /api/auth/logout` | 登入成功設定 HttpOnly `sid` cookie；登出回 `204` |
+| Google 登入／註冊 | `POST /api/auth/google` | `{credential}`；成功設定 `sid` cookie，回會員資料與 `isNew`；依 `onboardingCompleted` 導頁 |
 | 讀會員 | `GET /api/me` | 用 `sid` 識別會員；`userId` 是字串 |
 | 更新 profile | `PATCH /api/me/profile` | `{username,avatarId}`；會員 ID 由 session 決定 |
 | 申請密碼重設 | `POST /api/auth/forgot-password` | `{email}`；回 `{emailRegistered,codeSent}`，已註冊且通過節流時寄六位數碼 |
@@ -45,7 +46,7 @@ await resetPassword("member@example.test", "004219", "NewPassword9");
 - E 維護 `users`、`member_profiles`、`member_sessions`、`email_tokens`、`auth_rate_limits` 的共用 schema、session middleware 和 routes。
 - A 提供會員 UI 欄位與 onboarding 產品流程；若需要新的 profile 欄位，先在 API 契約提出，再由 E 新增 migration 和 API adapter。
 - 前端不得直接寫 `users` 或替 request body 增加 `userId`。會員 ID 一律從經驗證的 `sid` 推導。
-- Google/OAuth identity table 目前只是 schema 預留，OAuth 路由尚未實作；畫面不能把它當成已可用登入方式。
+- Google 登入已可使用：前端用 `src/page/auth/components/GoogleButton.jsx` 與 `memberAuth.js` 的 `googleAuth()`；環境設定見[共用契約](../api-contract.md)。
 
 ## A 需要協助確認／交付的項目
 

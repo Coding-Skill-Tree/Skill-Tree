@@ -337,7 +337,7 @@ API Explorer 和瀏覽器會保留 HttpOnly session cookie。登入成功後再�
 | 身份 | 方法與路由 | 用途 |
 | --- | --- | --- |
 | 公開 | `GET /api/health`、`GET /api/skills` | 檢查服務；讀取啟用的技能目錄。 |
-| 會員登入前 | `POST /api/auth/register`、`POST /api/auth/login`、`POST /api/auth/forgot-password`、`POST /api/auth/reset-password/verify`、`POST /api/auth/reset-password` | 註冊後寄歡迎信；以六位數碼重設密碼。舊 `/verify-email` 只供仍有效的舊連結相容。 |
+| 會員登入前 | `POST /api/auth/register`、`POST /api/auth/login`、`POST /api/auth/google`、`POST /api/auth/forgot-password`、`POST /api/auth/reset-password/verify`、`POST /api/auth/reset-password` | 註冊後寄歡迎信；以六位數碼重設密碼。舊 `/verify-email` 只供仍有效的舊連結相容。 |
 | 會員 session | `POST /api/auth/logout`、`POST /api/auth/change-password`、`GET /api/me`、`PATCH /api/me/profile`、`GET /api/progress`、本機版 `GET /api/progress/history` | 會員本人操作／查詢；以 session cookie 決定身份。 |
 | 管理員登入前／session | `POST /api/admin/auth/login`、`GET /api/admin/me`、`POST /api/admin/auth/logout` | 獨立管理員登入狀態；管理員帳號由 `admin:create` 命令建立。 |
 | 管理員 session | `/api/admin/questions`、`/api/admin/members` | 題庫 CRUD、搜尋與摘要；會員查詢、詳情、停權／恢復。需管理員 session。 |

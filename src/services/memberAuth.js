@@ -14,6 +14,13 @@ export function loginMember({ email, password }) {
   });
 }
 
+export function googleAuth(credential) {
+  return apiRequest("/auth/google", {
+    method: "POST",
+    body: JSON.stringify({ credential }),
+  });
+}
+
 export function getMe() {
   return apiRequest("/me");
 }

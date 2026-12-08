@@ -82,7 +82,7 @@ A–E 共用的正式路由、欄位名稱、回應格式、認證方式及資�
 - `GET /api/progress`：登入會員讀取 `catalogVersion`、`revision`、`completedSkillIds`。C 後端在 transaction 中呼叫 E 的 completion service 寫入通過的技能；沒有瀏覽器可傳入 `userId` 的通用寫入端點。
 - `GET /api/skills/{skillId}/quiz-availability`：會員檢查先修狀態及符合 C v1 規格的正式題數，不會回傳題目或答案。`POST /api/quizzes/attempts` 與 `GET /api/quizzes/attempts/:attemptId` 已掛載測驗建立與讀題；答案提交、結算 routes 尚未完成。E 提供的學習歷史查詢為 `GET /api/progress/history?skillId=...`。冪等重試規則見[操作說明](docs/idempotency-key-guide.md)。
 
-成功回應使用 `{ "success": true, "data": ... }`，錯誤使用 `{ "success": false, "error": { "code", "message", "requestId", "fields?" } }`。BIGINT ID 以字串傳送，時間使用 UTC ISO 8601。管理員會員 API 對齊 A 組第一階段假 API 欄位；角色和等級存於會員資料，等級公式仍待小組確認；Google 綁定資料由 `member_auth_identities` 保存，但 OAuth 串接尚未實作。XP 與分類進度分別讀取帳本和完成紀錄。前端共用 API client 在 `src/services/api.js`；管理員登入和題庫 adapter 分別在 `src/services/adminAuth.js`、`src/services/adminQuestions.js`。
+成功回應使用 `{ "success": true, "data": ... }`，錯誤使用 `{ "success": false, "error": { "code", "message", "requestId", "fields?" } }`。BIGINT ID 以字串傳送，時間使用 UTC ISO 8601。管理員會員 API 對齊 A 組第一階段假 API 欄位；角色和等級存於會員資料，等級公式仍待小組確認；Google 綁定資料由 `member_auth_identities` 保存，會員可透過 `POST /api/auth/google` 以 Google 登入或註冊（設定方式見 `docs/api-contract.md`）。XP 與分類進度分別讀取帳本和完成紀錄。前端共用 API client 在 `src/services/api.js`；管理員登入和題庫 adapter 分別在 `src/services/adminAuth.js`、`src/services/adminQuestions.js`。
 
 ### 共用回應與錯誤格式（E-06）
 
@@ -120,7 +120,7 @@ A–E 共用的正式路由、欄位名稱、回應格式、認證方式及資�
 
 管理員題目詳情 API 回傳 `answerMode`、`choices`、`choiceExplanations`、`correctChoices` 和整題 `explanation`。資料庫 migration 008 將這些欄位加到題目與作答快照；快照另保存 `selectedChoices`，讓 C 能保存多選答案。C 負責測驗介面、答案判定、計分方式及結果呈現；E 提供題目資料、持久化欄位與 API 契約。多選題目前不定義部分給分。
 
-資料庫進度表使用 `user_skill_completions`，migration 006 將舊 scaffold 表名 `completed_skills` 遷移至共用名稱；migration 007 增加會員角色、等級與 Google 綁定資料。等級計算規則和 Google OAuth 流程仍待小組確認，既有 migration 保持不變。
+資料庫進度表使用 `user_skill_completions`，migration 006 將舊 scaffold 表名 `completed_skills` 遷移至共用名稱；migration 007 增加會員角色、等級與 Google 綁定資料。等級計算規則仍待小組確認，既有 migration 保持不變。
 
 C 負責測驗開始、作答和評分；本分支已掛載建立／讀題 routes，並採用 E 的題庫可用性服務。答案提交與結算 endpoints 尚待完成；不得把管理員題庫 API 或正解欄位提供給瀏覽器。C 的 MVP 技能每項至少需 5 道符合首版題型的正式已發布題目；`npm run db:question-coverage` 會分列一般正式題數與 C 可用題數，展示 seed 不算正式題目。正式技能清單仍待 B/C 確認；8 題是題庫內容規劃目標，不是建立測驗的最低門檻。
 
