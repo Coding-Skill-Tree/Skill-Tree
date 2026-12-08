@@ -112,3 +112,25 @@
     padding: 36px 32px;
   }
 }
+
+/* ---------- 文字連結（專屬名稱，避免和全站 .text-link 衝突） ---------- */
+.auth-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-text-link:hover {
+  color: var(--color-text);
+}
+
+.auth-text-link[aria-disabled="true"] {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  text-decoration: none;
+  cursor: not-allowed;
+}

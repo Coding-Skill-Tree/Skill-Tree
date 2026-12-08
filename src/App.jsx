@@ -49,10 +49,7 @@ function App() {
           path="/quiz/attempts/:attemptId/result"
           element={<QuizResultPage />}
         />
-        <Route
-          path="/quizs"
-          element={<Navigate to="/learn/html-basics" replace />}
-        />
+        <Route path="/quizs" element={<Navigate to="/learn/H01" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/admin/*" element={<AdminApp />} />
         {import.meta.env.DEV && (

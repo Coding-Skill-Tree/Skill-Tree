@@ -107,9 +107,6 @@ function ForgotPasswordPage() {
             >
               {sending ? FORGOT_TEXT.sendingLabel : FORGOT_TEXT.submitLabel}
             </button>
-            <a className="text-link" href={ROUTES.login}>
-              {FORGOT_TEXT.backToLogin}
-            </a>
           </div>
         </form>
       </AuthCard>

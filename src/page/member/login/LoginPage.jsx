@@ -7,7 +7,7 @@ import { ApiRequestError } from "../../../services/api.js";
 import { loginMember } from "../../../services/memberAuth.js";
 import { normalizeEmail, validateEmail } from "../forget_pwd/utils/validators.js";
 import { ROUTES } from "../forget_pwd/data/authContent.js";
-import "../../auth/LoginPage.css";
+import "./LoginPage.css";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -64,6 +64,11 @@ export default function LoginPage() {
           <fieldset className="st-login__panel" disabled={submitting}>
             <legend className="st-login__title" id="login-title">登入</legend>
             <p className="st-login__description">登入後繼續建立角色或回到你的學習進度。</p>
+            {/* Google 登入僅預留畫面，尚未串接 OAuth。 */}
+            <button className="st-login__button st-login__google" type="button">
+              使用 Google 登入
+            </button>
+            <div className="st-login__divider">或</div>
 
             <div className="st-login__field">
               <label className="st-login__label" htmlFor="login-email">Email</label>

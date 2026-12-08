@@ -1,5 +1,5 @@
 export const tutorialsBySkillId = {
-  "html-basics": {
+  H01: {
     label: "HTML / H01",
     title: "認識網頁與 HTML",
     description:

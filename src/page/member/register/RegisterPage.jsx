@@ -8,7 +8,7 @@ import { registerMember } from "../../../services/memberAuth.js";
 import { normalizeEmail, validateEmail } from "../forget_pwd/utils/validators.js";
 import { validateConfirm, validatePassword } from "../reset_pwd/utils/validators.js";
 import { ROUTES } from "../forget_pwd/data/authContent.js";
-import "../../auth/RegisterPage.css";
+import "./RegisterPage.css";
 
 const TEXT = {
   passwordHint: "8 到 25 個英文字母與數字，且至少各包含一個。",
@@ -68,6 +68,9 @@ export default function RegisterPage() {
           <form className="st-register-form" onSubmit={handleSubmit} noValidate>
             <fieldset className="st-register-card">
               <legend>註冊</legend>
+              {/* Google 註冊僅預留畫面，尚未串接 OAuth。 */}
+              <button type="button" className="st-register-button st-register-google">使用 Google 註冊</button>
+              <div className="st-register-divider">或</div>
               <Field
                 id="register-email"
                 label="Email"

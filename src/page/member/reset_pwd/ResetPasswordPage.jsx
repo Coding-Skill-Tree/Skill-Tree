@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { RESET_TEXT, ROUTES } from "./data/resetContent.js";
 import { validateConfirm, validatePassword } from "./utils/validators.js";
@@ -10,6 +10,9 @@ import AuthHeader from "../forget_pwd/components/AuthHeader/AuthHeader.jsx";
 import AuthCard from "../forget_pwd/components/AuthCard/AuthCard.jsx";
 import TextField from "../forget_pwd/components/TextField/TextField.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
+
+// 與後端 forgot-password 的 60 秒重發間隔一致：進頁面（剛寄出驗證碼）後倒數，歸零才開放重新申請。
+const RESEND_COOLDOWN_SECONDS = 60;
 
 function ResetPasswordPage() {
   const location = useLocation();
@@ -23,6 +26,7 @@ function ResetPasswordPage() {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [codeError, setCodeError] = useState("");
+  const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SECONDS);
   const [notice, setNotice] = useState(null);
   const codeRef = useRef(null);
   const passwordRef = useRef(null);
@@ -35,6 +39,12 @@ function ResetPasswordPage() {
   const passwordError = validatePassword(password);
   const confirmError = validateConfirm(password, confirm);
   const fieldsDisabled = sending;
+
+  useEffect(() => {
+    if (cooldown <= 0) return undefined;
+    const timer = setTimeout(() => setCooldown((seconds) => seconds - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -101,7 +111,6 @@ function ResetPasswordPage() {
               onChange={(value) => { setCode(value.replace(/\D/gu, "").slice(0, 6)); setCodeError(""); }}
               onBlur={() => setTouched((state) => ({ ...state, code: true }))}
               error={codeError || (touched.code ? localCodeError : "")}
-              hint={RESET_TEXT.codeHint}
             />
             <PasswordField
               id="new-password"
@@ -130,7 +139,11 @@ function ResetPasswordPage() {
               <button type="submit" className="btn btn-primary btn-large btn-block" disabled={fieldsDisabled}>
                 {sending ? RESET_TEXT.sendingLabel : RESET_TEXT.submitLabel}
               </button>
-              <a className="text-link" href={ROUTES.forgotPassword}>{RESET_TEXT.requestNewCode}</a>
+              {cooldown <= 0 ? (
+                <a className="auth-text-link" href={ROUTES.forgotPassword}>{RESET_TEXT.requestNewCode}</a>
+              ) : (
+                <span className="auth-text-link" aria-disabled="true">{RESET_TEXT.requestNewCode}（{cooldown}）</span>
+              )}
             </div>
           </form>
         )}
