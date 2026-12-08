@@ -1,125 +1,83 @@
+import { useEffect, useState } from "react";
 import "./SkillProgress.css";
-import {
-  Check,
-  OpenBook,
-  BookLock,
-  NavArrowLeft,
-  NavArrowRight,
-} from "iconoir-react";
+import { Check, OpenBook, BookLock, NavArrowLeft, NavArrowRight } from "iconoir-react";
+import { loadSkillProgress } from "../../service/skillProgress.js";
 
-const SkillProgress = () => (
-  <article className="panel-card skill-panel">
-    <header className="panel-heading">
-      <div>
-        <h2>技能學習進度</h2>
-      </div>
-      <span className="completion-rate">
-        33<small>%</small>
-      </span>
-    </header>
-    <div className="skill-stats">
-      <div>
-        <span className="stat-symbol completed-symbol" aria-hidden="true">
-          <Check />
+const SkillProgress = () => {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  async function load() {
+    try {
+      setData(await loadSkillProgress());
+      setError("");
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "進度載入失敗，請稍後重試。");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function refresh() {
+    setLoading(true);
+    setError("");
+    void load();
+  }
+
+  useEffect(() => {
+    let active = true;
+    loadSkillProgress()
+      .then((result) => { if (active) setData(result); })
+      .catch((loadError) => {
+        if (active) setError(loadError instanceof Error ? loadError.message : "進度載入失敗，請稍後重試。");
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+  return (
+    <article className="panel-card skill-panel" data-progress-revision={data?.revision}>
+      <header className="panel-heading">
+        <div><h2>技能學習進度</h2></div>
+        <span className="completion-rate" aria-label={`整體完成率 ${data?.percent ?? 0}%`}>
+          {loading ? "—" : data?.percent ?? 0}<small>%</small>
         </span>
-        <strong>8</strong>
-        <span>已完成</span>
-      </div>
-      <div>
-        <span className="stat-symbol progress-symbol" aria-hidden="true">
-          <OpenBook />
-        </span>
-        <strong>3</strong>
-        <span>學習中</span>
-      </div>
-      <div>
-        <span className="stat-symbol locked-symbol" aria-hidden="true">
-          <BookLock />
-        </span>
-        <strong>13</strong>
-        <span>尚未開始</span>
-      </div>
-    </div>
-    <div className="category-list">
-      <div className="category-row">
-        <div className="category-label">
-          <strong>HTML</strong>
-          <span>3 / 3</span>
+      </header>
+      {error ? (
+        <div className="skill-progress-message" role="alert">
+          <p>{error}</p><button type="button" onClick={() => void refresh()}>重新載入</button>
         </div>
-        <div
-          className="progress-track"
-          role="progressbar"
-          aria-label="HTML完成 100%"
-          aria-valuenow="100"
-          aria-valuemin="0"
-          aria-valuemax="100"
-        >
-          <span className="progress-web" />
-        </div>
-      </div>
-      <div className="category-row">
-        <div className="category-label">
-          <strong>CSS</strong>
-          <span>5 / 8</span>
-        </div>
-        <div
-          className="progress-track"
-          role="progressbar"
-          aria-label="CSS完成 63%"
-          aria-valuenow="63"
-          aria-valuemin="0"
-          aria-valuemax="100"
-        >
-          <span className="progress-style" />
-        </div>
-      </div>
-      <div className="category-row">
-        <div className="category-label">
-          <strong>JavaScript</strong>
-          <span>0 / 7</span>
-        </div>
-        <div
-          className="progress-track"
-          role="progressbar"
-          aria-label="JavaScript完成 0%"
-          aria-valuenow="0"
-          aria-valuemin="0"
-          aria-valuemax="100"
-        >
-          <span className="progress-js" />
-        </div>
-      </div>
-      <div className="category-row">
-        <div className="category-label">
-          <strong>React</strong>
-          <span>0 / 6</span>
-        </div>
-        <div
-          className="progress-track"
-          role="progressbar"
-          aria-label="React完成 0%"
-          aria-valuenow="0"
-          aria-valuemin="0"
-          aria-valuemax="100"
-        >
-          <span className="progress-react" />
-        </div>
-      </div>
-      <div className="panel-bottom skill-progress">
-        <a href="#" className="watch-all-progress">
-          查看所有進度
-        </a>
-        <div className="arrow-btn-container">
-          <button className="arrow-btn">
-            <NavArrowLeft />
-          </button>
-          <button className="arrow-btn">
-            <NavArrowRight />
-          </button>
-        </div>
-      </div>
-    </div>
-  </article>
-);
+      ) : loading ? (
+        <p className="skill-progress-message" role="status">正在載入技能進度…</p>
+      ) : (
+        <>
+          <div className="skill-stats">
+            <div><span className="stat-symbol completed-symbol" aria-hidden="true"><Check /></span><strong>{data.completed}</strong><span>已完成</span></div>
+            <div><span className="stat-symbol progress-symbol" aria-hidden="true"><OpenBook /></span><strong>{data.incomplete}</strong><span>未完成</span></div>
+            <div><span className="stat-symbol locked-symbol" aria-hidden="true"><BookLock /></span><strong>{data.total}</strong><span>技能總數</span></div>
+          </div>
+          {data.total === 0 ? (
+            <p className="skill-progress-message">目前沒有可統計的技能。</p>
+          ) : (
+            <div className="category-list">
+              {data.categories.map((category) => (
+                <div className="category-row" key={category.id}>
+                  <div className="category-label"><strong>{category.name}</strong><span>{category.completed} / {category.total}</span></div>
+                  <div className="progress-track" role="progressbar" aria-label={`${category.name}完成率 ${category.percent}%`} aria-valuenow={category.percent} aria-valuemin="0" aria-valuemax="100">
+                    <span className="skill-progress-fill" style={{ width: `${category.percent}%` }} />
+                  </div>
+                </div>
+              ))}
+              <div className="panel-bottom skill-progress">
+                <span className="watch-all-progress">依目前技能目錄統計</span>
+                <div className="arrow-btn-container" aria-hidden="true"><NavArrowLeft /><NavArrowRight /></div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </article>
+  );
+};
 
 export default SkillProgress;

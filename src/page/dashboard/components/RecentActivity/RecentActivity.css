@@ -53,17 +53,24 @@
   color: var(--color-text-muted);
   font-size: 12px;
 }
-.activity-xp {
+.activity-status {
   color: var(--color-accent);
   font-size: 12px;
   white-space: nowrap;
+}
+.activity-status[data-status="failed"] {
+  color: var(--color-text-muted);
+}
+.activity-message {
+  padding: 15px 0;
+  color: var(--color-text-muted);
 }
 
 .watch-all-activity {
   align-self: flex-end;
 }
 
-/* Retain enough space for the XP reward on narrow screens. */
+/* Keep the activity status readable on narrow screens. */
 @media (max-width: 639px) {
   .activity-list li {
     grid-template-columns: 10px minmax(0, 1fr) auto;
