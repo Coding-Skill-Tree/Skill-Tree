@@ -85,6 +85,32 @@
   color: var(--color-text-muted);
 }
 
+.achievement-card[data-status="locked"] {
+  opacity: 0.72;
+}
+
+.achievement-status {
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.achievement-message {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  color: var(--color-text-muted);
+}
+
+.achievement-message button {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  cursor: pointer;
+}
+
 /* Use two cards per row on tablet and one per row on small phones. */
 @media (max-width: 940px) {
   .achievement-grid {

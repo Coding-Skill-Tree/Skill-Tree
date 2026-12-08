@@ -1,38 +1,40 @@
 import { useEffect, useState } from "react";
 import "./XpOverview.css";
-import { mockUsers, xpRecords } from "../../data/mockData.js";
+import { getMemberXp } from "../../service/memberXpService.js";
 
 const XpOverview = () => {
-  // 重新渲染用的狀態
-  const [refreshCount, setRefreshCount] = useState(0);
+  const [totalXp, setTotalXp] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [reloadCount, setReloadCount] = useState(0);
 
-  // 監聽 XP 更新事件
   useEffect(() => {
-    const handleXpUpdate = () => {
-      setRefreshCount((prev) => prev + 1);
-    };
+    let isMounted = true;
 
+    async function loadXp() {
+      setIsLoading(true);
+      setErrorMessage("");
+      try {
+        const currentXp = await getMemberXp();
+        if (isMounted) setTotalXp(currentXp);
+      } catch {
+        if (isMounted) setErrorMessage("XP 資料暫時無法載入，請稍後重試。");
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    }
+
+    function handleXpUpdate() {
+      void loadXp();
+    }
+
+    void loadXp();
     window.addEventListener("xp-updated", handleXpUpdate);
-
     return () => {
+      isMounted = false;
       window.removeEventListener("xp-updated", handleXpUpdate);
     };
-  }, []);
-  // 取得目前使用者的累積 XP
-  // 1. 從 mockUsers 找到 alice
-  const currentId = "Alice";
-  const user = mockUsers[currentId];
-  // 2. 找到 alice 後，取得她的 totalXp
-  // 3. 如果找不到使用者，顯示 0
-  const totalXp = user ? user.totalXp : 0;
-
-  // 篩選目前使用者的 XP 紀錄
-  const filterXpRecords = xpRecords.filter(
-    (record) => record.userId === currentId,
-  );
-
-  // 計算近期獲得的 XP
-  const recentXp = filterXpRecords.reduce((sum, record) => sum + record.xp, 0);
+  }, [reloadCount]);
 
   return (
     <article className="summary-card xp-card">
@@ -43,14 +45,21 @@ const XpOverview = () => {
         <span className="eyebrow">累積經驗值</span>
       </div>
       <p className="summary-number">
-        {totalXp}
+        {isLoading && totalXp === null ? "—" : totalXp ?? "—"}
         <span>XP</span>
       </p>
-      <div className="xp-recent">
-        <span aria-hidden="true">↗</span>
-        <strong>+{recentXp} XP</strong>
-        <span>近期獲得</span>
-      </div>
+      {errorMessage ? (
+        <div className="xp-message" role="alert">
+          <span>{errorMessage}</span>
+          <button type="button" onClick={() => setReloadCount((count) => count + 1)}>
+            重新載入
+          </button>
+        </div>
+      ) : isLoading ? (
+        <p className="xp-message" role="status">正在載入已入帳 XP…</p>
+      ) : (
+        <p className="xp-message">目前會員已入帳的累積 XP</p>
+      )}
     </article>
   );
 };

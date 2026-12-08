@@ -1,116 +1,127 @@
+import { useEffect, useState } from "react";
+import { getMemberAchievements } from "../../service/achievementService.js";
 import "./AchievementList.css";
-import { NavArrowUp, NavArrowDown } from "iconoir-react";
-import { useRef, useState } from "react";
+
+const ACHIEVEMENT_ICONS = Object.freeze({
+  "first-steps": "✦",
+  "learning-beginner": "↗",
+  "steady-growth": "⌁",
+  "keep-improving": "✦",
+  "skill-explorer": "✦",
+});
+
+function formatEarnedDate(value) {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "取得時間未知";
+  return new Intl.DateTimeFormat("zh-TW", { dateStyle: "medium" }).format(date);
+}
+
+function normalizeAchievements(response) {
+  if (!Array.isArray(response?.items)) {
+    throw new Error("成就 API 回應格式無效");
+  }
+  if (response.items.some((item) => (
+    typeof item?.id !== "string"
+    || typeof item?.name !== "string"
+    || typeof item?.description !== "string"
+    || !["locked", "earned"].includes(item?.status)
+    || (item.status === "earned"
+      ? typeof item.earnedAt !== "string" || !Number.isFinite(Date.parse(item.earnedAt))
+      : item.earnedAt !== null)
+  ))) {
+    throw new Error("成就資料格式無效");
+  }
+  return response.items;
+}
 
 const AchievementList = () => {
-  const achievementData = [
-    {
-      id: 1,
-      achievementIcon: "✦",
-      item: "踏出第一步",
-      description: "完成第一項技能學習",
-      status: "已取得",
-      date: "11 月 12 日",
-    },
-    {
-      id: 2,
-      achievementIcon: "↗",
-      item: "穩定前進",
-      description: "累積完成 5 項技能",
-      status: "已取得",
-      date: "11 月 16 日",
-    },
-    {
-      id: 3,
-      achievementIcon: "⌁",
-      item: "持續練習",
-      description: "一週內完成 3 次學習",
-      status: "已取得",
-      date: "11 月 18 日",
-    },
-    {
-      id: 4,
-      achievementIcon: "✦",
-      item: "切版高手",
-      description: "已完成HTML、CSS課程",
-      status: "未取得",
-      date: "",
-    },
-    {
-      id: 5,
-      achievementIcon: "✦",
-      item: "切版專家",
-      description: "已完成HTML、CSS課程",
-      status: "未取得",
-      date: "",
-    },
-    {
-      id: 6,
-      achievementIcon: "✦",
-      item: "JS高手",
-      description: "已完成JS課程",
-      status: "未取得",
-      date: "",
-    },
-    {
-      id: 7,
-      achievementIcon: "✦",
-      item: "成為AI的飼主",
-      description: "已完成AI agent課程",
-      status: "未取得",
-      date: "",
-    },
-  ];
-
-  const achievementRef = useRef(null);
-  const [achItemsShown, setAchItemsShown] = useState(true);
-
-  // 監視滾輪是否到底的狀態
+  const [achievements, setAchievements] = useState([]);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [reloadCount, setReloadCount] = useState(0);
   const [isAtBottom, setIsAtBottom] = useState(false);
-  const handleScroll = (e) => {
-    const element = e.currentTarget;
-    const atBottom =
-      element.scrollTop + element.clientHeight >= element.scrollHeight - 1;
-    setIsAtBottom(atBottom);
-  };
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadAchievements() {
+      setIsLoading(true);
+      setErrorMessage("");
+      try {
+        const response = await getMemberAchievements();
+        if (isMounted) setAchievements(normalizeAchievements(response));
+      } catch {
+        if (isMounted) {
+          setAchievements([]);
+          setErrorMessage("成就資料暫時無法載入，請稍後重試。");
+        }
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    }
+
+    loadAchievements();
+    return () => {
+      isMounted = false;
+    };
+  }, [reloadCount]);
+
+  function handleScroll(event) {
+    const element = event.currentTarget;
+    setIsAtBottom(element.scrollTop + element.clientHeight >= element.scrollHeight - 1);
+  }
+
+  const earnedCount = achievements.filter((item) => item.status === "earned").length;
 
   return (
     <article className="panel-card achievement-panel">
       <header className="panel-heading">
         <div>
-          <h2>已取得成就</h2>
+          <h2>我的成就</h2>
         </div>
-        <span className="achievement-count">✦ 3 項</span>
+        <span className="achievement-count" aria-live="polite">
+          已取得 {earnedCount} / {achievements.length} 項
+        </span>
       </header>
       <div
         className={`achievement-wrapper ${isAtBottom ? "at-bottom" : ""}`}
         onScroll={handleScroll}
+        aria-busy={isLoading}
       >
-        <div className="achievement-grid" ref={achievementRef}>
-          {achItemsShown ? (
-            achievementData.map((i) => (
-              <div className="achievement-card" key={i.id}>
+        <div className="achievement-grid">
+          {isLoading ? (
+            <p className="achievement-message" role="status">載入成就中...</p>
+          ) : errorMessage ? (
+            <div className="achievement-message" role="alert">
+              <p>{errorMessage}</p>
+              <button type="button" onClick={() => setReloadCount((count) => count + 1)}>
+                重新載入
+              </button>
+            </div>
+          ) : achievements.length > 0 ? (
+            achievements.map((item) => (
+              <div className="achievement-card" data-status={item.status} key={item.id}>
                 <span className="achievement-icon" aria-hidden="true">
-                  {i.achievementIcon}
+                  {ACHIEVEMENT_ICONS[item.id] ?? "✦"}
                 </span>
                 <div>
-                  <strong>{i.item}</strong>
-                  <p>{i.description}</p>
-                  <small>
-                    {i.status}・{i.date}
+                  <strong>{item.name}</strong>
+                  <p>{item.description}</p>
+                  <small className="achievement-status">
+                    {item.status === "earned"
+                      ? `已取得・${formatEarnedDate(item.earnedAt)}`
+                      : "尚未取得"}
                   </small>
                 </div>
               </div>
             ))
           ) : (
-            <div className="empty-achievement">目前沒有任何成就</div>
+            <p className="achievement-message">目前沒有成就資料。</p>
           )}
         </div>
       </div>
       <div className="panel-bottom achievement-list">
-        <a href="#" className="watch-all-progress">
-          查看所有成就
-        </a>
+        <span className="watch-all-progress">依成就定義順序顯示</span>
       </div>
     </article>
   );
