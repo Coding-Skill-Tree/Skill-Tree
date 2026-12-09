@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import DashboardHeader from "./components/DashboardHeader/DashboardHeader.jsx";
+import PageHeader from "../shared-components/PageHeader.jsx";
 import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
 import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
 import ProfileInfo from "./components/ProfileInfo/ProfileInfo.jsx";
@@ -29,11 +29,14 @@ export default function Dashboard() {
         onCloseMobileNav={closeMobileNav}
       />
       <div className="dashboard-layout">
-        <DashboardHeader
-          isMobileNavOpen={isMobileNavOpen}
-          mobileNavToggleRef={mobileNavToggleRef}
-          onOpenMobileNav={openMobileNav}
-        />
+        <div className="dashboard-page-header">
+          <PageHeader
+            title="學習儀錶板"
+            avatarSrc={member.avatar?.image ?? null}
+            onOpenMobileNav={openMobileNav}
+            mobileNavToggleRef={mobileNavToggleRef}
+          />
+        </div>
         <main className="dashboard-main">
           <section className="dashboard-profile" aria-label="個人資訊">
             <ProfileInfo />
