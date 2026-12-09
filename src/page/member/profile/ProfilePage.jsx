@@ -1,15 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PROFILE_TEXT, ROUTES } from "./data/profileContent.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { getMe } from "../../../services/memberAuth.js";
 import PageStatus from "./components/PageStatus/PageStatus.jsx";
 import BasicInfo from "./components/BasicInfo/BasicInfo.jsx";
 import Sidebar from "../../shared-components/sidebar/Sidebar.jsx";
+import { getCachedMember, setCachedMember } from "../../shared-components/sidebar/memberCache.js";
+import { useMemberXp } from "../../shared-components/sidebar/useMemberXp.js";
 import PageHeader from "../../shared-components/PageHeader.jsx";
-import { useProgress } from "../../skill-map/hooks/useProgress.js";
-import { allNodes, getStats } from "../../skill-map/lib/progress.js";
 import { AVATARS } from "../onboarding/data/characterOptions.js";
-import "../../shared-components/sidebar/style.css";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
 import "./ProfilePage.css";
 
@@ -25,10 +24,16 @@ function ProfilePage() {
   const [status, setStatus] = useState("loading"); // loading | error | ready
   const [user, setUser] = useState(null);
   const [attempt, setAttempt] = useState(0);
-  // 等級與經驗值：和 skill-map 頁同一份本機示範進度，正式 XP API 完成後再換成會員端資料
-  const { progress } = useProgress();
-  const totalStats = getStats(allNodes, progress);
+  // 等級與經驗值：後端 /api/me/xp，和學習地圖、儀錶板的 sidebar 同一個來源
+  const totalStats = useMemberXp();
   const [notice, setNotice] = useState(null); // { id, text }，同樣文字再出現時換新 id 重新計時
+
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const mobileNavToggleRef = useRef(null);
+  const closeMobileNav = () => {
+    setIsMobileNavOpen(false);
+    mobileNavToggleRef.current?.focus();
+  };
 
   const showNotice = useCallback((text) => setNotice({ id: Date.now(), text }), []);
   const clearNotice = useCallback(() => setNotice(null), []);
@@ -44,8 +49,10 @@ function ProfilePage() {
       .then((outcome) => {
         if (!alive) return;
         if (outcome.redirect) {
+          if (outcome.redirect === ROUTES.login) setCachedMember(null);
           window.location.replace(outcome.redirect);
         } else if (outcome.user) {
+          setCachedMember(outcome.user);
           setUser(outcome.user);
           setStatus("ready");
         } else {
@@ -62,7 +69,14 @@ function ProfilePage() {
     setAttempt((n) => n + 1);
   }
 
-  const avatar = AVATARS.find((a) => a.id === user?.avatarId) ?? null;
+  function handleSaved(updated) {
+    setCachedMember(updated);
+    setUser(updated);
+  }
+
+  // 本頁要登入才看得到，不顯示訪客用的預設頭像：先用上一頁記住的資料，沒有就留白
+  const sidebarMember = user ?? getCachedMember();
+  const avatar = AVATARS.find((a) => a.id === sidebarMember?.avatarId) ?? null;
 
   return (
     <div className="profile-page">
@@ -70,18 +84,27 @@ function ProfilePage() {
       <div className="profile-body">
         <Sidebar
           activePage="user"
+          showLogout
           stats={totalStats}
-          nickname={user?.username || "前端學習者"}
+          nickname={sidebarMember?.username || "前端學習者"}
           avatar={avatar}
+          isMemberLoading={!sidebarMember}
+          isMobileNavOpen={isMobileNavOpen}
+          onCloseMobileNav={closeMobileNav}
         />
 
         <main className="profile-main">
-        <PageHeader title={PROFILE_TEXT.title} avatarSrc={avatar?.image ?? null} />
+        <PageHeader
+          title={PROFILE_TEXT.title}
+          avatarSrc={avatar?.image ?? null}
+          onOpenMobileNav={() => setIsMobileNavOpen(true)}
+          mobileNavToggleRef={mobileNavToggleRef}
+        />
         <div className="profile-card">
           {status === "ready" ? (
             <>
               {/* 儲存成功後用 API 回傳的會員資料同步此頁面。 */}
-              <BasicInfo user={user} onSaved={setUser} onNotice={showNotice} />
+              <BasicInfo user={user} onSaved={handleSaved} onNotice={showNotice} />
             </>
           ) : (
             <PageStatus state={status} onRetry={handleRetry} />

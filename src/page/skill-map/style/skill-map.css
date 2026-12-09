@@ -17,7 +17,6 @@
   --locked: #788185;
   --radius: 14px;
   --space: clamp(16px, 2vw, 30px);
-  --sidebar-width: 248px;
   font-family:
     Inter,
     system-ui,
