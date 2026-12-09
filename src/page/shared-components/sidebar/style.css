@@ -16,7 +16,7 @@
   --locked: #788185;
   --radius: 14px;
   --space: clamp(16px, 2vw, 30px);
-  --sidebar-width: 190px;
+  --sidebar-width: 224px;
   font-family:
     Inter,
     system-ui,
@@ -83,44 +83,28 @@ button:not(:disabled) {
   flex: none;
   vertical-align: middle;
 }
-/* 02. Shell and navigation（Mobile-first：預設是手機的抽屜，寬度變大再用 min-width 往上加） */
+/* 02. Desktop shell and navigation */
 .app-layout {
-  display: block;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   min-height: 100dvh;
 }
 .sidebar {
-  /* 預設：從右側滑出的抽屜；941px 以上才改成固定在左側 */
-  position: fixed;
-  z-index: 11;
-  inset: 0 0 0 auto;
-  width: min(84vw, 320px);
+  position: sticky;
+  top: 0;
+  align-self: start;
   height: 100dvh;
   overflow-y: auto;
   background: var(--sidebar);
-  border-left: 1px solid var(--border);
-  /* 上方留給關閉按鈕；品牌已在頁首，抽屜內不再重複 */
-  padding: 76px 16px 22px;
+  border-right: 1px solid #2b3133;
+  padding: 26px 16px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  transform: translateX(105%);
-  visibility: hidden;
-  transition:
-    transform 0.25s ease,
-    visibility 0.25s ease;
+  gap: 34px;
   /* 自己指定文字顏色、字型與行高，不跟著所在頁面（例如 .skill-map-page）改變；值同 App.css 的 body */
   color: var(--color-text);
   font-family: Inter, "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
   line-height: 1.55;
-}
-.sidebar.is-mobile-open {
-  transform: translateX(0);
-  visibility: visible;
-  /* 打開時立即可見，關閉按鈕才接得到焦點 */
-  transition: transform 0.25s ease;
-}
-.sidebar .brand {
-  display: none;
 }
 .brand {
   padding: 0 8px;
@@ -129,7 +113,7 @@ button:not(:disabled) {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 22px;
+  font-size: 25px;
   font-weight: 750;
   letter-spacing: -0.7px;
   white-space: nowrap;
@@ -171,39 +155,10 @@ button:not(:disabled) {
 .sidebar-nav a[aria-current] svg {
   color: var(--accent);
 }
-.sidebar-close {
-  position: absolute;
-  top: 16px;
-  left: 12px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface);
-}
-.sidebar-backdrop {
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: rgb(0 0 0 / 55%);
-}
+.sidebar-close,
+.sidebar-backdrop,
 .sidebar-logout {
-  display: grid;
-  gap: 6px;
-  margin-top: auto;
-}
-.sidebar-logout-icon {
-  color: var(--color-danger);
-}
-.sidebar-logout p {
-  color: var(--color-danger);
-  font-size: 12px;
-  text-align: center;
+  display: none;
 }
 .user-profile {
   border-top: 1px solid var(--border);
@@ -909,38 +864,32 @@ progress::-moz-progress-bar {
   font-size: 11px;
 }
 /* 07. Responsive breakpoints */
-/* 側邊欄（手機優先）：預設是抽屜；941px 起固定在左側；941–1100px 縮成只有圖示；1351px 起加寬 */
-@media (min-width: 941px) {
-  .app-layout {
-    display: grid;
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+@media (max-width: 1350px) {
+  :root {
+    --sidebar-width: 190px;
   }
   .sidebar {
-    position: sticky;
-    z-index: auto;
-    inset: auto;
-    top: 0;
-    align-self: start;
-    width: auto;
-    padding: 26px 12px;
-    gap: 34px;
-    border-left: 0;
-    border-right: 1px solid #2b3133;
-    transform: none;
-    visibility: visible;
-    transition: none;
+    padding-inline: 12px;
   }
-  .sidebar.is-mobile-open {
-    transform: none;
-    transition: none;
+  .brand a {
+    font-size: 22px;
   }
-  .sidebar .brand {
-    display: block;
+  .skill-card {
+    gap: 8px;
+    padding: 10px;
   }
-  .sidebar-close,
-  .sidebar-backdrop,
-  .sidebar-logout {
-    display: none;
+  .skill-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .learning-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 285px);
+  }
+  .learning-map {
+    padding: 16px;
+  }
+  .task-panel {
+    padding: 18px;
   }
 }
 @media (min-width: 941px) and (max-width: 1100px) {
@@ -975,35 +924,69 @@ progress::-moz-progress-bar {
     height: 23px;
   }
 }
-@media (min-width: 1351px) {
-  :root {
-    --sidebar-width: 224px;
+@media (max-width: 940px) {
+  .app-layout {
+    display: block;
   }
   .sidebar {
-    padding-inline: 16px;
+    position: fixed;
+    z-index: 11;
+    inset: 0 0 0 auto;
+    width: min(84vw, 320px);
+    height: 100dvh;
+    /* 上方留給關閉按鈕；品牌已在頁首，抽屜內不再重複 */
+    padding: 76px 16px 22px;
+    gap: 24px;
+    border-right: 0;
+    border-left: 1px solid var(--border);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s ease;
   }
-  .brand a {
-    font-size: 25px;
+  .sidebar.is-mobile-open {
+    transform: translateX(0);
+    visibility: visible;
+    /* 打開時立即可見，關閉按鈕才接得到焦點 */
+    transition: transform 0.25s ease;
   }
-}
-/* 以下是內容區（技能卡、學習地圖），不是側邊欄，維持原本的桌機優先寫法 */
-@media (max-width: 1350px) {
-  .skill-card {
-    gap: 8px;
-    padding: 10px;
+  .sidebar-close {
+    position: absolute;
+    top: 16px;
+    left: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
   }
-  .skill-icon {
-    width: 24px;
-    height: 24px;
+  .sidebar .brand {
+    display: none;
   }
-  .learning-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(250px, 285px);
+  .sidebar-logout {
+    display: grid;
+    gap: 6px;
+    margin-top: auto;
   }
-  .learning-map {
-    padding: 16px;
+  .sidebar-logout-icon {
+    color: var(--color-danger);
   }
-  .task-panel {
-    padding: 18px;
+  .sidebar-logout p {
+    color: var(--color-danger);
+    font-size: 12px;
+    text-align: center;
+  }
+  .sidebar-backdrop {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: rgb(0 0 0 / 55%);
   }
 }
 @media (max-width: 850px) {
