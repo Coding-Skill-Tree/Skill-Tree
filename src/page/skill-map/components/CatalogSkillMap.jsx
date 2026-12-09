@@ -4,6 +4,7 @@ import { apiRequest } from "../../../services/api.js";
 import { skills as demoSkills } from "../data/skills.js";
 import { statusText } from "../lib/progress.js";
 import Icon from "./Icon.jsx";
+import SkillHistoryModal from "./SkillHistoryModal.jsx";
 import SkillSelector from "./SkillSelector.jsx";
 
 const CATEGORY_ICONS = {
@@ -42,7 +43,7 @@ function getCatalogCardSummary({ total, completed, percent }) {
   };
 }
 
-function CatalogNodeDetails({ node, nodesById, completedSkillIds, onStartLearning }) {
+function CatalogNodeDetails({ node, nodesById, completedSkillIds, onStartLearning, onShowHistory }) {
   const prerequisites = node.prerequisiteSkillIds.map((id) => ({
     id,
     title: nodesById.get(id)?.title ?? id,
@@ -108,7 +109,7 @@ function CatalogNodeDetails({ node, nodesById, completedSkillIds, onStartLearnin
         >
           {status === "locked" ? "尚未解鎖" : status === "completed" ? "再次學習" : "▶ 開始學習"}
         </button>
-        <button type="button" className="history-button" disabled>
+        <button type="button" className="history-button" aria-haspopup="dialog" onClick={onShowHistory}>
           <span aria-hidden="true">◷</span>
           歷史紀錄
         </button>
@@ -175,6 +176,7 @@ export default function CatalogSkillMap({ catalog, nodes }) {
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
   const [completedSkillIds, setCompletedSkillIds] = useState(null);
+  const [historyNode, setHistoryNode] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -307,8 +309,17 @@ export default function CatalogSkillMap({ catalog, nodes }) {
           nodesById={nodesById}
           completedSkillIds={completedSkillIds}
           onStartLearning={() => navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`)}
+          onShowHistory={() => setHistoryNode(selectedNode)}
         />
       </div>
+      {historyNode && (
+        <SkillHistoryModal
+          key={historyNode.skillId}
+          skillId={historyNode.skillId}
+          skillTitle={historyNode.title}
+          onClose={() => setHistoryNode(null)}
+        />
+      )}
     </>
   );
 }

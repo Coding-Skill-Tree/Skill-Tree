@@ -1091,6 +1091,38 @@
 }
 
 /* 歷史紀錄視窗樣式 */
+.skill-map-page .skill-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.skill-map-page .skill-history-header h2 { margin: 0; }
+.skill-map-page .skill-history-dialog .skill-history-action {
+  min-height: 44px;
+  padding: 6px 12px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.skill-map-page .skill-history-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skill-map-page .skill-history-action:disabled { opacity: 0.6; cursor: wait; }
+.skill-map-page .skill-history-records { list-style: none; padding: 0; margin: 0 0 12px; }
+.skill-map-page .skill-history-records li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.skill-map-page .skill-history-passed { color: var(--accent); }
+.skill-map-page .skill-history-failed { color: #f4a6a6; }
 
 /* Narrow reset: does not affect the team's shared Sidebar or PageHeader. */
 .skill-map-page .skill-selector :is(ul,ol),
