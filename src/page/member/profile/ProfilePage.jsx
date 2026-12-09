@@ -6,9 +6,8 @@ import PageStatus from "./components/PageStatus/PageStatus.jsx";
 import BasicInfo from "./components/BasicInfo/BasicInfo.jsx";
 import Sidebar from "../../shared-components/sidebar/Sidebar.jsx";
 import { getCachedMember, setCachedMember } from "../../shared-components/sidebar/memberCache.js";
+import { useMemberXp } from "../../shared-components/sidebar/useMemberXp.js";
 import PageHeader from "../../shared-components/PageHeader.jsx";
-import { useProgress } from "../../skill-map/hooks/useProgress.js";
-import { allNodes, getStats } from "../../skill-map/lib/progress.js";
 import { AVATARS } from "../onboarding/data/characterOptions.js";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
 import "./ProfilePage.css";
@@ -25,9 +24,8 @@ function ProfilePage() {
   const [status, setStatus] = useState("loading"); // loading | error | ready
   const [user, setUser] = useState(null);
   const [attempt, setAttempt] = useState(0);
-  // 等級與經驗值：和 skill-map 頁同一份本機示範進度，正式 XP API 完成後再換成會員端資料
-  const { progress } = useProgress();
-  const totalStats = getStats(allNodes, progress);
+  // 等級與經驗值：後端 /api/me/xp，和學習地圖、儀錶板的 sidebar 同一個來源
+  const totalStats = useMemberXp();
   const [notice, setNotice] = useState(null); // { id, text }，同樣文字再出現時換新 id 重新計時
 
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);

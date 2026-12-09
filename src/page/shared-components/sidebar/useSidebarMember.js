@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { getMe } from "../../../services/memberAuth.js";
 import { AVATARS } from "../../member/onboarding/data/characterOptions.js";
-import { useProgress } from "../../skill-map/hooks/useProgress.js";
-import { allNodes, getStats } from "../../skill-map/lib/progress.js";
 import { getCachedMember, setCachedMember } from "./memberCache.js";
+import { useMemberXp } from "./useMemberXp.js";
 
 // sidebar 使用者區塊的資料：{ nickname, avatar, stats, isMemberLoading }。
 // 未登入或讀取失敗時顯示預設暱稱與頭像，不顯示錯誤、不導頁。
-// 等級與經驗值是本機示範進度，和個人檔案頁同一算法。
+// 等級與經驗值來自 useMemberXp（後端 /api/me/xp）。
 // 訪客頁（/demo）不可使用：這裡會讀取會員帳號。
 export function useSidebarMember() {
   const [user, setUser] = useState(getCachedMember);
-  const { progress } = useProgress();
+  const stats = useMemberXp();
 
   useEffect(() => {
     let alive = true;
@@ -30,7 +29,7 @@ export function useSidebarMember() {
   return {
     nickname: user?.username || "前端學習者",
     avatar: AVATARS.find((a) => a.id === user?.avatarId) ?? null,
-    stats: getStats(allNodes, progress),
+    stats,
     isMemberLoading: user === undefined,
   };
 }
