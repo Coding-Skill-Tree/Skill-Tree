@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
+import LogoutButton from "../LogoutButton.jsx";
 import { NAV_ITEMS } from "./navItems.js";
 import "./style.css";
 
 // activePage：目前頁面的導覽 key（map / dashboard / user）
 // avatar：角色資料 { image, name }，沒有時顯示 ST 字樣的預設圓圈
 // isMemberLoading：還不知道是誰時留白，不顯示預設頭像與暱稱
+// showLogout：已登入頁面傳 true，手機抽屜最下方才會出現登出按鈕（桌機的登出在頭像選單）
 // isMobileNavOpen / onCloseMobileNav：窄螢幕抽屜的開關狀態由頁面持有
 export default function Sidebar({
   activePage = "map",
@@ -14,6 +16,7 @@ export default function Sidebar({
   nickname = "前端學習者",
   avatar = null,
   isMemberLoading = false,
+  showLogout = false,
   isMobileNavOpen = false,
   onCloseMobileNav = () => {},
 }) {
@@ -98,6 +101,14 @@ export default function Sidebar({
         <blockquote className="daily-quote">
           <p>今天學一點，明天的你會更強！</p>
         </blockquote>
+        {showLogout && (
+          <div className="sidebar-logout">
+            <LogoutButton className="btn btn-ghost btn-block">
+              <Icon name="logout" className="ui-icon sidebar-logout-icon" />
+              登出
+            </LogoutButton>
+          </div>
+        )}
       </aside>
     </>
   );

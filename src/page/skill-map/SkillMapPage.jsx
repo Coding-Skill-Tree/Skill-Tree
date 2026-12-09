@@ -30,6 +30,7 @@ function OfficialSkillMapPage() {
       <Sidebar
         activePage="map"
         {...member}
+        showLogout
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />

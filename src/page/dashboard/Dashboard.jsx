@@ -25,6 +25,7 @@ export default function Dashboard() {
       <Sidebar
         activePage="dashboard"
         {...member}
+        showLogout
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />

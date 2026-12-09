@@ -156,7 +156,8 @@ button:not(:disabled) {
   color: var(--accent);
 }
 .sidebar-close,
-.sidebar-backdrop {
+.sidebar-backdrop,
+.sidebar-logout {
   display: none;
 }
 .user-profile {
@@ -927,12 +928,15 @@ progress::-moz-progress-bar {
   .sidebar {
     position: fixed;
     z-index: 11;
-    inset: 0 auto 0 0;
+    inset: 0 0 0 auto;
     width: min(84vw, 320px);
     height: 100dvh;
-    padding: 22px 16px;
+    /* 上方留給關閉按鈕；品牌已在頁首，抽屜內不再重複 */
+    padding: 76px 16px 22px;
     gap: 24px;
-    transform: translateX(-105%);
+    border-right: 0;
+    border-left: 1px solid var(--border);
+    transform: translateX(105%);
     visibility: hidden;
     transition:
       transform 0.25s ease,
@@ -947,7 +951,7 @@ progress::-moz-progress-bar {
   .sidebar-close {
     position: absolute;
     top: 16px;
-    right: 12px;
+    left: 12px;
     display: grid;
     place-items: center;
     width: 44px;
@@ -955,6 +959,22 @@ progress::-moz-progress-bar {
     border: 1px solid var(--border);
     border-radius: 9px;
     background: var(--surface);
+  }
+  .sidebar .brand {
+    display: none;
+  }
+  .sidebar-logout {
+    display: grid;
+    gap: 6px;
+    margin-top: auto;
+  }
+  .sidebar-logout-icon {
+    color: var(--color-danger);
+  }
+  .sidebar-logout p {
+    color: var(--color-danger);
+    font-size: 12px;
+    text-align: center;
   }
   .sidebar-backdrop {
     position: fixed;

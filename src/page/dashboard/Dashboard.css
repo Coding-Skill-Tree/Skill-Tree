@@ -212,8 +212,16 @@
     display: block;
     padding-bottom: 68px;
   }
+  /* 手機寬度頁首列要固定在最上方，外框不能限制它的範圍 */
   .dashboard-page-header {
-    padding-inline: 22px;
+    display: contents;
+  }
+  .dashboard-page-header .st-header-bar,
+  .dashboard-page-header .st-page-heading {
+    margin-inline: 22px;
+  }
+  .dashboard-page-header .st-header-bar {
+    margin-top: 24px;
   }
   .dashboard-main {
     gap: 14px;
@@ -235,8 +243,12 @@
 }
 
 @media (max-width: 639px) {
-  .dashboard-page-header {
-    padding: 20px 16px 0;
+  .dashboard-page-header .st-header-bar,
+  .dashboard-page-header .st-page-heading {
+    margin-inline: 16px;
+  }
+  .dashboard-page-header .st-header-bar {
+    margin-top: 20px;
   }
   .dashboard-main {
     gap: 12px;
