@@ -7,6 +7,7 @@ import QuizResultPage from "./page/quiz/QuizResultPage.jsx";
 import Dashboard from "./page/dashboard/Dashboard.jsx";
 import AdminApp from "./page/admin/AdminApp.jsx";
 import Home from "./page/home/Home.jsx";
+import RequireMember from "./page/shared-components/RequireMember.jsx";
 import DemoPage from "./page/demo/DemoPage.jsx";
 import CharacterCreatePage from "./page/member/onboarding/CharacterCreatePage.jsx";
 import MemberLoginPage from "./page/member/login/LoginPage.jsx";
@@ -35,13 +36,27 @@ function App() {
         <Home demo={pathname === "/demo"} />
       )}
       <Routes>
-        <Route path="/profile" element={<Profile />} />
+        <Route
+          path="/profile"
+          element={
+            <RequireMember>
+              <Profile />
+            </RequireMember>
+          }
+        />
         <Route path="/login" element={<MemberLoginPage />} />
         <Route path="/register" element={<MemberRegisterPage />} />
         <Route path="/onboarding" element={<CharacterCreatePage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route path="/skillmap" element={<SkillMap />} />
+        <Route
+          path="/skillmap"
+          element={
+            <RequireMember>
+              <SkillMap />
+            </RequireMember>
+          }
+        />
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/learn/:skillId" element={<QuizTutorialPage />} />
         <Route path="/quiz/attempts/:attemptId" element={<QuizPage />} />
@@ -50,7 +65,14 @@ function App() {
           element={<QuizResultPage />}
         />
         <Route path="/quizs" element={<Navigate to="/learn/H01" replace />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path="/dashboard"
+          element={
+            <RequireMember>
+              <Dashboard />
+            </RequireMember>
+          }
+        />
         <Route path="/admin/*" element={<AdminApp />} />
         {import.meta.env.DEV && (
           <Route path="/acceptance" element={<AcceptanceLab />} />
