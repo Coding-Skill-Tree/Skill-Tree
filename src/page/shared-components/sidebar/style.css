@@ -870,10 +870,6 @@ progress::-moz-progress-bar {
   .brand a {
     font-size: 22px;
   }
-  .brand p {
-    margin-left: 0;
-    text-align: center;
-  }
   .skill-card {
     gap: 8px;
     padding: 10px;
