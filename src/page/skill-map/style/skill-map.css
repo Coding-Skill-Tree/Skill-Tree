@@ -1177,7 +1177,6 @@
 .skill-map-page .catalog-task-panel .task-node-id { max-width:66%; overflow-wrap:anywhere; text-align:right; }
 .skill-map-page .catalog-task-panel #catalog-task-title { font-weight:700; }
 .skill-map-page .catalog-task-panel .task-tags { margin:14px 0 17px; }
-.skill-map-page .catalog-task-footer .start-learning:disabled { background:var(--accent); color:var(--accent-ink); opacity:.78; }
 .skill-map-page .catalog-detail-empty { color:var(--muted); font-size:12px; }
 
 @media (max-width:850px) {

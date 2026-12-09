@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { apiRequest } from "../../../services/api.js";
 import { skills as demoSkills } from "../data/skills.js";
 import { statusText } from "../lib/progress.js";
@@ -41,7 +42,7 @@ function getCatalogCardSummary({ total, completed, percent }) {
   };
 }
 
-function CatalogNodeDetails({ node, nodesById, completedSkillIds }) {
+function CatalogNodeDetails({ node, nodesById, completedSkillIds, onStartLearning }) {
   const prerequisites = node.prerequisiteSkillIds.map((id) => ({
     id,
     title: nodesById.get(id)?.title ?? id,
@@ -99,15 +100,20 @@ function CatalogNodeDetails({ node, nodesById, completedSkillIds }) {
         <label htmlFor="catalog-task-progress">節點完成度</label>
         <progress id="catalog-task-progress" max={100} value={progressPercent ?? 0} />
         <span>{progressPercent ?? "—"}%</span>
-        <button type="button" className="start-learning" disabled>
-          ▶ 開始學習
+        <button
+          type="button"
+          className="start-learning"
+          disabled={status === "locked"}
+          onClick={onStartLearning}
+        >
+          {status === "locked" ? "尚未解鎖" : status === "completed" ? "再次學習" : "▶ 開始學習"}
         </button>
         <button type="button" className="history-button" disabled>
           <span aria-hidden="true">◷</span>
           歷史紀錄
         </button>
         <p className="task-note">
-          目前可查看技能內容；學習與歷史紀錄功能尚未開放。
+          {status === "locked" ? "完成前置技能後即可開啟教學。" : "先查看教學，再開始測驗。"}
         </p>
       </footer>
     </aside>
@@ -164,6 +170,7 @@ function CatalogRouteGroup({ group, number, selectedId, onSelectNode, completedS
 }
 
 export default function CatalogSkillMap({ catalog, nodes }) {
+  const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState(null);
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
@@ -295,7 +302,12 @@ export default function CatalogSkillMap({ catalog, nodes }) {
           </div>
           <p className="catalog-map-footer">節點位置與先修連線來自正式技能目錄。</p>
         </section>
-        <CatalogNodeDetails node={selectedNode} nodesById={nodesById} completedSkillIds={completedSkillIds} />
+        <CatalogNodeDetails
+          node={selectedNode}
+          nodesById={nodesById}
+          completedSkillIds={completedSkillIds}
+          onStartLearning={() => navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`)}
+        />
       </div>
     </>
   );
