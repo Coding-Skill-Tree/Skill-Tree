@@ -6,12 +6,14 @@ import "./style.css";
 
 // activePage：目前頁面的導覽 key（map / dashboard / user）
 // avatar：角色資料 { image, name }，沒有時顯示 ST 字樣的預設圓圈
+// isMemberLoading：還不知道是誰時留白，不顯示預設頭像與暱稱
 // isMobileNavOpen / onCloseMobileNav：窄螢幕抽屜的開關狀態由頁面持有
 export default function Sidebar({
   activePage = "map",
   stats,
   nickname = "前端學習者",
   avatar = null,
+  isMemberLoading = false,
   isMobileNavOpen = false,
   onCloseMobileNav = () => {},
 }) {
@@ -82,9 +84,10 @@ export default function Sidebar({
         </nav>
         <section className="user-profile">
           <div className="user-profile-avatar">
-            {avatar ? <img src={avatar.image} alt="" /> : "ST"}
+            {avatar ? <img src={avatar.image} alt="" /> : !isMemberLoading && "ST"}
           </div>
-          <h2>{nickname}</h2>
+          {/* 載入中用不換行空白佔住高度，資料回來時版面不跳動 */}
+          <h2>{isMemberLoading ? " " : nickname}</h2>
           {stats && (
             <>
               <p>Lv. {stats.level}</p>

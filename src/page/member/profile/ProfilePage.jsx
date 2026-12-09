@@ -5,6 +5,7 @@ import { getMe } from "../../../services/memberAuth.js";
 import PageStatus from "./components/PageStatus/PageStatus.jsx";
 import BasicInfo from "./components/BasicInfo/BasicInfo.jsx";
 import Sidebar from "../../shared-components/sidebar/Sidebar.jsx";
+import { getCachedMember, setCachedMember } from "../../shared-components/sidebar/memberCache.js";
 import PageHeader from "../../shared-components/PageHeader.jsx";
 import { useProgress } from "../../skill-map/hooks/useProgress.js";
 import { allNodes, getStats } from "../../skill-map/lib/progress.js";
@@ -50,8 +51,10 @@ function ProfilePage() {
       .then((outcome) => {
         if (!alive) return;
         if (outcome.redirect) {
+          if (outcome.redirect === ROUTES.login) setCachedMember(null);
           window.location.replace(outcome.redirect);
         } else if (outcome.user) {
+          setCachedMember(outcome.user);
           setUser(outcome.user);
           setStatus("ready");
         } else {
@@ -68,7 +71,14 @@ function ProfilePage() {
     setAttempt((n) => n + 1);
   }
 
-  const avatar = AVATARS.find((a) => a.id === user?.avatarId) ?? null;
+  function handleSaved(updated) {
+    setCachedMember(updated);
+    setUser(updated);
+  }
+
+  // 本頁要登入才看得到，不顯示訪客用的預設頭像：先用上一頁記住的資料，沒有就留白
+  const sidebarMember = user ?? getCachedMember();
+  const avatar = AVATARS.find((a) => a.id === sidebarMember?.avatarId) ?? null;
 
   return (
     <div className="profile-page">
@@ -77,8 +87,9 @@ function ProfilePage() {
         <Sidebar
           activePage="user"
           stats={totalStats}
-          nickname={user?.username || "前端學習者"}
+          nickname={sidebarMember?.username || "前端學習者"}
           avatar={avatar}
+          isMemberLoading={!sidebarMember}
           isMobileNavOpen={isMobileNavOpen}
           onCloseMobileNav={closeMobileNav}
         />
@@ -94,7 +105,7 @@ function ProfilePage() {
           {status === "ready" ? (
             <>
               {/* 儲存成功後用 API 回傳的會員資料同步此頁面。 */}
-              <BasicInfo user={user} onSaved={setUser} onNotice={showNotice} />
+              <BasicInfo user={user} onSaved={handleSaved} onNotice={showNotice} />
             </>
           ) : (
             <PageStatus state={status} onRetry={handleRetry} />

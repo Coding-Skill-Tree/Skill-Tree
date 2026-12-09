@@ -101,6 +101,10 @@ button:not(:disabled) {
   display: flex;
   flex-direction: column;
   gap: 34px;
+  /* 自己指定文字顏色、字型與行高，不跟著所在頁面（例如 .skill-map-page）改變；值同 App.css 的 body */
+  color: var(--color-text);
+  font-family: Inter, "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  line-height: 1.55;
 }
 .brand {
   padding: 0 8px;
