@@ -8,8 +8,8 @@ const Home = ({ demo = false }) => (
         <NavLink to="/demo" className="navList">老師展示（唯讀）</NavLink>
       ) : (
         <>
-          {/* 介紹頁是獨立入口（開發時由 vite 對應 /skilltree），要用一般連結整頁載入，不能用 NavLink */}
-          {import.meta.env.DEV && <a href="/skilltree" className="navList">Introduce</a>}
+          {/* 介紹頁是獨立入口（網址 /skilltree，見 vite.config.js），要用一般連結整頁載入，不能用 NavLink */}
+          <a href="/skilltree" className="navList">Introduce</a>
           <NavLink to="/profile" className="navList">Profile</NavLink>
           <NavLink to="/skillmap" className="navList">Skillmap</NavLink>
           <NavLink to="/quizs" className="navList">Quizs</NavLink>

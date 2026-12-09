@@ -1,32 +1,42 @@
 import { FEATURES } from "../data/welcomeContent.js";
-import IllustrationCard from "./IllustrationCard.jsx";
-import { MapThumbnail, TaskThumbnail } from "./SkillMapPreview.jsx";
+import Adaptive from "./Adaptive.jsx";
+import Icon from "./Icons.jsx";
+import MapThumbnail from "./MapThumbnail.jsx";
+import SectionHeading from "./SectionHeading.jsx";
+import TaskThumbnail from "./TaskThumbnail.jsx";
 
-// 這兩張卡的示意圖直接用 skill-map 頁的畫面（技能樹地圖、闖關學習的任務面板）
-const PREVIEWS = {
-  "skill-map": <MapThumbnail />,
-  "quest-learning": <TaskThumbnail />,
-};
+// 有 art 的卡片沿用 skill-map 頁的畫面當示意圖
+const THUMBNAILS = { skillMap: MapThumbnail, task: TaskThumbnail };
 
 function FeatureSection() {
   return (
-    <section className="welcome-section" aria-labelledby="feature-title">
-      <h2 id="feature-title" className="section-title">
-        這是什麼網站？
-      </h2>
-      <ul className="card-grid card-grid-3">
-        {FEATURES.map((feature) => (
-          <li key={feature.id}>
-            <IllustrationCard
-              image={feature.image}
-              imageAlt={feature.imageAlt}
-              preview={PREVIEWS[feature.id]}
-              title={feature.title}
-              description={feature.description}
-            />
-          </li>
-        ))}
-      </ul>
+    <section id="features" className="welcome-section" aria-labelledby="feature-title">
+      <div className="site-container">
+        <SectionHeading id="feature-title" eyebrow="HOW IT WORKS" tone="accent" title="這是什麼網站？" />
+        <ul className="feature-grid">
+          {FEATURES.map((feature) => {
+            const Thumbnail = THUMBNAILS[feature.art];
+            return (
+              <li key={feature.id} className="panel feature-card">
+                {Thumbnail ? (
+                  <Thumbnail label={feature.artLabel} />
+                ) : (
+                  <img className="feature-art" src={feature.image} alt={feature.artLabel} />
+                )}
+                <div className="feature-body">
+                  <h3>
+                    <Icon name={feature.icon} className={`only-desktop tone-${feature.tone}`} />
+                    {feature.title}
+                  </h3>
+                  <p>
+                    <Adaptive text={feature.description} />
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
