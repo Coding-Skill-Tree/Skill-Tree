@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
 import LogoutButton from "../LogoutButton.jsx";
+import { getLoginQuote } from "../../../services/loginQuote.js";
 import { NAV_ITEMS } from "./navItems.js";
 import "./style.css";
 
@@ -21,6 +22,8 @@ export default function Sidebar({
   onCloseMobileNav = () => {},
 }) {
   const closeButtonRef = useRef(null);
+  // 每次登入換一句，同一次登入期間維持不變
+  const [quote] = useState(getLoginQuote);
 
   // 只在抽屜打開的那一刻移動焦點，避免頁面重新 render 時把焦點拉回來
   useEffect(() => {
@@ -99,7 +102,7 @@ export default function Sidebar({
           )}
         </section>
         <blockquote className="daily-quote">
-          <p>今天學一點，明天的你會更強！</p>
+          <p>{quote}</p>
         </blockquote>
         {showLogout && (
           <div className="sidebar-logout">
