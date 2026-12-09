@@ -151,18 +151,9 @@ button:not(:disabled) {
 .sidebar-nav a[aria-current] svg {
   color: var(--accent);
 }
-.sidebar-nav button:disabled {
-  color: #b4bcbc;
-}
-/* 目前頁面若是尚未開放的按鈕，也要標示成 active */
-.sidebar-nav button[aria-current] {
-  background: var(--accent-soft);
-  box-shadow: inset 2px 0 var(--accent);
-  color: var(--text);
-  font-weight: 650;
-}
-.sidebar-nav button[aria-current] svg {
-  color: var(--accent);
+.sidebar-close,
+.sidebar-backdrop {
+  display: none;
 }
 .user-profile {
   border-top: 1px solid var(--border);
@@ -897,7 +888,7 @@ progress::-moz-progress-bar {
     padding: 18px;
   }
 }
-@media (max-width: 1100px) {
+@media (min-width: 941px) and (max-width: 1100px) {
   :root {
     --sidebar-width: 72px;
   }
@@ -924,9 +915,55 @@ progress::-moz-progress-bar {
     padding: 13px 0;
     gap: 0;
   }
-  .sidebar-nav .ui-icon {
+  .sidebar .sidebar-nav .ui-icon {
     width: 23px;
     height: 23px;
+  }
+}
+@media (max-width: 940px) {
+  .app-layout {
+    display: block;
+  }
+  .sidebar {
+    position: fixed;
+    z-index: 11;
+    inset: 0 auto 0 0;
+    width: min(84vw, 320px);
+    height: 100dvh;
+    padding: 22px 16px;
+    gap: 24px;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s ease;
+  }
+  .sidebar.is-mobile-open {
+    transform: translateX(0);
+    visibility: visible;
+    /* 打開時立即可見，關閉按鈕才接得到焦點 */
+    transition: transform 0.25s ease;
+  }
+  .sidebar-close {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+  }
+  .sidebar-backdrop {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: rgb(0 0 0 / 55%);
   }
 }
 @media (max-width: 850px) {
@@ -982,46 +1019,6 @@ progress::-moz-progress-bar {
 @media (max-width: 600px) {
   :root {
     --space: 13px;
-  }
-  .app-layout {
-    display: block;
-  }
-  .sidebar {
-    position: static;
-    height: auto;
-    overflow: visible;
-    padding: 13px 13px 8px;
-    gap: 12px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .brand a {
-    font-size: 21px;
-    justify-content: flex-start;
-    gap: 8px;
-  }
-  .brand-icon {
-    width: 28px;
-    height: 28px;
-  }
-  .sidebar-nav ul {
-    display: flex;
-    overflow-x: auto;
-    gap: 5px;
-    padding-bottom: 4px;
-    scrollbar-width: thin;
-  }
-  .sidebar-nav li {
-    flex: 0 0 auto;
-  }
-  .sidebar-nav li > * {
-    font-size: 12px;
-    padding: 8px 10px;
-    gap: 5px;
-  }
-  .sidebar-nav .ui-icon {
-    width: 16px;
-    height: 16px;
   }
   .main-content {
     padding-top: 20px;

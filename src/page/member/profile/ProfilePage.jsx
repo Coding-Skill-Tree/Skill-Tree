@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PROFILE_TEXT, ROUTES } from "./data/profileContent.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { getMe } from "../../../services/memberAuth.js";
@@ -9,7 +9,6 @@ import PageHeader from "../../shared-components/PageHeader.jsx";
 import { useProgress } from "../../skill-map/hooks/useProgress.js";
 import { allNodes, getStats } from "../../skill-map/lib/progress.js";
 import { AVATARS } from "../onboarding/data/characterOptions.js";
-import "../../shared-components/sidebar/style.css";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
 import "./ProfilePage.css";
 
@@ -29,6 +28,13 @@ function ProfilePage() {
   const { progress } = useProgress();
   const totalStats = getStats(allNodes, progress);
   const [notice, setNotice] = useState(null); // { id, text }，同樣文字再出現時換新 id 重新計時
+
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const mobileNavToggleRef = useRef(null);
+  const closeMobileNav = () => {
+    setIsMobileNavOpen(false);
+    mobileNavToggleRef.current?.focus();
+  };
 
   const showNotice = useCallback((text) => setNotice({ id: Date.now(), text }), []);
   const clearNotice = useCallback(() => setNotice(null), []);
@@ -73,10 +79,17 @@ function ProfilePage() {
           stats={totalStats}
           nickname={user?.username || "前端學習者"}
           avatar={avatar}
+          isMobileNavOpen={isMobileNavOpen}
+          onCloseMobileNav={closeMobileNav}
         />
 
         <main className="profile-main">
-        <PageHeader title={PROFILE_TEXT.title} avatarSrc={avatar?.image ?? null} />
+        <PageHeader
+          title={PROFILE_TEXT.title}
+          avatarSrc={avatar?.image ?? null}
+          onOpenMobileNav={() => setIsMobileNavOpen(true)}
+          mobileNavToggleRef={mobileNavToggleRef}
+        />
         <div className="profile-card">
           {status === "ready" ? (
             <>

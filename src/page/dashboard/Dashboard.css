@@ -2,7 +2,7 @@
 .dashboard {
   display: grid;
   min-height: 100vh;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   color: var(--color-text);
   background: var(--color-bg);
 }
@@ -185,9 +185,6 @@
 
 /* Collapse the dashboard grid as the available content width narrows. */
 @media (max-width: 1279px) {
-  .dashboard {
-    grid-template-columns: 220px minmax(0, 1fr);
-  }
   .dashboard-main {
     padding-inline: 24px;
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import PageHeader from "../shared-components/PageHeader.jsx";
-import Sidebar from "../shared-components/Sidebar.jsx";
+import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
+import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
 import CatalogSkillMap from "./components/CatalogSkillMap.jsx";
 import SkillMapEmptyState from "./components/SkillMapEmptyState.jsx";
 import DemoSkillMapPage from "./DemoSkillMapPage.jsx";
@@ -15,6 +16,7 @@ function OfficialSkillMapPage() {
     status: catalogStatus,
     retry: retryCatalog,
   } = useSkillCatalog();
+  const member = useSidebarMember();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const mobileNavToggleRef = useRef(null);
 
@@ -26,12 +28,14 @@ function OfficialSkillMapPage() {
   return (
     <div className="skill-map-page app-layout">
       <Sidebar
-        user={{ name: "前端學習者", avatar: "ST", level: "—", xp: "—" }}
+        activePage="map"
+        {...member}
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />
       <main className="main-content" id="main-content">
         <PageHeader
+          avatarSrc={member.avatar?.image ?? null}
           title="選擇前端學習技能"
           description="從技能分類查看學習節點、位置與先修關係。"
           eyebrow="CHOOSE YOUR SKILL"

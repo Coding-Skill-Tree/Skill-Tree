@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import DashboardHeader from "./components/DashboardHeader/DashboardHeader.jsx";
-import Sidebar from "../shared-components/Sidebar.jsx";
+import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
+import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
 import ProfileInfo from "./components/ProfileInfo/ProfileInfo.jsx";
 import XpOverview from "./components/XpOverview/XpOverview.jsx";
 import LevelOverview from "./components/LevelOverview/LevelOverview.jsx";
@@ -10,15 +11,10 @@ import AchievementList from "./components/AchievementList/AchievementList.jsx";
 import "./Dashboard.css";
 
 export default function Dashboard() {
+  const member = useSidebarMember();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const mobileNavToggleRef = useRef(null);
-  const openMobileNav = () => {
-    setIsMobileNavOpen(true);
-    window.setTimeout(
-      () => document.querySelector(".mobile-nav-close")?.focus(),
-      0,
-    );
-  };
+  const openMobileNav = () => setIsMobileNavOpen(true);
   const closeMobileNav = () => {
     setIsMobileNavOpen(false);
     window.setTimeout(() => mobileNavToggleRef.current?.focus(), 0);
@@ -27,6 +23,8 @@ export default function Dashboard() {
   return (
     <div className="dashboard">
       <Sidebar
+        activePage="dashboard"
+        {...member}
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />
