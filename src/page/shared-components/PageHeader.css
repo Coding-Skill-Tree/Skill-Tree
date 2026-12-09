@@ -222,10 +222,26 @@
     height: 22px;
   }
   .st-avatar-button {
+    position: relative;
     width: 40px;
     height: 40px;
     min-width: 40px;
     padding: 4px;
+    /* 圖片本身是圓的，不需要靠按鈕裁切；這樣下面放大的可點區域才不會被裁掉 */
+    overflow: visible;
+  }
+  /* 視覺大小不變，只把可點區域放大到 44px（RWD 原則 3：觸控高度至少 44px） */
+  .st-notification-button::after {
+    content: "";
+    position: absolute;
+    inset: -3px -5px;
+  }
+  .st-avatar-button::after {
+    content: "";
+    position: absolute;
+    /* 按鈕有 2px 邊框，絕對定位的基準是邊框內側，所以要多伸 4px 才會是 44px */
+    inset: -4px;
+    border-radius: 50%;
   }
 }
 @media (max-width: 360px) {
