@@ -638,7 +638,11 @@ test('Skill Tree API integration contract', async (t) => {
       [member.id],
     );
     assert.equal(awardCount.rows[0].count, 1);
-    const eventCount = await pool.query('SELECT count(*)::int AS count FROM xp_outbox WHERE user_id = $1', [member.id]);
+    const eventCount = await pool.query(
+      `SELECT count(*)::int AS count FROM xp_outbox
+       WHERE user_id = $1 AND event_type = 'skill.first_pass' AND payload->>'skillId' = $2`,
+      [member.id, fixtures.skillId],
+    );
     assert.equal(eventCount.rows[0].count, 1);
 
     const afterCompletion = await api('/api/progress', { cookie: memberCookie });
