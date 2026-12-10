@@ -99,6 +99,17 @@ GRANT SELECT ON TABLE user_learning_activity_history TO skill_tree_runtime;
 -- The development workbench exposes only migration names/timestamps, never checksums or SQL.
 GRANT SELECT (name, applied_at) ON TABLE schema_migrations TO skill_tree_runtime;
 
+-- Achievement evaluation and member achievement lookup.
+GRANT SELECT (id, criterion_type, threshold, rule_version)
+  ON TABLE public.achievements TO skill_tree_xp_worker;
+GRANT SELECT (id, name, description, criterion_type, threshold, display_order, rule_version)
+  ON TABLE public.achievements TO skill_tree_runtime;
+GRANT SELECT (user_id, achievement_id, earned_at),
+      INSERT (user_id, achievement_id, source_type, source_id, rule_version)
+  ON TABLE public.member_achievements TO skill_tree_xp_worker, skill_tree_runtime;
+GRANT SELECT (user_id, skill_id)
+  ON TABLE public.user_skill_completions TO skill_tree_xp_worker;
+
 -- Identity sequences needed by the runtime. Admin account creation stays on the migration credential.
 GRANT USAGE, SELECT ON SEQUENCE users_id_seq, member_sessions_id_seq, email_tokens_id_seq,
   admin_sessions_id_seq, admin_audit_log_id_seq, questions_id_seq TO skill_tree_runtime;
