@@ -1,53 +1,62 @@
 import { useEffect, useState } from "react";
 import "./SkillProgress.css";
 import { Check, OpenBook, BookLock, NavArrowLeft, NavArrowRight } from "iconoir-react";
+import { ApiRequestError } from "../../../../services/api.js";
 import { loadSkillProgress } from "../../service/skillProgress.js";
 
-const SkillProgress = () => {
+const SkillProgress = ({ onUnauthorized }) => {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  async function load() {
-    try {
-      setData(await loadSkillProgress());
-      setError("");
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "進度載入失敗，請稍後重試。");
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [attempt, setAttempt] = useState(0);
 
   function refresh() {
+    setData(null);
     setLoading(true);
     setError("");
-    void load();
+    setAttempt((previous) => previous + 1);
   }
 
   useEffect(() => {
     let active = true;
-    loadSkillProgress()
-      .then((result) => { if (active) setData(result); })
-      .catch((loadError) => {
-        if (active) setError(loadError instanceof Error ? loadError.message : "進度載入失敗，請稍後重試。");
-      })
-      .finally(() => { if (active) setLoading(false); });
+
+    async function load() {
+      try {
+        await Promise.resolve();
+        if (!active) return;
+        const result = await loadSkillProgress();
+        if (active) setData(result);
+      } catch (loadError) {
+        if (!active) return;
+        if (loadError instanceof ApiRequestError && loadError.status === 401) {
+          onUnauthorized();
+          return;
+        }
+        setError(loadError instanceof Error ? loadError.message : "進度載入失敗，請稍後重試。");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void load();
     return () => { active = false; };
-  }, []);
+  }, [attempt, onUnauthorized]);
   return (
     <article className="panel-card skill-panel" data-progress-revision={data?.revision}>
       <header className="panel-heading">
         <div><h2>技能學習進度</h2></div>
-        <span className="completion-rate" aria-label={`整體完成率 ${data?.percent ?? 0}%`}>
-          {loading ? "—" : data?.percent ?? 0}<small>%</small>
-        </span>
+        {!loading && !error && data && (
+          <span className="completion-rate" aria-label={`整體完成率 ${data.percent}%`}>
+            {data.percent}<small>%</small>
+          </span>
+        )}
       </header>
       {error ? (
         <div className="skill-progress-message" role="alert">
-          <p>{error}</p><button type="button" onClick={() => void refresh()}>重新載入</button>
+          <p>{error}</p><button type="button" onClick={refresh}>重新載入</button>
         </div>
-      ) : loading ? (
+      ) : loading || !data ? (
         <p className="skill-progress-message" role="status">正在載入技能進度…</p>
       ) : (
         <>
@@ -62,7 +71,10 @@ const SkillProgress = () => {
             <div className="category-list">
               {data.categories.map((category) => (
                 <div className="category-row" key={category.id}>
-                  <div className="category-label"><strong>{category.name}</strong><span>{category.completed} / {category.total}</span></div>
+                  <div className="category-label">
+                    <strong>{category.name}</strong>
+                    <span className="category-count">{category.completed} / {category.total} <span>（{category.percent}%）</span></span>
+                  </div>
                   <div className="progress-track" role="progressbar" aria-label={`${category.name}完成率 ${category.percent}%`} aria-valuenow={category.percent} aria-valuemin="0" aria-valuemax="100">
                     <span className="skill-progress-fill" style={{ width: `${category.percent}%` }} />
                   </div>

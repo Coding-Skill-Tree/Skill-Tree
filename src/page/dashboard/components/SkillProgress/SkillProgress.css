@@ -11,8 +11,9 @@
 .progress-symbol { color: var(--color-info); }
 .locked-symbol { color: var(--color-text-muted); }
 .category-list { display: grid; gap: 14px; padding-top: 17px; }
-.category-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: var(--color-text-muted); font-size: 15px; }
-.category-label strong { color: var(--color-text); font-weight: 400; font-size: 1.1rem; }
+.category-label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 8px; margin-bottom: 7px; color: var(--color-text-muted); font-size: 15px; }
+.category-label strong { color: var(--color-text); font-weight: 400; font-size: 1.1rem; overflow-wrap: anywhere; }
+.category-count { margin-inline-start: auto; white-space: nowrap; }
 .progress-track > .skill-progress-fill { width: 0; }
 .panel-bottom.skill-progress { justify-content: space-between; }
 .watch-all-progress { width: fit-content; color: var(--color-text-muted); }

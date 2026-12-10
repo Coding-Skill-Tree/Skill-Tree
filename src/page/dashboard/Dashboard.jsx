@@ -1,4 +1,8 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Navigate } from "react-router";
+import { ApiRequestError } from "../../services/api.js";
+import { getMe } from "../../services/memberAuth.js";
+import { ROUTES } from "../member/profile/data/profileContent.js";
 import DashboardHeader from "./components/DashboardHeader/DashboardHeader.jsx";
 import Sidebar from "../shared-components/Sidebar.jsx";
 import ProfileInfo from "./components/ProfileInfo/ProfileInfo.jsx";
@@ -7,9 +11,55 @@ import LevelOverview from "./components/LevelOverview/LevelOverview.jsx";
 import SkillProgress from "./components/SkillProgress/SkillProgress.jsx";
 import RecentActivity from "./components/RecentActivity/RecentActivity.jsx";
 import AchievementList from "./components/AchievementList/AchievementList.jsx";
+import { observeDashboardSession } from "./service/observeDashboardSession.js";
 import "./Dashboard.css";
 
 export default function Dashboard() {
+  const [session, setSession] = useState({ status: "checking" });
+  const [attempt, setAttempt] = useState(0);
+  const handleUnauthorized = useCallback(() => {
+    setSession({ status: "unauthenticated" });
+  }, []);
+
+  useEffect(() => observeDashboardSession({
+    document,
+    window,
+    getMe,
+    onPending: () => setSession({ status: "checking" }),
+    onMember: (member) => setSession({ status: "ready", memberId: member.userId }),
+    onError: (error) => {
+      if (error instanceof ApiRequestError && error.status === 401) {
+        handleUnauthorized();
+      } else {
+        setSession({ status: "error" });
+      }
+    },
+  }), [attempt, handleUnauthorized]);
+
+  if (session.status === "unauthenticated") {
+    return <Navigate to={ROUTES.login} replace />;
+  }
+
+  if (session.status === "checking") {
+    return <p role="status">正在確認會員登入狀態…</p>;
+  }
+
+  if (session.status === "error") {
+    return (
+      <div role="alert">
+        <p>無法確認會員登入狀態，請稍後重試。</p>
+        <button type="button" onClick={() => {
+          setSession({ status: "checking" });
+          setAttempt((previous) => previous + 1);
+        }}>重新載入</button>
+      </div>
+    );
+  }
+
+  return <MemberDashboard key={session.memberId} onUnauthorized={handleUnauthorized} />;
+}
+
+function MemberDashboard({ onUnauthorized }) {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const mobileNavToggleRef = useRef(null);
   const openMobileNav = () => {
@@ -50,7 +100,7 @@ export default function Dashboard() {
             className="dashboard-skill-progress"
             aria-label="技能學習進度"
           >
-            <SkillProgress />
+            <SkillProgress onUnauthorized={onUnauthorized} />
           </section>
           <section
             className="dashboard-recent-activity"
