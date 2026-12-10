@@ -29,3 +29,5 @@ backend/node_modules
 *.njsproj
 *.sln
 *.sw?
+.spectra/
+docs/spectra/.vector-search.db*
