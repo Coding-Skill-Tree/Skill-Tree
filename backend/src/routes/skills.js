@@ -4,7 +4,12 @@ import { sendSuccess } from '../lib/api-response.js';
 import { readActiveCatalogVersion } from '../services/progress-service.js';
 import { requireMember } from '../middleware/require-member.js';
 import { HttpError, validationError } from '../lib/http-error.js';
-import { getQuizAvailability } from '../services/question-bank.js';
+import {
+  C_QUIZ_QUESTION_FILTER,
+  getQuizAvailability,
+  QUIZ_REQUIRED_QUESTION_COUNT,
+} from '../services/question-bank.js';
+import { XP_BY_NODE_TYPE } from '../lib/xp-rewards.js';
 
 export const skillsRouter = Router();
 
@@ -33,7 +38,9 @@ skillsRouter.get('/skills', async (_request, response, next) => {
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
     const catalogVersion = await readActiveCatalogVersion(client);
     const categories = await client.query(
-      `SELECT c.id, c.name, c.sort_order AS "sortOrder"
+      `SELECT c.id, c.name, c.description, c.goal, c.intro,
+              c.intro_objectives AS "introObjectives",
+              c.sort_order AS "sortOrder"
        FROM skill_categories c
        WHERE c.active = true
        ORDER BY c.sort_order, c.name`,
@@ -41,6 +48,8 @@ skillsRouter.get('/skills', async (_request, response, next) => {
     const skills = await client.query(
       `SELECT s.id AS "skillId", s.category_id AS "categoryId", c.name AS category,
               s.title, s.description, s.learning_items AS "learningItems",
+              s.node_type AS "nodeType",
+              COALESCE(question_bank.count, 0) AS "availableQuestionCount",
               s.position_x AS "positionX", s.position_y AS "positionY",
               s.catalog_version AS "catalogVersion", s.sort_order AS "sortOrder",
               COALESCE(
@@ -52,8 +61,13 @@ skillsRouter.get('/skills', async (_request, response, next) => {
        JOIN skill_categories c ON c.id = s.category_id
        LEFT JOIN skill_prerequisites sp ON sp.skill_id = s.id
        LEFT JOIN skills prerequisite ON prerequisite.id = sp.prerequisite_skill_id
+       LEFT JOIN LATERAL (
+         SELECT count(*)::int AS count
+         FROM questions q
+         WHERE q.skill_id = s.id AND ${C_QUIZ_QUESTION_FILTER}
+       ) question_bank ON true
        WHERE s.active = true AND c.active = true
-       GROUP BY s.id, c.id, c.name
+       GROUP BY s.id, c.id, c.name, question_bank.count
        ORDER BY c.sort_order, s.sort_order, s.title`,
     );
     await client.query('COMMIT');
@@ -62,6 +76,8 @@ skillsRouter.get('/skills', async (_request, response, next) => {
       categories: categories.rows,
       skills: skills.rows.map(({ positionX, positionY, ...skill }) => ({
         ...skill,
+        firstPassXp: XP_BY_NODE_TYPE[skill.nodeType] ?? 0,
+        requiredQuestionCount: QUIZ_REQUIRED_QUESTION_COUNT,
         position: { x: positionX, y: positionY },
       })),
     });

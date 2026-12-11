@@ -19,7 +19,7 @@ export function getMemberHistory(skillId, limit = 10, cursor = null) {
 export function getMemberLearningHistory(params = {}) {
   // 呼叫 GET /api/progress/history
   const validParams = Object.entries(params).filter(
-    ([key, value]) => value !== undefined && value !== null,
+    ([_key, value]) => value !== undefined && value !== null,
   );
 
   const queryString = new URLSearchParams(validParams);

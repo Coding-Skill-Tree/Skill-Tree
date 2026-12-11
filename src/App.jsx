@@ -8,7 +8,6 @@ import Dashboard from "./page/dashboard/Dashboard.jsx";
 import AdminApp from "./page/admin/AdminApp.jsx";
 import Home from "./page/home/Home.jsx";
 import RequireMember from "./page/shared-components/RequireMember.jsx";
-import DemoPage from "./page/demo/DemoPage.jsx";
 import CharacterCreatePage from "./page/member/onboarding/CharacterCreatePage.jsx";
 import MemberLoginPage from "./page/member/login/LoginPage.jsx";
 import MemberRegisterPage from "./page/member/register/RegisterPage.jsx";
@@ -57,12 +56,30 @@ function App() {
             </RequireMember>
           }
         />
-        <Route path="/demo" element={<DemoPage />} />
-        <Route path="/learn/:skillId" element={<QuizTutorialPage />} />
-        <Route path="/quiz/attempts/:attemptId" element={<QuizPage />} />
+        <Route path="/demo" element={<Navigate to="/skillmap" replace />} />
+        <Route
+          path="/learn/:skillId"
+          element={
+            <RequireMember>
+              <QuizTutorialPage />
+            </RequireMember>
+          }
+        />
+        <Route
+          path="/quiz/attempts/:attemptId"
+          element={
+            <RequireMember>
+              <QuizPage />
+            </RequireMember>
+          }
+        />
         <Route
           path="/quiz/attempts/:attemptId/result"
-          element={<QuizResultPage />}
+          element={
+            <RequireMember>
+              <QuizResultPage />
+            </RequireMember>
+          }
         />
         <Route path="/quizs" element={<Navigate to="/learn/H01" replace />} />
         <Route

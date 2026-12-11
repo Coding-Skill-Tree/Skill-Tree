@@ -27,13 +27,15 @@
 | `014_skill_catalog_history.sql` | 不可覆寫的技能分類版本快照與目錄發布函式 |
 | `015_xp_outbox_retry_terminal_state.sql` | XP 失敗診斷、終止狀態、五次重試上限與過期 Lease 復原欄位 |
 | `016_d05_achievements.sql` | 版本化成就定義與會員成就授予紀錄 |
+| `017_question_bank_v2_2.sql` | 匯入 V2.2 題庫並將已發布題目對應到正式技能節點 |
+| `018_xp_member_level_sync.sql` | 依共用 XP 門檻回填會員等級；XP worker 每次入帳時同步更新 `member_profiles.level` |
 
 ## 資料表與關聯
 
 | 資料表 | 核心內容 | 關聯與責任 |
 | --- | --- | --- |
 | `users` | Email、密碼雜湊、驗證及停權時間 | A 管理帳號生命週期；E 管理身份 Schema |
-| `member_profiles` | 暱稱、頭像、學習路線、onboarding、角色及等級 | 一位 user 對一筆 profile；會員只能由 `sid` 對應的 user 更新 |
+| `member_profiles` | 暱稱、頭像、學習路線、onboarding、角色及等級 | 一位 user 對一筆 profile；`level` 依 `shared/levelConfig.js` 門檻由 XP ledger 同步；會員只能由 `sid` 對應的 user 更新 |
 | `member_sessions` | session token 雜湊、會員及到期時間 | token 只保存雜湊；停權或登出撤銷 session |
 | `email_tokens` | 舊 Email 驗證／密碼重設碼用途、HMAC 雜湊、到期、失敗次數與使用時間 | 不保存原始驗證碼；重設碼 10 分鐘有效、一次性使用，錯誤 5 次後失效 |
 | `member_auth_identities` | Google provider subject 與會員關聯 | `POST /api/auth/google` 首次登入或綁定時寫入 |
@@ -114,7 +116,7 @@
 | 操作 | 冪等規則 | 衝突與交易 |
 | --- | --- | --- |
 | 建立測驗 | C 的 `POST /api/quizzes/attempts` 必須帶 UUID 格式的 `Idempotency-Key`。資料庫以 `(user_id, idempotency_key)` 唯一；fingerprint 是 canonical 請求本文的 SHA-256 32-byte 值。相同會員、key 和 fingerprint 重送時回傳同一個 attempt 及原題目快照。 | 此分支已掛載建立 router；首次建立回 `201`，相同 key/body 重送回 `200`；相同 key 但 fingerprint 不同回 `409 IDEMPOTENCY_KEY_CONFLICT`。會員 ID 取 session；attempt、五題快照和 key 在同一 transaction 建立。取消後沿用舊 key 仍回原 `cancelled` attempt；開始新測驗使用新 key。live DB 整合尚未驗收，詳見[Idempotency-Key 使用說明](idempotency-key-guide.md)。 |
-| 儲存答案 | 每題由 `(attempt_id, ordinal)` 唯一定位；C 確認提交後不可修改，返回前題僅供檢視。 | 答案提交 route 尚待 C 實作；只有 attempt 所屬會員可寫入，完成後不得再改答案。重複提交相同答案的回應仍需由 C route 契約明確定義。 |
+| 儲存答案 | 每題由 `(attempt_id, ordinal)` 唯一定位；提交後不可修改，返回前題僅供檢視。 | 已由答案 route 驗證 attempt 擁有者、題號和單一選項；只接受尚未作答題目，重複提交回 409。 |
 | 結算測驗 | 交易鎖定 attempt，只允許 `in_progress → completed` 一次；分數以資料庫快照和已保存答案重算。重送結算回傳既有結果，不重新判分。 | 完成狀態、分數、永久完成紀錄、revision 和首通 XP event 在同一 transaction 提交，避免只寫入其中一部分。 |
 | 建立首通 XP event | 只在 `user_skill_completions` 首次插入成功時呼叫 `enqueueSkillFirstPassXpEvent()`。event 自帶 UUID，固定 `source_type=quiz_attempt`、`source_id=attemptId`、`event_type=skill.first_pass`，payload 含 `skillId`、`attemptId`、`catalogVersion`、`completedAt`。 | 同自然鍵的同 payload 視為重送；同自然鍵但 user／skill／來源資料不一致屬資料衝突，不覆寫舊 event。事件與首次完成在同一 transaction。 |
 | 消費 XP event | D 以 `FOR UPDATE SKIP LOCKED` claim；每次 claim 寫入隨機 `lease_token` 和到期時間。確認、失敗回報都必須比對當前 lease token。 | lease 過期可重領；舊 worker 因 token 不同不能確認新 worker 的工作。實際加分與標記 event completed 同一 transaction，`xp_ledger.event_id` 唯一，重送不重複加分。 |

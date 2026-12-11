@@ -4,6 +4,7 @@ import { Refresh } from "iconoir-react";
 import { ArrowRight } from "iconoir-react";
 import { useState, useEffect } from "react";
 import { getQuizResult } from "../../services/quizzes.js";
+import { notifyMemberStateUpdated } from "../../services/memberStateEvents.js";
 import { useParams, useNavigate } from "react-router";
 
 function isValidQuizResult(data, attemptId) {
@@ -20,7 +21,9 @@ function isValidQuizResult(data, attemptId) {
     data.skillTitle.trim() === "" ||
     !Number.isInteger(data.catalogVersion) ||
     data.catalogVersion < 1 ||
-    data.status !== "completed"
+    data.status !== "completed" ||
+    !["not_earned", "not_first_pass", "pending", "processing", "completed", "failed"].includes(data.xpStatus) ||
+    (data.xpAmount !== null && (!Number.isInteger(data.xpAmount) || data.xpAmount < 0))
   ) {
     return false;
   }
@@ -138,6 +141,7 @@ function QuizResultContent({ attemptId }) {
           throw new Error("正式測驗結果資料格式不正確");
         }
         setResult(data);
+        notifyMemberStateUpdated();
       } catch (error) {
         if (ignore) {
           return;
@@ -154,6 +158,38 @@ function QuizResultContent({ attemptId }) {
       ignore = true;
     };
   }, [attemptId, retryCount]);
+
+  const xpStatus = result?.xpStatus;
+  useEffect(() => {
+    if (!["pending", "processing"].includes(xpStatus)) {
+      return undefined;
+    }
+    let ignore = false;
+    let timer;
+    let checks = 0;
+    async function refreshXpStatus() {
+      checks += 1;
+      try {
+        const data = await getQuizResult(attemptId);
+        if (ignore) return;
+        if (!isValidQuizResult(data, attemptId)) return;
+        setResult(data);
+        if (data.xpStatus === "completed") {
+          notifyMemberStateUpdated();
+        }
+        if (["pending", "processing"].includes(data.xpStatus) && checks < 8) {
+          timer = setTimeout(refreshXpStatus, 1500);
+        }
+      } catch {
+        if (!ignore && checks < 8) timer = setTimeout(refreshXpStatus, 1500);
+      }
+    }
+    timer = setTimeout(refreshXpStatus, 1500);
+    return () => {
+      ignore = true;
+      clearTimeout(timer);
+    };
+  }, [attemptId, xpStatus]);
 
   function handleRetry() {
     if (!attemptId) {
@@ -220,6 +256,15 @@ function QuizResultContent({ attemptId }) {
   const totalQuestions = result.totalCount;
   const isPassed = result.passed;
   const canRetry = !isPassed;
+  const xpMessage = result.xpStatus === "completed"
+    ? "+" + result.xpAmount + " XP 已入帳"
+    : result.xpStatus === "pending" || result.xpStatus === "processing"
+      ? "首次通過，XP 正在入帳。"
+      : result.xpStatus === "failed"
+        ? "首次通過，但 XP 尚未完成入帳。"
+        : result.xpStatus === "not_first_pass"
+          ? "此節點的 XP 僅在首次通過時發放。"
+          : "本次未達通過標準，沒有獲得 XP。";
 
   return (
     <section className="quiz-result-page">
@@ -243,7 +288,7 @@ function QuizResultContent({ attemptId }) {
               : "尚未達到通過標準，可以重新挑戰"}
           </p>
         </div>
-        {/* <p className="quiz-result-xpCount">{"+ 0 XP"}</p> */}
+        <p className="quiz-result-xpCount" role="status">{xpMessage}</p>
         <QuizAnswerList questions={result.questions} />
         <div className="quiz-result-change">
           {canRetry && (

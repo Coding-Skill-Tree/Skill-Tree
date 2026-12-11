@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { apiRequest } from "../../../services/api.js";
-import { skills as demoSkills } from "../data/skills.js";
-import { statusText } from "../lib/progress.js";
+import { subscribeToMemberStateUpdated } from "../../../services/memberStateEvents.js";
+import { useMemberXp } from "../../shared-components/sidebar/useMemberXp.js";
 import Icon from "./Icon.jsx";
 import SkillHistoryModal from "./SkillHistoryModal.jsx";
 import SkillSelector from "./SkillSelector.jsx";
@@ -19,8 +19,17 @@ const CATEGORY_ICONS = {
   frameworks: "react",
   tooling: "git",
 };
-const DEMO_SKILLS_BY_ID = new Map(demoSkills.map((skill) => [skill.id, skill]));
-const CATALOG_STATUS_TEXT = { ...statusText, available: "可查看" };
+const NODE_TYPE_LABELS = {
+  lesson: "一般節點",
+  "unit-challenge": "單元挑戰",
+  "final-challenge": "最終挑戰",
+};
+const CATALOG_STATUS_TEXT = {
+  locked: "尚未解鎖",
+  available: "可查看",
+  "in-progress": "進行中",
+  completed: "已完成",
+};
 
 function getCatalogNodeStatus(node, completedSkillIds) {
   if (completedSkillIds?.has(node.skillId)) return "completed";
@@ -49,6 +58,11 @@ function CatalogNodeDetails({ node, nodesById, completedSkillIds, onStartLearnin
     title: nodesById.get(id)?.title ?? id,
   }));
   const status = getCatalogNodeStatus(node, completedSkillIds);
+  const hasQuestionCounts = Number.isSafeInteger(node.availableQuestionCount)
+    && Number.isSafeInteger(node.requiredQuestionCount);
+  const hasEnoughQuestions = !hasQuestionCounts
+    || node.availableQuestionCount >= node.requiredQuestionCount;
+  const cannotStart = status === "locked" || !hasEnoughQuestions;
   const description = node.description.trim();
   const displayDescription = !description
     ? "目前尚無節點說明。"
@@ -72,7 +86,7 @@ function CatalogNodeDetails({ node, nodesById, completedSkillIds, onStartLearnin
         <p className="task-description">{displayDescription}</p>
         <ul className="task-tags">
           <li>{node.categoryName}</li>
-          <li>學習節點</li>
+          <li>{NODE_TYPE_LABELS[node.nodeType] ?? "學習節點"}</li>
           <li>{CATALOG_STATUS_TEXT[status]}</li>
         </ul>
         <dl className="task-meta">
@@ -83,10 +97,13 @@ function CatalogNodeDetails({ node, nodesById, completedSkillIds, onStartLearnin
               : "無"}</dd>
           </div>
           <div>
-            <dt>示範獎勵</dt>
-            <dd>— XP</dd>
+            <dt>首次通過獎勵</dt>
+            <dd>{Number.isSafeInteger(node.firstPassXp) ? `${node.firstPassXp} XP` : "— XP"}</dd>
           </div>
-          <div><dt>預計時間</dt><dd>待題庫確認</dd></div>
+          <div>
+            <dt>題庫可用題數</dt>
+            <dd>{hasQuestionCounts ? `${node.availableQuestionCount} 題` : "載入中"}</dd>
+          </div>
         </dl>
         <h4>學習目標／題庫範圍</h4>
         {node.learningItems.length ? (
@@ -104,17 +121,27 @@ function CatalogNodeDetails({ node, nodesById, completedSkillIds, onStartLearnin
         <button
           type="button"
           className="start-learning"
-          disabled={status === "locked"}
+          disabled={cannotStart}
           onClick={onStartLearning}
         >
-          {status === "locked" ? "尚未解鎖" : status === "completed" ? "再次學習" : "▶ 開始學習"}
+          {status === "locked"
+            ? "尚未解鎖"
+            : !hasEnoughQuestions
+              ? "題庫準備中"
+              : status === "completed"
+                ? "再次學習"
+                : "▶ 開始學習"}
         </button>
         <button type="button" className="history-button" aria-haspopup="dialog" onClick={onShowHistory}>
           <span aria-hidden="true">◷</span>
           歷史紀錄
         </button>
         <p className="task-note">
-          {status === "locked" ? "完成前置技能後即可開啟教學。" : "先查看教學，再開始測驗。"}
+          {status === "locked"
+            ? "完成前置技能後即可開啟教學。"
+            : !hasEnoughQuestions
+              ? `目前可用 ${node.availableQuestionCount} / ${node.requiredQuestionCount} 題，暫時無法開始測驗。`
+              : "先查看教學，再開始測驗。"}
         </p>
       </footer>
     </aside>
@@ -172,11 +199,17 @@ function CatalogRouteGroup({ group, number, selectedId, onSelectNode, completedS
 
 export default function CatalogSkillMap({ catalog, nodes }) {
   const navigate = useNavigate();
+  const memberStats = useMemberXp();
   const [selectedId, setSelectedId] = useState(null);
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
   const [completedSkillIds, setCompletedSkillIds] = useState(null);
+  const [memberStateRevision, setMemberStateRevision] = useState(0);
   const [historyNode, setHistoryNode] = useState(null);
+
+  useEffect(() => subscribeToMemberStateUpdated(() => {
+    setMemberStateRevision((revision) => revision + 1);
+  }), []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -194,7 +227,7 @@ export default function CatalogSkillMap({ catalog, nodes }) {
         // Guests and unavailable progress services keep the map readable.
       });
     return () => controller.abort();
-  }, [catalog.catalogVersion]);
+  }, [catalog.catalogVersion, memberStateRevision]);
 
   const nodesById = new Map(nodes.map((node) => [node.skillId, node]));
   const selectedNode = nodesById.get(selectedId) ?? nodes[0];
@@ -216,7 +249,7 @@ export default function CatalogSkillMap({ catalog, nodes }) {
   const categoryCards = groups.map(({ category, progress }) => ({
     id: category.id,
     name: category.name,
-    description: DEMO_SKILLS_BY_ID.get(category.id)?.description ?? category.description?.trim() ?? `探索${category.name}的學習內容`,
+    description: category.description?.trim() || `探索${category.name}的學習內容`,
     iconName: CATEGORY_ICONS[category.id] ?? "map",
     disabled: progress.total === 0,
     ...getCatalogCardSummary(progress),
@@ -265,13 +298,13 @@ export default function CatalogSkillMap({ catalog, nodes }) {
               {showAllSkills ? (
                 <p>{visibleGroups.length} 個分類 · {visibleProgress.total} 個節點</p>
               ) : (
-                <p>{DEMO_SKILLS_BY_ID.get(activeGroup.category.id)?.goal ?? activeGroup.category.description?.trim() ?? `探索${categoryName}的學習內容。`}</p>
+                <p>{activeGroup.category.goal?.trim() || activeGroup.category.description?.trim() || `探索${categoryName}的學習內容。`}</p>
               )}
             </div>
             <dl className="map-stats">
-              <div><dt>目前等級</dt><dd>Lv. —</dd></div>
+              <div><dt>目前等級</dt><dd>{memberStats.level === "—" ? "Lv. —" : `Lv. ${memberStats.level}`}</dd></div>
               <div><dt>已完成節點</dt><dd>{visibleProgress.completed ?? "—"} / {visibleProgress.total}</dd></div>
-              <div><dt>總獲得經驗</dt><dd>— XP</dd></div>
+              <div><dt>總獲得經驗</dt><dd>{typeof memberStats.xp === "number" ? `${memberStats.xp.toLocaleString()} XP` : "— XP"}</dd></div>
               <div><dt>學習進度</dt><dd>{visibleProgress.percent ?? "—"}%</dd></div>
             </dl>
           </header>

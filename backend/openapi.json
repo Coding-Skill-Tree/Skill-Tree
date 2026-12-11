@@ -381,7 +381,7 @@
         ],
         "summary": "申請密碼重設",
         "operationId": "requestPasswordReset",
-        "description": "回傳 Email 是否已註冊及本次是否寄出驗證碼，供忘記密碼頁顯示相應結果。已註冊 Email 每 60 秒最多寄送一次；驗證碼以 HMAC 雜湊儲存，10 分鐘有效，最多 5 次錯誤輸入。",
+        "description": "不揭露 Email 是否已註冊，也不回傳是否寄出驗證碼；已註冊 Email 每 60 秒最多寄送一次。",
         "requestBody": {
           "required": true,
           "content": {
@@ -394,7 +394,7 @@
         },
         "responses": {
           "200": {
-            "description": "查詢結果與寄送狀態",
+            "description": "統一接受回應，不揭露註冊或寄送狀態",
             "content": {
               "application/json": {
                 "schema": {
@@ -1776,7 +1776,7 @@
           "Quizzes"
         ],
         "summary": "建立會員測驗",
-        "description": "檢查會員資格與正式題庫後建立五題快照。相同會員以相同 Idempotency-Key 和本文重送會回既有測驗。答案提交與結算尚未提供。",
+        "description": "檢查會員資格與正式題庫後建立五題快照。相同會員以相同 Idempotency-Key 和本文重送會回既有測驗。答案提交、結算及結果查詢已提供。",
         "operationId": "createQuizAttempt",
         "security": [
           {
@@ -1816,8 +1816,8 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "建立新的測驗",
+          "200": {
+            "description": "冪等重試，回傳既有測驗",
             "content": {
               "application/json": {
                 "schema": {
@@ -1826,8 +1826,8 @@
               }
             }
           },
-          "200": {
-            "description": "冪等重試，回傳既有測驗",
+          "201": {
+            "description": "建立新的測驗",
             "content": {
               "application/json": {
                 "schema": {
@@ -1927,6 +1927,248 @@
           },
           "404": {
             "description": "測驗不存在、已取消或不屬於目前會員",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/quizzes/attempts/{attemptId}/result": {
+      "parameters": [
+        {
+          "name": "attemptId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Quizzes"
+        ],
+        "summary": "讀取正式測驗成績、解析與 XP 入帳狀態",
+        "description": "僅限測驗擁有者查詢已完成測驗；XP 狀態來自首次通過完成紀錄、Outbox 與 XP 帳本。",
+        "operationId": "getQuizAttemptResult",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正式成績、答案解析與 XP 狀態",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizAttemptResultResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "404": {
+            "description": "測驗不存在、已取消或不屬於目前會員",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "測驗尚未完成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/quizzes/attempts/{attemptId}/answers": {
+      "parameters": [
+        {
+          "name": "attemptId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "tags": [
+          "Quizzes"
+        ],
+        "summary": "提交單題答案",
+        "description": "只接受本人進行中的測驗。每題只能提交一次；回應只含答對或答錯，不回傳正解索引或解析。",
+        "operationId": "submitQuizAnswer",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "ordinal",
+                  "selectedChoices"
+                ],
+                "properties": {
+                  "ordinal": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "selectedChoices": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1,
+                        2
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "答案已鎖定，只回傳是否答對",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizAnswerSuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "404": {
+            "description": "測驗不存在、已取消或不屬於目前會員",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "測驗已完成或此題已提交",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/quizzes/attempts/{attemptId}/complete": {
+      "parameters": [
+        {
+          "name": "attemptId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "tags": [
+          "Quizzes"
+        ],
+        "summary": "結算會員測驗",
+        "description": "重新由伺服器快照計分；五題都作答後才可結算。首次通過在同一交易寫入永久完成紀錄與 XP Outbox。",
+        "operationId": "completeQuizAttempt",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正式測驗成績",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizCompleteSuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "404": {
+            "description": "測驗不存在、已取消或不屬於目前會員",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "仍有題目未作答",
             "content": {
               "application/json": {
                 "schema": {
@@ -2780,17 +3022,15 @@
           "data": {
             "type": "object",
             "required": [
-              "emailRegistered",
-              "codeSent"
+              "accepted"
             ],
             "properties": {
-              "emailRegistered": {
+              "accepted": {
                 "type": "boolean",
-                "description": "Email 是否屬於已註冊帳號。"
-              },
-              "codeSent": {
-                "type": "boolean",
-                "description": "本次是否已寄出驗證碼；已註冊但仍在 60 秒節流期間時為 false。"
+                "enum": [
+                  true
+                ],
+                "description": "此申請已接受；若 Email 已註冊且可寄送，驗證碼會寄至信箱。"
               }
             }
           }
@@ -3230,6 +3470,10 @@
         "required": [
           "id",
           "name",
+          "description",
+          "goal",
+          "intro",
+          "introObjectives",
           "sortOrder"
         ],
         "properties": {
@@ -3239,6 +3483,21 @@
           "name": {
             "type": "string"
           },
+        "description": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "intro": {
+          "type": "string"
+        },
+        "introObjectives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
           "sortOrder": {
             "type": "integer"
           }
@@ -3256,7 +3515,11 @@
           "catalogVersion",
           "sortOrder",
           "prerequisiteSkillIds",
-          "position"
+          "position",
+          "nodeType",
+          "firstPassXp",
+          "availableQuestionCount",
+          "requiredQuestionCount"
         ],
         "properties": {
           "skillId": {
@@ -3306,6 +3569,26 @@
                 "type": "number"
               }
             }
+          },
+          "nodeType": {
+            "type": "string",
+            "enum": [
+              "lesson",
+              "unit-challenge",
+              "final-challenge"
+            ]
+        },
+        "firstPassXp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "availableQuestionCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requiredQuestionCount": {
+          "type": "integer",
+          "minimum": 1
           }
         }
       },
@@ -4240,6 +4523,313 @@
               "requiredQuestionCount": {
                 "type": "integer",
                 "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "QuizAttemptResultQuestion": {
+        "type": "object",
+        "required": [
+          "ordinal",
+          "prompt",
+          "answerMode",
+          "choices",
+          "answer",
+          "correctChoices",
+          "explanation",
+          "choiceExplanations"
+        ],
+        "properties": {
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "answerMode": {
+            "type": "string",
+            "enum": [
+              "single"
+            ]
+          },
+          "choices": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "object",
+            "required": [
+              "selectedChoices",
+              "isCorrect"
+            ],
+            "properties": {
+              "selectedChoices": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              },
+              "isCorrect": {
+                "type": "boolean"
+              }
+            }
+          },
+          "correctChoices": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "choiceExplanations": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "QuizAttemptResultResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "attemptId",
+              "skillId",
+              "skillTitle",
+              "catalogVersion",
+              "status",
+              "totalCount",
+              "correctCount",
+              "passingScore",
+              "passed",
+              "completedAt",
+              "xpStatus",
+              "xpAmount",
+              "questions"
+            ],
+            "properties": {
+              "attemptId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "skillId": {
+                "type": "string"
+              },
+              "skillTitle": {
+                "type": "string"
+              },
+              "catalogVersion": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "completed"
+                ]
+              },
+              "totalCount": {
+                "type": "integer",
+                "enum": [
+                  5
+                ]
+              },
+              "correctCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "passingScore": {
+                "type": "integer",
+                "enum": [
+                  80
+                ]
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "completedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "xpStatus": {
+                "type": "string",
+                "enum": [
+                  "not_earned",
+                  "not_first_pass",
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ]
+              },
+              "xpAmount": {
+                "type": "integer",
+                "minimum": 0,
+                "nullable": true
+              },
+              "questions": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "items": {
+                  "$ref": "#/components/schemas/QuizAttemptResultQuestion"
+                }
+              }
+            }
+          }
+        }
+      },
+      "QuizAnswerSuccessResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ordinal",
+              "answer"
+            ],
+            "properties": {
+              "ordinal": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "answer": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "selectedChoices",
+                  "isCorrect"
+                ],
+                "properties": {
+                  "selectedChoices": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1,
+                        2
+                      ]
+                    }
+                  },
+                  "isCorrect": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "QuizCompleteSuccessResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "attemptId",
+              "skillId",
+              "status",
+              "totalCount",
+              "correctCount",
+              "passingScore",
+              "passed",
+              "completedAt"
+            ],
+            "properties": {
+              "attemptId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "skillId": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "completed"
+                ]
+              },
+              "totalCount": {
+                "type": "integer",
+                "enum": [
+                  5
+                ]
+              },
+              "correctCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "passingScore": {
+                "type": "integer",
+                "enum": [
+                  80
+                ]
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "completedAt": {
+                "type": "string",
+                "format": "date-time"
               }
             }
           }
