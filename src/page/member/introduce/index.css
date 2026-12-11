@@ -109,36 +109,10 @@ body {
   min-height: calc(var(--header-height) - 1px);
 }
 
-.site-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: var(--color-text);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
 .brand-logo {
   flex: 0 0 auto;
   width: 36px;
   height: 36px;
-}
-
-.site-brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.site-brand-name {
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.site-brand-tagline {
-  color: var(--color-text-muted);
-  font-size: 12px;
 }
 
 .site-anchor-nav {
@@ -161,6 +135,14 @@ body {
 .site-header-nav {
   display: flex;
   gap: 8px;
+}
+
+/* 940px 以下：高度與底色和個人檔案的手機版頁首（PageHeader.css）一致，總高 74px（含 1px 底線）。
+   --header-height 同時給頁首高度與錨點捲動使用 */
+@media (max-width: 940px) {
+  :root {
+    --header-height: 74px;
+  }
 }
 
 /* ---------- Banner ---------- */
@@ -748,8 +730,7 @@ body {
 /* ---------- 手機／桌機內容切換 ---------- */
 /* 用 !important：要蓋過各元件自己的 display */
 @media (max-width: 767.98px) {
-  .only-desktop,
-  .site-brand-tagline {
+  .only-desktop {
     display: none !important;
   }
 }

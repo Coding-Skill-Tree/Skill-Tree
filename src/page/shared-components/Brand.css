@@ -1,0 +1,43 @@
+/* 品牌區的外觀只在這裡定義；各頁面只決定它放哪裡、何時顯示 */
+.st-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  font-family: Inter, "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* 寫得比較具體，才不會被各頁面的連結顏色蓋掉 */
+a.st-brand[href] {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.st-brand .brand-logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+.st-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.st-brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: normal;
+}
+.st-brand-tagline {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+@media (max-width: 767.98px) {
+  .st-brand--hide-tagline-mobile .st-brand-tagline {
+    display: none;
+  }
+}

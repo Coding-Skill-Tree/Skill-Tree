@@ -1,0 +1,31 @@
+/* 登入、註冊、忘記密碼、重設密碼頁共用的頁首 */
+.st-login__header, .st-login__header * { box-sizing: border-box; }
+/* 頁首：和介紹頁（introduce/index.css 的 .site-header）同一套外觀，顏色全用共用變數 */
+.st-login__header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.st-login__header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.st-login__nav { display: flex; gap: 8px; flex-shrink: 0; }
+@media (min-width: 768px) {
+  .st-login__header-inner { padding: 0 22px; }
+}
+
+/* 940px 以下：高度與底色和個人檔案的手機版頁首（PageHeader.css）一致，總高 74px（含 1px 底線） */
+@media (max-width: 940px) {
+  .st-login__header-inner { min-height: 73px; }
+}
