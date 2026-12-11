@@ -1,4 +1,4 @@
-/* 登入、註冊、忘記密碼、重設密碼頁共用的頁首 */
+/* 登入、註冊、忘記密碼、重設密碼、建立角色頁共用的頁首 */
 .st-login__header, .st-login__header * { box-sizing: border-box; }
 /* 頁首：和介紹頁（introduce/index.css 的 .site-header）同一套外觀，顏色全用共用變數 */
 .st-login__header {

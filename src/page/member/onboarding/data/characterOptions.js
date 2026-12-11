@@ -8,10 +8,7 @@ import avatar04 from "../assets/avatars/avatar-04.svg";
 import avatar05 from "../assets/avatars/avatar-05.svg";
 import avatar06 from "../assets/avatars/avatar-06.svg";
 
-export const SITE_NAME = "Skill Tree";
-
 export const ROUTES = {
-  home: "/",
   login: "/login",
   learn: "/skillmap",
 };
