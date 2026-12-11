@@ -5,9 +5,11 @@
    - CSS class 使用 kebab-case（7-2）
    - Mobile-first（7-3）：767px 以下手機、768–1023px 平板、1024px 以上桌機
    - 按鈕至少 44px、focus 狀態、不只靠顏色、支援減少動態效果（7-4）
-   共用樣式在 main.jsx 依序引入：reset.css、variables.css、App.css、button.css。
+   本檔由 WelcomePage.jsx 引入。主網站各頁的 CSS 會打包在一起，
+   所以每一條規則都要限定在介紹頁：一般規則前面加 :where(.welcome-page)（不提高權重），
+   :root、html、body 用 :where(:has(.welcome-page))，離開介紹頁就失效。
    ========================================================== */
-:root {
+:root:where(:has(.welcome-page)) {
   --radius-card: 10px;
   --header-height: 65px;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -15,16 +17,16 @@
   color-scheme: dark;
 }
 
-html {
+html:where(:has(.welcome-page)) {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
 }
 
-body {
+body:where(:has(.welcome-page)) {
   -webkit-font-smoothing: antialiased;
 }
 
-:focus-visible {
+:where(.welcome-page) :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
@@ -39,6 +41,8 @@ body {
 }
 
 .welcome-page progress {
+  /* 側邊欄 style.css 有全域的 progress 顏色，併入主網站後要在這裡改回繼承 */
+  color: inherit;
   appearance: none;
   height: 8px;
   border: 0;
@@ -60,32 +64,32 @@ body {
   background: var(--color-accent);
 }
 
-.icon {
+:where(.welcome-page) .icon {
   flex: 0 0 auto;
   width: 20px;
   height: 20px;
 }
 
-.tone-primary {
+:where(.welcome-page) .tone-primary {
   color: var(--color-primary);
 }
 
-.tone-accent {
+:where(.welcome-page) .tone-accent {
   color: var(--color-accent);
 }
 
-.tone-info {
+:where(.welcome-page) .tone-info {
   color: var(--color-info);
 }
 
-.site-container {
+:where(.welcome-page) .site-container {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 16px;
 }
 
-.panel {
+:where(.welcome-page) .panel {
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -93,7 +97,7 @@ body {
 }
 
 /* ---------- 頁首 ---------- */
-.site-header {
+:where(.welcome-page) .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -101,7 +105,7 @@ body {
   background: var(--color-bg);
 }
 
-.site-header-inner {
+:where(.welcome-page) .site-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -109,17 +113,17 @@ body {
   min-height: calc(var(--header-height) - 1px);
 }
 
-.brand-logo {
+:where(.welcome-page) .brand-logo {
   flex: 0 0 auto;
   width: 36px;
   height: 36px;
 }
 
-.site-anchor-nav {
+:where(.welcome-page) .site-anchor-nav {
   display: none;
 }
 
-.site-anchor-nav a {
+:where(.welcome-page) .site-anchor-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -128,11 +132,11 @@ body {
   text-decoration: none;
 }
 
-.site-anchor-nav a:hover {
+:where(.welcome-page) .site-anchor-nav a:hover {
   color: var(--color-primary);
 }
 
-.site-header-nav {
+:where(.welcome-page) .site-header-nav {
   display: flex;
   gap: 8px;
 }
@@ -140,20 +144,20 @@ body {
 /* 940px 以下：高度與底色和個人檔案的手機版頁首（PageHeader.css）一致，總高 74px（含 1px 底線）。
    --header-height 同時給頁首高度與錨點捲動使用 */
 @media (max-width: 940px) {
-  :root {
+  :root:where(:has(.welcome-page)) {
     --header-height: 74px;
   }
 }
 
 /* ---------- Banner ---------- */
-.hero-banner {
+:where(.welcome-page) .hero-banner {
   position: relative;
   overflow: hidden;
   padding: 40px 0 8px;
 }
 
 /* 手機：插圖淡淡地鋪在上方當背景 */
-.hero-art {
+:where(.welcome-page) .hero-art {
   position: absolute;
   top: 0;
   right: 0;
@@ -163,11 +167,11 @@ body {
   pointer-events: none;
 }
 
-.hero-content {
+:where(.welcome-page) .hero-content {
   position: relative;
 }
 
-.hero-eyebrow {
+:where(.welcome-page) .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -183,7 +187,7 @@ body {
   letter-spacing: 0.08em;
 }
 
-.hero-eyebrow::before {
+:where(.welcome-page) .hero-eyebrow::before {
   content: "";
   flex: 0 0 auto;
   width: 8px;
@@ -192,12 +196,12 @@ body {
   background: var(--color-accent);
 }
 
-.hero-title {
+:where(.welcome-page) .hero-title {
   font-size: clamp(26px, 8vw, 32px);
   line-height: 1.3;
 }
 
-.hero-description {
+:where(.welcome-page) .hero-description {
   max-width: 560px;
   margin: 14px 0 22px;
   color: var(--color-text-muted);
@@ -205,25 +209,25 @@ body {
   line-height: 1.8;
 }
 
-.hero-cta {
+:where(.welcome-page) .hero-cta {
   display: flex;
 }
 
-.hero-stats {
+:where(.welcome-page) .hero-stats {
   display: none;
 }
 
 /* ---------- 區塊 ---------- */
-.welcome-section {
+:where(.welcome-page) .welcome-section {
   padding: 32px 0;
   border-top: 1px solid var(--color-border);
 }
 
-.section-heading {
+:where(.welcome-page) .section-heading {
   margin-bottom: 18px;
 }
 
-.section-eyebrow {
+:where(.welcome-page) .section-eyebrow {
   margin-bottom: 4px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -231,33 +235,33 @@ body {
   letter-spacing: 0.1em;
 }
 
-.section-title {
+:where(.welcome-page) .section-title {
   font-size: 24px;
   line-height: 1.35;
 }
 
 /* ---------- 技能卡 ---------- */
 /* 手機：接在 Banner 下方，不分隔線、標題縮小 */
-.skill-section {
+:where(.welcome-page) .skill-section {
   padding-top: 20px;
   border-top: 0;
 }
 
-.skill-section .section-heading {
+:where(.welcome-page) .skill-section .section-heading {
   margin-bottom: 10px;
 }
 
-.skill-section .section-title {
+:where(.welcome-page) .skill-section .section-title {
   font-size: 14px;
 }
 
-.skill-grid {
+:where(.welcome-page) .skill-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
-.skill-tile {
+:where(.welcome-page) .skill-tile {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-content: center;
@@ -277,40 +281,40 @@ body {
   cursor: pointer;
 }
 
-.skill-tile:hover {
+:where(.welcome-page) .skill-tile:hover {
   border-color: var(--color-primary);
 }
 
-.skill-tile[aria-pressed="true"] {
+:where(.welcome-page) .skill-tile[aria-pressed="true"] {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-bg);
 }
 
-.skill-tile[aria-pressed="true"] .skill-tile-description {
+:where(.welcome-page) .skill-tile[aria-pressed="true"] .skill-tile-description {
   color: var(--color-bg);
 }
 
 /* 圖示外觀和 skill-map 頁的技能選擇卡一致：文字色、無底框 */
-.skill-tile-icon {
+:where(.welcome-page) .skill-tile-icon {
   width: 24px;
   height: 24px;
 }
 
-.skill-tile-description {
+:where(.welcome-page) .skill-tile-description {
   grid-column: 1 / -1;
   color: var(--color-text-muted);
   font-size: 12px;
 }
 
 /* ---------- 這是什麼網站 ---------- */
-.feature-grid,
-.reward-grid {
+:where(.welcome-page) .feature-grid,
+:where(.welcome-page) .reward-grid {
   display: grid;
   gap: 16px;
 }
 
-.feature-art {
+:where(.welcome-page) .feature-art {
   display: block;
   width: 100%;
   height: auto;
@@ -320,8 +324,8 @@ body {
 
 /* 技能樹地圖卡：把 skill-map 的地圖縮小放進 16:9 的框，只露出上半部。
    寬高放大成 1 / 縮放比例（0.64），縮小後剛好填滿。 */
-.skill-map-page.map-thumbnail,
-.skill-map-page.task-thumbnail {
+:where(.welcome-page) .skill-map-page.map-thumbnail,
+:where(.welcome-page) .skill-map-page.task-thumbnail {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -329,7 +333,7 @@ body {
   pointer-events: none;
 }
 
-.skill-map-page.map-thumbnail .map-viewport {
+:where(.welcome-page) .skill-map-page.map-thumbnail .map-viewport {
   position: absolute;
   top: 0;
   left: 0;
@@ -344,7 +348,7 @@ body {
 }
 
 /* 闖關學習卡：任務面板同樣縮小放進 16:9 的框（縮放比例 0.7） */
-.skill-map-page.task-thumbnail .task-panel {
+:where(.welcome-page) .skill-map-page.task-thumbnail .task-panel {
   position: absolute;
   top: 0;
   left: 0;
@@ -359,20 +363,20 @@ body {
 }
 
 /* skill-map 在 850px 以下會把任務內容排成兩欄，縮圖固定維持直排 */
-.skill-map-page.task-thumbnail .task-content {
+:where(.welcome-page) .skill-map-page.task-thumbnail .task-content {
   display: block;
 }
 
-.skill-map-page.task-thumbnail .task-meta {
+:where(.welcome-page) .skill-map-page.task-thumbnail .task-meta {
   padding: 15px 0;
   border-top: 1px solid var(--border);
 }
 
-.feature-body {
+:where(.welcome-page) .feature-body {
   padding: 16px;
 }
 
-.feature-body h3 {
+:where(.welcome-page) .feature-body h3 {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -380,14 +384,14 @@ body {
   font-size: 17px;
 }
 
-.feature-body p {
+:where(.welcome-page) .feature-body p {
   color: var(--color-text-muted);
   font-size: 13px;
   line-height: 1.8;
 }
 
 /* ---------- 關卡示意 ---------- */
-.level-map-header {
+:where(.welcome-page) .level-map-header {
   display: grid;
   gap: 14px;
   padding: 16px;
@@ -395,7 +399,7 @@ body {
   background: var(--color-surface-raised);
 }
 
-.level-map-eyebrow {
+:where(.welcome-page) .level-map-eyebrow {
   color: var(--color-accent);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -403,22 +407,22 @@ body {
   letter-spacing: 0.1em;
 }
 
-.level-map-header h3 {
+:where(.welcome-page) .level-map-header h3 {
   font-size: 19px;
 }
 
-.level-map-goal {
+:where(.welcome-page) .level-map-goal {
   color: var(--color-text-muted);
   font-size: 12px;
 }
 
-.level-map-stats {
+:where(.welcome-page) .level-map-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
-.level-map-stats > div {
+:where(.welcome-page) .level-map-stats > div {
   display: flex;
   flex-direction: column-reverse;
   padding: 10px 12px;
@@ -427,18 +431,18 @@ body {
   background: var(--color-surface);
 }
 
-.level-map-stats dt {
+:where(.welcome-page) .level-map-stats dt {
   color: var(--color-text-muted);
   font-size: 11px;
 }
 
-.level-map-stats dd {
+:where(.welcome-page) .level-map-stats dd {
   margin: 0;
   font-family: var(--font-mono);
   font-weight: 700;
 }
 
-.level-map-body {
+:where(.welcome-page) .level-map-body {
   display: grid;
   gap: 10px;
   width: 100%;
@@ -447,8 +451,8 @@ body {
   padding: 16px;
 }
 
-.level-unit,
-.level-node {
+:where(.welcome-page) .level-unit,
+:where(.welcome-page) .level-node {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -457,49 +461,49 @@ body {
   background: var(--color-surface-raised);
 }
 
-.level-unit {
+:where(.welcome-page) .level-unit {
   justify-content: space-between;
   min-height: 56px;
   padding: 10px 16px;
   font-size: 14px;
 }
 
-.level-unit-id {
+:where(.welcome-page) .level-unit-id {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
 }
 
-.level-unit-count {
+:where(.welcome-page) .level-unit-count {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 12px;
 }
 
-.level-node-list {
+:where(.welcome-page) .level-node-list {
   display: grid;
   gap: 10px;
 }
 
-.level-node {
+:where(.welcome-page) .level-node {
   min-height: 54px;
   padding: 8px 12px;
 }
 
-.level-node.is-done {
+:where(.welcome-page) .level-node.is-done {
   border-color: var(--color-accent);
 }
 
-.level-node.is-current {
+:where(.welcome-page) .level-node.is-current {
   border: 2px solid var(--color-primary);
 }
 
-.level-node.is-locked {
+:where(.welcome-page) .level-node.is-locked {
   background: var(--color-surface);
   color: var(--color-text-muted);
 }
 
-.level-node-mark {
+:where(.welcome-page) .level-node-mark {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -513,17 +517,17 @@ body {
   font-weight: 700;
 }
 
-.is-done .level-node-mark {
+:where(.welcome-page) .is-done .level-node-mark {
   background: var(--color-accent);
   color: var(--color-bg);
 }
 
-.is-current .level-node-mark {
+:where(.welcome-page) .is-current .level-node-mark {
   background: var(--color-primary);
   color: var(--color-bg);
 }
 
-.level-node-text {
+:where(.welcome-page) .level-node-text {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -531,16 +535,16 @@ body {
   font-size: 13px;
 }
 
-.level-node-text > span {
+:where(.welcome-page) .level-node-text > span {
   color: var(--color-text-muted);
   font-size: 11px;
 }
 
-.level-node-text > .level-node-stars {
+:where(.welcome-page) .level-node-text > .level-node-stars {
   color: var(--color-accent);
 }
 
-.level-node-badge {
+:where(.welcome-page) .level-node-badge {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -551,24 +555,24 @@ body {
   font-weight: 700;
 }
 
-.level-node-badge .icon {
+:where(.welcome-page) .level-node-badge .icon {
   width: 12px;
   height: 12px;
 }
 
-.is-done .level-node-badge {
+:where(.welcome-page) .is-done .level-node-badge {
   border: 1px solid var(--color-accent);
   color: var(--color-accent);
 }
 
-.is-current .level-node-badge {
+:where(.welcome-page) .is-current .level-node-badge {
   padding-block: 5px;
   border-radius: 6px;
   background: var(--color-primary);
   color: var(--color-bg);
 }
 
-.level-map-footer {
+:where(.welcome-page) .level-map-footer {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -580,26 +584,26 @@ body {
   font-size: 12px;
 }
 
-.level-map-footer progress {
+:where(.welcome-page) .level-map-footer progress {
   flex: 1;
   min-width: 0;
 }
 
 /* ---------- 獎勵機制 ---------- */
-.reward-card {
+:where(.welcome-page) .reward-card {
   display: flex;
   flex-direction: column;
   gap: 18px;
   padding: 20px 16px;
 }
 
-.reward-summary {
+:where(.welcome-page) .reward-summary {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-.reward-medallion {
+:where(.welcome-page) .reward-medallion {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -611,24 +615,24 @@ body {
   background: var(--color-surface-raised);
 }
 
-.reward-medallion .icon {
+:where(.welcome-page) .reward-medallion .icon {
   width: 28px;
   height: 28px;
 }
 
-.reward-value {
+:where(.welcome-page) .reward-value {
   font-family: var(--font-mono);
   font-size: 26px;
   font-weight: 800;
   line-height: 1.3;
 }
 
-.reward-note {
+:where(.welcome-page) .reward-note {
   color: var(--color-text-muted);
   font-size: 12px;
 }
 
-.reward-chip {
+:where(.welcome-page) .reward-chip {
   width: fit-content;
   margin-top: 6px;
   padding: 2px 10px;
@@ -638,7 +642,7 @@ body {
   font-size: 12px;
 }
 
-.reward-percent {
+:where(.welcome-page) .reward-percent {
   display: grid;
   justify-items: end;
   gap: 6px;
@@ -648,32 +652,32 @@ body {
   font-size: 13px;
 }
 
-.reward-percent progress {
+:where(.welcome-page) .reward-percent progress {
   width: 100px;
 }
 
-.reward-detail {
+:where(.welcome-page) .reward-detail {
   padding-top: 14px;
   border-top: 1px solid var(--color-border);
 }
 
-.reward-detail h3 {
+:where(.welcome-page) .reward-detail h3 {
   margin-bottom: 4px;
 }
 
-.reward-detail p {
+:where(.welcome-page) .reward-detail p {
   color: var(--color-text-muted);
   font-size: 13px;
 }
 
-.reward-badges {
+:where(.welcome-page) .reward-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 8px;
 }
 
-.reward-badges li {
+:where(.welcome-page) .reward-badges li {
   padding: 2px 12px;
   border: 1px solid currentColor;
   border-radius: 99px;
@@ -681,7 +685,7 @@ body {
 }
 
 /* ---------- 敬請期待 ---------- */
-.coming-soon {
+:where(.welcome-page) .coming-soon {
   padding: 28px 20px;
   border: 1px dashed var(--color-text-subtle);
   border-radius: var(--radius-card);
@@ -689,31 +693,31 @@ body {
   text-align: center;
 }
 
-.coming-soon-title {
+:where(.welcome-page) .coming-soon-title {
   margin: 8px 0 18px;
   font-size: 17px;
 }
 
-.coming-soon-cta {
+:where(.welcome-page) .coming-soon-cta {
   display: flex;
 }
 
 /* ---------- 頁尾 ---------- */
-.site-footer {
+:where(.welcome-page) .site-footer {
   padding: 10px 0;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font-size: 12px;
 }
 
-.site-footer-inner {
+:where(.welcome-page) .site-footer-inner {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
 }
 
-.site-footer-brand {
+:where(.welcome-page) .site-footer-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -722,7 +726,7 @@ body {
   font-weight: 800;
 }
 
-.site-footer-brand .brand-logo {
+:where(.welcome-page) .site-footer-brand .brand-logo {
   width: 24px;
   height: 24px;
 }
@@ -730,50 +734,50 @@ body {
 /* ---------- 手機／桌機內容切換 ---------- */
 /* 用 !important：要蓋過各元件自己的 display */
 @media (max-width: 767.98px) {
-  .only-desktop {
+  :where(.welcome-page) .only-desktop {
     display: none !important;
   }
 }
 
 /* ---------- 768px 以上：平板與桌機（文字內容用桌機版） ---------- */
 @media (min-width: 768px) {
-  .only-mobile {
+  :where(.welcome-page) .only-mobile {
     display: none !important;
   }
 
-  .site-container {
+  :where(.welcome-page) .site-container {
     padding: 0 22px;
   }
 
-  .hero-banner {
+  :where(.welcome-page) .hero-banner {
     padding: 56px 0 40px;
     background: var(--color-surface);
   }
 
-  .hero-art {
+  :where(.welcome-page) .hero-art {
     width: 55%;
     height: 100%;
     opacity: 0.6;
   }
 
-  .level-unit p {
+  :where(.welcome-page) .level-unit p {
     display: flex;
     flex-direction: column;
   }
 
-  .hero-content {
+  :where(.welcome-page) .hero-content {
     max-width: 600px;
   }
 
-  .hero-title {
+  :where(.welcome-page) .hero-title {
     font-size: 40px;
   }
 
-  .hero-cta {
+  :where(.welcome-page) .hero-cta {
     display: inline-flex;
   }
 
-  .hero-stats {
+  :where(.welcome-page) .hero-stats {
     display: flex;
     gap: 48px;
     margin-top: 32px;
@@ -781,116 +785,116 @@ body {
     border-top: 1px solid var(--color-border);
   }
 
-  .hero-stats strong {
+  :where(.welcome-page) .hero-stats strong {
     display: block;
     font-family: var(--font-mono);
     font-size: 19px;
   }
 
-  .hero-stats span {
+  :where(.welcome-page) .hero-stats span {
     color: var(--color-text-muted);
     font-size: 12px;
   }
 
-  .welcome-section {
+  :where(.welcome-page) .welcome-section {
     padding: 52px 0;
   }
 
-  .section-heading,
-  .skill-section .section-heading {
+  :where(.welcome-page) .section-heading,
+  :where(.welcome-page) .skill-section .section-heading {
     margin-bottom: 24px;
   }
 
-  .section-title,
-  .skill-section .section-title {
+  :where(.welcome-page) .section-title,
+  :where(.welcome-page) .skill-section .section-title {
     font-size: 30px;
   }
 
-  .skill-section {
+  :where(.welcome-page) .skill-section {
     padding-top: 52px;
     border-top: 1px solid var(--color-border);
   }
 
-  .skill-grid {
+  :where(.welcome-page) .skill-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 14px;
   }
 
-  .skill-tile {
+  :where(.welcome-page) .skill-tile {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     justify-items: start;
     min-height: 124px;
   }
 
-  .skill-tile-icon {
+  :where(.welcome-page) .skill-tile-icon {
     width: 28px;
     height: 28px;
     margin-bottom: 8px;
   }
 
-  .feature-grid {
+  :where(.welcome-page) .feature-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
   }
 
-  .level-map-header {
+  :where(.welcome-page) .level-map-header {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     padding: 20px 22px;
   }
 
-  .level-map-stats {
+  :where(.welcome-page) .level-map-stats {
     grid-template-columns: repeat(4, minmax(96px, auto));
   }
 
-  .level-map-body {
+  :where(.welcome-page) .level-map-body {
     padding: 28px 16px;
   }
 
-  .level-node {
+  :where(.welcome-page) .level-node {
     min-height: 70px;
     padding: 10px 14px;
   }
 
-  .level-node-mark {
+  :where(.welcome-page) .level-node-mark {
     width: 40px;
     height: 40px;
   }
 
-  .reward-grid {
+  :where(.welcome-page) .reward-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
   }
 
-  .reward-card {
+  :where(.welcome-page) .reward-card {
     padding: 28px;
   }
 
-  .reward-value {
+  :where(.welcome-page) .reward-value {
     font-size: 32px;
   }
 
-  .coming-soon {
+  :where(.welcome-page) .coming-soon {
     padding: 40px 20px;
   }
 
-  .coming-soon-title {
+  :where(.welcome-page) .coming-soon-title {
     margin-bottom: 8px;
     font-size: 28px;
   }
 
-  .coming-soon-description {
+  :where(.welcome-page) .coming-soon-description {
     margin-bottom: 18px;
     color: var(--color-text-muted);
     font-size: 14px;
   }
 
-  .coming-soon-cta {
+  :where(.welcome-page) .coming-soon-cta {
     display: inline-flex;
   }
 
-  .site-footer-inner {
+  :where(.welcome-page) .site-footer-inner {
     justify-content: space-between;
   }
 }
@@ -898,7 +902,7 @@ body {
 /* ---------- 1023px 以下（手機、平板）：技能卡左右滑動 ---------- */
 @media (max-width: 1023.98px) {
   /* 負邊距讓卡片可以滑到螢幕邊緣；上下留白給 focus 外框 */
-  .skill-grid {
+  :where(.welcome-page) .skill-grid {
     display: flex;
     gap: 10px;
     margin: 0 -16px;
@@ -912,7 +916,7 @@ body {
   }
 
   /* 露出下一張的一部分，提示可以滑 */
-  .skill-grid > li {
+  :where(.welcome-page) .skill-grid > li {
     flex: 0 0 max(42%, 160px);
     scroll-snap-align: start;
   }
@@ -920,59 +924,59 @@ body {
 
 /* ---------- 768–1023px：平板 ---------- */
 @media (min-width: 768px) and (max-width: 1023.98px) {
-  .skill-grid {
+  :where(.welcome-page) .skill-grid {
     margin: 0 -22px;
     padding-inline: 22px;
     scroll-padding-inline: 22px;
   }
 
-  .skill-grid > li {
+  :where(.welcome-page) .skill-grid > li {
     flex-basis: max(28%, 190px);
   }
 
   /* 插圖淡化，避免壓到左側文字 */
-  .hero-art {
+  :where(.welcome-page) .hero-art {
     width: 50%;
     opacity: 0.3;
   }
 
   /* 特色卡改單欄：左圖右文 */
-  .feature-grid {
+  :where(.welcome-page) .feature-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
-  .feature-card {
+  :where(.welcome-page) .feature-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
   }
 
-  .feature-card > :first-child {
+  :where(.welcome-page) .feature-card > :first-child {
     border-right: 1px solid var(--color-border);
     border-bottom: 0;
   }
 
-  .feature-body {
+  :where(.welcome-page) .feature-body {
     padding: 20px;
   }
 
-  .level-map-header {
+  :where(.welcome-page) .level-map-header {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .level-map-stats {
+  :where(.welcome-page) .level-map-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .reward-card {
+  :where(.welcome-page) .reward-card {
     padding: 20px;
   }
 }
 
 /* 頁首錨點導覽：寬度夠才放得下 */
 @media (min-width: 941px) {
-  .site-anchor-nav {
+  :where(.welcome-page) .site-anchor-nav {
     display: flex;
     gap: 32px;
   }
@@ -980,13 +984,13 @@ body {
 
 /* 尊重減少動態效果的設定 */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:where(:has(.welcome-page)) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  :where(.welcome-page) *,
+  :where(.welcome-page) *::before,
+  :where(.welcome-page) *::after {
     transition: none !important;
     animation: none !important;
   }

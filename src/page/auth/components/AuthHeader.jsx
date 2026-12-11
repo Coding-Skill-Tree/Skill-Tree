@@ -6,7 +6,7 @@ import './AuthHeader.css';
 // 登入、註冊、忘記密碼、重設密碼、建立角色頁的頁首：版面、logo、品牌文字與按鈕都和介紹頁（SiteHeader）一致，
 // 差別只有註冊按鈕在各尺寸都只顯示「註冊」；
 // 建立角色頁的使用者已登入，用 showNav={false} 不顯示按鈕。
-// 品牌預設連到介紹頁（獨立入口，用一般連結）；homePath={null} 時不能點（建立角色頁，避免填到一半離開）。
+// 品牌預設連到介紹頁（用一般連結）；homePath={null} 時不能點（建立角色頁，避免填到一半離開）。
 export default function AuthHeader({ page, loginPath = '/login', registerPath = '/register', homePath = '/skilltree', LinkComponent, showNav = true }) {
   return (
     <header className="st-login__header">
