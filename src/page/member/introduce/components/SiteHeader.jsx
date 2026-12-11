@@ -1,18 +1,12 @@
-import { NAV_LINKS, ROUTES, SITE_NAME, SITE_TAGLINE } from "../data/welcomeContent.js";
+import Brand from "../../../shared-components/Brand.jsx";
+import { NAV_LINKS, ROUTES } from "../data/welcomeContent.js";
 import Adaptive from "./Adaptive.jsx";
-import { BrandLogo } from "./Icons.jsx";
 
 function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-container site-header-inner">
-        <a className="site-brand" href={ROUTES.home}>
-          <BrandLogo />
-          <span className="site-brand-text">
-            <span className="site-brand-name">{SITE_NAME}</span>
-            <span className="site-brand-tagline">{SITE_TAGLINE}</span>
-          </span>
-        </a>
+        <Brand href={ROUTES.home} hideTaglineOnMobile />
         <nav className="site-anchor-nav" aria-label="頁面區塊">
           {NAV_LINKS.map((link) => (
             <a key={link.id} href={`#${link.id}`}>

@@ -109,26 +109,8 @@ button:not(:disabled) {
 .brand {
   padding: 0 8px;
 }
-.brand a {
+.brand .st-brand {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 25px;
-  font-weight: 750;
-  letter-spacing: -0.7px;
-  white-space: nowrap;
-}
-.brand-icon {
-  width: 32px;
-  height: 32px;
-  color: var(--accent);
-  flex: none;
-}
-.brand p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 4px 0 0 42px;
-  white-space: nowrap;
 }
 .sidebar-nav ul {
   display: grid;
@@ -871,8 +853,8 @@ progress::-moz-progress-bar {
   .sidebar {
     padding-inline: 12px;
   }
-  .brand a {
-    font-size: 22px;
+  .brand {
+    padding: 0 4px;
   }
   .skill-card {
     gap: 8px;
@@ -903,12 +885,12 @@ progress::-moz-progress-bar {
   .brand {
     padding: 0;
   }
-  .brand a {
-    font-size: 0;
+  .brand .st-brand {
+    display: flex;
     justify-content: center;
     gap: 0;
   }
-  .brand p,
+  .brand .st-brand-text,
   .user-profile,
   .daily-quote {
     display: none;

@@ -4,7 +4,7 @@ import { PAGE_TEXT, ROUTES } from "./data/characterOptions.js";
 import { validateNickname } from "./utils/validateNickname.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { completeOnboarding } from "../../../services/memberAuth.js";
-import SiteHeader from "./components/SiteHeader/SiteHeader.jsx";
+import AuthHeader from "../../auth/components/AuthHeader.jsx";
 import NicknameField from "./components/NicknameField/NicknameField.jsx";
 import AvatarPicker from "./components/AvatarPicker/AvatarPicker.jsx";
 // 整站入口（src/main.jsx）沒有載入共用按鈕與本頁基礎樣式，這裡補上；順序同 onboarding/main.jsx
@@ -62,7 +62,7 @@ function CharacterCreatePage() {
 
   return (
     <div className="onboarding-page">
-      <SiteHeader />
+      <AuthHeader showNav={false} homePath={null} />
 
       <main className="onboarding-main">
         <form className="character-card" onSubmit={handleSubmit} noValidate>
