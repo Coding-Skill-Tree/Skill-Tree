@@ -16,6 +16,7 @@ import ForgotPasswordPage from "./page/member/forget_pwd/ForgotPasswordPage.jsx"
 import ResetPasswordPage from "./page/member/reset_pwd/ResetPasswordPage.jsx";
 import AcceptanceLab from "./page/acceptance/AcceptanceLab.jsx";
 import DevWorkbench from "./page/dev-workbench/DevWorkbench.jsx";
+import WelcomePage from "./page/member/introduce/WelcomePage.jsx";
 
 function App() {
   const { pathname } = useLocation();
@@ -29,13 +30,15 @@ function App() {
     "/reset-password",
     "/onboarding",
   ].includes(pathname);
+  const isIntroPage = pathname.replace(/\/+$/, "") === "/skilltree";
 
   return (
     <div>
-      {!isDeveloperPage && !isAccountPage && (
+      {!isDeveloperPage && !isAccountPage && !isIntroPage && (
         <Home demo={pathname === "/demo"} />
       )}
       <Routes>
+        <Route path="/skilltree" element={<WelcomePage />} />
         <Route
           path="/profile"
           element={
