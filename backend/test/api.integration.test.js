@@ -924,10 +924,22 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(htmlNode.nodeType, 'lesson');
     assert.equal(htmlNode.availableQuestionCount, h01QuestionCountBefore + 1);
     assert.equal(htmlNode.requiredQuestionCount, 5);
+    assert.equal(htmlNode.tutorial.skillId, 'H01');
+    assert.ok(htmlNode.tutorial.lessons.length >= 3);
+    assert.ok(htmlNode.tutorial.keyTerms.some((term) => term.english && term.chinese));
+    assert.ok(htmlNode.tutorial.sourceRefs.length > 0);
+    const publishedH01Questions = await listPublishedQuestionsForSkill(pool, 'H01');
+    const adminQuestionIndex = publishedH01Questions.findIndex((question) => question.id === adminQuestionRow.rows[0].id);
+    assert.notEqual(adminQuestionIndex, -1);
     const idempotencyKey = randomUUID();
     const previousRandom = Math.random;
-    let randomCalls = 0;
-    Math.random = () => (randomCalls++ === 0 ? 0 : 0.999999);
+    let shuffleStep = publishedH01Questions.length - 1;
+    Math.random = () => {
+      const currentStep = shuffleStep;
+      shuffleStep -= 1;
+      if (currentStep === adminQuestionIndex && adminQuestionIndex >= 5) return 4 / (currentStep + 1);
+      return 0.999999;
+    };
     let started;
     try {
       started = await api('/api/quizzes/attempts', {

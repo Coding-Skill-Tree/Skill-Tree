@@ -7,7 +7,6 @@ import {
   createQuizIdempotencyKey,
   startQuizAttempt,
 } from "../../../services/quizzes.js";
-import { tutorialsBySkillId } from "../data/tutorials.js";
 
 function QuizTutorialModal({ skillId, node, onClose, onStarted }) {
   const [isStarting, setIsStarting] = useState(false);
@@ -27,19 +26,11 @@ function QuizTutorialModal({ skillId, node, onClose, onStarted }) {
   const isCurrentSkill = availabilityResult.skillId === skillId;
   const availability = isCurrentSkill ? availabilityResult.availability : null;
   const availabilityError = isCurrentSkill ? availabilityResult.error : "";
-  const tutorial = tutorialsBySkillId[skillId] ?? {};
-  const learningItems = Array.isArray(node.learningItems)
-    ? node.learningItems.filter((item) => typeof item === "string" && item.trim())
-    : [];
-  const lessons = tutorial.lessons?.length
-    ? tutorial.lessons
-    : learningItems.length
-      ? learningItems
-      : node.description?.trim()
-        ? [node.description.trim()]
-        : [];
-  const learningPoints = learningItems.length ? learningItems : tutorial.learningPoints ?? [];
-  const codeExample = node.codeExample || tutorial.codeExample;
+  const tutorial = node.tutorial ?? {};
+  const lessons = Array.isArray(tutorial.lessons) ? tutorial.lessons : [];
+  const learningPoints = Array.isArray(tutorial.learningPoints) ? tutorial.learningPoints : [];
+  const keyTerms = Array.isArray(tutorial.keyTerms) ? tutorial.keyTerms : [];
+  const codeExample = tutorial.codeExample;
 
   const availabilityMessage = availabilityError || (availability === null
     ? "正在檢查節點解鎖狀態與可用題目…"
@@ -122,6 +113,18 @@ function QuizTutorialModal({ skillId, node, onClose, onStarted }) {
             ))}
           </ul>
         </section>
+        {keyTerms.length > 0 && (
+          <section className="quiz-tutorial-points">
+            <h3>關鍵術語｜English / 繁體中文</h3>
+            <ul>
+              {keyTerms.map((term) => (
+                <li key={`${term.english}-${term.chinese}`}>
+                  <strong>{term.english}</strong>：{term.chinese}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {codeExample && (
           <section className="quiz-tutorial-example">
             <h3>程式碼範例</h3>

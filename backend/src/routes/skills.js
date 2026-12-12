@@ -10,6 +10,7 @@ import {
   QUIZ_REQUIRED_QUESTION_COUNT,
 } from '../services/question-bank.js';
 import { XP_BY_NODE_TYPE } from '../lib/xp-rewards.js';
+import { buildTutorial } from '../data/tutorials.js';
 
 export const skillsRouter = Router();
 
@@ -48,6 +49,7 @@ skillsRouter.get('/skills', async (_request, response, next) => {
     const skills = await client.query(
       `SELECT s.id AS "skillId", s.category_id AS "categoryId", c.name AS category,
               s.title, s.description, s.learning_items AS "learningItems",
+              s.topic,
               s.node_type AS "nodeType",
               COALESCE(question_bank.count, 0) AS "availableQuestionCount",
               s.position_x AS "positionX", s.position_y AS "positionY",
@@ -71,6 +73,24 @@ skillsRouter.get('/skills', async (_request, response, next) => {
        ORDER BY c.sort_order, s.sort_order, s.title`,
     );
     await client.query('COMMIT');
+    const titlesByCategory = new Map();
+    for (const skill of skills.rows) {
+      const categorySkills = titlesByCategory.get(skill.categoryId) ?? [];
+      categorySkills.push(skill);
+      titlesByCategory.set(skill.categoryId, categorySkills);
+    }
+
+    const tutorialBySkillId = new Map();
+    for (const categorySkills of titlesByCategory.values()) {
+      categorySkills.forEach((skill, index) => {
+        const tutorial = buildTutorial(skill, {
+          previousTitle: categorySkills[index - 1]?.title ?? null,
+          nextTitle: categorySkills[index + 1]?.title ?? null,
+        });
+        tutorialBySkillId.set(skill.skillId, tutorial);
+      });
+    }
+
     sendSuccess(response, {
       catalogVersion,
       categories: categories.rows,
@@ -78,6 +98,7 @@ skillsRouter.get('/skills', async (_request, response, next) => {
         ...skill,
         firstPassXp: XP_BY_NODE_TYPE[skill.nodeType] ?? 0,
         requiredQuestionCount: QUIZ_REQUIRED_QUESTION_COUNT,
+        tutorial: tutorialBySkillId.get(skill.skillId),
         position: { x: positionX, y: positionY },
       })),
     });

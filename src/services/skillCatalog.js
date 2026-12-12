@@ -76,6 +76,7 @@ export function mapCatalogToSkillMap(catalog) {
       type: ["lesson", "unit-challenge", "final-challenge"].includes(item.nodeType)
         ? item.nodeType
         : "lesson",
+      tutorial: item.tutorial ?? null,
       topic,
       position: item.position ?? { x: 0, y: 0 },
       sortOrder: item.sortOrder,

@@ -3519,7 +3519,8 @@
           "nodeType",
           "firstPassXp",
           "availableQuestionCount",
-          "requiredQuestionCount"
+          "requiredQuestionCount",
+          "tutorial"
         ],
         "properties": {
           "skillId": {
@@ -3589,6 +3590,60 @@
         "requiredQuestionCount": {
           "type": "integer",
           "minimum": 1
+          },
+          "tutorial": {
+            "$ref": "#/components/schemas/SkillTutorial"
+          }
+        }
+      },
+      "SkillTutorial": {
+        "type": "object",
+        "required": [
+          "skillId",
+          "status",
+          "version",
+          "label",
+          "title",
+          "description",
+          "learningObjective",
+          "lessons",
+          "learningPoints",
+          "keyTerms",
+          "codeExample",
+          "sourceRefs"
+        ],
+        "properties": {
+          "skillId": { "type": "string" },
+          "status": { "type": "string", "enum": ["published"] },
+          "version": { "type": "string" },
+          "label": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "learningObjective": { "type": "string" },
+          "lessons": { "type": "array", "items": { "type": "string" } },
+          "learningPoints": { "type": "array", "items": { "type": "string" } },
+          "keyTerms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["english", "chinese"],
+              "properties": {
+                "english": { "type": "string" },
+                "chinese": { "type": "string" }
+              }
+            }
+          },
+          "codeExample": { "type": "string" },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "url"],
+              "properties": {
+                "label": { "type": "string" },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
           }
         }
       },

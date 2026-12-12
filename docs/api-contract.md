@@ -163,7 +163,9 @@ XP worker 入帳時會依 `shared/levelConfig.js` 的門檻，在 ledger 交易�
 | GET    | `/api/progress/achievements`              | 會員 | 依登入 session 讀取所有成就定義及本人已取得狀態                         |
 | GET    | `/api/skills/{skillId}/quiz-availability` | 會員 | 只讀取可否開始 C v1 測驗、原因、缺少的先修 ID 和合格題數；不回題目或正解 |
 
-`GET /api/skills` 回傳 `{catalogVersion,categories,skills}`。分類包含資料庫維護的 `description`、`goal`、`intro`、`introObjectives`；每個 skill 的正式識別欄位為 `skillId`，並包含 `nodeType`（`lesson`／`unit-challenge`／`final-challenge`）、`categoryId`、`category`、`title`、`description`、`learningItems`、`position:{x,y}`、`catalogVersion`、`sortOrder`、`prerequisiteSkillIds`。題庫欄位 `availableQuestionCount` 使用與測驗建立相同的合格題目條件，`requiredQuestionCount` 為單次測驗門檻；`firstPassXp` 由伺服器 XP 獎勵規則提供，地圖不可另寫一份獎勵表。
+`GET /api/skills` 回傳 `{catalogVersion,categories,skills}`。分類包含資料庫維護的 `description`、`goal`、`intro`、`introObjectives`；每個 skill 的正式識別欄位為 `skillId`，並包含 `nodeType`（`lesson`／`unit-challenge`／`final-challenge`）、`categoryId`、`category`、`title`、`description`、`learningItems`、`position:{x,y}`、`catalogVersion`、`sortOrder`、`prerequisiteSkillIds` 與 `tutorial`。題庫欄位 `availableQuestionCount` 使用與測驗建立相同的合格題目條件，`requiredQuestionCount` 為單次測驗門檻；`firstPassXp` 由伺服器 XP 獎勵規則提供，地圖不可另寫一份獎勵表。
+
+`tutorial` 是節點課前教學資料，包含 `lessons`、`learningPoints`、`keyTerms`（英語術語及繁體中文對應）、`codeExample` 和 `sourceRefs`。後端依正式課程節點 ID 對應內容，依既有目錄順序帶入前一與下一節點，並提供 132 個 active 節點的教學；前端沿用現有教學視窗呈現 API 資料，不再以本機 H01 靜態物件補值。
 
 `GET /api/progress` 回傳 `{catalogVersion,revision,completedSkillIds}`。`revision` 為十進位字串，首次為 `"0"`；完成清單中的 ID 與技能目錄 `skillId` 完全相同。技能目錄與進度使用同一個 active catalog version 計算方式。
 
@@ -183,7 +185,7 @@ B×C 在 [整合討論 #1](https://github.com/Coding-Skill-Tree/Skill-Tree/issue
 
 ### C 測驗 API 與資料規則
 
-截至 2026-12-12，整合基線為最新 upstream main `e2bb5ae`；隔離整合分支已串接測驗建立、讀題、答案提交、正式結算、結果查詢與 XP 狀態。Migration 017 覆蓋全部 132 個目錄節點，每節點至少 5 題。隔離資料庫 migration 重跑、題庫覆蓋與管理員新增題目到 XP worker 的端對端流程已驗證；完整 API suite 仍有一項忘記密碼契約測試不一致，見[測驗整合驗收](integration-guides/c-quiz-and-completion.md)。
+截至 2026-12-12，整合基線為最新 upstream main `e2bb5ae`；隔離整合分支已串接測驗建立、讀題、答案提交、正式結算、結果查詢與 XP 狀態。Migration 017 是 V2.2 原始題庫匯入；Migration 019 以穩定 `question_bank_code` 更新題目，並保存來源參照與作者型態，覆蓋全部 132 個目錄節點、每節點至少 5 題。隔離資料庫 migration 重跑、題庫覆蓋與管理員新增題目到 XP worker 的端對端流程已驗證；完整 API suite 仍有一項忘記密碼契約測試不一致，見[測驗整合驗收](integration-guides/c-quiz-and-completion.md)。
 共用 API 已包含 migration 010、CORS `Idempotency-Key`、題庫可用性服務、歷史 projection 與 XP worker；部署及本機啟動時需另外執行 `npm --prefix backend run worker:xp`。
 
 | Method | Path                                        | 認證     | 實作狀態／用途                                                |
