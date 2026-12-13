@@ -163,7 +163,7 @@ XP worker 入帳時會依 `shared/levelConfig.js` 的門檻，在 ledger 交易�
 | GET    | `/api/progress/achievements`              | 會員 | 依登入 session 讀取所有成就定義及本人已取得狀態                         |
 | GET    | `/api/skills/{skillId}/quiz-availability` | 會員 | 只讀取可否開始 C v1 測驗、原因、缺少的先修 ID 和合格題數；不回題目或正解 |
 
-`GET /api/skills` 回傳 `{catalogVersion,categories,skills}`。分類包含資料庫維護的 `description`、`goal`、`intro`、`introObjectives`；每個 skill 的正式識別欄位為 `skillId`，並包含 `nodeType`（`lesson`／`unit-challenge`／`final-challenge`）、`categoryId`、`category`、`title`、`description`、`learningItems`、`position:{x,y}`、`catalogVersion`、`sortOrder`、`prerequisiteSkillIds` 與 `tutorial`。題庫欄位 `availableQuestionCount` 使用與測驗建立相同的合格題目條件，`requiredQuestionCount` 為單次測驗門檻；`firstPassXp` 由伺服器 XP 獎勵規則提供，地圖不可另寫一份獎勵表。
+`GET /api/skills` 回傳 `{catalogVersion,categories,skills}`。分類包含資料庫維護的 `description`、`goal`、`intro`、`introObjectives`，以及依 `sortOrder` 排列的 `units`（每筆含 `id`、`title`、`sortOrder`）；每個 skill 的正式識別欄位為 `skillId`，並包含 `nodeType`（`lesson`／`unit-challenge`／`final-challenge`）、`categoryId`、`unitId`、`category`、`title`、`description`、`learningItems`、`position:{x,y}`、`catalogVersion`、`sortOrder`、`prerequisiteSkillIds` 與 `tutorial`。`unitId` 對應同分類下的正式 `skill_units.id`，供教材與課程單元索引使用，不改變節點、先修、測驗或完成規則。題庫欄位 `availableQuestionCount` 使用與測驗建立相同的合格題目條件，`requiredQuestionCount` 為單次測驗門檻；`firstPassXp` 由伺服器 XP 獎勵規則提供，地圖不可另寫一份獎勵表。
 
 `tutorial` 是節點課前教學資料，包含 `lessons`、`learningPoints`、`keyTerms`（英語術語及繁體中文對應）、`codeExample` 和 `sourceRefs`。後端依正式課程節點 ID 對應內容，依既有目錄順序帶入前一與下一節點，並提供 132 個 active 節點的教學；前端沿用現有教學視窗呈現 API 資料，不再以本機 H01 靜態物件補值。
 

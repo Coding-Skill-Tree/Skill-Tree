@@ -3474,7 +3474,8 @@
           "goal",
           "intro",
           "introObjectives",
-          "sortOrder"
+          "sortOrder",
+          "units"
         ],
         "properties": {
           "id": {
@@ -3500,7 +3501,22 @@
         },
           "sortOrder": {
             "type": "integer"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillUnit"
+            }
           }
+        }
+      },
+      "SkillUnit": {
+        "type": "object",
+        "required": ["id", "title", "sortOrder"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "sortOrder": { "type": "integer" }
         }
       },
       "Skill": {
@@ -3508,6 +3524,7 @@
         "required": [
           "skillId",
           "categoryId",
+          "unitId",
           "category",
           "title",
           "description",
@@ -3527,6 +3544,9 @@
             "type": "string"
           },
           "categoryId": {
+            "type": "string"
+          },
+          "unitId": {
             "type": "string"
           },
           "category": {

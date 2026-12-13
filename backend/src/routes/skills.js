@@ -46,8 +46,17 @@ skillsRouter.get('/skills', async (_request, response, next) => {
        WHERE c.active = true
        ORDER BY c.sort_order, c.name`,
     );
+    const units = await client.query(
+      `SELECT u.category_id AS "categoryId", u.id, u.title,
+              u.sort_order AS "sortOrder"
+       FROM skill_units u
+       JOIN skill_categories c ON c.id = u.category_id
+       WHERE c.active = true
+       ORDER BY c.sort_order, u.sort_order, u.title`,
+    );
     const skills = await client.query(
-      `SELECT s.id AS "skillId", s.category_id AS "categoryId", c.name AS category,
+      `SELECT s.id AS "skillId", s.category_id AS "categoryId",
+              s.unit_id AS "unitId", c.name AS category,
               s.title, s.description, s.learning_items AS "learningItems",
               s.topic,
               s.node_type AS "nodeType",
@@ -73,6 +82,20 @@ skillsRouter.get('/skills', async (_request, response, next) => {
        ORDER BY c.sort_order, s.sort_order, s.title`,
     );
     await client.query('COMMIT');
+    const unitsByCategory = new Map();
+    for (const unit of units.rows) {
+      const categoryUnits = unitsByCategory.get(unit.categoryId) ?? [];
+      categoryUnits.push({
+        id: unit.id,
+        title: unit.title,
+        sortOrder: unit.sortOrder,
+      });
+      unitsByCategory.set(unit.categoryId, categoryUnits);
+    }
+    const categoriesWithUnits = categories.rows.map((category) => ({
+      ...category,
+      units: unitsByCategory.get(category.id) ?? [],
+    }));
     const titlesByCategory = new Map();
     for (const skill of skills.rows) {
       const categorySkills = titlesByCategory.get(skill.categoryId) ?? [];
@@ -93,7 +116,7 @@ skillsRouter.get('/skills', async (_request, response, next) => {
 
     sendSuccess(response, {
       catalogVersion,
-      categories: categories.rows,
+      categories: categoriesWithUnits,
       skills: skills.rows.map(({ positionX, positionY, ...skill }) => ({
         ...skill,
         firstPassXp: XP_BY_NODE_TYPE[skill.nodeType] ?? 0,

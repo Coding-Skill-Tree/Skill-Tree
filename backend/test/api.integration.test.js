@@ -569,6 +569,7 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(catalogData.catalogVersion, activeCatalogVersion);
     assert.ok(catalogData.skills.some((skill) => skill.skillId === fixtures.skillId));
     const htmlNode = catalogData.skills.find((skill) => skill.skillId === 'H01');
+    assert.equal(htmlNode?.unitId, '01');
     assert.equal(htmlNode?.nodeType, 'lesson');
     assert.equal(htmlNode?.firstPassXp, 100);
     assert.equal(htmlNode?.requiredQuestionCount, 5);
@@ -576,6 +577,22 @@ test('Skill Tree API integration contract', async (t) => {
     const htmlCategory = catalogData.categories.find((category) => category.id === htmlNode?.categoryId);
     assert.equal(typeof htmlCategory?.goal, 'string');
     assert.equal(typeof htmlCategory?.intro, 'string');
+    const unitIdsByCategory = {
+      html: ['01', '02', '03', '04'],
+      css: ['01', '02', '03', '04', '05', '06'],
+      javascript: ['01', '02', '03', '04', '05', '06'],
+      react: ['01', '02', '03', '04', '05', '06'],
+      git: ['01', '02', '03', '04'],
+    };
+    for (const [categoryId, unitIds] of Object.entries(unitIdsByCategory)) {
+      const category = catalogData.categories.find((item) => item.id === categoryId);
+      assert.deepEqual(category?.units.map((unit) => unit.id), unitIds);
+      assert.ok(
+        catalogData.skills
+          .filter((skill) => skill.categoryId === categoryId)
+          .every((skill) => unitIds.includes(skill.unitId)),
+      );
+    }
 
     const initial = await api('/api/progress', { cookie: memberCookie });
     const initialData = (await initial.json()).data;

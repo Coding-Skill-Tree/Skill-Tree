@@ -1,6 +1,7 @@
 import { Route, Routes, useLocation, Navigate } from "react-router";
 import Profile from "./page/member/profile/ProfilePage.jsx";
 import SkillMap from "./page/skill-map/SkillMapPage.jsx";
+import LearningMaterialsPage from "./page/learning-materials/LearningMaterialsPage.jsx";
 import QuizTutorialPage from "./page/quiz/QuizTutorialPage.jsx";
 import QuizPage from "./page/quiz/QuizPage.jsx";
 import QuizResultPage from "./page/quiz/QuizResultPage.jsx";
@@ -57,6 +58,14 @@ function App() {
           }
         />
         <Route path="/demo" element={<Navigate to="/skillmap" replace />} />
+        <Route
+          path="/materials/:categoryId"
+          element={
+            <RequireMember>
+              <LearningMaterialsPage />
+            </RequireMember>
+          }
+        />
         <Route
           path="/learn/:skillId"
           element={

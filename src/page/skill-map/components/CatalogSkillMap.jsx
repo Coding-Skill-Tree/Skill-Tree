@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { apiRequest } from "../../../services/api.js";
 import { subscribeToMemberStateUpdated } from "../../../services/memberStateEvents.js";
 import { useMemberXp } from "../../shared-components/sidebar/useMemberXp.js";
@@ -199,8 +199,12 @@ function CatalogRouteGroup({ group, number, selectedId, onSelectNode, completedS
 
 export default function CatalogSkillMap({ catalog, nodes }) {
   const navigate = useNavigate();
+  const { search } = useLocation();
   const memberStats = useMemberXp();
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(() => {
+    const requestedCategory = new URLSearchParams(search).get("category");
+    return nodes.find((node) => node.categoryId === requestedCategory)?.skillId ?? null;
+  });
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
   const [completedSkillIds, setCompletedSkillIds] = useState(null);
@@ -310,9 +314,20 @@ export default function CatalogSkillMap({ catalog, nodes }) {
           </header>
           <div className="map-toolbar">
             <p><Icon name="map" />{showAllSkills ? "依分類瀏覽" : `學習路線：${categoryName}`}</p>
-            <div className="view-switch" role="group" aria-label="地圖檢視方式">
-              <button type="button" aria-pressed={view === "route"} onClick={() => setView("route")}>地圖總覽</button>
-              <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>節點清單</button>
+            <div className="map-toolbar-controls">
+              {!showAllSkills && (
+                <button
+                  type="button"
+                  className="catalog-material-link"
+                  onClick={() => navigate(`/materials/${encodeURIComponent(activeGroup.category.id)}`)}
+                >
+                  先讀本主題教材
+                </button>
+              )}
+              <div className="view-switch" role="group" aria-label="地圖檢視方式">
+                <button type="button" aria-pressed={view === "route"} onClick={() => setView("route")}>地圖總覽</button>
+                <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>節點清單</button>
+              </div>
             </div>
           </div>
           <div
