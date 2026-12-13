@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as delay } from 'node:timers/promises';
 import { after, before, test } from 'node:test';
 import { app } from '../src/app.js';
 import { pool, closePool } from '../src/db/pool.js';
@@ -17,7 +18,7 @@ const tag = randomUUID().replaceAll('-', '').slice(0, 16);
 const password = 'SkillTree9';
 const resetCode = '004219';
 const appOrigin = 'http://localhost:5173';
-const fixtures = { userIds: [], adminId: null, ownerId: null, categoryId: `it-${tag}`, skillId: `it-${tag}`, extraSkillIds: [] };
+const fixtures = { userIds: [], memberEmails: [], adminId: null, ownerId: null, categoryId: `it-${tag}`, skillId: `it-${tag}`, extraSkillIds: [] };
 let activeCatalogVersion;
 let server;
 let baseUrl;
@@ -38,6 +39,7 @@ async function createMember(label) {
   );
   const id = result.rows[0].id;
   fixtures.userIds.push(id);
+  fixtures.memberEmails.push(email);
   await pool.query(
     `INSERT INTO member_profiles(user_id, nickname, route, onboarding_completed)
      VALUES ($1, $2, 'beginner', false)`,
@@ -46,7 +48,7 @@ async function createMember(label) {
   return { id, email, nickname };
 }
 
-async function createQuestion(prompt, { demo = false, published = true, active = true, deleted = false } = {}) {
+async function createQuestion(prompt, { skillId = fixtures.skillId, demo = false, published = true, active = true, deleted = false } = {}) {
   const result = await pool.query(
     `INSERT INTO questions(
        skill_id, prompt, choices, correct_choice, answer_mode, correct_choices,
@@ -55,7 +57,7 @@ async function createQuestion(prompt, { demo = false, published = true, active =
                '["Correct","Incorrect","Incorrect"]'::jsonb, 'Explanation', $3, $4,
                'beginner', $5, CASE WHEN $6 THEN now() ELSE NULL END)
      RETURNING id::text AS id`,
-    [fixtures.skillId, prompt, active, demo, published ? 'published' : 'draft', deleted],
+    [skillId, prompt, active, demo, published ? 'published' : 'draft', deleted],
   );
   return result.rows[0].id;
 }
@@ -69,6 +71,121 @@ function cookieFrom(response, name) {
   return header.split(';', 1)[0];
 }
 
+async function loginMember(account) {
+  const response = await api('/api/auth/login', {
+    method: 'POST', origin: appOrigin, body: { email: account.email, password },
+  });
+  assert.equal(response.status, 200);
+  return cookieFrom(response, 'sid');
+}
+
+async function createFinalizeSkill(index) {
+  const skillId = `${fixtures.skillId}-finalize-${index}`;
+  await pool.query(
+    `INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order)
+     VALUES ($1, $2, '01', $1, $3, $4)`,
+    [skillId, fixtures.categoryId, activeCatalogVersion, index + 1],
+  );
+  fixtures.extraSkillIds.push(skillId);
+  for (let question = 1; question <= 5; question++) {
+    await createQuestion(`${skillId} question ${question}`, { skillId });
+  }
+  return skillId;
+}
+
+async function prepareFinalize(cookie, skillId) {
+  const response = await api('/api/quizzes/attempts', {
+    method: 'POST', cookie, origin: appOrigin, body: { skillId },
+    headers: { 'Idempotency-Key': randomUUID() },
+  });
+  assert.equal(response.status, 201);
+  const { data: { attemptId } } = await response.json();
+  const answered = await pool.query(
+    `UPDATE quiz_attempt_questions
+     SET selected_choices = correct_choices_snapshot, answered_at = now()
+     WHERE attempt_id = $1`,
+    [attemptId],
+  );
+  assert.equal(answered.rowCount, 5);
+  return attemptId;
+}
+
+function finalize(cookie, attemptId) {
+  return api(`/api/quizzes/attempts/${attemptId}/complete`, { method: 'POST', cookie, origin: appOrigin });
+}
+
+async function finalizeState(userId) {
+  const result = await pool.query(
+    `SELECT
+       (SELECT coalesce(jsonb_agg(to_jsonb(a) ORDER BY a.id), '[]') FROM quiz_attempts a WHERE a.user_id = $1) AS attempts,
+       (SELECT coalesce(jsonb_agg(to_jsonb(q) ORDER BY q.attempt_id, q.ordinal), '[]')
+        FROM quiz_attempt_questions q JOIN quiz_attempts a ON a.id = q.attempt_id WHERE a.user_id = $1) AS answers,
+       (SELECT coalesce(jsonb_agg(to_jsonb(c) ORDER BY c.skill_id), '[]') FROM user_skill_completions c WHERE c.user_id = $1) AS completions,
+       (SELECT revision::text FROM user_progress_revisions WHERE user_id = $1) AS revision,
+       (SELECT coalesce(jsonb_agg(to_jsonb(o) ORDER BY o.source_id), '[]') FROM xp_outbox o WHERE o.user_id = $1) AS events,
+       (SELECT coalesce(jsonb_agg(to_jsonb(m) ORDER BY m.achievement_id), '[]') FROM member_achievements m WHERE m.user_id = $1) AS awards,
+       (SELECT coalesce(jsonb_agg(activity_id ORDER BY activity_id), '[]') FROM user_learning_activity_history WHERE user_id = $1) AS history`,
+    [userId],
+  );
+  return result.rows[0];
+}
+
+async function finalizeConcurrently(userId, cookie, attemptIds) {
+  const blocker = await pool.connect();
+  let requests = [];
+  try {
+    await blocker.query('BEGIN');
+    const { rows: [{ pid }] } = await blocker.query('SELECT pg_backend_pid() AS pid');
+    await blocker.query('SELECT id FROM users WHERE id = $1 FOR UPDATE', [userId]);
+    requests = attemptIds.map((id) => finalize(cookie, id));
+    const settled = Promise.allSettled(requests);
+
+    // Count the lock chain, because the second contender may wait behind the first.
+    const deadline = Date.now() + 5000;
+    let waiting = 0;
+    while (waiting < attemptIds.length && Date.now() < deadline) {
+      const result = await pool.query(
+        `WITH RECURSIVE blocked(pid) AS (
+           SELECT $1::integer
+           UNION
+           SELECT a.pid FROM pg_stat_activity a JOIN blocked b ON b.pid = ANY(pg_blocking_pids(a.pid))
+           WHERE a.datname = current_database() AND a.wait_event_type = 'Lock' AND a.query LIKE '%FROM users%'
+         )
+         SELECT count(*)::int - 1 AS waiting FROM blocked`,
+        [pid],
+      );
+      waiting = result.rows[0].waiting;
+      if (waiting < attemptIds.length) await delay(25);
+    }
+    assert.equal(waiting, attemptIds.length, 'both finalize transactions must wait on the member lock chain');
+    await blocker.query('COMMIT');
+    await settled;
+    return await Promise.all(requests);
+  } finally {
+    await blocker.query('ROLLBACK').finally(() => blocker.release());
+    await Promise.allSettled(requests);
+  }
+}
+
+async function withFinalizeFailpoint(table, userId, operation) {
+  const name = `d05_finalize_${tag}`;
+  assert.match(userId, /^[1-9]\d*$/u);
+  await pool.query(`
+    CREATE FUNCTION ${name}() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN
+      RAISE EXCEPTION 'D-05 finalize integration failpoint' USING ERRCODE = 'P0001';
+    END;
+    $$;
+    CREATE TRIGGER ${name} BEFORE INSERT ON ${table} FOR EACH ROW
+      WHEN (NEW.user_id = ${userId}) EXECUTE FUNCTION ${name}();
+  `);
+  try {
+    await operation();
+  } finally {
+    await pool.query(`DROP TRIGGER ${name} ON ${table}; DROP FUNCTION ${name}();`);
+  }
+}
+
 async function api(path, { method = 'GET', body, cookie, origin, headers: extraHeaders } = {}) {
   const headers = new Headers(extraHeaders);
   if (body !== undefined) headers.set('Content-Type', 'application/json');
@@ -80,6 +197,138 @@ async function api(path, { method = 'GET', body, cookie, origin, headers: extraH
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
+
+test('D-05 Phase E finalize and achievement API', async (t) => {
+  const single = await createMember('d05a');
+  const crossing = await createMember('d05b');
+  const singleCookie = await loginMember(single);
+  const crossingCookie = await loginMember(crossing);
+
+  await t.test('D05-E01 serializes repeated finalize and never awards a retake twice', async () => {
+    const attemptId = await prepareFinalize(singleCookie, fixtures.skillId);
+    const responses = await finalizeConcurrently(single.id, singleCookie, [attemptId, attemptId]);
+    assert.deepEqual(responses.map(({ status }) => status), [200, 200]);
+    const [first, repeated] = await Promise.all(responses.map((response) => response.json()));
+    assert.equal(first.data.passed, true);
+    assert.deepEqual(repeated.data, first.data);
+    const beforeRetake = await finalizeState(single.id);
+    const retakeId = await prepareFinalize(singleCookie, fixtures.skillId);
+    const retake = await finalize(singleCookie, retakeId);
+    assert.equal(retake.status, 200);
+    assert.equal((await retake.json()).data.passed, true);
+    const state = await finalizeState(single.id);
+    assert.equal(state.revision, '1');
+    assert.deepEqual(state.completions.map((row) => row.first_passed_attempt_id), [attemptId]);
+    assert.deepEqual(state.events.map((row) => [row.event_type, row.source_id]), [['skill.first_pass', attemptId]]);
+    assert.deepEqual(state.awards.map((row) => row.achievement_id), ['learning-beginner']);
+    assert.deepEqual(state.awards, beforeRetake.awards);
+    assert.deepEqual(state.history, [attemptId, retakeId].sort());
+  });
+
+  await t.test('D05-E02 awards the fifth skill when two different skills finalize concurrently', async () => {
+    for (let index = 1; index <= 3; index++) {
+      const skillId = await createFinalizeSkill(index);
+      const response = await finalize(crossingCookie, await prepareFinalize(crossingCookie, skillId));
+      assert.equal(response.status, 200);
+    }
+    const before = await finalizeState(crossing.id);
+    assert.equal(before.revision, '3');
+    assert.deepEqual(before.awards.map((row) => row.achievement_id), ['learning-beginner']);
+    const fourth = await prepareFinalize(crossingCookie, await createFinalizeSkill(4));
+    const fifth = await prepareFinalize(crossingCookie, await createFinalizeSkill(5));
+    const responses = await finalizeConcurrently(crossing.id, crossingCookie, [fourth, fifth]);
+    assert.deepEqual(responses.map(({ status }) => status), [200, 200]);
+    const state = await finalizeState(crossing.id);
+    assert.equal(state.revision, '5');
+    assert.equal(state.completions.length, 5);
+    assert.deepEqual(state.events.map((row) => row.source_id).sort(), [...before.events.map((row) => row.source_id), fourth, fifth].sort());
+    assert.ok(state.events.every((row) => row.event_type === 'skill.first_pass'));
+    assert.deepEqual(state.history, [...before.history, fourth, fifth].sort());
+    assert.deepEqual(state.awards.map((row) => row.achievement_id), ['learning-beginner', 'steady-growth']);
+    const award = state.awards[1];
+    assert.ok([fourth, fifth].includes(award.source_id));
+    assert.equal(award.source_type, 'skill_completion');
+    assert.equal(award.rule_version, 1);
+    const finalized = state.attempts.filter((row) => [fourth, fifth].includes(row.id));
+    assert.equal(finalized.length, 2);
+    assert.ok(finalized.every((row) => row.status === 'completed' && row.passed));
+  });
+
+  await t.test('D05-E03 rolls back finalize on award or Outbox failure and permits a clean retry', async () => {
+    for (const [index, table] of ['member_achievements', 'xp_outbox'].entries()) {
+      const account = await createMember(`d05r${index}`);
+      const cookie = await loginMember(account);
+      const attemptId = await prepareFinalize(cookie, fixtures.skillId);
+      const before = await finalizeState(account.id);
+      assert.equal(before.attempts[0].status, 'in_progress');
+      await withFinalizeFailpoint(table, account.id, async () => {
+        const response = await finalize(cookie, attemptId);
+        assert.equal(response.status, 500);
+        assert.equal((await response.json()).error.code, 'INTERNAL_ERROR');
+        assert.deepEqual(await finalizeState(account.id), before, `rollback after ${table} insert failure`);
+      });
+      const retry = await finalize(cookie, attemptId);
+      assert.equal(retry.status, 200);
+      const state = await finalizeState(account.id);
+      assert.equal(state.attempts[0].status, 'completed');
+      assert.equal(state.attempts[0].passed, true);
+      assert.deepEqual(state.answers, before.answers);
+      assert.equal(state.revision, '1');
+      assert.deepEqual(state.completions.map((row) => row.first_passed_attempt_id), [attemptId]);
+      assert.deepEqual(state.events.map((row) => row.source_id), [attemptId]);
+      assert.deepEqual(state.awards.map((row) => row.achievement_id), ['learning-beginner']);
+      assert.deepEqual(state.history, [attemptId]);
+    }
+  });
+
+  let achievementResponses;
+  await t.test('D05-E04 isolates two different earned sets and ignores a supplied user ID', async () => {
+    const path = '/api/progress/achievements';
+    assert.equal((await api(path)).status, 401);
+    achievementResponses = [];
+    for (const [cookie, otherId, expected] of [
+      [singleCookie, crossing.id, ['learning-beginner']],
+      [crossingCookie, single.id, ['learning-beginner', 'steady-growth']],
+    ]) {
+      const response = await api(path, { cookie });
+      assert.equal(response.status, 200);
+      const payload = await response.json();
+      achievementResponses.push(payload);
+      assert.deepEqual(payload.data.items.filter(({ status }) => status === 'earned').map(({ id }) => id), expected);
+      const spoofed = await api(`${path}?userId=${otherId}`, { cookie });
+      assert.equal(spoofed.status, 200);
+      assert.deepEqual(await spoofed.json(), payload);
+    }
+  });
+
+  await t.test('D05-E05 returns the complete achievement contract in definition order', async () => {
+    const spec = JSON.parse(await readFile(new URL('../openapi.json', import.meta.url), 'utf8'));
+    const schemas = spec.components.schemas;
+    const fields = [...schemas.MemberAchievementItem.required].sort();
+    const criterionFields = [...schemas.AchievementCriterion.required].sort();
+    for (const [index, account] of [single, crossing].entries()) {
+      const { rows: expected } = await pool.query(
+        `SELECT a.id, a.name, a.description, a.criterion_type, a.threshold::int, m.earned_at
+         FROM achievements a LEFT JOIN member_achievements m ON m.achievement_id = a.id AND m.user_id = $1
+         ORDER BY a.display_order, a.id`, [account.id],
+      );
+      const { success, data: { items } } = achievementResponses[index];
+      assert.equal(success, true);
+      assert.deepEqual(items.map(({ id }) => id), expected.map(({ id }) => id));
+      for (const [position, item] of items.entries()) {
+        const row = expected[position];
+        assert.deepEqual(Object.keys(item).sort(), fields);
+        assert.deepEqual(Object.keys(item.criterion).sort(), criterionFields);
+        assert.deepEqual(item, {
+          id: row.id, name: row.name, description: row.description,
+          criterion: { type: row.criterion_type, threshold: row.threshold },
+          status: row.earned_at ? 'earned' : 'locked',
+          earnedAt: row.earned_at?.toISOString() ?? null,
+        });
+      }
+    }
+  });
+});
 
 before(async () => {
   const catalogState = await pool.query('SELECT active_catalog_version FROM skill_catalog_state WHERE singleton_id = 1');
@@ -147,7 +396,7 @@ after(async () => {
     await pool.query('DELETE FROM xp_outbox WHERE user_id = ANY($1::bigint[])', [fixtures.userIds]);
     await pool.query('DELETE FROM user_skill_completions WHERE user_id = ANY($1::bigint[]) OR skill_id = $2', [fixtures.userIds, fixtures.skillId]);
     await pool.query('DELETE FROM quiz_attempts WHERE user_id = ANY($1::bigint[]) OR skill_id = $2', [fixtures.userIds, fixtures.skillId]);
-    await pool.query('DELETE FROM questions WHERE skill_id = $1', [fixtures.skillId]);
+    await pool.query('DELETE FROM questions WHERE skill_id = ANY($1::text[])', [[fixtures.skillId, ...fixtures.extraSkillIds]]);
     await pool.query('DELETE FROM users WHERE id = ANY($1::bigint[])', [fixtures.userIds]);
     if (fixtures.adminId) await pool.query('DELETE FROM admin_accounts WHERE id = $1', [fixtures.adminId]);
     if (fixtures.ownerId) await pool.query('DELETE FROM admin_accounts WHERE id = $1', [fixtures.ownerId]);
@@ -157,7 +406,7 @@ after(async () => {
     await pool.query('DELETE FROM skills WHERE id = $1', [fixtures.skillId]);
     await pool.query('DELETE FROM skill_units WHERE category_id = $1', [fixtures.categoryId]);
     await pool.query('DELETE FROM skill_categories WHERE id = $1', [fixtures.categoryId]);
-    const subjects = [member?.email, otherMember?.email].filter(Boolean).map((email) => hashRateLimitSubject('member_login', email));
+    const subjects = fixtures.memberEmails.map((email) => hashRateLimitSubject('member_login', email));
     subjects.push(hashRateLimitSubject('admin_login', admin?.username || ''));
     subjects.push(hashRateLimitSubject('password_reset', member?.email || ''));
     await pool.query('DELETE FROM auth_rate_limits WHERE subject_hash = ANY($1::char(64)[])', [subjects]);
