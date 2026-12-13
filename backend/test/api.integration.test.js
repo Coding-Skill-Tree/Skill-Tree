@@ -1055,7 +1055,14 @@ test('Skill Tree API integration contract', async (t) => {
     });
     assert.doesNotMatch(JSON.stringify(availableData), /prompt|choices|correct/u);
 
-    const insufficient = await api(`/api/skills/${fixtures.extraSkillIds[0]}/quiz-availability`, { cookie: memberCookie });
+    const insufficientSkillId = `${fixtures.skillId}-insufficient`;
+    fixtures.extraSkillIds.push(insufficientSkillId);
+    await pool.query(
+      `INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order)
+       VALUES ($1, $2, '01', $3, $4, 2)`,
+      [insufficientSkillId, fixtures.categoryId, `Insufficient questions ${tag}`, activeCatalogVersion],
+    );
+    const insufficient = await api(`/api/skills/${insufficientSkillId}/quiz-availability`, { cookie: memberCookie });
     assert.equal(insufficient.status, 200);
     const insufficientData = (await insufficient.json()).data;
     assert.equal(insufficientData.available, false);
