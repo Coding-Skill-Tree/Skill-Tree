@@ -75,7 +75,8 @@ async function eventRow(eventId) {
   const result = await pool.query(
     `SELECT status, attempts, amount, lease_token::text AS lease_token,
             lease_expires_at, available_at, last_failed_at, last_error_code,
-            last_error, terminal_at
+            last_error, terminal_at,
+            EXTRACT(EPOCH FROM (available_at - last_failed_at))::double precision AS retry_delay_seconds
      FROM xp_outbox WHERE event_id = $1`,
     [eventId],
   );
@@ -309,15 +310,19 @@ test('retry delays are stored in PostgreSQL and the fifth attempt becomes termin
     assert.equal(claimed.attempts, attempt);
     assert.equal(await failXpOutboxEvent(pool, claimed, Object.assign(new Error('temporary'), { code: '08006' })), true);
     const row = await eventRow(fixture.eventId);
+    assert.equal(row.attempts, attempt);
+    assert.equal(row.lease_token, null);
+    assert.equal(row.lease_expires_at, null);
     if (attempt < 5) {
       assert.equal(row.status, 'pending');
-      const remaining = (row.available_at.getTime() - Date.now()) / 1000;
-      assert.ok(remaining > delays[attempt - 1] - 2 && remaining <= delays[attempt - 1]);
+      assert.equal(row.retry_delay_seconds, delays[attempt - 1]);
+      assert.equal(row.terminal_at, null);
+      assert.deepEqual(await claimXpOutboxEvents(pool), []);
       await pool.query('UPDATE xp_outbox SET available_at = now() WHERE event_id = $1', [fixture.eventId]);
     } else {
       assert.equal(row.status, 'failed');
       assert.ok(row.terminal_at);
-      assert.equal(row.attempts, 5);
+      assert.equal(row.retry_delay_seconds, 0);
     }
   }
   assert.deepEqual(await claimXpOutboxEvents(pool), []);
