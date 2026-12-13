@@ -73,10 +73,6 @@ export default function AdminMembersPage({ admin, onLogout }) {
             <h1>會員管理</h1>
             <p>搜尋會員資料，查看帳號狀態與學習概況。</p>
           </div>
-          <div className="member-total-card" aria-live="polite">
-            <span className="member-total-icon"><AdminIcon name="users" size={19}/></span>
-            <span><strong>{data ? data.total : "—"}</strong><small>位會員</small></span>
-          </div>
         </section>
 
         {list.status === "error" && (
