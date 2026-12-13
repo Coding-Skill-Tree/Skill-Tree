@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ApiRequestError } from "../../../../services/api.js";
 import { getMemberAchievements } from "../../service/achievementService.js";
 import "./AchievementList.css";
 
@@ -34,7 +35,7 @@ function normalizeAchievements(response) {
   return response.items;
 }
 
-const AchievementList = () => {
+const AchievementList = ({ onUnauthorized }) => {
   const [achievements, setAchievements] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -50,11 +51,14 @@ const AchievementList = () => {
       try {
         const response = await getMemberAchievements();
         if (isMounted) setAchievements(normalizeAchievements(response));
-      } catch {
-        if (isMounted) {
-          setAchievements([]);
-          setErrorMessage("成就資料暫時無法載入，請稍後重試。");
+      } catch (error) {
+        if (!isMounted) return;
+        if (error instanceof ApiRequestError && error.status === 401) {
+          onUnauthorized();
+          return;
         }
+        setAchievements([]);
+        setErrorMessage("成就資料暫時無法載入，請稍後重試。");
       } finally {
         if (isMounted) setIsLoading(false);
       }
@@ -64,7 +68,7 @@ const AchievementList = () => {
     return () => {
       isMounted = false;
     };
-  }, [reloadCount]);
+  }, [reloadCount, onUnauthorized]);
 
   function handleScroll(event) {
     const element = event.currentTarget;

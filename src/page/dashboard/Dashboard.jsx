@@ -93,10 +93,10 @@ function MemberDashboard({ onUnauthorized }) {
             <ProfileInfo />
           </section>
           <section className="dashboard-xp" aria-label="經驗值">
-            <XpOverview />
+            <XpOverview onUnauthorized={onUnauthorized} />
           </section>
           <section className="dashboard-level" aria-label="等級進度">
-            <LevelOverview />
+            <LevelOverview onUnauthorized={onUnauthorized} />
           </section>
           <section
             className="dashboard-skill-progress"
@@ -114,7 +114,7 @@ function MemberDashboard({ onUnauthorized }) {
             className="dashboard-achievement-list"
             aria-label="已取得成就"
           >
-            <AchievementList />
+            <AchievementList onUnauthorized={onUnauthorized} />
           </section>
         </main>
       </div>

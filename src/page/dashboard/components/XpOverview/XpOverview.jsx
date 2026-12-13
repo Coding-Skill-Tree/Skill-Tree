@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { ApiRequestError } from "../../../../services/api.js";
 import "./XpOverview.css";
 import { getMemberXp } from "../../service/memberXpService.js";
 
-const XpOverview = () => {
+const XpOverview = ({ onUnauthorized }) => {
   const [totalXp, setTotalXp] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -17,8 +18,13 @@ const XpOverview = () => {
       try {
         const currentXp = await getMemberXp();
         if (isMounted) setTotalXp(currentXp);
-      } catch {
-        if (isMounted) setErrorMessage("XP 資料暫時無法載入，請稍後重試。");
+      } catch (error) {
+        if (!isMounted) return;
+        if (error instanceof ApiRequestError && error.status === 401) {
+          onUnauthorized();
+          return;
+        }
+        setErrorMessage("XP 資料暫時無法載入，請稍後重試。");
       } finally {
         if (isMounted) setIsLoading(false);
       }
@@ -34,7 +40,7 @@ const XpOverview = () => {
       isMounted = false;
       window.removeEventListener("xp-updated", handleXpUpdate);
     };
-  }, [reloadCount]);
+  }, [reloadCount, onUnauthorized]);
 
   return (
     <article className="summary-card xp-card">
