@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { getMe } from "../../services/memberAuth.js";
 import { ROUTES } from "../member/profile/data/profileContent.js";
@@ -22,38 +22,70 @@ export default function RequireMember({ children }) {
   // 幾個受保護的路由共用同一個 RequireMember 實例，換頁時要靠網址觸發重新確認，不然登入過期了也不會被導走
   const { pathname } = useLocation();
 
+  const verification = useRef(0);
+  const currentMember = useRef(cached ?? null);
+  const beginVerification = useCallback(() => ++verification.current, []);
+
+  const applySession = useCallback((ticket, outcome) => {
+    if (ticket !== verification.current) return false;
+
+    if (outcome.redirect) {
+      beginVerification();
+      currentMember.current = null;
+      setCachedMember(null);
+      setCachedXp(undefined);
+      setUser(null);
+      setRedirect(outcome.redirect);
+      return false;
+    }
+
+    if (!outcome.user) {
+      setStatus((current) => (current === "ready" ? current : "error"));
+      return false;
+    }
+
+    if (currentMember.current?.userId !== outcome.user.userId) {
+      setCachedXp(undefined);
+    }
+    currentMember.current = outcome.user;
+    setCachedMember(outcome.user);
+    setUser(outcome.user);
+    setStatus("ready");
+    return true;
+  }, [beginVerification]);
+
+  const acceptVerifiedMember = useCallback(
+    (ticket, member) => applySession(ticket, resolveSession(member)),
+    [applySession],
+  );
+  const invalidateSession = useCallback(
+    (ticket) => applySession(ticket, { redirect: ROUTES.login }),
+    [applySession],
+  );
+
   useEffect(() => {
     let alive = true;
+    const ticket = beginVerification();
     getMe()
       .then(resolveSession, resolveSessionError)
       .then((outcome) => {
-        if (!alive) return;
-        if (outcome.redirect) {
-          // 沒登入了：把上一位的暱稱、頭像與經驗值一起清掉
-          if (outcome.redirect === ROUTES.login) {
-            setCachedMember(null);
-            setCachedXp(undefined);
-          }
-          setRedirect(outcome.redirect);
-        } else if (outcome.user) {
-          setCachedMember(outcome.user);
-          setUser(outcome.user);
-          setStatus("ready");
-        } else {
-          // 背景確認失敗時，已經在顯示頁面就不打斷使用者
-          setStatus((current) => (current === "ready" ? current : "error"));
-        }
+        if (alive) applySession(ticket, outcome);
       });
     return () => {
       alive = false;
     };
-  }, [attempt, pathname]);
+  }, [applySession, attempt, beginVerification, pathname]);
 
   const updateMember = useCallback((updated) => {
+    if (!updated || currentMember.current?.userId !== updated.userId) return;
+    currentMember.current = updated;
     setCachedMember(updated);
     setUser(updated);
   }, []);
-  const value = useMemo(() => ({ user, updateMember }), [user, updateMember]);
+  const value = useMemo(
+    () => ({ user, updateMember, beginVerification, acceptVerifiedMember, invalidateSession }),
+    [user, updateMember, beginVerification, acceptVerifiedMember, invalidateSession],
+  );
 
   if (redirect) return <Navigate to={redirect} replace />;
   if (status === "ready" && user) {

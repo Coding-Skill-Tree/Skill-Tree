@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Navigate } from "react-router";
 import { ApiRequestError } from "../../services/api.js";
 import { getMe } from "../../services/memberAuth.js";
-import { ROUTES } from "../member/profile/data/profileContent.js";
+import { useMember } from "../shared-components/memberContext.js";
 import PageHeader from "../shared-components/PageHeader.jsx";
 import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
 import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
@@ -16,32 +15,42 @@ import { observeDashboardSession } from "./service/observeDashboardSession.js";
 import "./Dashboard.css";
 
 export default function Dashboard() {
+  const { user, beginVerification, acceptVerifiedMember, invalidateSession } = useMember();
   const [session, setSession] = useState({ status: "checking" });
   const [attempt, setAttempt] = useState(0);
   const handleUnauthorized = useCallback(() => {
-    setSession({ status: "unauthenticated" });
-  }, []);
+    invalidateSession(session.ticket);
+  }, [invalidateSession, session.ticket]);
 
-  useEffect(() => observeDashboardSession({
-    document,
-    window,
-    getMe,
-    onPending: () => setSession({ status: "checking" }),
-    onMember: (member) => setSession({ status: "ready", memberId: member.userId }),
-    onError: (error) => {
-      if (error instanceof ApiRequestError && error.status === 401) {
-        handleUnauthorized();
-      } else {
-        setSession({ status: "error" });
-      }
-    },
-  }), [attempt, handleUnauthorized]);
+  useEffect(() => {
+    let ticket;
+    return observeDashboardSession({
+      document,
+      window,
+      getMe: () => {
+        ticket = beginVerification();
+        return getMe();
+      },
+      onPending: () => {
+        beginVerification();
+        setSession({ status: "checking" });
+      },
+      onMember: (member) => {
+        if (acceptVerifiedMember(ticket, member)) {
+          setSession({ status: "ready", memberId: member.userId, ticket });
+        }
+      },
+      onError: (error) => {
+        if (error instanceof ApiRequestError && error.status === 401) {
+          invalidateSession(ticket);
+        } else {
+          setSession({ status: "error" });
+        }
+      },
+    });
+  }, [acceptVerifiedMember, attempt, beginVerification, invalidateSession]);
 
-  if (session.status === "unauthenticated") {
-    return <Navigate to={ROUTES.login} replace />;
-  }
-
-  if (session.status === "checking") {
+  if (session.status === "checking" || (session.status === "ready" && user.userId !== session.memberId)) {
     return <p role="status">正在確認會員登入狀態…</p>;
   }
 
