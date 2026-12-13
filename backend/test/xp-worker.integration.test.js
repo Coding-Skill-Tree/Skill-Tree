@@ -395,6 +395,20 @@ test('D-05 awards all posted XP thresholds and preserves the first award under c
   assert.deepEqual(await earnedIds(pool, above.userId), ['first-steps', 'keep-improving']);
 });
 
+test('D05-E06 posted 499 XP leaves the 500 XP award locked', async () => {
+  const fixture = await createFixture();
+  await seedPostedXp(fixture, 499);
+  const awards = await grantEligibleAchievements(pool, {
+    userId: fixture.userId, sourceType: 'xp_ledger', sourceId: fixture.eventId,
+  });
+  assert.deepEqual(awards.map(({ achievementId }) => achievementId), ['first-steps']);
+  const items = await listMemberAchievements(pool, fixture.userId);
+  const next = items.find(({ id }) => id === 'keep-improving');
+  assert.equal(next.criterion.threshold, 500);
+  assert.equal(next.status, 'locked');
+  assert.equal(next.earnedAt, null);
+});
+
 test('D-05 skill awards count distinct passed skills at 1, 5 and 10', async () => {
   const client = await pool.connect();
   async function complete(userId, skillId, passed = true) {
