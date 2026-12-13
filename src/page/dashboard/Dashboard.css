@@ -2,7 +2,7 @@
 .dashboard {
   display: grid;
   min-height: 100vh;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   color: var(--color-text);
   background: var(--color-bg);
 }
@@ -86,12 +86,19 @@
   background: var(--color-primary);
 }
 
+/* 共用頁首：與下方內容區同寬、同左右留白 */
+.dashboard-page-header {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 24px 36px 0;
+}
+
 /* Dashboard section placement on wide screens. */
 .dashboard-main {
   display: grid;
   width: min(100%, 1440px);
   margin: 0 auto;
-  padding: 30px 36px 48px;
+  padding: 0 36px 48px;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-areas:
     "profile profile profile xp xp xp level level level level level level"
@@ -185,8 +192,8 @@
 
 /* Collapse the dashboard grid as the available content width narrows. */
 @media (max-width: 1279px) {
-  .dashboard {
-    grid-template-columns: 220px minmax(0, 1fr);
+  .dashboard-page-header {
+    padding-inline: 24px;
   }
   .dashboard-main {
     padding-inline: 24px;
@@ -205,9 +212,20 @@
     display: block;
     padding-bottom: 68px;
   }
+  /* 手機寬度頁首列要固定在最上方，外框不能限制它的範圍 */
+  .dashboard-page-header {
+    display: contents;
+  }
+  .dashboard-page-header .st-header-bar,
+  .dashboard-page-header .st-page-heading {
+    margin-inline: 22px;
+  }
+  .dashboard-page-header .st-header-bar {
+    margin-top: 24px;
+  }
   .dashboard-main {
     gap: 14px;
-    padding: 20px 22px 34px;
+    padding: 0 22px 34px;
     grid-template-areas:
       "profile profile"
       "xp xp"
@@ -225,9 +243,16 @@
 }
 
 @media (max-width: 639px) {
+  .dashboard-page-header .st-header-bar,
+  .dashboard-page-header .st-page-heading {
+    margin-inline: 16px;
+  }
+  .dashboard-page-header .st-header-bar {
+    margin-top: 20px;
+  }
   .dashboard-main {
     gap: 12px;
-    padding: 16px 16px 28px;
+    padding: 0 16px 28px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "profile"

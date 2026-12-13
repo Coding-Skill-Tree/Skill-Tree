@@ -3,8 +3,9 @@ import { Navigate } from "react-router";
 import { ApiRequestError } from "../../services/api.js";
 import { getMe } from "../../services/memberAuth.js";
 import { ROUTES } from "../member/profile/data/profileContent.js";
-import DashboardHeader from "./components/DashboardHeader/DashboardHeader.jsx";
-import Sidebar from "../shared-components/Sidebar.jsx";
+import PageHeader from "../shared-components/PageHeader.jsx";
+import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
+import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
 import ProfileInfo from "./components/ProfileInfo/ProfileInfo.jsx";
 import XpOverview from "./components/XpOverview/XpOverview.jsx";
 import LevelOverview from "./components/LevelOverview/LevelOverview.jsx";
@@ -60,15 +61,10 @@ export default function Dashboard() {
 }
 
 function MemberDashboard({ onUnauthorized }) {
+  const member = useSidebarMember();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const mobileNavToggleRef = useRef(null);
-  const openMobileNav = () => {
-    setIsMobileNavOpen(true);
-    window.setTimeout(
-      () => document.querySelector(".mobile-nav-close")?.focus(),
-      0,
-    );
-  };
+  const openMobileNav = () => setIsMobileNavOpen(true);
   const closeMobileNav = () => {
     setIsMobileNavOpen(false);
     window.setTimeout(() => mobileNavToggleRef.current?.focus(), 0);
@@ -77,15 +73,21 @@ function MemberDashboard({ onUnauthorized }) {
   return (
     <div className="dashboard">
       <Sidebar
+        activePage="dashboard"
+        {...member}
+        showLogout
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />
       <div className="dashboard-layout">
-        <DashboardHeader
-          isMobileNavOpen={isMobileNavOpen}
-          mobileNavToggleRef={mobileNavToggleRef}
-          onOpenMobileNav={openMobileNav}
-        />
+        <div className="dashboard-page-header">
+          <PageHeader
+            title="學習儀錶板"
+            avatarSrc={member.avatar?.image ?? null}
+            onOpenMobileNav={openMobileNav}
+            mobileNavToggleRef={mobileNavToggleRef}
+          />
+        </div>
         <main className="dashboard-main">
           <section className="dashboard-profile" aria-label="個人資訊">
             <ProfileInfo />

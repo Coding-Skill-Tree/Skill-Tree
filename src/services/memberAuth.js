@@ -1,4 +1,5 @@
 import { apiRequest } from "./api";
+import { resetLoginQuote } from "./loginQuote.js";
 
 export function registerMember({ email, password }) {
   return apiRequest("/auth/register", {
@@ -7,18 +8,29 @@ export function registerMember({ email, password }) {
   });
 }
 
-export function loginMember({ email, password }) {
-  return apiRequest("/auth/login", {
-    method: "POST",
-    body: JSON.stringify({ email, password }),
+// 登入或登出成功後清掉側邊欄標語，下次登入換一句
+const resetQuoteAfter = (request) =>
+  request.then((result) => {
+    resetLoginQuote();
+    return result;
   });
+
+export function loginMember({ email, password }) {
+  return resetQuoteAfter(
+    apiRequest("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    }),
+  );
 }
 
 export function googleAuth(credential) {
-  return apiRequest("/auth/google", {
-    method: "POST",
-    body: JSON.stringify({ credential }),
-  });
+  return resetQuoteAfter(
+    apiRequest("/auth/google", {
+      method: "POST",
+      body: JSON.stringify({ credential }),
+    }),
+  );
 }
 
 export function getMe() {
@@ -33,7 +45,7 @@ export function updateMe({ username, avatarId }) {
 }
 
 export function logout() {
-  return apiRequest("/auth/logout", { method: "POST" });
+  return resetQuoteAfter(apiRequest("/auth/logout", { method: "POST" }));
 }
 
 export function requestPasswordReset(email) {

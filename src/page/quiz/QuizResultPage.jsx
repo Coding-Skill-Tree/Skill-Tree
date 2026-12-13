@@ -239,7 +239,7 @@ function QuizResultContent({ attemptId }) {
           </p>
           <p>
             {isPassed
-              ? "技能已點亮，繼續探索下一個節點。"
+              ? "已達到測驗通過標準，繼續探索下一個技能。"
               : "尚未達到通過標準，可以重新挑戰"}
           </p>
         </div>

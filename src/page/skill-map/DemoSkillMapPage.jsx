@@ -10,7 +10,7 @@ import {
   nodeById,
 } from "./lib/progress.js";
 import { useProgress } from "./hooks/useProgress.js";
-import Sidebar from "../shared-components/Sidebar.jsx";
+import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
 import SkillSelector from "./components/SkillSelector.jsx";
 import SkillMap from "./components/SkillMap.jsx";
 import TaskPanel from "./components/TaskPanel.jsx";
@@ -81,12 +81,8 @@ export default function DemoSkillMapPage({ onShowHistory }) {
   return (
     <div className="skill-map-page app-layout">
       <Sidebar
-        user={{
-          name: "前端學習者",
-          avatar: "ST",
-          level: totalStats.level,
-          xp: totalStats.xp,
-        }}
+        activePage="map"
+        stats={totalStats}
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />

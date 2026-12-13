@@ -195,8 +195,6 @@ C 模組核心功能已完成獨立驗收，合併最新 main 後仍須進行整
 | GET    | `/api/skills/{skillId}/quiz-availability`   | 會員     | E 共用服務；檢查先修條件與題庫可用性                          |
 | GET    | `/api/progress/history?skillId=...`         | 會員     | E 共用歷史紀錄 API；支援 `limit` 與 `cursor`                  |
 
-> > > > > > > origin/main
-
 C PR #93 的冪等結果為：第一次建題 `201`；相同會員、相同 key 和相同本文重送 `200` 並回同一 attempt；同 key 換本文回 `409 IDEMPOTENCY_KEY_CONFLICT`。原 attempt 若已取消，舊 key 重送仍回 `200` 且 `status: "cancelled"`，不重啟也不另建；讀取已取消 attempt 回 `404 ATTEMPT_NOT_FOUND`。新測驗需新 key。key 以 `(session userId, key)` 唯一，資料庫儲存本文 fingerprint；詳見[Idempotency-Key 使用說明](idempotency-key-guide.md)。
 
 ### C × E 已確認的測驗流程規則
@@ -220,8 +218,6 @@ C 開發分支已完成單題答案提交、正式測驗結算、永久技能通
 E 的 `getQuizAvailability(database, { userId, skillId })` 和 `GET /api/skills/{skillId}/quiz-availability` 檢查 active skill、會員先修完成和符合單選三選項一個正解、內容完整的正式題數；至少五題才可開始。此服務沒有教材 ready 判斷，因為目前共用 schema 沒有 lesson publication 欄位。
 
 `backend/src/data/tutorials.js` 是靜態範例，現有 quiz route 不以它作為 runtime gate。建立測驗的 POST 會在 transaction 內重做可用性檢查，不能只信任之前的 GET。
-
-> > > > > > > origin/main
 
 C 的讀題 route 不得回傳正解或解析；未作答時也不得回傳正確性。讀取已作答題目時可回傳會員自己的 `selectedChoices` 和 `isCorrect`，但不得回傳正解索引或解析。
 正解只由 E 的 backend-only `listPublishedQuestionsForSkill()` 提供給可信任的 server code。正式正解及解析僅於測驗完成後透過 API05 提供給測驗擁有者。
@@ -255,7 +251,179 @@ C 已完成核心測驗流程的獨立驗收；最新 main 合併後的 live DB 
 
 此 API 讀取 migration 010 的 `user_learning_activity_history` view，僅列已完成 attempt；不建立另一張測驗／學習歷史表，也不把永久通過摘要重複列成活動。使用 `completedAt DESC, activityId DESC` 的 keyset cursor，同時間的 attempt 仍有穩定順序。未來如需列出非測驗活動，由該活動的負責模組提供唯一來源，再擴充 view。
 
-### 提交測驗答案 API（C 開發中）
+#### C 模組前端整合
+
+- Service：`src/services/progress.js`
+- Function：`getMemberHistory(skillId, limit = 10, cursor = null)`
+- 沿用共用 `apiRequest()`，不重複建立後端 API。
+- 使用 `URLSearchParams` 組合查詢參數。
+- 第一頁預設取得 10 筆。
+- 後續使用 `nextCursor` 載入更多紀錄。
+- 回傳 `{ items, nextCursor }`。
+
+#### Day 13 驗收結果
+
+待後續整合：
+
+- 側邊欄正式歷史紀錄。
+- History Modal 與 Cursor 載入更多。
+- Loading、Error、Empty State。
+- 正式技能 ID 相容性確認。
+
+驗收日期：2026-12-05。
+
+### Day 14 — 歷史測驗紀錄 Modal 正式整合
+
+#### 已完成功能
+
+- QuizHistoryModal 移除 Mock Data。
+- 支援 skillId、skillTitle、onClose Props。
+- 串接 getMemberHistory() 正式歷史紀錄 API。
+- 每次取得 10 筆歷史紀錄。
+- 使用 nextCursor 進行 Cursor 分頁。
+- 載入更多時保留既有紀錄。
+- 最後一頁自動隱藏載入更多按鈕。
+- 載入期間停用載入更多按鈕。
+- 支援 Loading、Error、Empty State。
+- 載入更多失敗時保留既有資料並允許重試。
+- 顯示正式測驗日期、答對題數、總題數及通過狀態。
+
+#### 驗收紀錄
+
+- 正式 API 歷史紀錄畫面顯示。
+- Cursor 分頁：2 → 4 → 6 筆。
+- 最後一頁按鈕正常消失。
+- Empty State 正常顯示。
+- 首次 API 請求失敗處理。
+- ESLint PASS。
+- Vite Build PASS。
+- Git Diff Check PASS。
+- 已移除臨時測試 Route。
+- 已恢復正式每頁 10 筆設定。
+
+#### 跨模組整合待辦
+
+- B 模組傳入正式 skillId 與 skillTitle。
+- 父元件負責 Modal 開啟與關閉。
+- 切換技能時使用 key={skillId} 重新掛載。
+- 側邊欄最近 10 筆歷史紀錄整合。
+- 正式技能樹入口與 Modal 串接。
+- 驗證新版技能目錄的相容性。
+
+### Day 13～15 — Migration 013 相容性整合
+
+驗收期間：2026-12-07 ～ 2026-12-08。
+
+#### 開發環境與版本同步
+
+- Integration 資料庫完成 Migration 013 升級。
+- 保留 Migration 012 既有測驗與學習歷史。
+- 新版技能目錄使用 catalogVersion 2。
+- 舊版技能已停用，歷史資料維持原始技能 ID。
+- PR #110 新版技能 ID 相容性修正已合併至 main。
+- feature/quiz-history 已同步 origin/main（9fb9b6e）。
+
+#### Day 13 — 歷史紀錄 API 相容性
+
+- 保留既有 getMemberHistory() Service。
+- 支援動態 skillId 查詢。
+- 舊版 html-basics 歷史紀錄正常保留。
+- 新版 H01 正常回傳空陣列。
+- 舊版歷史紀錄維持 catalogVersion 1。
+- Cursor 分頁、排序及技能篩選正常。
+- 無效 Cursor、limit 與跨技能 Cursor 請求正確拒絕。
+- API 批次驗收：12/12 PASS。
+- 無須修改既有 Service 程式碼。
+
+#### Day 14 — 歷史紀錄 Modal 相容性
+
+- 保留動態 skillId、skillTitle、onClose Props。
+- 保留正式 API 與 Cursor 分頁邏輯。
+- 舊版歷史紀錄使用每頁 2 筆進行分頁驗收。
+- 分頁累計：2 → 4 → 6 筆。
+- 最後一頁自動隱藏載入更多按鈕。
+- H01 Empty State 正常顯示。
+- Loading、Error State 正常運作。
+- 載入更多失敗時保留原有資料。
+- 解除請求封鎖後可正常重試。
+- Cursor 分頁畫面驗收：6/6 PASS。
+- 例外情境畫面驗收：16/16 PASS。
+- 已恢復正式每頁 10 筆設定。
+- 已移除臨時測試 Route。
+
+#### Day 15 — 測驗生命週期與例外處理
+
+##### 已完成開發
+
+- 測驗頁關閉按鈕支援返回技能樹。
+- 提交答案及正式結算期間停用關閉按鈕。
+- 離開測驗不主動取消測驗或刪除已儲存答案。
+- 測驗頁技能標題使用動態 attempt.skillId。
+- 保留既有重新挑戰條件 !isPassed。
+- 調整正式測驗結果提示文字。
+- 測驗結果不直接代表目前技能樹的解鎖狀態。
+- 保留既有後端 API 與共用 Service。
+
+##### 測驗生命週期驗收
+
+- 無效 attemptId 正確拒絕。
+- 不存在及已取消的測驗正確拒絕。
+- 已完成測驗可正常讀取。
+- 已完成測驗不得再次提交答案。
+- 重複正式結算回傳既有正式成績。
+- 已完成測驗重新開啟時導向結果頁。
+- 通過及未通過結果頁正常顯示。
+- 結果頁 API 失敗後可重新載入。
+- 舊版技能缺少教材時顯示提示。
+- H01 題庫不足時正確拒絕建立測驗。
+- 測驗頁關閉功能及動態標題畫面驗收通過。
+
+#### Migration 013 累計功能驗收
+
+| 驗收項目                | 結果       |
+| ----------------------- | ---------- |
+| Day 13 歷史紀錄 API     | 12/12 PASS |
+| Day 14 Cursor 分頁      | 6/6 PASS   |
+| Day 14 例外情境處理     | 16/16 PASS |
+| Day 15 測驗生命週期 API | 9/9 PASS   |
+| Day 15 結果頁畫面       | 12/12 PASS |
+| Day 15 剩餘功能驗收     | 18/18 PASS |
+| 累計                    | 73/73 PASS |
+
+以上包含 Console 批次測試及手動畫面驗收。
+
+#### 資料庫完整性確認
+
+| 資料表                 | 測試後筆數 |
+| ---------------------- | ---------: |
+| quiz_attempts          |         53 |
+| quiz_attempt_questions |        265 |
+| user_skill_completions |          2 |
+| xp_outbox              |          2 |
+
+- 測驗總筆數維持 53 筆。
+- 重複結算後未觀察到新增永久通過紀錄或 XP 事件。
+- 已取得測試後資料指紋。
+- 測試前後完整資料指紋比對仍待確認。
+- XP Outbox 指紋僅比對事件 ID 與 payload。
+- 未新增臨時題庫或測試會員。
+
+#### 後續跨模組整合待辦
+
+- B 模組正式技能樹入口串接。
+- B 模組側邊欄最近 10 筆歷史紀錄。
+- 父元件控制 History Modal 開啟與關閉。
+- 切換技能時使用 key={skillId} 重新掛載。
+- 正式題庫交付後驗收 H01 完整五題測驗。
+- 驗收未完成測驗查詢正式結果的拒絕行為。
+- 驗收提交及結算期間的關閉按鈕防護。
+- 驗收新版技能首次通過及永久通過紀錄。
+- 驗收新版技能歷史紀錄。
+- 驗收 B 模組技能解鎖與 Progress Revision。
+- 驗收 D 模組 XP Outbox 實際消費及 XP 發放。
+- 確認舊版進行中測驗的後續處理政策。
+
+### 提交測驗答案 API
 
 - Method：POST
 - Path：`/api/quizzes/attempts/:attemptId/answers`

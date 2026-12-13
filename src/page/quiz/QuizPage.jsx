@@ -348,9 +348,16 @@ function QuizPage() {
         <div className="quiz-container">
           <div className="quiz-header">
             <p>
-              HTML / QUESTION {question.ordinal} OF {attempt.totalCount}
+              {attempt.skillId} / QUESTION {question.ordinal} OF{" "}
+              {attempt.totalCount}
             </p>
-            <button className="quiz-close-button" aria-label="關閉測驗">
+            <button
+              className="quiz-close-button"
+              type="button"
+              aria-label="關閉測驗"
+              onClick={() => navigate("/skillmap")}
+              disabled={isSubmitting}
+            >
               <Xmark />
             </button>
           </div>

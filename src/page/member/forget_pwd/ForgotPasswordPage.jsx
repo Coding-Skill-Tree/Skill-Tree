@@ -1,10 +1,10 @@
 import { useCallback, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { FORGOT_TEXT, ROUTES } from "./data/authContent.js";
 import { normalizeEmail, validateEmail } from "./utils/validators.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { requestPasswordReset } from "../../../services/memberAuth.js";
-import AuthHeader from "./components/AuthHeader/AuthHeader.jsx";
+import AuthHeader from "../../auth/components/AuthHeader.jsx";
 import AuthCard from "./components/AuthCard/AuthCard.jsx";
 import TextField from "./components/TextField/TextField.jsx";
 import Modal from "./components/Modal/Modal.jsx";
@@ -74,7 +74,7 @@ function ForgotPasswordPage() {
 
   return (
     <div className="auth-page">
-      <AuthHeader />
+      <AuthHeader LinkComponent={Link} />
       <FloatingNotice notice={notice} onDone={clearNotice} />
 
       <AuthCard

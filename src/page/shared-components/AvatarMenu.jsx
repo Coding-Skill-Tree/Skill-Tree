@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { logout } from "../../services/memberAuth.js";
-import { PROFILE_TEXT, ROUTES } from "../member/profile/data/profileContent.js";
-import "../../style/button.css";
+import LogoutButton from "./LogoutButton.jsx";
+import { isMobileNavLayout } from "./sidebar/mobileNav.js";
 
-// 圓形頭像：點擊展開登出按鈕，點外面或按 Esc 收合；登出成功後回介紹頁。
-export default function AvatarMenu({ imageSrc, onAvatarClick }) {
+// 圓形頭像：桌機點擊展開登出按鈕，點外面或按 Esc 收合；
+// 手機寬度（有 onOpenMobileNav 時）改為開啟側邊欄，登出在側邊欄最下方。
+export default function AvatarMenu({ imageSrc, onAvatarClick, onOpenMobileNav, mobileNavToggleRef }) {
   const [open, setOpen] = useState(false);
-  const [loggingOut, setLoggingOut] = useState(false);
-  const [failed, setFailed] = useState(false);
   const rootRef = useRef(null);
   const toggleRef = useRef(null);
 
@@ -29,32 +27,29 @@ export default function AvatarMenu({ imageSrc, onAvatarClick }) {
     };
   }, [open]);
 
-  function handleToggle() {
-    setOpen((value) => !value);
-    setFailed(false);
-    onAvatarClick?.();
+  function setButtonRef(node) {
+    toggleRef.current = node;
+    if (mobileNavToggleRef) mobileNavToggleRef.current = node;
   }
 
-  async function handleLogout() {
-    setLoggingOut(true);
-    setFailed(false);
-    try {
-      await logout();
-      window.location.assign(ROUTES.introduce);
-    } catch {
-      setFailed(true);
-      setLoggingOut(false);
+  function handleToggle() {
+    onAvatarClick?.();
+    if (onOpenMobileNav && isMobileNavLayout()) {
+      onOpenMobileNav();
+      return;
     }
+    setOpen((value) => !value);
   }
 
   return (
     <div className="st-avatar-menu" ref={rootRef}>
       <button
         type="button"
-        ref={toggleRef}
+        ref={setButtonRef}
         className="st-avatar-button"
         aria-label="使用者頭像"
         aria-expanded={open}
+        aria-controls={onOpenMobileNav ? "dashboard-mobile-nav" : undefined}
         onClick={handleToggle}
       >
         <img src={imageSrc} alt="" className="st-avatar-image" />
@@ -62,15 +57,7 @@ export default function AvatarMenu({ imageSrc, onAvatarClick }) {
 
       {open && (
         <div className="st-avatar-dropdown">
-          <button
-            type="button"
-            className="btn btn-secondary btn-small"
-            onClick={handleLogout}
-            disabled={loggingOut}
-          >
-            {loggingOut ? PROFILE_TEXT.loggingOut : PROFILE_TEXT.logout}
-          </button>
-          {failed && <p role="alert">{PROFILE_TEXT.logoutFailed}</p>}
+          <LogoutButton />
         </div>
       )}
     </div>
