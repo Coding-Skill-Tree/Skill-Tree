@@ -11,6 +11,7 @@ import {
 } from "../services/progress-service.js";
 import { getQuizAvailability } from "../services/question-bank.js";
 import { enqueueSkillFirstPassXpEvent } from "../services/xp-outbox.js";
+import { getQuizAttemptXpStatus } from "../services/xp-service.js";
 
 export const quizzesRouter = Router();
 
@@ -980,6 +981,10 @@ quizzesRouter.get(
         throw new HttpError(500, "INTERNAL_ERROR", "測驗成績與作答紀錄不一致");
       }
 
+      const xp = await getQuizAttemptXpStatus(pool, {
+        userId,
+        attemptId,
+      });
       const result = {
         attemptId: attempt.attemptId,
         skillId: attempt.skillId,
@@ -991,6 +996,8 @@ quizzesRouter.get(
         passingScore: 80,
         passed: attempt.passed,
         completedAt: attempt.completedAt,
+        xpStatus: xp.xpStatus,
+        xpAmount: xp.xpAmount,
         questions: resultQuestions,
       };
       return sendSuccess(response, result);

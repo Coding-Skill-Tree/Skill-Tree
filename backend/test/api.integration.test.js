@@ -12,12 +12,16 @@ import { digestEmailCode } from '../src/services/email-code.js';
 import { listPublishedQuestionsForSkill, getPublishedQuestionCoverage } from '../src/services/question-bank.js';
 import { recordSkillCompletion } from '../src/services/progress-service.js';
 import { enqueueSkillFirstPassXpEvent } from '../src/services/xp-outbox.js';
+import { processXpOutboxEvent } from '../src/services/xp-worker.js';
 
 const tag = randomUUID().replaceAll('-', '').slice(0, 16);
 const password = 'SkillTree9';
 const resetCode = '004219';
 const appOrigin = 'http://localhost:5173';
-const fixtures = { userIds: [], adminId: null, ownerId: null, categoryId: `it-${tag}`, skillId: `it-${tag}`, extraSkillIds: [] };
+const fixtures = {
+  userIds: [], adminId: null, ownerId: null,
+  categoryId: `it-${tag}`, skillId: `it-${tag}`, extraSkillIds: [], questionIds: [],
+};
 let activeCatalogVersion;
 let server;
 let baseUrl;
@@ -147,7 +151,13 @@ after(async () => {
     await pool.query('DELETE FROM xp_outbox WHERE user_id = ANY($1::bigint[])', [fixtures.userIds]);
     await pool.query('DELETE FROM user_skill_completions WHERE user_id = ANY($1::bigint[]) OR skill_id = $2', [fixtures.userIds, fixtures.skillId]);
     await pool.query('DELETE FROM quiz_attempts WHERE user_id = ANY($1::bigint[]) OR skill_id = $2', [fixtures.userIds, fixtures.skillId]);
+    if (fixtures.questionIds.length) {
+      await pool.query('DELETE FROM questions WHERE id::text = ANY($1::text[])', [fixtures.questionIds]);
+    }
     await pool.query('DELETE FROM questions WHERE skill_id = $1', [fixtures.skillId]);
+    if (fixtures.extraSkillIds.length) {
+      await pool.query('DELETE FROM questions WHERE skill_id = ANY($1::text[])', [fixtures.extraSkillIds]);
+    }
     await pool.query('DELETE FROM users WHERE id = ANY($1::bigint[])', [fixtures.userIds]);
     if (fixtures.adminId) await pool.query('DELETE FROM admin_accounts WHERE id = $1', [fixtures.adminId]);
     if (fixtures.ownerId) await pool.query('DELETE FROM admin_accounts WHERE id = $1', [fixtures.ownerId]);
@@ -175,7 +185,11 @@ test('Skill Tree API integration contract', async (t) => {
     assert.ok(spec.paths['/api/progress/history']);
     assert.ok(spec.paths['/api/progress/achievements'].get);
     assert.ok(spec.paths['/api/skills/{skillId}/quiz-availability'].get);
-    assert.equal(spec.paths['/api/quizzes/attempts'], undefined);
+    assert.ok(spec.paths['/api/quizzes/attempts'].post);
+    assert.ok(spec.paths['/api/quizzes/attempts/{attemptId}'].get);
+    assert.ok(spec.paths['/api/quizzes/attempts/{attemptId}/answers'].post);
+    assert.ok(spec.paths['/api/quizzes/attempts/{attemptId}/complete'].post);
+    assert.ok(spec.paths['/api/quizzes/attempts/{attemptId}/result'].get);
     const explorer = await api('/api/docs/');
     assert.equal(explorer.status, 200);
     assert.match(await explorer.text(), /Skill Tree API Explorer/u);
@@ -197,7 +211,7 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(workbenchSource.status, 200);
     const sourceData = (await workbenchSource.json()).data;
     assert.equal(sourceData.path, 'backend/src/app.js');
-    assert.doesNotMatch(sourceData.content, /quizzesRouter/u);
+    assert.match(sourceData.content, /quizzesRouter/u);
     const unknownSource = await api('/api/dev/workbench/sources/../../.env');
     assert.equal(unknownSource.status, 404);
 
@@ -380,14 +394,23 @@ test('Skill Tree API integration contract', async (t) => {
     const anonymous = await api('/api/me/xp');
     assert.equal(anonymous.status, 401);
 
-    const emptyBalance = await api('/api/me/xp', { cookie: memberCookie });
+    const xpMember = await createMember('xp-balance');
+    const xpOtherMember = await createMember('xp-other-balance');
+    const xpLogin = await api('/api/auth/login', {
+      method: 'POST',
+      origin: appOrigin,
+      body: { email: xpMember.email, password },
+    });
+    assert.equal(xpLogin.status, 200);
+    const xpCookie = cookieFrom(xpLogin, 'sid');
+    const emptyBalance = await api('/api/me/xp', { cookie: xpCookie });
     assert.equal(emptyBalance.status, 200);
     assert.deepEqual((await emptyBalance.json()).data, { totalXp: '0' });
 
     const ledgerRows = [
-      [randomUUID(), member.id, 30],
-      [randomUUID(), member.id, 20],
-      [randomUUID(), otherMember.id, 91],
+      [randomUUID(), xpMember.id, 30],
+      [randomUUID(), xpMember.id, 20],
+      [randomUUID(), xpOtherMember.id, 91],
     ];
     for (const [eventId, userId, amount] of ledgerRows) {
       await pool.query(
@@ -401,14 +424,14 @@ test('Skill Tree API integration contract', async (t) => {
       );
     }
 
-    const spoofedUserId = await api(`/api/me/xp?userId=${otherMember.id}`, { cookie: memberCookie });
+    const spoofedUserId = await api(`/api/me/xp?userId=${xpOtherMember.id}`, { cookie: xpCookie });
     assert.equal(spoofedUserId.status, 200);
     assert.deepEqual((await spoofedUserId.json()).data, { totalXp: '50' });
 
     const otherLogin = await api('/api/auth/login', {
       method: 'POST',
       origin: appOrigin,
-      body: { email: otherMember.email, password },
+      body: { email: xpOtherMember.email, password },
     });
     assert.equal(otherLogin.status, 200);
     const otherCookie = cookieFrom(otherLogin, 'sid');
@@ -545,6 +568,31 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(catalog.status, 200);
     assert.equal(catalogData.catalogVersion, activeCatalogVersion);
     assert.ok(catalogData.skills.some((skill) => skill.skillId === fixtures.skillId));
+    const htmlNode = catalogData.skills.find((skill) => skill.skillId === 'H01');
+    assert.equal(htmlNode?.unitId, '01');
+    assert.equal(htmlNode?.nodeType, 'lesson');
+    assert.equal(htmlNode?.firstPassXp, 100);
+    assert.equal(htmlNode?.requiredQuestionCount, 5);
+    assert.ok(Number.isSafeInteger(htmlNode?.availableQuestionCount));
+    const htmlCategory = catalogData.categories.find((category) => category.id === htmlNode?.categoryId);
+    assert.equal(typeof htmlCategory?.goal, 'string');
+    assert.equal(typeof htmlCategory?.intro, 'string');
+    const unitIdsByCategory = {
+      html: ['01', '02', '03', '04'],
+      css: ['01', '02', '03', '04', '05', '06'],
+      javascript: ['01', '02', '03', '04', '05', '06'],
+      react: ['01', '02', '03', '04', '05', '06'],
+      git: ['01', '02', '03', '04'],
+    };
+    for (const [categoryId, unitIds] of Object.entries(unitIdsByCategory)) {
+      const category = catalogData.categories.find((item) => item.id === categoryId);
+      assert.deepEqual(category?.units.map((unit) => unit.id), unitIds);
+      assert.ok(
+        catalogData.skills
+          .filter((skill) => skill.categoryId === categoryId)
+          .every((skill) => unitIds.includes(skill.unitId)),
+      );
+    }
 
     const initial = await api('/api/progress', { cookie: memberCookie });
     const initialData = (await initial.json()).data;
@@ -792,6 +840,10 @@ test('Skill Tree API integration contract', async (t) => {
     const available = await api(`/api/skills/${fixtures.skillId}/quiz-availability`, { cookie: memberCookie });
     assert.equal(available.status, 200);
     const availableData = (await available.json()).data;
+    const catalog = await api('/api/skills');
+    const catalogSkill = (await catalog.json()).data.skills.find((skill) => skill.skillId === fixtures.skillId);
+    assert.equal(catalogSkill.availableQuestionCount, availableData.availableQuestionCount);
+    assert.equal(catalogSkill.requiredQuestionCount, availableData.requiredQuestionCount);
     assert.deepEqual(availableData, {
       skillId: fixtures.skillId,
       available: true,
@@ -816,6 +868,262 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal((await unknownSkill.json()).error.code, 'SKILL_NOT_FOUND');
   });
 
+  await t.test('member can complete a published node quiz and see its first-pass XP settle', async () => {
+    const quizEmail = `it-quiz-${tag}@example.test`;
+    const registration = await api('/api/auth/register', {
+      method: 'POST',
+      origin: appOrigin,
+      body: { email: quizEmail, password },
+    });
+    assert.equal(registration.status, 201);
+    const quizCookie = cookieFrom(registration, 'sid');
+    const registeredMember = await api('/api/me', { cookie: quizCookie });
+    assert.equal(registeredMember.status, 200);
+    const quizMemberId = (await registeredMember.json()).data.userId;
+    fixtures.userIds.push(quizMemberId);
+    const onboarding = await api('/api/me/profile', {
+      method: 'PATCH',
+      cookie: quizCookie,
+      origin: appOrigin,
+      body: { username: `Quiz_${tag.slice(0, 6)}`, avatarId: 'avatar-02' },
+    });
+    assert.equal(onboarding.status, 200);
+
+    const initialProgress = await api('/api/progress', { cookie: quizCookie });
+    assert.deepEqual((await initialProgress.json()).data.completedSkillIds, []);
+    const initiallyLockedH02 = await api('/api/skills/H02/quiz-availability', { cookie: quizCookie });
+    assert.equal(initiallyLockedH02.status, 200);
+    assert.deepEqual((await initiallyLockedH02.json()).data.missingPrerequisiteSkillIds, ['H01']);
+    const initiallyLockedH03 = await api('/api/skills/H03/quiz-availability', { cookie: quizCookie });
+    assert.deepEqual((await initiallyLockedH03.json()).data.missingPrerequisiteSkillIds, ['H02']);
+    const catalogBeforeAdminQuestion = await api('/api/skills', { cookie: quizCookie });
+    assert.equal(catalogBeforeAdminQuestion.status, 200);
+    const h01QuestionCountBefore = (await catalogBeforeAdminQuestion.json()).data.skills
+      .find((skill) => skill.skillId === 'H01').availableQuestionCount;
+
+    const adminLogin = await api('/api/admin/auth/login', {
+      method: 'POST',
+      origin: appOrigin,
+      body: { username: admin.username, password },
+    });
+    assert.equal(adminLogin.status, 200);
+    adminCookie = cookieFrom(adminLogin, 'admin_sid');
+    const adminPrompt = 'Admin-published H01 flow fixture ' + tag;
+    const adminQuestion = await api('/api/admin/questions', {
+      method: 'POST',
+      cookie: adminCookie,
+      origin: appOrigin,
+      body: {
+        skillId: 'H01',
+        prompt: adminPrompt,
+        answerMode: 'single',
+        choices: ['以 HTML 結構標記標題', '以 CSS 設定標題色彩', '以 JavaScript 處理點擊'],
+        correctChoices: [0],
+        choiceExplanations: [
+          '正確；H01 區分結構、樣式與行為，標題結構由 HTML 標記。',
+          'CSS 管理呈現樣式，並非建立標題結構的主要工具。',
+          'JavaScript 處理互動行為，這題沒有互動需求。',
+        ],
+        explanation: '題目對應 H01 的 HTML 結構概念；新增題目應保留在指定的 skillId。',
+        difficulty: 'beginner',
+        status: 'published',
+      },
+    });
+    assert.equal(adminQuestion.status, 201);
+    const adminQuestionRow = await pool.query(
+      'SELECT id::text AS id FROM questions WHERE skill_id = $1 AND prompt = $2',
+      ['H01', adminPrompt],
+    );
+    assert.equal(adminQuestionRow.rowCount, 1);
+    fixtures.questionIds.push(adminQuestionRow.rows[0].id);
+    const catalog = await api('/api/skills');
+    const htmlNode = (await catalog.json()).data.skills.find((skill) => skill.skillId === 'H01');
+    assert.equal(htmlNode.nodeType, 'lesson');
+    assert.equal(htmlNode.availableQuestionCount, h01QuestionCountBefore + 1);
+    assert.equal(htmlNode.requiredQuestionCount, 5);
+    assert.equal(htmlNode.tutorial.skillId, 'H01');
+    assert.ok(htmlNode.tutorial.lessons.length >= 3);
+    assert.ok(htmlNode.tutorial.keyTerms.some((term) => term.english && term.chinese));
+    assert.ok(htmlNode.tutorial.sourceRefs.length > 0);
+    const publishedH01Questions = await listPublishedQuestionsForSkill(pool, 'H01');
+    const adminQuestionIndex = publishedH01Questions.findIndex((question) => question.id === adminQuestionRow.rows[0].id);
+    assert.notEqual(adminQuestionIndex, -1);
+    const idempotencyKey = randomUUID();
+    const previousRandom = Math.random;
+    let shuffleStep = publishedH01Questions.length - 1;
+    Math.random = () => {
+      const currentStep = shuffleStep;
+      shuffleStep -= 1;
+      if (currentStep === adminQuestionIndex && adminQuestionIndex >= 5) return 4 / (currentStep + 1);
+      return 0.999999;
+    };
+    let started;
+    try {
+      started = await api('/api/quizzes/attempts', {
+        method: 'POST',
+        cookie: quizCookie,
+        origin: appOrigin,
+        headers: { 'Idempotency-Key': idempotencyKey },
+        body: { skillId: 'H01' },
+      });
+    } finally {
+      Math.random = previousRandom;
+    }
+    assert.equal(started.status, 201);
+    const attempt = (await started.json()).data;
+    assert.equal(attempt.skillId, 'H01');
+    assert.equal(attempt.totalCount, 5);
+
+    const repeatedStart = await api('/api/quizzes/attempts', {
+      method: 'POST',
+      cookie: quizCookie,
+      origin: appOrigin,
+      headers: { 'Idempotency-Key': idempotencyKey },
+      body: { skillId: 'H01' },
+    });
+    assert.equal(repeatedStart.status, 200);
+    assert.equal((await repeatedStart.json()).data.attemptId, attempt.attemptId);
+
+    async function answerAllCorrect(attemptId) {
+      const choices = await pool.query(
+        'SELECT ordinal, correct_choices_snapshot AS "correctChoices" '
+          + 'FROM quiz_attempt_questions WHERE attempt_id = $1 ORDER BY ordinal',
+        [attemptId],
+      );
+      assert.equal(choices.rowCount, 5);
+      for (const question of choices.rows) {
+        const answer = await api('/api/quizzes/attempts/' + attemptId + '/answers', {
+          method: 'POST',
+          cookie: quizCookie,
+          origin: appOrigin,
+          body: { ordinal: question.ordinal, selectedChoices: [question.correctChoices[0]] },
+        });
+        assert.equal(answer.status, 200);
+        assert.equal((await answer.json()).data.answer.isCorrect, true);
+      }
+    }
+
+    const snapshot = await api('/api/quizzes/attempts/' + attempt.attemptId, { cookie: quizCookie });
+    assert.equal(snapshot.status, 200);
+    const snapshotQuestions = (await snapshot.json()).data.questions;
+    assert.equal(snapshotQuestions.length, 5);
+    assert.ok(snapshotQuestions.some((question) => question.prompt === adminPrompt));
+    await answerAllCorrect(attempt.attemptId);
+    const completed = await api('/api/quizzes/attempts/' + attempt.attemptId + '/complete', {
+      method: 'POST',
+      cookie: quizCookie,
+      origin: appOrigin,
+    });
+    assert.equal(completed.status, 200);
+    assert.equal((await completed.json()).data.passed, true);
+
+    const anonymousResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result');
+    assert.equal(anonymousResult.status, 401);
+    const pendingResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result', { cookie: quizCookie });
+    assert.equal(pendingResult.status, 200);
+    const pendingData = (await pendingResult.json()).data;
+    assert.equal(pendingData.xpStatus, 'pending');
+    assert.equal(pendingData.xpAmount, null);
+    assert.equal(pendingData.questions.length, 5);
+    assert.ok(pendingData.questions.every((question) => question.choiceExplanations.length === 3));
+
+    const event = await pool.query(
+      'SELECT event_id AS "eventId", user_id AS "userId" '
+        + "FROM xp_outbox WHERE source_type = 'quiz_attempt' AND source_id = $1",
+      [attempt.attemptId],
+    );
+    assert.equal(event.rowCount, 1);
+    const claimed = await pool.query(
+      `UPDATE xp_outbox
+       SET status = 'processing', attempts = attempts + 1, lease_token = gen_random_uuid(),
+           lease_expires_at = now() + interval '60 seconds'
+       WHERE event_id = $1
+       RETURNING event_id::text AS "eventId", user_id::text AS "userId",
+                 source_type AS "sourceType", source_id AS "sourceId",
+                 event_type AS "eventType", payload, attempts,
+                 lease_token::text AS "leaseToken", lease_expires_at AS "leaseExpiresAt"`,
+      [event.rows[0].eventId],
+    );
+    assert.equal(claimed.rowCount, 1);
+    assert.deepEqual(
+      await processXpOutboxEvent(pool, claimed.rows[0]),
+      { status: 'completed', amount: 100 },
+    );
+    const postedResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result', { cookie: quizCookie });
+    assert.equal(postedResult.status, 200);
+    const postedData = (await postedResult.json()).data;
+    assert.equal(postedData.xpStatus, 'completed');
+    assert.equal(postedData.xpAmount, 100);
+    const h01Level = await pool.query('SELECT level FROM member_profiles WHERE user_id = $1', [quizMemberId]);
+    assert.equal(h01Level.rows[0].level, 2);
+
+    const progressAfterH01 = await api('/api/progress', { cookie: quizCookie });
+    assert.deepEqual((await progressAfterH01.json()).data.completedSkillIds, ['H01']);
+    const unlockedH02 = await api('/api/skills/H02/quiz-availability', { cookie: quizCookie });
+    assert.equal(unlockedH02.status, 200);
+    assert.equal((await unlockedH02.json()).data.available, true);
+    const stillLockedH03 = await api('/api/skills/H03/quiz-availability', { cookie: quizCookie });
+    assert.deepEqual((await stillLockedH03.json()).data.missingPrerequisiteSkillIds, ['H02']);
+
+    const h02Started = await api('/api/quizzes/attempts', {
+      method: 'POST',
+      cookie: quizCookie,
+      origin: appOrigin,
+      headers: { 'Idempotency-Key': randomUUID() },
+      body: { skillId: 'H02' },
+    });
+    assert.equal(h02Started.status, 201);
+    const h02Attempt = (await h02Started.json()).data;
+    assert.equal(h02Attempt.skillId, 'H02');
+    assert.equal(h02Attempt.totalCount, 5);
+    const h02Snapshot = await api('/api/quizzes/attempts/' + h02Attempt.attemptId, { cookie: quizCookie });
+    assert.equal(h02Snapshot.status, 200);
+    assert.equal((await h02Snapshot.json()).data.questions.length, 5);
+    await answerAllCorrect(h02Attempt.attemptId);
+    const h02Completed = await api('/api/quizzes/attempts/' + h02Attempt.attemptId + '/complete', {
+      method: 'POST',
+      cookie: quizCookie,
+      origin: appOrigin,
+    });
+    assert.equal(h02Completed.status, 200);
+    assert.equal((await h02Completed.json()).data.passed, true);
+
+    const progressAfterH02 = await api('/api/progress', { cookie: quizCookie });
+    assert.deepEqual((await progressAfterH02.json()).data.completedSkillIds, ['H01', 'H02']);
+    const unlockedH03 = await api('/api/skills/H03/quiz-availability', { cookie: quizCookie });
+    assert.equal(unlockedH03.status, 200);
+    assert.equal((await unlockedH03.json()).data.available, true);
+
+    const h02XpEvent = await pool.query(
+      `SELECT event_id AS "eventId"
+       FROM xp_outbox WHERE source_type = 'quiz_attempt' AND source_id = $1`,
+      [h02Attempt.attemptId],
+    );
+    assert.equal(h02XpEvent.rowCount, 1);
+    const h02Claim = await pool.query(
+      `UPDATE xp_outbox
+       SET status = 'processing', attempts = attempts + 1, lease_token = gen_random_uuid(),
+           lease_expires_at = now() + interval '60 seconds'
+       WHERE event_id = $1
+       RETURNING event_id::text AS "eventId", user_id::text AS "userId",
+                 source_type AS "sourceType", source_id AS "sourceId",
+                 event_type AS "eventType", payload, attempts,
+                 lease_token::text AS "leaseToken", lease_expires_at AS "leaseExpiresAt"`,
+      [h02XpEvent.rows[0].eventId],
+    );
+    assert.equal(h02Claim.rowCount, 1);
+    assert.deepEqual(await processXpOutboxEvent(pool, h02Claim.rows[0]), { status: 'completed', amount: 100 });
+    const memberXp = await api('/api/me/xp', { cookie: quizCookie });
+    assert.deepEqual((await memberXp.json()).data, { totalXp: '200' });
+    const h02Level = await pool.query('SELECT level FROM member_profiles WHERE user_id = $1', [quizMemberId]);
+    assert.equal(h02Level.rows[0].level, 3);
+    const adminMemberDetails = await api(`/api/admin/members/${quizMemberId}`, { cookie: adminCookie });
+    assert.equal(adminMemberDetails.status, 200);
+    const adminMemberData = (await adminMemberDetails.json()).data;
+    assert.equal(adminMemberData.xp, '200');
+    assert.equal(adminMemberData.level, 3);
+  });
+
   await t.test('admin member actions use admin session and suspend invalidates member session', async () => {
     const login = await api('/api/admin/auth/login', {
       method: 'POST', origin: appOrigin,
@@ -823,6 +1131,66 @@ test('Skill Tree API integration contract', async (t) => {
     });
     assert.equal(login.status, 200);
     adminCookie = cookieFrom(login, 'admin_sid');
+
+    const adminSkillId = fixtures.skillId + '-admin';
+    fixtures.extraSkillIds.push(adminSkillId);
+    const nextSkillOrder = await pool.query(
+      'SELECT COALESCE(max(sort_order), 0) + 1 AS value FROM skills WHERE category_id = $1',
+      [fixtures.categoryId],
+    );
+    await pool.query(
+      "INSERT INTO skills(id, category_id, unit_id, title, catalog_version, sort_order, node_type) "
+        + "VALUES ($1, $2, '01', $3, $4, $5, 'lesson')",
+      [adminSkillId, fixtures.categoryId, 'Admin integration ' + tag, activeCatalogVersion, nextSkillOrder.rows[0].value],
+    );
+    const invalidPublishedQuestion = await api('/api/admin/questions', {
+      method: 'POST',
+      cookie: adminCookie,
+      origin: appOrigin,
+      body: {
+        skillId: adminSkillId,
+        prompt: 'Unsupported published format ' + tag,
+        answerMode: 'multiple',
+        choices: ['A', 'B', 'C'],
+        correctChoices: [0, 1],
+        choiceExplanations: ['正確一', '正確二', '錯誤'],
+        explanation: '測試題目解析',
+        difficulty: 'beginner',
+        status: 'published',
+      },
+    });
+    assert.equal(invalidPublishedQuestion.status, 400);
+    assert.match((await invalidPublishedQuestion.json()).error.fields.status, /三選一單選/u);
+
+    const createdQuestion = await api('/api/admin/questions', {
+      method: 'POST',
+      cookie: adminCookie,
+      origin: appOrigin,
+      body: {
+        skillId: adminSkillId,
+        prompt: 'Published admin question ' + tag,
+        answerMode: 'single',
+        choices: ['正確', '錯誤一', '錯誤二'],
+        correctChoices: [0],
+        choiceExplanations: ['符合節點規則。', '此選項與題意不符。', '此選項與題意不符。'],
+        explanation: '題目對應到明確的技能節點和概念。',
+        difficulty: 'beginner',
+        status: 'published',
+      },
+    });
+    assert.equal(createdQuestion.status, 201);
+    const createdData = (await createdQuestion.json()).data;
+    assert.equal(createdData.skillId, adminSkillId);
+    assert.equal(createdData.status, 'published');
+    const adminQuestionAvailability = await api(
+      '/api/skills/' + adminSkillId + '/quiz-availability',
+      { cookie: memberCookie },
+    );
+    assert.equal(adminQuestionAvailability.status, 200);
+    assert.equal((await adminQuestionAvailability.json()).data.availableQuestionCount, 1);
+    const adminQuestionBank = await listPublishedQuestionsForSkill(pool, adminSkillId);
+    assert.equal(adminQuestionBank.length, 1);
+    assert.equal(adminQuestionBank[0].skillId, adminSkillId);
 
     const listing = await api('/api/admin/members?keyword=missing&page=1');
     assert.equal(listing.status, 401);

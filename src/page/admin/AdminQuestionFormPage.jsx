@@ -44,6 +44,9 @@ function validate(values) {
   }
   if (!values.explanation.trim()) errors.explanation = "請補上整題解析。";
   if (Array.from(values.explanation).length > 1200) errors.explanation = "整題解析最多 1200 個字。";
+  if (values.status === "published" && (values.answerMode !== "single" || values.options.length !== 3)) {
+    errors.status = "目前前台測驗只接受三選一單選題；其他題型請先儲存為草稿。";
+  }
   return errors;
 }
 
@@ -314,7 +317,7 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
               <div className="question-form-card-heading"><span className="question-form-step">設定</span><div><h2 id="question-settings-heading">題目分類</h2><p>選擇題目對應的技能。</p></div></div>
               <label className="question-form-field" htmlFor="question-skill"><span className="question-form-label">技能節點 <b>*</b></span><select id="question-skill" className={fieldClass(Boolean(errors.skillId))} value={values.skillId} onChange={(event) => update("skillId", event.target.value)} aria-invalid={Boolean(errors.skillId)} aria-describedby={errors.skillId ? "question-skill-error" : undefined}><option value="">選擇技能節點</option>{categories.map((category) => <optgroup label={category.name} key={category.id}>{skills.filter((skill) => skill.categoryId === category.id).map((skill) => { const skillId = skill.skillId || skill.id; return <option value={skillId} key={skillId}>{skill.title}</option>; })}</optgroup>)}</select>{errors.skillId && <span className="question-field-error" id="question-skill-error" role="alert">{errors.skillId}</span>}</label>
               <label className="question-form-field" htmlFor="question-difficulty"><span className="question-form-label">題目難度 <span className="question-optional-label">選填</span></span><select id="question-difficulty" className="question-form-control" value={values.difficulty} onChange={(event) => update("difficulty", event.target.value)}><option value="beginner">初級</option><option value="intermediate">中級</option><option value="advanced">進階</option></select></label>
-              <label className="question-form-field" htmlFor="question-status"><span className="question-form-label">題目狀態</span><select id="question-status" className="question-form-control" value={values.status} onChange={(event) => update("status", event.target.value)}><option value="draft">草稿</option><option value="published">已發布</option></select>{errors.status && <span className="question-field-error" role="alert">{errors.status}</span>}</label>
+              <label className="question-form-field" htmlFor="question-status"><span className="question-form-label">題目狀態</span><select id="question-status" className="question-form-control" value={values.status} onChange={(event) => update("status", event.target.value)}><option value="draft">草稿</option><option value="published">已發布</option></select><span className="question-field-meta">{errors.status ? <span className="question-field-error" role="alert">{errors.status}</span> : <span>發布後將供目前三選一測驗依此技能節點抽題。</span>}</span></label>
               <div className="question-settings-summary"><span>目前設定</span><strong>{selectedSkill?.title || "尚未選擇技能"}</strong><small>{selectedSkill?.category || "—"} · {difficultyLabels[values.difficulty]} · {values.answerMode === "multiple" ? "多選" : "單選"} · {values.options.length} 個選項</small></div>
             </section>
             <section className="admin-panel question-form-guide"><span className="question-guide-icon"><AdminIcon name="check" size={17}/></span><h3>完成前確認</h3><ul><li>題目敘述清楚完整</li><li>每個選項都填有解析</li><li>正確答案數量符合單選或多選</li><li>已提供整題解析</li></ul></section>

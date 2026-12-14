@@ -1,0 +1,140 @@
+{
+  "bankVersion": 1,
+  "catalogVersion": 2,
+  "catalogCommit": "90837569f9f0f4022a9f8cf44b5f9c51dcaa70d6",
+  "createdAt": "2026-12-07",
+  "preparedBy": "Codex assistant draft prepared for the E owner; named content author and reviewers remain to be recorded.",
+  "sourceUsePolicy": "Sources are used to verify facts only. Question wording, options, and explanations are original; no source question or extended source text is reproduced.",
+  "scope": {
+    "track": "HTML",
+    "unitId": "01",
+    "unitTitle": "認識 HTML",
+    "skillIds": ["H01", "H02", "H03", "H04", "H05"],
+    "nodeTypes": {"H01":"lesson","H02":"lesson","H03":"lesson","H04":"lesson","H05":"unit-challenge"},
+    "questionCount": 40,
+    "selectionNote": "依 Migration 013 第一個 HTML 單元先做內容試批；包含 H05 單元挑戰草稿，但這不是 C 組確認的五個 MVP skillId 清單，也不代表 challenge node 已獲准進入正式測驗。"
+  },
+  "readiness": {
+    "status": "draft",
+    "readyForImport": false,
+    "reviewersPending": ["C 技術審題", "內容／繁中審稿"],
+    "notes": [
+      "題目與選項為本專案原創草稿，以列出的標準和教學文件核對概念，沒有複製來源原題或長段文字。",
+      "learningObjective 由 Migration 013 的 topic/learning_items 推導，尚未經 B/C 確認為正式課程成果。",
+      "C v1 題型限制為單選、3 個選項、1 個正解、每個選項均有解析；本批按此格式編寫，但未發布、未匯入 seed 或資料庫。",
+      "H05 是 unit-challenge 節點；是否可成為 C v1 的正式可測 skillId，待 B/C 確認。這八題只作為挑戰題型草稿。"
+    ]
+  },
+  "sources": [
+    {
+      "sourceId": "HTML-STD-SYNTAX",
+      "title": "HTML Standard — The HTML syntax",
+      "url": "https://html.spec.whatwg.org/multipage/syntax.html",
+      "version": "Living Standard; page last updated 2026-12-05",
+      "checkedAt": "2026-12-07",
+      "usedFor": ["DOCTYPE 與文件序列", "元素與標籤", "屬性", "巢狀結構", "HTML 註解"]
+    },
+    {
+      "sourceId": "HTML-STD-SEMANTICS",
+      "title": "HTML Standard — The document element and document metadata",
+      "url": "https://html.spec.whatwg.org/multipage/semantics.html",
+      "version": "Living Standard; page last updated 2026-12-05",
+      "checkedAt": "2026-12-07",
+      "usedFor": ["html 根元素", "head 中繼資料", "title 文件標題"]
+    },
+    {
+      "sourceId": "HTML-STD-PARSING",
+      "title": "HTML Standard — Parsing HTML documents",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html",
+      "version": "Living Standard; page last updated 2026-12-05",
+      "checkedAt": "2026-12-07",
+      "usedFor": ["使用者代理將 text/html 解析為 DOM 文件樹"]
+    },
+    {
+      "sourceId": "MDN-DOCTYPE",
+      "title": "Understanding quirks and standards modes — HTML | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Quirks_mode_and_standards_mode",
+      "version": "Living learning document; checked 2026-12-07",
+      "checkedAt": "2026-12-07",
+      "usedFor": ["DOCTYPE 對瀏覽器 no-quirks mode 的作用"]
+    },
+    {
+      "sourceId": "HTML-STD-SECTIONS",
+      "title": "HTML Standard — Sections",
+      "url": "https://html.spec.whatwg.org/multipage/sections.html",
+      "version": "Living Standard; page last updated 2026-12-05",
+      "checkedAt": "2026-12-07",
+      "usedFor": ["h1 至 h6 標題層級"]
+    },
+    {
+      "sourceId": "HTML-STD-GROUPING",
+      "title": "HTML Standard — Grouping content",
+      "url": "https://html.spec.whatwg.org/multipage/grouping-content.html",
+      "version": "Living Standard; page last updated 2026-12-05",
+      "checkedAt": "2026-12-07",
+      "usedFor": ["p 段落內容"]
+    },
+    {
+      "sourceId": "HTML-STD-TEXT",
+      "title": "HTML Standard — Text-level semantics",
+      "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html",
+      "version": "Living Standard; page last updated 2026-12-05",
+      "checkedAt": "2026-12-07",
+      "usedFor": ["br 換行", "strong 重要性", "em 語氣強調"]
+    },
+    {
+      "sourceId": "MDN-WEB-STACK",
+      "title": "The web standards model — Learn web development | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model",
+      "version": "Living learning document; checked 2026-12-07",
+      "checkedAt": "2026-12-07",
+      "usedFor": ["HTML、CSS、JavaScript 與瀏覽器的初學者概念分工"]
+    }
+  ],
+  "questions": [
+    {"id":"H01-Q001","version":1,"skillId":"H01","learningObjective":"區分 HTML、CSS、JavaScript 的主要用途。","prompt":"產品頁有標題文字，現在要把標題改成深綠色。主要應修改哪一層？","choices":["HTML 結構","CSS 樣式","JavaScript 行為"],"answerMode":"single","correctChoices":[1],"choiceExplanations":["HTML 用來標記標題等內容結構，不負責主要視覺色彩。","正確；文字顏色屬於呈現樣式，通常由 CSS 設定。","JavaScript 主要負責程式邏輯與互動，這項需求不需要行為邏輯。"],"explanation":"把內容結構留在 HTML，將顏色等呈現規則交給 CSS。","difficulty":"beginner","status":"draft","sourceRefs":["MDN-WEB-STACK"],"authorship":"original"},
+    {"id":"H01-Q002","version":1,"skillId":"H01","learningObjective":"區分 HTML、CSS、JavaScript 的主要用途。","prompt":"要讓按鈕被點擊時展開或收合選單，主要需要哪一層提供互動邏輯？","choices":["HTML","CSS","JavaScript"],"answerMode":"single","correctChoices":[2],"choiceExplanations":["HTML 可以建立按鈕與選單的結構，但不處理點擊後的狀態切換。","CSS 可以控制選單外觀，也可配合狀態呈現樣式，但不負責這裡的點擊邏輯。","正確；JavaScript 可監聽點擊並依操作更新介面狀態。"],"explanation":"互動事件與狀態變更屬於 JavaScript 的常見工作。","difficulty":"beginner","status":"draft","sourceRefs":["MDN-WEB-STACK"],"authorship":"original"},
+    {"id":"H01-Q003","version":1,"skillId":"H01","learningObjective":"理解瀏覽器如何使用網頁前端技術呈現內容。","prompt":"瀏覽器收到一份 `text/html` 文件後，哪一項最符合 HTML 解析器的工作？","choices":["依 HTML 解析規則產生文件節點結構","把所有 CSS 屬性改寫成 HTML 標籤","把伺服器資料庫直接轉成 JavaScript"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；HTML 使用者代理依解析規則將文件轉成 DOM 樹。","CSS 樣式不會因此變成 HTML 標籤。","資料庫查詢通常由伺服器端處理，不是 HTML 解析器的工作。"],"explanation":"HTML 解析會建立文件結構；樣式和互動由瀏覽器中的其他前端機制處理。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-PARSING","MDN-WEB-STACK"],"authorship":"original"},
+    {"id":"H01-Q004","version":1,"skillId":"H01","learningObjective":"區分內容結構、視覺呈現與互動行為。","prompt":"一張網頁卡片需要標題、陰影和按鈕點擊後切換收藏狀態。哪種分工最合理？","choices":["HTML 放標題結構，CSS 做陰影，JavaScript 切換收藏狀態","CSS 放標題文字，HTML 計算收藏狀態，JavaScript 只設定陰影","JavaScript 負責所有內容，HTML 和 CSS 不需要參與"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；結構、外觀與互動分別對應 HTML、CSS、JavaScript。","此分工把樣式與行為放錯層。","前端通常由三種技術配合，不是由 JavaScript 取代 HTML/CSS。"],"explanation":"以三層職責分工思考，能讓結構、樣式與互動更容易維護。","difficulty":"advanced","status":"draft","sourceRefs":["MDN-WEB-STACK"],"authorship":"original"},
+    {"id":"H01-Q005","version":1,"skillId":"H01","learningObjective":"辨認 CSS 在網頁中的用途。","prompt":"希望同一段 HTML 在桌機和手機上改變欄位排列方式，優先使用哪種技術設定版面規則？","choices":["HTML 註解","CSS","資料庫查詢"],"answerMode":"single","correctChoices":[1],"choiceExplanations":["註解用來留下不呈現在一般頁面內容中的標記，不能建立響應式版面。","正確；CSS 負責網頁的樣式與版面配置。","資料庫查詢負責資料存取，不是瀏覽器版面樣式規則。"],"explanation":"CSS 可依版面條件配置元素的位置與呈現方式。","difficulty":"beginner","status":"draft","sourceRefs":["MDN-WEB-STACK"],"authorship":"original"},
+    {"id":"H01-Q006","version":1,"skillId":"H01","learningObjective":"理解瀏覽器會執行用戶端程式以呈現網頁。","prompt":"前端 JavaScript 通常在哪裡執行，並用來提供什麼？","choices":["瀏覽器；處理頁面互動等用戶端功能","資料庫；決定每個 HTML 標籤的名稱","CSS 檔案；負責傳送所有網路請求"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；用戶端 JavaScript 在瀏覽器中執行，可提供頁面互動。","資料庫不是 JavaScript 在一般前端網站中的執行環境。","JavaScript 不會在 CSS 檔案中執行；網路請求也不是 CSS 的職責。"],"explanation":"前端程式由瀏覽器執行；伺服器端程式與資料庫屬於不同執行環境。","difficulty":"intermediate","status":"draft","sourceRefs":["MDN-WEB-STACK"],"authorship":"original"},
+    {"id":"H01-Q007","version":1,"skillId":"H01","learningObjective":"將網頁需求配對到正確的前端技術。","prompt":"要新增一個有「儲存」文字的按鈕，先建立可操作的語意元素，主要使用哪一種技術？","choices":["HTML","CSS","JavaScript"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；HTML 可以建立按鈕及其文字內容。","CSS 可以設定按鈕外觀，不能單獨建立文件中的按鈕結構。","JavaScript 可加入按鈕行為，但不取代 HTML 元素結構。"],"explanation":"先用 HTML 建立內容和控制項，再視需求加入 CSS 樣式與 JavaScript 行為。","difficulty":"intermediate","status":"draft","sourceRefs":["MDN-WEB-STACK"],"authorship":"original"},
+    {"id":"H01-Q008","version":1,"skillId":"H01","learningObjective":"辨認瀏覽器與前端程式的角色。","prompt":"使用者的瀏覽器需要顯示頁面、套用樣式，並在點擊後更新內容。哪個敘述正確？","choices":["瀏覽器會使用 HTML、CSS 與 JavaScript 配合呈現前端","只有 JavaScript 會被瀏覽器讀取，HTML 和 CSS 只供伺服器使用","瀏覽器只顯示伺服器資料，不會執行任何用戶端程式"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；三種技術各自提供結構、樣式和互動，瀏覽器負責呈現用戶端介面。","HTML 與 CSS 也會由瀏覽器處理，不只是伺服器使用。","瀏覽器會呈現文件，也能執行用戶端 JavaScript。"],"explanation":"瀏覽器是用戶端呈現環境，會解析 HTML、處理 CSS，並執行 JavaScript。","difficulty":"advanced","status":"draft","sourceRefs":["HTML-STD-PARSING","MDN-WEB-STACK"],"authorship":"original"},
+
+    {"id":"H02-Q001","version":1,"skillId":"H02","learningObjective":"辨認 HTML 文件的根元素與主要文件結構。","prompt":"在一般 HTML 文件中，哪個元素是整份文件的根元素？","choices":["`<body>`","`<html>`","`<head>`"],"answerMode":"single","correctChoices":[1],"choiceExplanations":["body 是文件中的主體元素，不是根元素。","正確；html 代表 HTML 文件的根。","head 是 html 根元素中的中繼資料區域。"],"explanation":"一般 HTML 文件以 html 元素作為根，head 和 body 位於其內。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SEMANTICS"],"authorship":"original"},
+    {"id":"H02-Q002","version":1,"skillId":"H02","learningObjective":"區分 head 與 body 的內容用途。","prompt":"要放置供瀏覽器辨識的文件中繼資料，應放在哪個區域？","choices":["`<head>`","`<body>`","`<footer>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；head 用來放置文件中繼資料。","body 是文件主體內容，不是一般文件中繼資料區域。","footer 表示頁面或區段的頁尾內容。"],"explanation":"head 收納文件中繼資料；body 收納文件主體。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SEMANTICS"],"authorship":"original"},
+    {"id":"H02-Q003","version":1,"skillId":"H02","learningObjective":"理解 title 與 HTML 文件標題的關係。","prompt":"希望設定瀏覽器分頁和文件介面可使用的文件標題，應將哪個元素放在 head 中？","choices":["`<h1>`","`<title>`","`<caption>`"],"answerMode":"single","correctChoices":[1],"choiceExplanations":["h1 是 body 內容中的最高層級標題元素，不是文件 title 元素。","正確；title 提供文件標題，通常顯示在瀏覽器分頁等介面。","caption 用於描述表格，不是整份 HTML 文件的標題。"],"explanation":"title 是 head 中的文件中繼資料；h1 則是頁面正文的標題。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SEMANTICS"],"authorship":"original"},
+    {"id":"H02-Q004","version":1,"skillId":"H02","learningObjective":"辨認正確的 HTML 文件基本順序。","prompt":"哪一段最符合一般 HTML 文件的基本結構順序？","choices":["`<!DOCTYPE html>` → `<html>` → `<head>` → `<body>`","`<body>` → `<!DOCTYPE html>` → `<head>` → `<html>`","`<head>` → `<body>` → `<html>` → `<!DOCTYPE html>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；DOCTYPE 在前，文件根元素內依序包含 head 與 body。","DOCTYPE 不應放在 body 之後，根元素也不會包住 head。","DOCTYPE 和根元素位置錯誤，head/body 也應在 html 內。"],"explanation":"DOCTYPE 是 HTML 文件的前置宣告；html 根元素包含 head 和 body。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX","HTML-STD-SEMANTICS"],"authorship":"original"},
+    {"id":"H02-Q005","version":1,"skillId":"H02","learningObjective":"理解 DOCTYPE 的用途。","prompt":"在 HTML 文件開頭寫 `<!DOCTYPE html>`，主要目的是什麼？","choices":["宣告文件採用 HTML，避免因缺少 DOCTYPE 而進入 quirks mode","在頁面中建立一個可見的標題","載入 CSS 樣式表"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；DOCTYPE 是文件前置宣告，短格式可讓瀏覽器採用標準相容的呈現模式。","可見的頁面標題應由 body 中的標題內容建立。","外部 CSS 通常使用 link 元素載入，不是由 DOCTYPE 載入。"],"explanation":"現代 HTML 文件通常以 `<!DOCTYPE html>` 開始；它不是頁面內容元素。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX","MDN-DOCTYPE"],"authorship":"original"},
+    {"id":"H02-Q006","version":1,"skillId":"H02","learningObjective":"將文件標題與頁面可見標題區分。","prompt":"同一個 HTML 頁面要同時設定瀏覽器分頁名稱與頁面正文的大標題，哪個做法正確？","choices":["head 放 `<title>`；body 放 `<h1>`","head 放 `<h1>`；body 放 `<title>`","只放 `<title>`，它會自動成為正文大標題"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；title 設文件標題，h1 標記正文中的主要標題。","兩個元素的用途和所在區域互換了。","title 不會自動取代 body 中的可見標題內容。"],"explanation":"文件標題與正文標題是不同用途，應分別使用 title 和 h1。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SEMANTICS","HTML-STD-SECTIONS"],"authorship":"original"},
+    {"id":"H02-Q007","version":1,"skillId":"H02","learningObjective":"辨認語言資訊應標註於文件根元素。","prompt":"要標示整份頁面的主要語言為繁體中文，通常應在哪個元素上設定 `lang`？","choices":["`<html lang=\"zh-Hant\">`","`<head lang=\"zh-Hant\">`","`<title lang=\"zh-Hant\">`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；html 根元素的 lang 可表明整份文件的語言。","只在 head 設定不會標示整份文件的語言。","title 只涵蓋標題元素，不能代表整份文件。"],"explanation":"文件主要語言通常標記在 html 根元素，讓語音合成與翻譯工具取得語言資訊。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SEMANTICS"],"authorship":"original"},
+    {"id":"H02-Q008","version":1,"skillId":"H02","learningObjective":"依內容用途安排 head 與 body。","prompt":"以下哪些內容通常應放在 head，而不是作為 body 中可見的正文？","choices":["文件 title 與字元編碼宣告","文章段落與主要按鈕","頁面主標題與操作說明"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；title 與 charset 等屬於文件中繼資料。","段落與互動按鈕屬於 body 主體內容。","可見的頁面標題與說明屬於 body 內容。"],"explanation":"head 用於中繼資料；供使用者閱讀和操作的頁面內容放在 body。","difficulty":"advanced","status":"draft","sourceRefs":["HTML-STD-SEMANTICS"],"authorship":"original"},
+
+    {"id":"H03-Q001","version":1,"skillId":"H03","learningObjective":"區分標籤與元素。","prompt":"在 `<p>早安</p>` 中，哪一項描述最正確？","choices":["`<p>` 和 `</p>` 是起始與結束標籤，兩者及內容構成 p 元素","只有文字「早安」是 p 元素","`</p>` 是 p 元素的屬性"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；標籤用來界定元素，元素包含其標籤與內容。","文字是元素內容，不是整個元素。","結束標籤不是元素屬性。"],"explanation":"Tag 是標記邊界的語法，Element 是由標籤和內容構成的文件節點。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H03-Q002","version":1,"skillId":"H03","learningObjective":"辨認屬性及其在起始標籤中的位置。","prompt":"在 `<a href=\"/about\">關於我們</a>` 中，`href=\"/about\"` 是什麼？","choices":["a 元素的屬性和值","a 元素的結束標籤","顯示在頁面上的文字內容"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；href 是屬性名稱，`/about` 是它的值，兩者寫在起始標籤內。","結束標籤是 `</a>`。","頁面上的文字內容是「關於我們」。"],"explanation":"屬性提供元素的額外資訊，通常寫在起始標籤內並具有名稱和值。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H03-Q003","version":1,"skillId":"H03","learningObjective":"辨認具有正確巢狀結構的元素。","prompt":"哪一段讓 em 元素正確巢狀在 p 元素內？","choices":["`<p>這是 <em>重點</em>。</p>`","`<p>這是 <em>重點</p></em>`","`</p>這是 <em>重點</em><p>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；em 在 p 內完整開啟並先關閉，外層 p 最後關閉。","結束標籤順序與巢狀順序相反。","p 在內容前就被關閉，結構不符合預期。"],"explanation":"巢狀元素應依由內到外的順序關閉，才能讓文件結構清楚。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H03-Q004","version":1,"skillId":"H03","learningObjective":"理解 HTML 註解的基本寫法。","prompt":"要在 HTML 原始碼中留下「之後補上圖片」的註記，哪種寫法是 HTML 註解？","choices":["`<!-- 之後補上圖片 -->`","`// 之後補上圖片`","`<comment>之後補上圖片</comment>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；HTML 註解以 `<!--` 開始並以 `-->` 結束。","雙斜線不是 HTML 註解語法。","comment 不是通用 HTML 註解元素。"],"explanation":"HTML 註解是原始碼中的註記語法，不等同於頁面內容元素。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H03-Q005","version":1,"skillId":"H03","learningObjective":"理解一般 HTML 屬性的位置與名稱／值。","prompt":"要替文章段落加上 CSS 可選取的 class `intro`，哪段寫法正確？","choices":["`<p class=\"intro\">文章</p>`","`<class p=\"intro\">文章</class>`","`<p>文章</p class=\"intro\">"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；class 屬性放在 p 的起始標籤內，值為 intro。","class 不是用來包住元素名稱的標籤。","屬性不能附加在 p 的結束標籤後。"],"explanation":"屬性寫在元素起始標籤內；HTML 元素以其標籤名表示。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H03-Q006","version":1,"skillId":"H03","learningObjective":"依巢狀內容安排標籤開啟與關閉順序。","prompt":"若先開啟 `<strong>` 再開啟 `<em>`，下列哪個順序正確關閉兩者？","choices":["`</strong></em>`","`</em></strong>`","`</strong><em>`"],"answerMode":"single","correctChoices":[1],"choiceExplanations":["外層 strong 尚未關閉就先關閉，會打亂巢狀順序。","正確；先關閉後開啟的內層 em，再關閉外層 strong。","第二個標籤是重新開啟 em，不是關閉它。"],"explanation":"HTML 巢狀標記應遵守後開啟的內層先關閉，再關閉外層。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H03-Q007","version":1,"skillId":"H03","learningObjective":"辨認屬性和值的對應關係。","prompt":"在 `<img src=\"tree.png\" alt=\"樹的照片\">` 中，哪一項是 `alt` 屬性的值？","choices":["`img`","`alt`","`樹的照片`"],"answerMode":"single","correctChoices":[2],"choiceExplanations":["img 是元素名稱。","alt 是屬性名稱。","正確；`樹的照片` 是 alt 屬性所指定的文字值。"],"explanation":"屬性名稱和值是不同部分；本題 alt 的值是引號內的替代文字。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H03-Q008","version":1,"skillId":"H03","learningObjective":"修正基本標籤配對和巢狀錯誤。","prompt":"想讓 strong 元素完整包含「重要公告」，且置於段落內，哪段標記最符合預期？","choices":["`<p><strong>重要公告</strong></p>`","`<p><strong>重要公告</p></strong>`","`<strong><p>重要公告</strong></p>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；strong 完整放在 p 內，且內層 strong 先關閉。","結束順序錯誤，p 在 strong 前關閉。","p 是一般段落容器，strong 不應在其內部未結束時關閉外層結構。"],"explanation":"用元素內容模型與先開後關的順序檢查巢狀標記，能避免結構錯置。","difficulty":"advanced","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+
+    {"id":"H04-Q001","version":1,"skillId":"H04","learningObjective":"以 h1 至 h6 表達標題層級。","prompt":"一篇文章的主標題下有一個同層級章節標題，通常應使用哪個元素？","choices":["`<h2>`","`<p>`","`<br>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；主標題之下的同層級章節標題通常使用 h2。","p 用來標記段落，不是標題層級。","br 表示內容中的換行，不是標題。"],"explanation":"h1 至 h6 表示不同層級的標題；視覺大小另可由 CSS 調整。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SECTIONS"],"authorship":"original"},
+    {"id":"H04-Q002","version":1,"skillId":"H04","learningObjective":"辨認 p 元素的段落用途。","prompt":"一篇文章有兩段各自完整的敘述，哪種標記最能表達這兩段內容？","choices":["各用一個 `<p>` 元素","在兩段文字中間連續放五個 `<br>`","用兩個 `<h1>` 當作段落容器"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；p 用來標記段落。","br 表示內容中的換行，不應拿來代替段落結構或製作空白間距。","h1 是標題元素，不是一般段落容器。"],"explanation":"以段落語意標記內容，間距和外觀交由 CSS 控制。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-GROUPING","HTML-STD-TEXT"],"authorship":"original"},
+    {"id":"H04-Q003","version":1,"skillId":"H04","learningObjective":"理解 br 元素用於內容本身需要的換行。","prompt":"哪個情境最適合使用 `<br>`？","choices":["詩句中每一行都需要保留的行界","為了把兩個獨立段落拉開距離","為了讓所有按鈕分別換到新列"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；詩句或地址中的換行可能是內容本身的一部分。","段落間的版面間距應用段落結構和 CSS 處理。","按鈕排列屬於版面呈現，應使用 CSS 排版。"],"explanation":"br 表示內容中的換行，不應用來分隔主題段落或控制版面留白。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-TEXT"],"authorship":"original"},
+    {"id":"H04-Q004","version":1,"skillId":"H04","learningObjective":"區分 strong 的重要性語意與單純視覺粗體。","prompt":"句子中有一段安全警告，需要標示其內容具有較高重要性，通常選哪個元素？","choices":["`<strong>`","`<em>`","`<br>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；strong 表示內容的重要性、嚴重性或急迫性。","em 表示語氣上的重讀或強調，不等同於重要性。","br 只表示換行。"],"explanation":"strong 是語意重要性標記，不應只把它當成粗體樣式工具。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-TEXT"],"authorship":"original"},
+    {"id":"H04-Q005","version":1,"skillId":"H04","learningObjective":"理解 em 用於語氣重讀。","prompt":"若要透過語意標記表示一句話中某個詞需要重讀，通常使用哪個元素？","choices":["`<em>`","`<strong>`","`<p>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；em 表示內容的語氣重讀或強調。","strong 表示重要性、嚴重性或急迫性。","p 表示段落，不標示詞語的重讀。"],"explanation":"em 標記會依所在位置表達重讀；它不只是斜體樣式。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-TEXT"],"authorship":"original"},
+    {"id":"H04-Q006","version":1,"skillId":"H04","learningObjective":"依內容階層選擇標題層級。","prompt":"頁面已用 h1 表示網站文章標題；文章第一個主要章節標題通常使用哪個層級？","choices":["`<h2>`","`<h6>`","`<p>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；文章主標題下的主要章節通常用 h2 表示下一層。","h6 是較深層標題，不會因為預設字體大小而適合作為下一層。","p 是段落，不是標題。"],"explanation":"依內容大綱選標題層級，不要為了字體大小跳選元素。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SECTIONS"],"authorship":"original"},
+    {"id":"H04-Q007","version":1,"skillId":"H04","learningObjective":"用 HTML 語意表達段落、換行與強調。","prompt":"地址必須保留每一行的換行，但各個地址段落之間也要能清楚分開。哪種標記較合適？","choices":["每個地址用 p，地址內用 br 換行","整個頁面只用 br 製造段落距離","每行地址都用 h1"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；p 表達一個內容段落，br 可表示地址內容本身的行界。","br 不應被當成分隔獨立段落或製造留白的工具。","h1 是標題，不適合當作每行地址的標記。"],"explanation":"先用 p 表達獨立內容單位，再只在內容本身需要換行處使用 br。","difficulty":"advanced","status":"draft","sourceRefs":["HTML-STD-GROUPING","HTML-STD-TEXT"],"authorship":"original"},
+    {"id":"H04-Q008","version":1,"skillId":"H04","learningObjective":"依語意而不是預設字體樣式選擇文字元素。","prompt":"設計稿要求某段字體呈粗體，但其內容沒有比其他文字更重要。最合理的做法是什麼？","choices":["用 CSS 設定字重，保留符合內容意義的 HTML 元素","一律用 strong，因為 strong 就是粗體標籤","改用 h1，讓字體自然變粗"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；純視覺字重由 CSS 控制，HTML 元素應依語意選擇。","strong 表示重要性，不是只有視覺粗體的通用標籤。","h1 表示最高層級標題，不應只為字體外觀使用。"],"explanation":"不要以預設字體外觀決定語意元素；視覺樣式由 CSS 控制。","difficulty":"advanced","status":"draft","sourceRefs":["HTML-STD-SECTIONS","HTML-STD-TEXT"],"authorship":"original"},
+
+    {"id":"H05-Q001","version":1,"skillId":"H05","learningObjective":"整合 DOCTYPE、根元素、head 與 body 的基本文件結構。","prompt":"哪個順序最適合做為新 HTML 文件的基本骨架？","choices":["`<!DOCTYPE html>` → `<html>` 包住 `<head>` 和 `<body>`","`<body>` → `<head>` → `<!DOCTYPE html>` → `<html>`","`<head>` 和 `<body>` 放在 `<html>` 外，再加 DOCTYPE"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；DOCTYPE 在文件前，html 根元素包含 head 和 body。","DOCTYPE 不應放在 body 之後，head 也不應置於 body 前面以外的錯誤位置。","head 和 body 都是 html 文件根元素中的部分。"],"explanation":"基本骨架先宣告 HTML 文件，再以 html 為根，並在其中安排 head 中繼資料與 body 主體。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SYNTAX","HTML-STD-SEMANTICS"],"authorship":"original"},
+    {"id":"H05-Q002","version":1,"skillId":"H05","learningObjective":"修正巢狀元素標籤的關閉順序。","prompt":"以下標記先開啟 section，再開啟 p 和 strong。要讓元素依巢狀順序正確關閉，應如何修正結尾？ `</p></strong></section>`","choices":["改成 `</strong></p></section>`","改成 `</section></p></strong>`","只刪掉 `</section>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；最後開啟的 strong 先關閉，再關閉 p，最後關閉 section。","section 是最外層，不能在內層元素之前關閉。","不關閉外層 section 會留下未結束的元素。"],"explanation":"巢狀元素採後進先出的關閉順序：內層先關閉，外層最後關閉。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H05-Q003","version":1,"skillId":"H05","learningObjective":"辨認 void element 及其有效標籤寫法。","prompt":"要插入一張圖片並提供簡短替代文字，哪段寫法符合 HTML 的 img 元素規則？","choices":["`<img src=tree.png alt=樹的照片>`","`<img src=tree.png alt=樹的照片></img>`","`</img src=tree.png alt=樹的照片>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；img 是 void element，以起始標籤及屬性表示，不需結束標籤。","HTML 的 img 不允許結束標籤。","結束標籤不能用來開啟 img 元素。"],"explanation":"先辨認 void elements；img 沒有內容區段，也不需要結束標籤。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H05-Q004","version":1,"skillId":"H05","learningObjective":"修正基本 HTML 註解符號。","prompt":"原始碼中出現 `<!- 開始區塊 -->`，但註記沒有正確使用 HTML 註解起始符號。哪項修正符合標準語法？","choices":["改成 `<!-- 開始區塊 -->`","改成 `// 開始區塊 //`","改成 `<comment>開始區塊</comment>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；HTML 註解以 `<!--` 開始並以 `-->` 結束。","雙斜線不是 HTML 註解符號。","comment 不是通用 HTML 註解元素。"],"explanation":"HTML 註解使用固定的開始與結束標記；錯誤符號不會成為標準註解。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H05-Q005","version":1,"skillId":"H05","learningObjective":"配對起始與結束標籤並修正錯誤巢狀。","prompt":"哪段可以讓 main 中的 h1 標題完整閉合？","choices":["`<main><h1>課程</h1></main>`","`<main><h1>課程</main></h1>`","`</main><h1>課程</h1><main>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；h1 在 main 內完整關閉，接著 main 關閉。","main 在其內層 h1 尚未關閉前就關閉，順序錯誤。","main 的結束標籤出現在起始標籤之前。"],"explanation":"逐層檢查標籤配對，並依先內層、後外層的順序關閉。","difficulty":"beginner","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H05-Q006","version":1,"skillId":"H05","learningObjective":"區分 head 中繼資料與 body 主體內容。","prompt":"修正後的頁面需要文件 title 和一段可見的介紹文字。哪個安排正確？","choices":["title 放在 head，介紹段落放在 body","title 和介紹段落都放在 head","title 放在 body，介紹段落放在 html 外"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；title 是文件中繼資料，供閱讀的介紹段落屬於 body 內容。","介紹段落是頁面主體內容，不應當作 head 中繼資料。","title 的文件中繼資料位置錯誤，正文也不應放在 html 外。"],"explanation":"修正結構時依內容用途分配區域：文件資訊放 head，頁面內容放 body。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SEMANTICS"],"authorship":"original"},
+    {"id":"H05-Q007","version":1,"skillId":"H05","learningObjective":"找出錯誤結束標籤並使元素配對一致。","prompt":"`<p>先讀 <em>這段</strong> 再繼續</p>` 有一個結束標籤和已開啟的元素不相符。最小修正是什麼？","choices":["將 `</strong>` 改為 `</em>`","將 `<em>` 改成 `<p>`","在 `</p>` 後再加一個 `<em>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；開啟的是 em，應由 `</em>` 關閉。","這會增加另一個段落起始標籤，不能修正目前配對。","在段落外新增 em 不會關閉原本未配對的 em。"],"explanation":"檢查結束標籤名稱是否和對應的起始標籤相同，再確認巢狀順序。","difficulty":"intermediate","status":"draft","sourceRefs":["HTML-STD-SYNTAX"],"authorship":"original"},
+    {"id":"H05-Q008","version":1,"skillId":"H05","learningObjective":"綜合檢查 HTML 文件骨架、巢狀與標籤配對。","prompt":"以下草稿要同時有文件標題及可見主標題。哪個選項把文件骨架和標籤配對都修正正確？","choices":["`<!DOCTYPE html><html><head><title>範例</title></head><body><h1>範例</h1></body></html>`","`<html><body><head><title>範例</title><h1>範例</h1></body></html>`","`<!DOCTYPE html><html><head><h1>範例</h1></head><body><title>範例</title></body></html>`"],"answerMode":"single","correctChoices":[0],"choiceExplanations":["正確；DOCTYPE 在前，head 包含 title，body 包含可見 h1，標籤依序閉合。","head/body 順序錯誤，title 也應屬於 head。","可見 h1 放入 head，文件 title 放入 body，內容用途放錯區域。"],"explanation":"完整修正需同時核對文件骨架、元素用途，以及所有起始／結束標籤的配對和巢狀順序。","difficulty":"advanced","status":"draft","sourceRefs":["HTML-STD-SYNTAX","HTML-STD-SEMANTICS"],"authorship":"original"}
+  ]
+}

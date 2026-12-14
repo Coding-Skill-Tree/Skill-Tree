@@ -35,7 +35,7 @@ Skill Tree 是遊戲化的前端工程學習工作區。前端以 React、JavaSc
    ```
 
    命令列會要求輸入密碼，不要將密碼寫進指令或提交至 Git。公開訪客不會因為註冊學習帳號而取得後台權限。
-5. 開兩個終端機：在專案根目錄執行 `npm run dev`，另一個執行 `npm run dev:api`。
+5. 開三個終端機：在專案根目錄分別執行 `npm run dev` 和 `npm run dev:api`；第三個執行 `npm --prefix backend run worker:xp`，讓首次通過 XP Outbox 持續入帳。
 
 Vite 將 `/api` 代理至 `http://127.0.0.1:3000`。前端和後端需同時執行；根目錄 `npm ci` 只安裝前端套件。
 
@@ -63,11 +63,18 @@ A–E 共用的正式路由、欄位名稱、回應格式、認證方式及資�
 
 - E01 顯示資料庫中的題目總數、已發布／草稿數、分類分布和最近新增題目。
 - E02 題庫列表支援伺服器端搜尋、分類／狀態篩選、分頁和軟刪除。
-- E03 新增／編輯表單會載入資料庫中的技能節點並儲存題目、2 到 10 個選項、每個選項的解析、單選／多選答案、整題解析、難度與狀態。
+- E03 新增／編輯表單會載入資料庫中的技能節點並儲存題目、2 到 10 個選項、每個選項的解析、單選／多選答案、整題解析、難度與狀態；目前前台測驗只抽已發布的三選一單選題，其他格式可存草稿。
 - E04 題目詳情由資料庫載入，顯示作答方式、所有正解、每個選項的解析、整題解析及建立／更新時間。
 - A09／A10 會員管理已接入共用後台，可搜尋會員、查看會員／學習資料並停權或恢復帳號。
 - 管理畫面使用獨立管理員 session；未登入時需先登入，資料庫與 API 尚未啟動時會顯示連線提示。
 - 深色表面、青檸綠主色、共用 tokens、1440px 內容寬度與 1279／940／639px 版面斷點延續目前主線 dashboard。後台操作按鈕維持至少 44px 觸控高度。
+
+## V2.2 題庫
+
+- Migration 017 匯入 681 道已發布的原創題目，覆蓋 V2.2 的 132 個技能節點；每個節點至少 5 題，含整題解析及三個選項解析。
+- [題庫 JSON](docs/question-bank/bank-v2.2.json) 是可審閱來源；文件明確標記尚未記錄獨立領域審題。套用 migration 後，題目會進入正式題庫。
+- 現有測驗引擎只支援三選一單選題；後半路線目前以情境選擇題練習操作判斷，尚未支援自由輸入或執行程式碼。
+- 後台將不符合三選一的題目存為草稿；發布格式合格的題目時會按 skillId 對應前台節點。每個節點仍需累積至少 5 道符合測驗格式的題目才會開放測驗。
 
 ## API 與資料庫
 
@@ -80,7 +87,7 @@ A–E 共用的正式路由、欄位名稱、回應格式、認證方式及資�
 - `/api/admin/members`、`/api/admin/members/:id`：A09 會員搜尋與分頁、A10 會員詳情；詳情提供角色、Google 綁定、XP、等級、學習進度及停權／恢復操作。
 - `GET /api/skills`：公開唯讀技能目錄，提供分類、技能節點、學習項目、位置、先修關係與 `catalogVersion`。
 - `GET /api/progress`：登入會員讀取 `catalogVersion`、`revision`、`completedSkillIds`。C 後端在 transaction 中呼叫 E 的 completion service 寫入通過的技能；沒有瀏覽器可傳入 `userId` 的通用寫入端點。
-- `GET /api/skills/{skillId}/quiz-availability`：會員檢查先修狀態及符合 C v1 規格的正式題數，不會回傳題目或答案。`POST /api/quizzes/attempts` 與 `GET /api/quizzes/attempts/:attemptId` 已掛載測驗建立與讀題；答案提交、結算 routes 尚未完成。E 提供的學習歷史查詢為 `GET /api/progress/history?skillId=...`。冪等重試規則見[操作說明](docs/idempotency-key-guide.md)。
+- `GET /api/skills/{skillId}/quiz-availability`：會員檢查先修狀態及符合測驗格式的正式題數，不會回傳題目或答案。測驗建立、讀題、逐題作答、結算、結果與解析皆已接入 `/api/quizzes/attempts`；結果另回傳 XP 入帳狀態與點數。永久首通 completion 和 XP Outbox 在同一交易寫入，`worker:xp` 將點數入帳；E 提供的學習歷史查詢為 `GET /api/progress/history?skillId=...`。冪等重試規則見[操作說明](docs/idempotency-key-guide.md)。
 
 成功回應使用 `{ "success": true, "data": ... }`，錯誤使用 `{ "success": false, "error": { "code", "message", "requestId", "fields?" } }`。BIGINT ID 以字串傳送，時間使用 UTC ISO 8601。管理員會員 API 對齊 A 組第一階段假 API 欄位；角色和等級存於會員資料，等級公式仍待小組確認；Google 綁定資料由 `member_auth_identities` 保存，會員可透過 `POST /api/auth/google` 以 Google 登入或註冊（設定方式見 `docs/api-contract.md`）。XP 與分類進度分別讀取帳本和完成紀錄。前端共用 API client 在 `src/services/api.js`；管理員登入和題庫 adapter 分別在 `src/services/adminAuth.js`、`src/services/adminQuestions.js`。
 
@@ -122,6 +129,6 @@ A–E 共用的正式路由、欄位名稱、回應格式、認證方式及資�
 
 資料庫進度表使用 `user_skill_completions`，migration 006 將舊 scaffold 表名 `completed_skills` 遷移至共用名稱；migration 007 增加會員角色、等級與 Google 綁定資料。等級計算規則仍待小組確認，既有 migration 保持不變。
 
-C 負責測驗開始、作答和評分；本分支已掛載建立／讀題 routes，並採用 E 的題庫可用性服務。答案提交與結算 endpoints 尚待完成；不得把管理員題庫 API 或正解欄位提供給瀏覽器。C 的 MVP 技能每項至少需 5 道符合首版題型的正式已發布題目；`npm run db:question-coverage` 會分列一般正式題數與 C 可用題數，展示 seed 不算正式題目。正式技能清單仍待 B/C 確認；8 題是題庫內容規劃目標，不是建立測驗的最低門檻。
+目前測驗只接受已發布、啟用、非 demo、三選一單選題，並要求每個選項和整題都有解析；每個節點至少 5 題。`npm run db:question-coverage` 會逐節點列出正式題數與符合測驗格式的題數。XP 由首次通過事件觸發；結果頁顯示待處理狀態並短暫輪詢，部署時須另外啟動 `npm run worker:xp`。
 
 後端整合測試使用獨立 PostgreSQL test database，設定 `TEST_DATABASE_URL` 後執行 `npm run test:api`。runner 只接受名稱包含 `test` 的資料庫，會拒絕與 `DATABASE_URL` 指到相同資料庫，並且不會 drop 資料庫。正式部署、production SMTP 和共用資料庫仍需由團隊另外驗收。

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PageHeader from "../shared-components/PageHeader.jsx";
 import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
 import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
@@ -8,12 +8,17 @@ import LevelOverview from "./components/LevelOverview/LevelOverview.jsx";
 import SkillProgress from "./components/SkillProgress/SkillProgress.jsx";
 import RecentActivity from "./components/RecentActivity/RecentActivity.jsx";
 import AchievementList from "./components/AchievementList/AchievementList.jsx";
+import { subscribeToMemberStateUpdated } from "../../services/memberStateEvents.js";
 import "./Dashboard.css";
 
 export default function Dashboard() {
   const member = useSidebarMember();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [memberStateRevision, setMemberStateRevision] = useState(0);
   const mobileNavToggleRef = useRef(null);
+  useEffect(() => subscribeToMemberStateUpdated(() => {
+    setMemberStateRevision((revision) => revision + 1);
+  }), []);
   const openMobileNav = () => setIsMobileNavOpen(true);
   const closeMobileNav = () => {
     setIsMobileNavOpen(false);
@@ -40,31 +45,31 @@ export default function Dashboard() {
         </div>
         <main className="dashboard-main">
           <section className="dashboard-profile" aria-label="個人資訊">
-            <ProfileInfo />
+            <ProfileInfo member={member.user} avatar={member.avatar} />
           </section>
           <section className="dashboard-xp" aria-label="經驗值">
-            <XpOverview />
+            <XpOverview key={memberStateRevision} />
           </section>
           <section className="dashboard-level" aria-label="等級進度">
-            <LevelOverview />
+            <LevelOverview key={memberStateRevision} />
           </section>
           <section
             className="dashboard-skill-progress"
             aria-label="技能學習進度"
           >
-            <SkillProgress />
+            <SkillProgress key={memberStateRevision} />
           </section>
           <section
             className="dashboard-recent-activity"
             aria-label="近期學習紀錄"
           >
-            <RecentActivity />
+            <RecentActivity key={memberStateRevision} />
           </section>
           <section
             className="dashboard-achievement-list"
             aria-label="已取得成就"
           >
-            <AchievementList />
+            <AchievementList key={memberStateRevision} />
           </section>
         </main>
       </div>

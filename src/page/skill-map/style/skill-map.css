@@ -1192,6 +1192,9 @@
 }
 .skill-map-page .catalog-learning-map { gap:18px; }
 .skill-map-page .catalog-learning-map .map-toolbar .view-switch button { padding:6px 10px; }
+.skill-map-page .catalog-material-link { padding:7px 11px; border:1px solid var(--accent); border-radius:7px; color:var(--accent-ink); background:var(--accent); font-size:12px; font-weight:700; cursor:pointer; }
+.skill-map-page .catalog-material-link:hover { filter:brightness(1.08); }
+.skill-map-page .catalog-material-link:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
 .skill-map-page .catalog-learning-map .map-viewport { flex:1 1 auto; min-height:420px; height:clamp(420px,58dvh,680px); }
 .skill-map-page .catalog-route { max-width:640px; margin:auto; }
 .skill-map-page .catalog-route-group + .catalog-route-group { margin-top:24px; }
