@@ -1,10 +1,10 @@
 import { useCallback, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { FORGOT_TEXT, ROUTES } from "./data/authContent.js";
 import { normalizeEmail, validateEmail } from "./utils/validators.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { requestPasswordReset } from "../../../services/memberAuth.js";
-import AuthHeader from "./components/AuthHeader/AuthHeader.jsx";
+import AuthHeader from "../../auth/components/AuthHeader.jsx";
 import AuthCard from "./components/AuthCard/AuthCard.jsx";
 import TextField from "./components/TextField/TextField.jsx";
 import Modal from "./components/Modal/Modal.jsx";
@@ -17,7 +17,6 @@ function ForgotPasswordPage() {
   const [serverError, setServerError] = useState(null); // { code, message }
   const [sending, setSending] = useState(false);
   const [sentOpen, setSentOpen] = useState(false);
-  const [codeWasSent, setCodeWasSent] = useState(false);
   const [notice, setNotice] = useState(null);
   const inputRef = useRef(null);
   const submitRef = useRef(null);
@@ -42,18 +41,9 @@ function ForgotPasswordPage() {
     setServerError(null);
     try {
       const result = await requestPasswordReset(normalizeEmail(email));
-      if (result?.emailRegistered === false) {
-        setServerError({
-          code: "EMAIL_NOT_REGISTERED",
-          message: FORGOT_TEXT.unregisteredEmail,
-        });
-        inputRef.current?.focus();
-        return;
-      }
-      if (result?.emailRegistered !== true || typeof result.codeSent !== "boolean") {
+      if (result?.accepted !== true) {
         throw new Error("Forgot-password response does not match the API contract");
       }
-      setCodeWasSent(result.codeSent);
       setSentOpen(true);
     } catch (error) {
       if (error instanceof ApiRequestError && error.status < 500) {
@@ -74,7 +64,7 @@ function ForgotPasswordPage() {
 
   return (
     <div className="auth-page">
-      <AuthHeader />
+      <AuthHeader LinkComponent={Link} />
       <FloatingNotice notice={notice} onDone={clearNotice} />
 
       <AuthCard
@@ -115,7 +105,7 @@ function ForgotPasswordPage() {
         <div className="modal-body">
           <p id="sent-message" className="modal-message">
             <span aria-hidden="true">✉ </span>
-            {codeWasSent ? FORGOT_TEXT.sentMessage : FORGOT_TEXT.recentRequestMessage}
+            {FORGOT_TEXT.sentMessage}
           </p>
           <div className="modal-actions">
             <button

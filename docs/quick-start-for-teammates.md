@@ -86,7 +86,7 @@ const key = createQuizIdempotencyKey();
 const attempt = await startQuizAttempt("html-basics", key);
 ```
 
-`POST /api/quizzes/attempts` 與 `GET /api/quizzes/attempts/:attemptId` 已掛載在共用 app，可建立測驗並讀取本人題目快照；答案提交與結算 routes 尚待完成，因此目前還不能用共用 app 完成整場測驗。`GET /api/skills/{skillId}/quiz-availability` 可檢查先修狀態與正式題數，`GET /api/progress/history?skillId=...` 可讀取完成後的學習歷史。建立測驗要帶 `Idempotency-Key`；網路結果不確定時，沿用相同 key 和 `skillId` 重試，參考[操作說明](idempotency-key-guide.md)。管理員題庫 API 會回傳正解，不要拿它當會員作答 API。
+`POST /api/quizzes/attempts` 到 `GET /api/quizzes/attempts/:attemptId/result` 已串成完整會員流程：開始測驗、讀取快照、逐題提交、結算和查詢解析／XP 狀態。`GET /api/skills/{skillId}/quiz-availability` 檢查先修條件及正式題數，`GET /api/progress/history?skillId=...` 讀取完成後的學習歷史。建立測驗要帶 `Idempotency-Key`；網路結果不確定時，沿用相同 key 和 `skillId` 重試，參考[操作說明](idempotency-key-guide.md)。管理員題庫 API 會回傳正解，不要拿它當會員作答 API。首次通過的 XP 由獨立 `worker:xp` process 入帳。
 
 ## 開始前端 API 測試
 

@@ -7,10 +7,12 @@ import { selectQuestions } from "../lib/quiz-utils.js";
 import { randomUUID, createHash } from "node:crypto";
 import {
   readActiveCatalogVersion,
+  readNewlyUnlockedSkills,
   recordSkillCompletion,
 } from "../services/progress-service.js";
 import { getQuizAvailability } from "../services/question-bank.js";
 import { enqueueSkillFirstPassXpEvent } from "../services/xp-outbox.js";
+import { getQuizAttemptXpStatus } from "../services/xp-service.js";
 
 export const quizzesRouter = Router();
 
@@ -671,6 +673,7 @@ quizzesRouter.post(
           passingScore: 80,
           passed: attempt.passed,
           completedAt: attempt.completedAt,
+          newlyUnlockedSkills: [],
         });
       }
       if (attempt.status !== "in_progress") {
@@ -774,6 +777,7 @@ quizzesRouter.post(
       if (updateResult.rowCount !== 1 || !completedAttempt) {
         throw new HttpError(500, "INTERNAL_ERROR", "測驗成績更新失敗");
       }
+      let newlyUnlockedSkills = [];
       if (passed) {
         const completion = await recordSkillCompletion(client, {
           userId,
@@ -781,6 +785,10 @@ quizzesRouter.post(
           attemptId: completedAttempt.attemptId,
         });
         if (completion.newlyCompleted) {
+          newlyUnlockedSkills = await readNewlyUnlockedSkills(client, {
+            userId,
+            skillId: completedAttempt.skillId,
+          });
           await enqueueSkillFirstPassXpEvent(client, {
             userId,
             skillId: completedAttempt.skillId,
@@ -801,6 +809,7 @@ quizzesRouter.post(
         passingScore: 80,
         passed: completedAttempt.passed,
         completedAt: completedAttempt.completedAt,
+        newlyUnlockedSkills,
       });
     } catch (error) {
       if (client && transactionStarted) {
@@ -980,6 +989,10 @@ quizzesRouter.get(
         throw new HttpError(500, "INTERNAL_ERROR", "測驗成績與作答紀錄不一致");
       }
 
+      const xp = await getQuizAttemptXpStatus(pool, {
+        userId,
+        attemptId,
+      });
       const result = {
         attemptId: attempt.attemptId,
         skillId: attempt.skillId,
@@ -991,6 +1004,8 @@ quizzesRouter.get(
         passingScore: 80,
         passed: attempt.passed,
         completedAt: attempt.completedAt,
+        xpStatus: xp.xpStatus,
+        xpAmount: xp.xpAmount,
         questions: resultQuestions,
       };
       return sendSuccess(response, result);

@@ -297,6 +297,9 @@ function QuizPage() {
 
       navigate(`/quiz/attempts/${attemptId}/result`, {
         replace: true,
+        state: result.passed && result.newlyUnlockedSkills?.length
+          ? { newlyUnlockedSkills: result.newlyUnlockedSkills }
+          : null,
       });
     } catch (error) {
       if (requestVersion !== requestVersionRef.current) {

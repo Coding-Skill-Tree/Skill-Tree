@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { RESET_TEXT, ROUTES } from "./data/resetContent.js";
 import { validateConfirm, validatePassword } from "./utils/validators.js";
 import { normalizeEmail, validateEmail } from "../forget_pwd/utils/validators.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { resetPassword } from "../../../services/memberAuth.js";
 import PasswordField from "./components/PasswordField/PasswordField.jsx";
-import AuthHeader from "../forget_pwd/components/AuthHeader/AuthHeader.jsx";
+import AuthHeader from "../../auth/components/AuthHeader.jsx";
 import AuthCard from "../forget_pwd/components/AuthCard/AuthCard.jsx";
 import TextField from "../forget_pwd/components/TextField/TextField.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
@@ -74,7 +74,7 @@ function ResetPasswordPage() {
 
   return (
     <div className="auth-page">
-      <AuthHeader />
+      <AuthHeader LinkComponent={Link} />
       <FloatingNotice notice={notice} onDone={clearNotice} />
 
       <AuthCard

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import avatarIcon from "../../assets/avatar-icon.png";
-import Icon from "./sidebar/Icon.jsx";
+import Brand from "./Brand.jsx";
 import { isMobileNavLayout } from "./sidebar/mobileNav.js";
 import "./PageHeader.css";
 import { useMemberAvatar } from "./useMemberAvatar.js";
@@ -25,13 +25,7 @@ export default function PageHeader({
       {/* 頁首列：手機寬度會固定在畫面最上方 */}
       <div className="st-header-bar">
         {/* 手機寬度才顯示的品牌區（桌機的品牌在側邊欄） */}
-        <Link to="/skillmap" className="st-header-brand">
-          <span className="st-header-brand-name">
-            <Icon name="brand" className="st-header-brand-icon" />
-            Skill Tree
-          </span>
-          <span className="st-header-brand-tagline">前端學習與實作平台</span>
-        </Link>
+        <Brand as={Link} to="/skillmap" className="st-header-brand" hideTaglineOnMobile />
 
         {/* 右側：通知、頭像（手機寬度點頭像開側邊欄） */}
         <div className="st-header-actions">

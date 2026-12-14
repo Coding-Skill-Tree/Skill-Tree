@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import Brand from "../Brand.jsx";
 import Icon from "./Icon.jsx";
 import LogoutButton from "../LogoutButton.jsx";
 import { getLoginQuote } from "../../../services/loginQuote.js";
@@ -66,11 +67,8 @@ export default function Sidebar({
           <Icon name="close" />
         </button>
         <header className="brand">
-          <Link to="/skillmap" onClick={onCloseMobileNav}>
-            <Icon name="brand" className="brand-icon" />
-            Skill Tree
-          </Link>
-          <p>前端學習與實作平台</p>
+          {/* aria-label：窄版只剩 logo 時，連結仍有名稱 */}
+          <Brand as={Link} to="/skillmap" onClick={onCloseMobileNav} aria-label="Skill Tree 前端學習與實作平台" />
         </header>
         <nav className="sidebar-nav" aria-label="主導覽">
           <ul>

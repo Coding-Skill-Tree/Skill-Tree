@@ -556,10 +556,7 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
 
 /* A-09 / A-10 member management */
 .member-admin-content,.member-detail-content { max-width: 1320px; }
-.member-total-card { display: flex; min-width: 166px; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: 11px; background: linear-gradient(145deg, #1e271b, #171d15); }
-.member-total-icon,.member-section-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid #3d4c30; border-radius: 10px; background: #26331f; color: var(--color-primary); }
-.member-total-card strong { display: block; color: var(--color-text); font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.member-total-card small { display: block; margin-top: 3px; color: var(--color-text-muted); font-size: 12px; }
+.member-section-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid #3d4c30; border-radius: 10px; background: #26331f; color: var(--color-primary); }
 .member-list-panel { padding: 0; overflow: hidden; }
 .member-list-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 19px 20px 15px; }
 .member-list-panel-heading h2,.member-section-heading h2 { margin: 5px 0 0; color: var(--color-text); font-size: 18px; font-weight: 690; }
@@ -676,7 +673,6 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
 }
 
 @media (max-width: 639px) {
-  .member-total-card { width: 100%; }
   .member-search-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px 13px; }
   .member-search-input-wrap { grid-column: 1 / -1; }
   .member-search-toolbar .admin-primary-button { width: 100%; }

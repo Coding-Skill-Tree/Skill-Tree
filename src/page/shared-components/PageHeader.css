@@ -143,33 +143,9 @@
   cursor: default;
   opacity: 1;
 }
-/* 品牌區：只在手機寬度顯示（側邊欄變成抽屜後，頁首要有品牌） */
-.st-header-brand {
+/* 品牌區（Brand 元件）：只在手機寬度顯示（側邊欄變成抽屜後，頁首要有品牌） */
+.st-header-bar .st-header-brand {
   display: none;
-  min-width: 0;
-  color: var(--color-text);
-}
-.st-header-brand-name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 21px;
-  font-weight: 750;
-  letter-spacing: -0.6px;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.st-header-brand-icon {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  color: var(--color-primary);
-}
-.st-header-brand-tagline {
-  margin: 3px 0 0 38px;
-  color: var(--color-text-muted);
-  font-size: 11px;
-  white-space: nowrap;
 }
 @media (max-width: 940px) {
   /* 頁首列與標題直接成為頁面內容區的子元素，頁首列才能在整頁捲動時固定 */
@@ -186,15 +162,16 @@
     top: 0;
     z-index: 5;
     justify-content: space-between;
+    box-sizing: border-box;
+    min-height: 74px;
     padding-block: 12px;
     background: var(--color-bg);
     /* 背景延伸到畫面左右邊緣，捲動的內容不會從頁首兩側露出來 */
     box-shadow: 0 0 0 100vmax var(--color-bg);
     clip-path: inset(0 -100vmax);
   }
-  .st-header-brand {
-    display: flex;
-    flex-direction: column;
+  .st-header-bar .st-header-brand {
+    display: inline-flex;
   }
   .st-page-heading {
     margin: 6px 0 24px;
