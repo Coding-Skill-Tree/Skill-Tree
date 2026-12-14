@@ -5,7 +5,6 @@ import { useMember } from "../shared-components/memberContext.js";
 import PageHeader from "../shared-components/PageHeader.jsx";
 import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
 import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
-import ProfileInfo from "./components/ProfileInfo/ProfileInfo.jsx";
 import XpOverview from "./components/XpOverview/XpOverview.jsx";
 import LevelOverview from "./components/LevelOverview/LevelOverview.jsx";
 import SkillProgress from "./components/SkillProgress/SkillProgress.jsx";
@@ -98,9 +97,6 @@ function MemberDashboard({ onUnauthorized }) {
           />
         </div>
         <main className="dashboard-main">
-          <section className="dashboard-profile" aria-label="個人資訊">
-            <ProfileInfo />
-          </section>
           <section className="dashboard-xp" aria-label="經驗值">
             <XpOverview onUnauthorized={onUnauthorized} />
           </section>
