@@ -49,3 +49,17 @@
 - `RecentActivity.jsx` 曾出現 Git 的 LF→CRLF 提示。提交前檢查其 diff，避免把非預期換行變更帶入 PR。
 - `docs/integration-guides/d-phase6-acceptance-report.md` 記錄的 HEAD 與功能狀態已落後；更新前不要將舊測試結果描述為目前通過。
 - 跨模組 review：B 審技能分類、技能 ID 與目錄版本；C 審學習活動呈現語意；E 審 API 欄位；D 審 XP／成就／進度 UI 狀態。
+
+## Stage 7 驗收紀錄
+
+| 變更 | Commit |
+| --- | --- |
+| D06-FIX-01 共用會員身分同步 | `e9030e7fadf734a6be503254a898db17bffa4e69` |
+| D06-UI-01 移除示例個資 | `36c1c8a7a2fd8742f18d75869035ddd6fdf72030` |
+| D06-UI-02 成就統計顯示 | `5f8be3fe2fe65778789d50e5384300cbde7d03c9` |
+
+Checkpoint G-D-UI-Final 在 `e9030e7` 加上兩筆已審查的 UI 差異驗收，前端測試 67/67、production build、修改檔 ESLint 及差異檢查通過。當時全庫 ESLint 有六個既有錯誤。後續提交保存已驗收的差異，此段未新增測試結果。
+
+Chrome 已驗證五個 Dashboard 資料區塊、成就載入／錯誤／重試、有效空目錄、單端點 401 與 320、390、640、768、940、1024、1280、1440 px。D06-FIX-01 先前已驗證雙分頁登出、會員切換、延遲身分／XP／成就／技能進度回應、XP 快取與原生 BFCache（`pageshow.persisted=true`）。
+
+D 模組功能驗收 READY。SESSION-01 的技能地圖與個人資料頁仍欠前景重驗，SESSION-02 由 C 驗證測驗頁生命週期。完整回歸、跨模組交接與部署門檻見 [D 模組驗收報告](integration-guides/d-phase6-acceptance-report.md#stage-7-驗收附錄)。

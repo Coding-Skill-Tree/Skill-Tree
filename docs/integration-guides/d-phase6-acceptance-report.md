@@ -169,3 +169,20 @@ HEAD：`e1add4d`
 D-01～D-05 **尚未全部達到正式跨模組完成**。D-03 在 API／前端串接層級通過；D-01、D-02、D-04、D-05 為部分通過。阻止整體通過的主要事項是：忘記密碼回應洩漏帳號狀態、XP worker 沒有正式執行入口、XP/等級畫面仍使用 mock、D-05 尚未完成瀏覽器驗收，以及 API suite 與 lint 尚有失敗。D-05 API、授予／回滾與前端計算測試已通過；真實 quiz→XP→achievement 端到端驗收仍需 C 題庫整合。
 
 目前不建議宣稱 D 模組已完成跨模組整合或進入上線驗收。以上未通過項目已有逐項解法；修正後需重跑 API suite、D 模組測試、lint、build、`git diff --check`，並完成瀏覽器／跨模組端到端驗收。
+
+## Stage 7 驗收附錄
+
+本附錄保留上文的 Phase 6 歷史判定。Stage 7 前端證據與三筆修正 SHA 見 [D Dashboard 整合紀錄](../PR2-dashboard-integration.md#stage-7-驗收紀錄)。
+
+| 任務 | 功能證據 | 維運或整合待驗 |
+| --- | --- | --- |
+| D-01 XP Worker | 隔離庫成功 claim 與入帳，Ledger 防重，精確退避及第五次終止 | CD-03 最低權限、正式常駐與目標平台生命週期 |
+| D-02 XP 與等級 | 會員隔離、Ledger 加總、100 XP／Lv. 2 及空狀態與重試 | 正式部署串接 |
+| D-03 學習紀錄 | 真實 API、完成時間排序、空狀態、錯誤與會員切換 | C 協作確認活動語意 |
+| D-04 技能進度 | 目錄／進度版本一致，短暫錯配重試一次，持續錯配顯示錯誤 | B 正式目錄發布契約 |
+| D-05 成就 | E01～E06、交易回滾、並行防漏發、技能型與 XP 型授予，以及標頭各狀態 | E 最低權限 |
+| D-06 Dashboard | 五區畫面、Session、防延遲回應、BFCache、401 與八種 RWD | SESSION-01／02 跨模組驗收，CD-04 維持現行 |
+
+Checkpoint G 的 H01 歷史 HTTP E2E 證明首次通過只完成一筆 Outbox 和一筆 100 XP Ledger，重考保存兩筆歷史且不重發。Stage 7 的隔離測試資料庫為 PostgreSQL 17 的 `skill_tree_d02_test_isolated`，清理後 fixture、Outbox、failpoint 和連線無殘留，Migration checksum 16/16 相符。此附錄未重新寫入測試庫。
+
+G-1 的歷史完整後端回歸為 92 通過、6 個案例失敗及 1 個父測試失敗，REG-03 fixture 已修。OpenAPI、忘記密碼帳號存在性、REG-04 停權測試 fixture、INT-04、Windows SIGTERM 與全庫 ESLint 仍需處置。H02／CD-02 待 C 確認最新內容，CD-03 與正式部署待 E。D 模組功能 READY，候選回整及正式部署仍 BLOCKED。
