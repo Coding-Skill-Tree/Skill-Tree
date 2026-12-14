@@ -3,7 +3,9 @@ import PageHeader from "../shared-components/PageHeader.jsx";
 import { skills } from "./data/skills.js";
 import {
   allNodes,
+  completeNode,
   getNodes,
+  getNewlyUnlockedNodes,
   getStats,
   getStatus,
   nextNode,
@@ -15,6 +17,7 @@ import SkillSelector from "./components/SkillSelector.jsx";
 import SkillMap from "./components/SkillMap.jsx";
 import TaskPanel from "./components/TaskPanel.jsx";
 import LearningDialog from "./components/LearningDialog.jsx";
+import SkillUnlockNotification from "./components/SkillUnlockNotification.jsx";
 import "./style/skill-map.css";
 
 // onShowHistory(nodeId) 由歷史紀錄模組提供；尚未整合時顯示提示而非建立假資料。
@@ -33,6 +36,7 @@ export default function DemoSkillMapPage({ onShowHistory }) {
   const [sessionId, setSessionId] = useState(null);
   const [announcement, setAnnouncement] = useState("");
   const [historyNotice, setHistoryNotice] = useState("");
+  const [unlockedNodes, setUnlockedNodes] = useState([]);
   const skill = skills.find((s) => s.id === activeSkill);
   const nodes = getNodes(skill);
   const node =
@@ -62,7 +66,17 @@ export default function DemoSkillMapPage({ onShowHistory }) {
     )
       return;
     const next = nodes[nodes.findIndex((n) => n.id === sessionId) + 1];
+    const updatedProgress = completeNode(progress, sessionId);
+    if (updatedProgress === progress) return;
+    const newlyUnlocked = getNewlyUnlockedNodes(
+      allNodes,
+      progress,
+      updatedProgress,
+    );
     complete(sessionId);
+    if (newlyUnlocked.length) {
+      setUnlockedNodes((previous) => [...previous, ...newlyUnlocked]);
+    }
     setSelectedBySkill((previous) => ({
       ...previous,
       [activeSkill]: next?.id ?? sessionId,
@@ -75,6 +89,7 @@ export default function DemoSkillMapPage({ onShowHistory }) {
       reset();
       setSelectedBySkill({});
       setSessionId(null);
+      setUnlockedNodes([]);
       setAnnouncement("示範進度已清除。");
     }
   }
@@ -156,6 +171,12 @@ export default function DemoSkillMapPage({ onShowHistory }) {
             completed={progress[sessionId] === "completed"}
             onClose={() => setSessionId(null)}
             onComplete={finishLearning}
+          />
+        )}
+        {unlockedNodes.length > 0 && (
+          <SkillUnlockNotification
+            nodes={unlockedNodes}
+            onClose={() => setUnlockedNodes([])}
           />
         )}
       </main>

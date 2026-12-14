@@ -5,7 +5,9 @@ const Home = ({ demo = false }) => (
   <div className="home">
     <nav>
       {demo ? (
-        <NavLink to="/demo" className="navList">老師展示（唯讀）</NavLink>
+        <span className="navList demo-disclaimer">
+          範例資料，訪客不會讀取會員帳號、個人進度或管理題庫，也不寫入伺服器資料。
+        </span>
       ) : (
         <>
           {/* 介紹頁是獨立入口（網址 /skilltree，見 vite.config.js），要用一般連結整頁載入，不能用 NavLink */}

@@ -68,6 +68,14 @@ export function completeNode(progress, nodeId, index = nodeById) {
   return { ...progress, [nodeId]: "completed" };
 }
 
+export function getNewlyUnlockedNodes(nodes, before, after) {
+  return nodes.filter(
+    (node) =>
+      getStatus(node, before) === "locked" &&
+      getStatus(node, after) !== "locked",
+  );
+}
+
 export function getStats(nodes, progress) {
   const completed = nodes.filter(
     (node) => getStatus(node, progress) === "completed",
