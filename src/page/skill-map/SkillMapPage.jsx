@@ -4,7 +4,6 @@ import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
 import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
 import CatalogSkillMap from "./components/CatalogSkillMap.jsx";
 import SkillMapEmptyState from "./components/SkillMapEmptyState.jsx";
-import DemoSkillMapPage from "./DemoSkillMapPage.jsx";
 import { useSkillCatalog } from "./hooks/useSkillCatalog.js";
 import "./style/skill-map.css";
 
@@ -70,7 +69,6 @@ function OfficialSkillMapPage() {
   );
 }
 
-export default function SkillMapPage({ readOnly = false, onShowHistory }) {
-  if (readOnly) return <DemoSkillMapPage onShowHistory={onShowHistory} />;
+export default function SkillMapPage() {
   return <OfficialSkillMapPage />;
 }

@@ -12,7 +12,7 @@ E 的正式 API 在 E 整合候選分支，並非目前遠端 `main` 已經可�
 
 ### 技能目錄
 
-`GET /api/skills` 是公開唯讀 API，回傳 `{catalogVersion,categories,skills}`。每個技能包含 `skillId`、`categoryId`、title、description、learningItems、position、sortOrder 及 `prerequisiteSkillIds`。`catalogVersion` 表示這份 active catalog 的版本。
+`GET /api/skills` 是公開唯讀 API，回傳 `{catalogVersion,categories,skills}`。分類包含依 `sortOrder` 排列的 `units`，每個技能則以 `unitId` 對應所屬小單元；教材可用此欄位把單元主教材與既有節點目錄對齊。每個技能另包含正式識別欄位 `skillId`、`categoryId`、title、description、learningItems、position、sortOrder 及 `prerequisiteSkillIds`。`catalogVersion` 表示這份 active catalog 的版本。
 
 ### 發布新目錄版本
 

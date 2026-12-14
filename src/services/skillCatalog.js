@@ -65,9 +65,18 @@ export function mapCatalogToSkillMap(catalog) {
       id: item.skillId,
       title: item.title,
       description: item.description,
+      firstPassXp: item.firstPassXp,
+      availableQuestionCount: item.availableQuestionCount,
+      requiredQuestionCount: item.requiredQuestionCount,
       prerequisite: prerequisites[0] ?? null,
       prerequisiteSkillIds: prerequisites,
-      type: "lesson",
+      nodeType: ["lesson", "unit-challenge", "final-challenge"].includes(item.nodeType)
+        ? item.nodeType
+        : "lesson",
+      type: ["lesson", "unit-challenge", "final-challenge"].includes(item.nodeType)
+        ? item.nodeType
+        : "lesson",
+      tutorial: item.tutorial ?? null,
       topic,
       position: item.position ?? { x: 0, y: 0 },
       sortOrder: item.sortOrder,
@@ -81,10 +90,12 @@ export function mapCatalogToSkillMap(catalog) {
       return {
         id: category.id,
         name: category.name,
-        description: "技能目錄分類",
-        goal: `${category.name}技能節點與前置關係`,
-        intro: `${category.name}分類目前有 ${nodes.length} 個技能節點。`,
-        introObjectives: [],
+        description: category.description ?? "",
+        goal: category.goal ?? "",
+        intro: category.intro ?? "",
+        introObjectives: Array.isArray(category.introObjectives)
+          ? category.introObjectives.filter((value) => typeof value === "string")
+          : [],
         units: [
           {
             id: String(category.sortOrder ?? "01").padStart(2, "0"),
@@ -105,4 +116,22 @@ export function mapCatalogToSkillMap(catalog) {
 export async function getSkillCatalog(options = {}) {
   const catalog = await apiRequest("/skills", options);
   return mapCatalogToSkillMap(catalog);
+}
+
+export async function getSkillNode(skillId, options = {}) {
+  const catalog = await apiRequest("/skills", options);
+  if (!Array.isArray(catalog?.categories) || !Array.isArray(catalog?.skills)) {
+    throw new Error("技能目錄格式不正確。");
+  }
+  const skill = catalog.skills.find((item) => item?.skillId === skillId);
+  if (!skill) return null;
+  const category = catalog.categories.find((item) => item.id === skill.categoryId);
+  if (!category) throw new Error("技能節點所屬分類不存在。");
+  return {
+    ...skill,
+    categoryName: category.name,
+    learningItems: Array.isArray(skill.learningItems)
+      ? skill.learningItems.filter((value) => typeof value === "string")
+      : [],
+  };
 }

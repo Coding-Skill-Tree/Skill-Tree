@@ -1,9 +1,7 @@
 import Icon from "./Icon.jsx";
-import { getNodes, getStats } from "../lib/progress.js";
 export default function SkillSelector({
   skills,
   activeSkill,
-  progress,
   onSelect,
   className = "",
   label = "選擇學習技能",
@@ -13,9 +11,6 @@ export default function SkillSelector({
     <nav className={`skill-selector${className ? ` ${className}` : ""}`} aria-label={label}>
       <ul className="skill-list">
         {skills.map((skill) => {
-          const stats = skill.summary == null
-            ? getStats(getNodes(skill), progress)
-            : null;
           return (
             <li
               className="skill-item"
@@ -35,7 +30,7 @@ export default function SkillSelector({
                   <strong>{skill.name}</strong>
                   <span>{skill.description}</span>
                   <span aria-label={skill.summaryLabel}>
-                    {skill.summary ?? `${stats.completed} / ${stats.total} 節點 · ${stats.percent}%`}
+                    {skill.summary ?? "進度尚未取得"}
                   </span>
                 </span>
               </button>

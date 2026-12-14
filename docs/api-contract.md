@@ -56,7 +56,7 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 | POST   | `/api/auth/logout`                | `sid` 可有可無 | 撤銷目前會員 session，回 `204`                                                                             |
 | GET    | `/api/me`                         | 會員           | 讀取目前登入會員資料                                                                                       |
 | GET    | `/api/me/xp`                      | 會員           | 讀取目前登入會員已入帳的累積 XP（`xp_ledger` 加總）                                                         |
-| POST   | `/api/auth/forgot-password`       | 無             | 申請密碼重設；回 `{emailRegistered,codeSent}`，供前端顯示註冊狀態及寄送結果                                |
+| POST   | `/api/auth/forgot-password`       | 無             | 申請密碼重設；不揭露 Email 是否註冊，統一回 `{accepted:true}`                                               |
 | POST   | `/api/auth/reset-password/verify` | 無             | `{email,code}`；檢查六位數驗證碼但不消耗，成功 `204`                                                       |
 | POST   | `/api/auth/reset-password`        | 無             | `{email,code,password}`；驗證碼一次性使用，回 `204` 並撤銷既有 sessions                                    |
 | POST   | `/api/auth/change-password`       | 會員           | `{currentPassword,newPassword}`；回 `204`，撤銷其他 sessions                                               |
@@ -64,9 +64,11 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 
 `GET /api/me/xp` 需會員 session，會員 ID 僅取自已驗證的 `sid`，不接受 request 指定 `userId`。成功回傳 `{totalXp}`，`totalXp` 為非負十進位整數字串；沒有 Ledger 紀錄時回傳 `"0"`。數值只加總 `xp_ledger.amount`，不包含尚未由 D Worker 處理的 XP Outbox 事件。
 
+XP worker 入帳時會依 `shared/levelConfig.js` 的門檻，在 ledger 交易中同步更新 `member_profiles.level`；migration 018 會回填既有會員。會員資料及管理員會員詳情讀取此持久化等級，XP 總額仍以 ledger 加總為準。
+
 會員識別一律來自驗證過的 `sid`。新註冊會在建立 user/profile 的同一個 transaction 建立登入 session，成功回應後即可呼叫會員 API 並接續 `/onboarding`；不寄驗證信，另寄歡迎信。舊的未驗證帳號仍可透過成功的密碼重設流程補上 Email 驗證時間。停權帳號不可登入或使用會員 API。密碼只保存雜湊，session token 只以雜湊保存。
 
-忘記密碼回應提供 `emailRegistered` 與 `codeSent`，讓前端依已註冊／未註冊情境呈現指定畫面；每個 Email 寄送節流為 60 秒。驗證碼以密鑰 HMAC 儲存，不保存明碼；有效期限 10 分鐘、成功重設後即消耗，每個驗證碼最多 5 次錯誤輸入。production 必須在 secret store 設定至少 32 字元的 `EMAIL_CODE_SECRET`。期限、嘗試次數與寄送節流是 E 的安全實作值，A 可在 review 提出一致性調整。
+忘記密碼不揭露 Email 是否已註冊，也不回傳本次是否寄出；前端統一提示「若此 Email 已註冊，驗證碼會寄出」。每個 Email 寄送節流為 60 秒。驗證碼以密鑰 HMAC 儲存，不保存明碼；有效期限 10 分鐘、成功重設後即消耗，每個驗證碼最多 5 次錯誤輸入。寄信失敗只記錄伺服器端錯誤，不改變公開回應。production 必須在 secret store 設定至少 32 字元的 `EMAIL_CODE_SECRET`。
 
 `POST /api/auth/login` 與 `GET /api/me` 的會員資料欄位一致：`userId`（字串）、`username`（即會員暱稱，可為 `null`）、`email`、`createdAt`、`avatarId`、`route`、`onboardingCompleted`、`hasPassword`。`userId`、`username` 對齊 A 模組第一階段會員 profile API；不要另外建立 `id`／`nickname` 別名。
 
@@ -161,7 +163,9 @@ Schema 以 `backend/migrations/` 中有序遞增且不可回改的 SQL migration
 | GET    | `/api/progress/achievements`              | 會員 | 依登入 session 讀取所有成就定義及本人已取得狀態                         |
 | GET    | `/api/skills/{skillId}/quiz-availability` | 會員 | 只讀取可否開始 C v1 測驗、原因、缺少的先修 ID 和合格題數；不回題目或正解 |
 
-`GET /api/skills` 回傳 `{catalogVersion,categories,skills}`。每個 skill 的正式識別欄位為 `skillId`，並包含 `categoryId`、`category`、`title`、`description`、`learningItems`、`position:{x,y}`、`catalogVersion`、`sortOrder`、`prerequisiteSkillIds`。
+`GET /api/skills` 回傳 `{catalogVersion,categories,skills}`。分類包含資料庫維護的 `description`、`goal`、`intro`、`introObjectives`，以及依 `sortOrder` 排列的 `units`（每筆含 `id`、`title`、`sortOrder`）；每個 skill 的正式識別欄位為 `skillId`，並包含 `nodeType`（`lesson`／`unit-challenge`／`final-challenge`）、`categoryId`、`unitId`、`category`、`title`、`description`、`learningItems`、`position:{x,y}`、`catalogVersion`、`sortOrder`、`prerequisiteSkillIds` 與 `tutorial`。`unitId` 對應同分類下的正式 `skill_units.id`，供教材與課程單元索引使用，不改變節點、先修、測驗或完成規則。題庫欄位 `availableQuestionCount` 使用與測驗建立相同的合格題目條件，`requiredQuestionCount` 為單次測驗門檻；`firstPassXp` 由伺服器 XP 獎勵規則提供，地圖不可另寫一份獎勵表。
+
+`tutorial` 是節點課前教學資料，包含 `lessons`、`learningPoints`、`keyTerms`（英語術語及繁體中文對應）、`codeExample` 和 `sourceRefs`。後端依正式課程節點 ID 對應內容，依既有目錄順序帶入前一與下一節點，並提供 132 個 active 節點的教學；前端沿用現有教學視窗呈現 API 資料，不再以本機 H01 靜態物件補值。
 
 `GET /api/progress` 回傳 `{catalogVersion,revision,completedSkillIds}`。`revision` 為十進位字串，首次為 `"0"`；完成清單中的 ID 與技能目錄 `skillId` 完全相同。技能目錄與進度使用同一個 active catalog version 計算方式。
 
@@ -181,9 +185,8 @@ B×C 在 [整合討論 #1](https://github.com/Coding-Skill-Tree/Skill-Tree/issue
 
 ### C 測驗 API 與資料規則
 
-目前整合分支已實作測驗建立、讀題、答案提交、正式結算及結果查詢 API。
-migration 010、CORS `Idempotency-Key`、題庫可用性服務與 history projection 為 E 模組提供的整合依賴。
-C 模組核心功能已完成獨立驗收，合併最新 main 後仍須進行整合驗收。
+截至 2026-12-12，整合基線為最新 upstream main `e2bb5ae`；隔離整合分支已串接測驗建立、讀題、答案提交、正式結算、結果查詢與 XP 狀態。Migration 017 是 V2.2 原始題庫匯入；Migration 019 以穩定 `question_bank_code` 更新題目，並保存來源參照與作者型態，覆蓋全部 132 個目錄節點、每節點至少 5 題。隔離資料庫 migration 重跑、題庫覆蓋與管理員新增題目到 XP worker 的端對端流程已驗證；完整 API suite 仍有一項忘記密碼契約測試不一致，見[測驗整合驗收](integration-guides/c-quiz-and-completion.md)。
+共用 API 已包含 migration 010、CORS `Idempotency-Key`、題庫可用性服務、歷史 projection 與 XP worker；部署及本機啟動時需另外執行 `npm --prefix backend run worker:xp`。
 
 | Method | Path                                        | 認證     | 實作狀態／用途                                                |
 | ------ | ------------------------------------------- | -------- | ------------------------------------------------------------- |
@@ -199,7 +202,7 @@ C PR #93 的冪等結果為：第一次建題 `201`；相同會員、相同 key 
 
 ### C × E 已確認的測驗流程規則
 
-以下整理自 [PR #88 的 C × E 規格確認](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/88#issuecomment-7212566961)。它們是流程決議；答案提交與結果 API 的完整欄位、狀態碼仍由 C 在實作前補成 API 規格。
+以下整理自 [PR #88 的 C × E 規格確認](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/88#issuecomment-7212566961)，作為流程規則的歷史決議；端點實際欄位與狀態碼以本節 API 表及 `backend/openapi.json` 為準。
 
 - **題庫與 MVP：** MVP 目標為 5 個技能，每個技能至少有 5 道符合 C v1 規格的正式題目；每場隨機抽 5 題。五個正式 `skillId` 和教材 ready 的正式資料來源尚待確認；未 ready 的技能不得開始測驗。
 - **題型：** C v1 只使用三選一單選題，每題固定 3 個選項和 1 個正解。E 題庫仍可保留多選與 2–10 個選項供其他用途。
@@ -209,11 +212,11 @@ C PR #93 的冪等結果為：第一次建題 `201`；相同會員、相同 key 
 - **完成與 XP：** C 負責 eligibility、抽題、作答及判分；E 的 completion service 維護永久通過狀態與 revision，只有首次通過才 enqueue XP Outbox。已通過技能是否允許重考仍待 C 確認。
 - **歷史：** 沿用 E 的 `GET /api/progress/history`，不另建重複的 C history API。C 首次載入 10 筆，後續使用 `nextCursor`；每頁沿用相同的選填 `skillId` 篩選。
 
-C 開發分支已完成單題答案提交、正式測驗結算、永久技能通過紀錄、首次通過 XP Outbox 事件及正式結果查詢。
+C 開發分支的獨立批次驗收紀錄如下；這些數字不代替最新整合分支的資料庫驗收。
 
 - Day 11 正式結算批次驗收：18/18 PASS。
 - Day 12 正式結果與前端整合批次驗收：62/62 PASS。
-- D Worker 實際 XP 發放及 Transaction ROLLBACK 故障注入仍待驗收。
+- XP worker 已存在於最新 main；本整合分支會以隔離資料庫驗證首通事件、ledger 入帳與結果 API 回報。
 
 E 的 `getQuizAvailability(database, { userId, skillId })` 和 `GET /api/skills/{skillId}/quiz-availability` 檢查 active skill、會員先修完成和符合單選三選項一個正解、內容完整的正式題數；至少五題才可開始。此服務沒有教材 ready 判斷，因為目前共用 schema 沒有 lesson publication 欄位。
 
@@ -221,7 +224,7 @@ E 的 `getQuizAvailability(database, { userId, skillId })` 和 `GET /api/skills/
 
 C 的讀題 route 不得回傳正解或解析；未作答時也不得回傳正確性。讀取已作答題目時可回傳會員自己的 `selectedChoices` 和 `isCorrect`，但不得回傳正解索引或解析。
 正解只由 E 的 backend-only `listPublishedQuestionsForSkill()` 提供給可信任的 server code。正式正解及解析僅於測驗完成後透過 API05 提供給測驗擁有者。
-C 已完成核心測驗流程的獨立驗收；最新 main 合併後的 live DB 驗收及 C/E/D 跨模組整合仍待確認。
+讀題、作答、結果和 XP 查詢均以會員 session 限定本人資料；端到端驗收狀態以本次整合紀錄更新為準。
 
 ### D／C 共用學習歷史 API（E 共用路由已實作，待模組畫面串接）
 
@@ -674,6 +677,8 @@ C 已完成核心測驗流程的獨立驗收；最新 main 合併後的 live DB 
 會員詳情中的 XP 讀取 `xp_ledger`，進度讀取 `user_skill_completions`。首次完成與 `user_progress_revisions`、首通 XP event 必須同 transaction；C 在 completion service 回傳 `newlyCompleted: true` 時呼叫 E 的 backend-only `enqueueSkillFirstPassXpEvent()`。D 從資料列讀取的事件 envelope 是 `{ eventId, userId, sourceType: \"quiz_attempt\", sourceId: attemptId, eventType: \"skill.first_pass\", payload: { skillId, attemptId, catalogVersion, completedAt } }`。它只表示「某會員首次通過某技能」；新事件的 `amount` 為 `NULL`，由 D 依規則計算並把實際金額寫入 ledger。D 以 `event_id` 和 `(source_type, source_id, event_type)` 防重，重用自然鍵但內容不同視為衝突而不是覆寫。
 
 D worker 使用 `FOR UPDATE SKIP LOCKED` 搭配 `lease_token`／`lease_expires_at` claim 工作。確認或回報失敗必須帶當前 token；過期事件可重領，舊 worker 不能確認新 worker 的 lease。Worker 以事件 `catalogVersion` 和 `skillId` 查詢不可覆寫的 `skill_catalog_node_types` 快照，不能以現行 `skills.node_type` 代替歷史分類。`publish_skill_catalog_version()` 由 B/E 目錄發布 Migration 在同一交易中呼叫。採用最多 5 次（含首次）、60 秒 Lease、單筆批次，以及失敗退避 30／60／120／300 秒；永久錯誤立即終止，Ledger insert 和 Outbox completed 標記同一 DB transaction。
+
+每次新 XP ledger 入帳後，worker 以同一交易重算會員累積 XP 並更新 `member_profiles.level`；門檻與前端共用 `shared/levelConfig.js`。`018_xp_member_level_sync.sql` 會將既有會員等級回填到一致狀態。
 
 D 可使用 `GET /api/me`、`GET /api/me/xp`、`GET /api/skills`、`GET /api/progress` 和 `GET /api/progress/history` 串會員資料、已入帳 XP、目錄、完成狀態及近期測驗活動。會員端資料 API 只透過 session 查目前會員；`GET /api/progress/history` 目前只含已完成的測驗，不含 XP 入帳明細。
 

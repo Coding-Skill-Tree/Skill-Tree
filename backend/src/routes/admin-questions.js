@@ -98,6 +98,9 @@ function parseQuestionBody(body) {
   if (!explanation || Array.from(explanation).length > 1200) fields.explanation = '答案解析必填，最多 1200 個字';
   if (!difficulty || !DIFFICULTIES.has(difficulty)) fields.difficulty = '請選擇有效的題目難度';
   if (!status || !STATUSES.has(status)) fields.status = '請選擇有效的題目狀態';
+  if (status === 'published' && (answerMode !== 'single' || choices.length !== 3)) {
+    fields.status = '目前前台測驗只接受三選一單選題；其他題型請先儲存為草稿。';
+  }
   if (Object.keys(fields).length) throw validationError(fields);
 
   return { skillId, prompt, choices, choiceExplanations, answerMode, correctChoices, explanation, difficulty, status };
