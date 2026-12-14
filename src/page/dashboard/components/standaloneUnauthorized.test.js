@@ -16,7 +16,15 @@ test("Dashboard cards report standalone 401s only while mounted", async (t) => {
   const stateKey = Symbol.for("skill-tree.dashboard-card-test");
   const reactStub = `data:text/javascript,${encodeURIComponent(`
     const state = () => globalThis[Symbol.for("skill-tree.dashboard-card-test")];
-    export const useState = (value) => [value, (next) => state().updates.push(next)];
+    export function useState(value) {
+      const model = state();
+      if (!model.values) return [value, (next) => model.updates.push(next)];
+      const i = model.index++;
+      if (!(i in model.values)) model.values[i] = value;
+      return [model.values[i], (next) => {
+        model.values[i] = typeof next === "function" ? next(model.values[i]) : next;
+      }];
+    }
     export const useRef = (current) => ({ current });
     export const useEffect = (effect) => { state().effect = effect; };
   `)}`;
@@ -78,4 +86,69 @@ test("Dashboard cards report standalone 401s only while mounted", async (t) => {
       });
     }
   }
+
+  await t.test("achievement count is shown only for a loaded, nonempty catalog", async (caseTest) => {
+    const { default: AchievementList } = await import("./AchievementList/AchievementList.jsx");
+    const state = { values: [], updates: [] };
+    globalThis[stateKey] = state;
+    let response;
+    caseTest.mock.method(globalThis, "fetch", () => response.promise);
+    const onUnauthorized = caseTest.mock.fn();
+    const render = () => {
+      state.index = 0;
+      return AchievementList({ onUnauthorized });
+    };
+    const find = (node, predicate) => {
+      if (!node || typeof node !== "object") return undefined;
+      if (predicate(node)) return node;
+      return [node.props?.children].flat().map((child) => find(child, predicate)).find(Boolean);
+    };
+    const count = () => find(render(), (node) => node.props?.className === "achievement-count");
+    const load = () => {
+      response = Promise.withResolvers();
+      render();
+      return state.effect();
+    };
+    const success = (items) => new Response(JSON.stringify({ success: true, data: { items } }));
+    const locked = { id: "one", name: "One", description: "First", status: "locked", earnedAt: null };
+    const earned = { ...locked, id: "two", status: "earned", earnedAt: "2026-12-13T00:00:00Z" };
+
+    let cleanup = load();
+    try {
+      assert.equal(count(), undefined);
+      response.resolve(new Response(JSON.stringify({ success: false }), { status: 500 }));
+      await setImmediate();
+      assert.equal(count(), undefined);
+      const retry = find(render(), (node) => node.type === "button");
+      retry.props.onClick();
+      assert.equal(count(), undefined);
+      cleanup();
+      cleanup = load();
+      response.resolve(success([locked, earned]));
+      await setImmediate();
+      assert.deepEqual(count().props.children, ["已取得 ", 1, " / ", 2, " 項"]);
+
+      cleanup();
+      cleanup = load();
+      response.resolve(success([locked]));
+      await setImmediate();
+      assert.deepEqual(count().props.children, ["已取得 ", 0, " / ", 1, " 項"]);
+
+      cleanup();
+      cleanup = load();
+      response.resolve(success([]));
+      await setImmediate();
+      assert.equal(count(), undefined);
+      assert.ok(find(render(), (node) => node.props?.children === "目前沒有成就資料。"));
+
+      cleanup();
+      cleanup = load();
+      response.resolve(success([{ ...locked, status: "unknown" }]));
+      await setImmediate();
+      assert.equal(count(), undefined);
+      assert.ok(find(render(), (node) => node.props?.role === "alert"));
+    } finally {
+      cleanup();
+    }
+  });
 });
