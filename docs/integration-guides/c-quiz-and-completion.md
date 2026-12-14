@@ -1,67 +1,57 @@
-# C｜測驗 API、冪等、永久通過與歷史
+# C｜測驗、完成紀錄與 XP 整合
 
-此分支已掛載測驗建立與題目快照讀取 route，並使用 E 提供的可用性與題庫服務；**答案提交與結算仍沒有 API**，所以目前還不能完成端到端作答。live DB 驗收需使用隔離的測試資料庫。
+狀態更新：2026-12-12，依最新 upstream main e2bb5ae 整合。答案提交、結算和結果 API 已接上；V2.2 題庫 migration 017 覆蓋全部 132 個節點。獨立領域審題尚未記錄。
 
-## 目前已掛載的測驗 route
+## 測驗題型與題庫
 
-`POST /api/quizzes/attempts` 建立測驗，以及 `GET /api/quizzes/attempts/:attemptId` 取得本人題目快照。建立時需要 UUID `Idempotency-Key`，依 C v1 篩選正式題庫並抽五題，寫入技能標題和題目快照；同會員、同技能的舊進行中測驗會標成 `cancelled`。`backend/src/app.js` 已掛載 router；OpenAPI 契約在 `backend/openapi.json`。
+目前 quiz v1 支援單選題、固定三個選項、一個正解。題目必須是啟用、已發布、非 demo、未刪除資料；整題解析和每個選項的解析都必填。每個技能節點至少要有五題，建立測驗才會開放。
 
-| 情境 | C PR #93 現行結果 |
-| --- | --- |
-| 首次建立 | `201`；回 attempt 摘要 |
-| 同會員、相同 key、相同本文重送 | `200`；回原 attempt。若該 attempt 已取消，回應的 `status` 仍為 `cancelled`，不會重開或另建 |
-| 相同 key、不同本文 | `409 IDEMPOTENCY_KEY_CONFLICT` |
-| 同一會員並行相同 key | 會員 row lock 序列化，應只新增一個 attempt |
-| 讀取已取消 attempt | `404 ATTEMPT_NOT_FOUND` |
-| 讀取不存在或非本人 attempt | `404 ATTEMPT_NOT_FOUND` |
+V2.2 題庫包含 681 題、132 個節點，每節點至少五題；正式題目由 backend/migrations/017_question_bank_v2_2.sql 匯入，完整內容與結構檢查見 [bank-v2.2.json](../question-bank/bank-v2.2.json)。題庫目前全部採三選一單選。V2.2 規格書為後段單元列有簡易實作方向與建議比例；現有測驗 API 和作答畫面只支援選擇題，因此本次依「僅整合既有 UI/API」範圍保留現行題型，後段實作題型尚未完成。
 
-完整重試規則見[Idempotency-Key 使用說明](../idempotency-key-guide.md)。
+管理後台仍可將 2–10 個選項或多選題存成草稿。發布題目只接受三選一單選格式，並要求管理員選擇技能節點；前台以相同 skillId 查詢題目，只有該節點符合格式的正式題會進入抽題範圍。
 
-## 與 E 已確認的 C v1 規則
+## API 流程
 
-這些流程決議來自 [PR #88 的 C × E 規格討論](https://github.com/Coding-Skill-Tree/Skill-Tree/pull/88#issuecomment-7212566961)。答案提交與結果 API 的完整 request／response 欄位尚未由 C 定稿；以下規則可先作為實作與驗收基準：
-
-| 流程 | 已確認規則 | 實作／待確認 |
+| 順序 | Endpoint | 功能 |
 | --- | --- | --- |
-| MVP 題庫 | 目標為 5 個技能；每項至少 5 道合格正式題；每場隨機抽 5 題。只採單選、固定 3 個選項、1 個正解。 | 五個正式 `skillId` 與教材 ready 的正式資料來源尚待確認。C PR #93 仍用只有一筆 draft 的靜態教材 gate，需改接共同可用性條件或定義資料來源。 |
-| 題目識別 | 以 `attemptId` + `ordinal` 識別測驗快照中的題目；ordinal 須在固定範圍 1–5。 | C 答案 API 尚未出現在 PR #93，提交格式和完整驗證錯誤需由 C 補上。 |
-| 答案鎖定 | 每題送出後不能修改；返回上一題只能檢視，不能重新作答；需按「下一題」繼續。 | C answer route／前端仍待完成；需驗證重送不會造成重複判分或更改答案。 |
-| 題中回饋 | 提交後只顯示答對或答錯；不回傳正確選項或完整解析。 | PR #93 的讀題 route 已作答時只回傳選擇與 `isCorrect`；完整作答流程尚未提供。 |
-| 結算 | 五題完成後才顯示總成績、通過狀態、各題正解與解析。 | 結果 route 尚未實作；應從資料庫快照計分，不信任前端分數。 |
-| 取消與重開 | 保留舊 attempt 並標記 `cancelled`；不可續答、不可重啟、不可列入完成歷史；另開新測驗使用新 key。 | PR #93 目前取消同會員、同技能的舊進行中測驗；共用 DB 整合回歸需確認原子性和取消範圍。 |
-| 歷史 | 沿用 E `GET /api/progress/history`；C 首次載入 10 筆，續頁傳 `nextCursor` 並沿用相同 `skillId` 篩選。 | E route 已實作 `skillId`、`limit`、`cursor`；預設 limit 20、最大 50。 |
-| 永久通過與 XP | C 負責判分；E completion service 維護永久通過和 revision，只有首次通過才產生 XP outbox event。 | 是否允許已永久通過的技能重考仍待 C 確認；D worker 尚待實作。 |
+| 1 | GET /api/skills | 讀取節點目錄，包含 skillId、nodeType、學習項目和先修關係 |
+| 2 | GET /api/skills/{skillId}/quiz-availability | 以登入會員身分檢查節點先修和可用題數；不回題目或正解 |
+| 3 | POST /api/quizzes/attempts | 使用 Idempotency-Key 建立五題快照；建立時重新檢查題目與先修 |
+| 4 | GET /api/quizzes/attempts/{attemptId} | 讀取本人快照；尚未作答時不洩漏正解，已答題只回傳選擇與對錯 |
+| 5 | POST /api/quizzes/attempts/{attemptId}/answers | 驗證 attempt owner、題號和單一選項；使用伺服器快照判斷，提交後不可修改 |
+| 6 | POST /api/quizzes/attempts/{attemptId}/complete | 重新計分；通過時在同一交易寫永久完成紀錄、revision 和首通 XP Outbox |
+| 7 | GET /api/quizzes/attempts/{attemptId}/result | 僅供本人讀已完成測驗，回傳成績、正解、各選項解析和 XP 入帳狀態 |
 
-## E 提供的共用依賴
+attempt、題目和解析會複製到快照，後台日後編輯題目不會改變既有測驗結果。前台不能提供會員 ID、分數或正解來取代伺服器判斷。
 
-- **Migration 010**：將舊 attempt 的 `skill_title_snapshot` 回填後設成 `NOT NULL`；新增 `idempotency_key`、32-byte SHA-256 fingerprint、會員/key 唯一索引及已完成學習歷史 view。
-- **CORS**：允許 `Idempotency-Key` request header。
-- **`listPublishedQuestionsForSkill(database, skillId)`**：backend-only 題庫來源，排除停用、草稿、軟刪除和 demo 題；回傳正解欄位只供可信任的 server route 判分。
-- **`getQuizAvailability(database, { userId, skillId })`**：回傳 active skill、會員先修狀態及 C v1 符合題數，不回題目內容或正解。B 可用 `GET /api/skills/{skillId}/quiz-availability` 顯示可開始狀態；C 的 POST 仍需於 transaction 內重驗。
-- **`recordSkillCompletion(database, { userId, skillId, attemptId })`**：必須在已通過 attempt 結算的同一 transaction 使用；首次通過才新增永久完成紀錄及增加 progress revision。
-- **`enqueueSkillFirstPassXpEvent(database, { userId, skillId, attemptId })`**：首次通過時寫入 outbox，最終 XP 金額由 D 規則決定。
-- **`GET /api/progress/history`**：查詢已完成測驗的共用歷史 projection，不重複建立 C 專用 history。
+## Progress 與 XP
 
-呼叫歷史 API 時，`skillId` 為選填；C 首頁面可帶 `limit=10`。後續頁將 `nextCursor` 原樣傳回 `cursor`，並沿用原本的 `skillId` 篩選。E route 以 `completedAt DESC, activityId DESC` 穩定排序，只回傳已完成測驗；`cancelled` 和 `in_progress` 不進歷史。
+第一次通過技能時，completion service 以會員和 skillId 唯一紀錄永久完成並增加 progress revision；只有新建立的 completion 才會新增 XP event。重考失敗不會取消已通過狀態，重複結算也不會再產生 XP event。
 
-`database` 參數應傳同一個 PostgreSQL transaction client。會員身份只能取自已驗證的 `request.member.id`，不要讀取瀏覽器提供的 `userId`。
+XP worker 依測驗建立時保存的 catalog version 和 nodeType 發放 XP，並在同一交易完成 ledger 與 Outbox。結果 API 回傳以下狀態：
 
-## 端到端完成前仍要對齊
+| xpStatus | 意義 |
+| --- | --- |
+| not_earned | 本次未通過，xpAmount 為 0 |
+| not_first_pass | 節點已由較早的測驗首次通過，本次不重複發獎 |
+| pending / processing | 首通事件等待 worker 或正在處理，xpAmount 尚未入帳 |
+| completed | ledger 已入帳，xpAmount 為實際點數 |
+| failed | event 未能完成；需由營運檢查 worker 和 Outbox |
 
-1. **確認正式技能與題庫資料已就緒。** route 會依 active skill、會員先修狀態及符合條件的已發布正式題數判斷可開始性；`tutorials.js` 是靜態樣本，不會當作 runtime ready gate。
-2. **補上答案提交與結算 route。** 按照上方產品流程完成答案鎖定、伺服器端判分、首次通過紀錄與 XP Outbox，並更新 OpenAPI。
-3. **做隔離 DB 的整合驗收。** 驗證 migrations、Idempotency-Key CORS／併發、會員資料隔離、取消後重送、題目快照和 transaction rollback；目前未執行此 live DB 驗收。
+正式環境和本機開發都要另外維持一個 npm run worker:xp process；只啟動 API 不會消費 Outbox。前台結果頁會短暫查詢 pending/processing 狀態，完成入帳後顯示實際 XP。
 
-## 還未提供的 C endpoints
+## 驗證與維運
 
-下列項目是 C 測驗作答與結算範圍，E 的建立／讀題支援不代表它們已完成：
+- 執行 npm run db:question-coverage，檢查每個 active node 的正式題數與 quiz v1 合格題數。
+- 執行 npm run test:api 時設定獨立且名稱含 test 的 TEST_DATABASE_URL；測試包含 migration 重跑、會員作答結算、result XP 狀態和管理員發布題目。
+- 前端測驗教學頁由技能目錄載入節點名稱和學習項目；會員先修狀態和可用題數透過 quiz-availability API 驗證。
+- backend/openapi.json 描述技能 nodeType、題目 availability 和 quiz result response；API 文件不應暴露題庫管理正解給會員。
 
-- `POST /api/quizzes/attempts/:attemptId/answers`：驗證 owner、ordinal、三選一索引和尚未作答狀態；由伺服器使用 snapshot 判分；已提交答案不可被改寫。每題完成只回答對／答錯；返回上一題只能讀取，不能重答。
-- 結果讀取 endpoint：五題完成後才回總分、pass/fail、每題正解和解析。作答階段不要洩漏答案索引或解析。
-- 最後一題結算和永久完成／XP enqueue 要在單一 transaction 原子完成，避免重送重複產生完成、revision 或 XP 事件。
+2026-12-12 本次隔離驗收：
 
-實際 request/response、狀態和錯誤碼需由 C 確認後補入 OpenAPI。E 只提供 backend-only service；不要讓瀏覽器直接寫完成紀錄、XP 或 `userId`。
-
-## 題庫驗證方式
-
-`npm run db:question-coverage` 會輸出一般已發布題數，以及符合 C v1 單選、三選項、一個正解、完整解析規則的題數。C 的五個 MVP `skillId` 清單仍需內容 owner 確認；目前開發 seed 是 demo 題，不會算作正式題庫。
+- Migration 001–017 連續套用兩次成功；question coverage 顯示 132/132 個節點均達至少 5 題。
+- 管理員新增 H01 題目後，會員測驗快照抽到該題；五題提交與結算成功；XP worker 依 H01 的 lesson nodeType 入帳 100 XP，結果 API 回傳 completed 和實際 XP。
+- 前端 ESLint 通過，前端 44/44 個單元測試通過，正式 build 成功。
+- npm run test:api 使用獨立測試資料庫通過 93/93；包含會員註冊與登入、技能目錄與進度版本、題目可用性、測驗作答與首通 XP、管理員題目流程、XP worker、migration 重跑與 forgot-password 不洩漏帳號資訊。
+- V2.2 題庫檔含 681 題，覆蓋 132 個節點，每節點至少五題；題目結構檢查包含三選一答案、正解索引、完整選項解析和詳解。其中 56 題來自兩份 HTML 單元草稿，另 625 題由節點規則產生。獨立領域審題尚未記錄，規則產生題仍須內容審查，不能以自動結構檢查代替人工審題。
+- 前台沿用既有地圖、儀表板和教學視窗版型；節點目錄、學習項目、解鎖條件、題庫可用數、XP、等級和完成進度由 API 提供。H01 會員測試完成 5/5 題後入帳 100 XP，並解鎖 H02。

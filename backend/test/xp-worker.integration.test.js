@@ -11,6 +11,7 @@ import {
   runXpOutboxBatch,
   xpAwardByNodeType,
 } from '../src/services/xp-worker.js';
+import { getMemberLevel } from '../src/lib/member-level.js';
 
 function databaseIdentity(value) {
   const url = new URL(value);
@@ -222,6 +223,12 @@ test('PostgreSQL persists awards by versioned node_type and duplicate processing
       amount: expectedAmount,
       reason: 'skill.first_pass',
     }]);
+    const xpBalance = await pool.query(
+      'SELECT COALESCE(SUM(amount), 0)::text AS total_xp FROM xp_ledger WHERE user_id = $1',
+      [fixture.userId],
+    );
+    const profile = await pool.query('SELECT level FROM member_profiles WHERE user_id = $1', [fixture.userId]);
+    assert.equal(profile.rows[0]?.level, getMemberLevel(xpBalance.rows[0].total_xp));
     const earnedAchievement = await pool.query(
       `SELECT source_type, source_id, rule_version
        FROM member_achievements
@@ -241,6 +248,28 @@ test('PostgreSQL persists awards by versioned node_type and duplicate processing
     );
     assert.equal(awardCount.rows[0].count, 1);
   }
+});
+
+test('concurrent XP awards for one member serialize level updates against the final ledger balance', async () => {
+  const lessonSkill = catalogSkills.find((row) => row.node_type === 'lesson');
+  const challengeSkill = catalogSkills.find((row) => row.node_type === 'unit-challenge');
+  const firstFixture = await createFixture({ skillId: lessonSkill.skill_id });
+  const secondFixture = await createFixture({ userId: firstFixture.userId, skillId: challengeSkill.skill_id });
+  const claims = await Promise.all([claimXpOutboxEvents(pool), claimXpOutboxEvents(pool)]);
+  const claimed = claims.flat();
+  assert.deepEqual(new Set(claimed.map((event) => event.eventId)), new Set([firstFixture.eventId, secondFixture.eventId]));
+
+  const results = await Promise.all(claimed.map((event) => processXpOutboxEvent(pool, event)));
+  assert.ok(results.every((result) => result.status === 'completed'));
+  assert.deepEqual(results.map((result) => result.amount).sort((a, b) => a - b), [100, 150]);
+  const balance = await pool.query(
+    'SELECT COALESCE(SUM(amount), 0)::text AS total_xp FROM xp_ledger WHERE user_id = $1',
+    [firstFixture.userId],
+  );
+  const profile = await pool.query('SELECT level FROM member_profiles WHERE user_id = $1', [firstFixture.userId]);
+  assert.equal(balance.rows[0].total_xp, '250');
+  assert.equal(profile.rows[0].level, getMemberLevel(balance.rows[0].total_xp));
+  assert.equal(profile.rows[0].level, 4);
 });
 
 test('two independent PostgreSQL transactions cannot claim the same event', async () => {

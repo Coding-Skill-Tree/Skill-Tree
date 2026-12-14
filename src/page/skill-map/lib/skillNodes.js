@@ -13,6 +13,13 @@ export function toSkillNodes(catalog) {
       seenIds.has(skill.skillId) ||
       typeof skill.title !== "string" ||
       typeof skill.description !== "string" ||
+      !["lesson", "unit-challenge", "final-challenge"].includes(skill.nodeType) ||
+      !Number.isSafeInteger(skill.firstPassXp) ||
+      skill.firstPassXp < 0 ||
+      !Number.isSafeInteger(skill.availableQuestionCount) ||
+      skill.availableQuestionCount < 0 ||
+      !Number.isSafeInteger(skill.requiredQuestionCount) ||
+      skill.requiredQuestionCount < 1 ||
       !Array.isArray(skill.learningItems) ||
       !skill.learningItems.every((item) => typeof item === "string") ||
       !Number.isInteger(skill.position?.x) ||
@@ -32,6 +39,10 @@ export function toSkillNodes(catalog) {
       description: skill.description,
       categoryId: category.id,
       categoryName: category.name,
+      nodeType: skill.nodeType,
+      firstPassXp: skill.firstPassXp,
+      availableQuestionCount: skill.availableQuestionCount,
+      requiredQuestionCount: skill.requiredQuestionCount,
       learningItems: skill.learningItems,
       position: skill.position,
       catalogVersion: skill.catalogVersion,

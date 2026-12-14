@@ -306,23 +306,15 @@ authRouter.post('/auth/forgot-password', async (request, response, next) => {
       client.release();
     }
 
-    if (!user) {
-      sendSuccess(response, { emailRegistered: false, codeSent: false });
-      return;
-    }
-
     if (resetCode) {
-      try {
-        await sendPasswordResetCodeEmail({ to: email, code: resetCode });
-      } catch (error) {
+      void sendPasswordResetCodeEmail({ to: email, code: resetCode }).catch((error) => {
         console.error('Password reset code email delivery failed', {
           requestId: response.locals.requestId,
           message: error.message,
         });
-        throw new HttpError(503, 'EMAIL_DELIVERY_FAILED', '目前無法寄出驗證碼，請稍後再試');
-      }
+      });
     }
-    sendSuccess(response, { emailRegistered: true, codeSent: Boolean(resetCode) });
+    sendSuccess(response, { accepted: true });
   } catch (error) {
     next(error);
   }

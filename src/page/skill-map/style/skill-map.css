@@ -1090,38 +1090,17 @@
 }
 
 /* 歷史紀錄視窗樣式 */
-.skill-map-page .skill-history-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.skill-map-page .skill-history-header h2 { margin: 0; }
-.skill-map-page .skill-history-dialog .skill-history-action {
-  min-height: 44px;
-  padding: 6px 12px;
+.skill-map-page .skill-history-dialog {
+  width: min(1040px, calc(100% - 28px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  white-space: nowrap;
 }
-.skill-map-page .skill-history-action:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.skill-map-page .skill-history-action:disabled { opacity: 0.6; cursor: wait; }
-.skill-map-page .skill-history-records { list-style: none; padding: 0; margin: 0 0 12px; }
-.skill-map-page .skill-history-records li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 0;
-  border-top: 1px solid var(--border);
-}
-.skill-map-page .skill-history-passed { color: var(--accent); }
-.skill-map-page .skill-history-failed { color: #f4a6a6; }
+.skill-map-page .skill-history-dialog::backdrop { background: #101416ba; }
+.skill-map-page .skill-history-dialog .quiz-history-modal { position: static; background: transparent; }
+.skill-map-page .skill-history-dialog .quiz-history-content { width: 100%; }
 
 /* Narrow reset: does not affect the team's shared Sidebar or PageHeader. */
 .skill-map-page .skill-selector :is(ul,ol),
@@ -1192,6 +1171,9 @@
 }
 .skill-map-page .catalog-learning-map { gap:18px; }
 .skill-map-page .catalog-learning-map .map-toolbar .view-switch button { padding:6px 10px; }
+.skill-map-page .catalog-material-link { padding:7px 11px; border:1px solid var(--accent); border-radius:7px; color:var(--accent-ink); background:var(--accent); font-size:12px; font-weight:700; cursor:pointer; }
+.skill-map-page .catalog-material-link:hover { filter:brightness(1.08); }
+.skill-map-page .catalog-material-link:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
 .skill-map-page .catalog-learning-map .map-viewport { flex:1 1 auto; min-height:420px; height:clamp(420px,58dvh,680px); }
 .skill-map-page .catalog-route { max-width:640px; margin:auto; }
 .skill-map-page .catalog-route-group + .catalog-route-group { margin-top:24px; }

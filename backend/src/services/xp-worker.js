@@ -1,10 +1,6 @@
 import { grantEligibleAchievements } from './achievement-service.js';
-
-const XP_BY_NODE_TYPE = Object.freeze({
-  lesson: 100,
-  'unit-challenge': 150,
-  'final-challenge': 200,
-});
+import { XP_BY_NODE_TYPE } from '../lib/xp-rewards.js';
+import { getMemberLevel } from '../lib/member-level.js';
 
 const EVENT_TYPE = 'skill.first_pass';
 const SOURCE_TYPE = 'quiz_attempt';
@@ -168,6 +164,17 @@ export async function processXpOutboxEvent(pool, event) {
       throw new XpEventError('UNSUPPORTED_NODE_TYPE', 'Catalog snapshot contains an unsupported node type', { permanent: true });
     }
 
+    await client.query(
+      `INSERT INTO member_profiles(user_id, level, updated_at)
+       VALUES ($1, 1, now())
+       ON CONFLICT (user_id) DO NOTHING`,
+      [event.userId],
+    );
+    await client.query(
+      'SELECT user_id FROM member_profiles WHERE user_id = $1 FOR UPDATE',
+      [event.userId],
+    );
+
     const ledger = await client.query(
       `INSERT INTO xp_ledger(event_id, user_id, amount, reason)
        VALUES ($1, $2, $3, $4)
@@ -186,6 +193,16 @@ export async function processXpOutboxEvent(pool, event) {
         throw new XpEventError('LEDGER_EVENT_CONFLICT', 'Existing ledger entry conflicts with the claimed event', { permanent: true });
       }
     }
+
+    const balance = await client.query(
+      'SELECT COALESCE(SUM(amount), 0)::text AS "totalXp" FROM xp_ledger WHERE user_id = $1',
+      [event.userId],
+    );
+    const level = getMemberLevel(balance.rows[0]?.totalXp ?? '0');
+    await client.query(
+      'UPDATE member_profiles SET level = $2, updated_at = now() WHERE user_id = $1',
+      [event.userId, level],
+    );
 
     await grantEligibleAchievements(client, {
       userId: event.userId,

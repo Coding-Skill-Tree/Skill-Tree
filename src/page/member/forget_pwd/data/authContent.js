@@ -14,15 +14,12 @@ export const ROUTES = {
 
 export const FORGOT_TEXT = {
   title: "忘記密碼",
-  description: "輸入註冊時使用的 Email，以申請密碼重設驗證碼。",
+  description: "輸入 Email 申請密碼重設；若此 Email 已註冊，驗證碼會寄到信箱。",
   emailLabel: "Email",
   emailPlaceholder: "you@example.com",
   submitLabel: "寄出驗證碼",
   sendingLabel: "寄送中…",
-  sentMessage: "驗證碼已寄出，請到信箱查看。驗證碼 10 分鐘內有效。",
-  recentRequestMessage: "此 Email 近期已申請過驗證碼，請先查看信箱；如未收到，請於 60 秒後再試。",
+  sentMessage: "若此 Email 已註冊且可寄送，驗證碼會寄到信箱。請檢查收件匣與垃圾郵件；驗證碼 10 分鐘內有效。",
   sentConfirm: "前往輸入驗證碼",
-  unregisteredEmail: "此帳號尚未註冊",
-  goToRegister: "前往註冊",
   genericError: "寄送失敗，請再試一次",
 };

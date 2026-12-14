@@ -18,8 +18,8 @@
 
 | Issue | 可用資料來源 | 目前 API／處理方式 | 尚需完成或確認 |
 | --- | --- | --- | --- |
-| [P2-D-01 XP 事件與發放](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/64) | `xp_outbox`、`xp_ledger` | E 的 producer 只建立 event；D worker 需以 server-side DB service 消費，不是 HTTP endpoint | issue 已勾選獎勵計算、XP 加總／紀錄等項目，但本工作樹沒有 D worker；接收、去重、claim、lease、ack/fail、退避仍須以 D 實際 PR/程式驗證，不能以 issue 勾選當成已整合 |
-| [P2-D-02 等級](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/65) | `member_profiles.level` 已存在，預設 1；XP 總額可由 `xp_ledger` 加總 | 沒有會員等級／升級 API | 等級門檻和升級規則屬 D；決定等級是每次由 XP 推導，或由 D 在入帳時更新，並與既有 `level` 欄位一致 |
+| [P2-D-01 XP 事件與發放](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/64) | `xp_outbox`、`xp_ledger` | 本工作樹的 D worker 以 server-side DB service 消費 event，不是 HTTP endpoint；含去重、lease、退避及原子入帳 | 本機整合測試已驗證。共享環境仍須部署 migration／worker 並確認實際執行排程 |
+| [P2-D-02 等級](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/65) | `member_profiles.level` 與 `xp_ledger`；門檻共用 `shared/levelConfig.js` | 每筆 XP 入帳在同一交易重算並保存等級；`018_xp_member_level_sync.sql` 回填既有會員 | 本機 API／worker 測試已涵蓋 50／120／220／350 XP 門檻；共享環境需套 migration 後再驗證 |
 | [P2-D-03 學習紀錄](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/66) | 唯讀 view `user_learning_activity_history` | `GET /api/progress/history` 已可查本人完成的測驗活動 | 目前來源只有完成的 quiz attempt；不複製 C 的測驗資料，也不包含 XP 入帳明細 |
 | [P2-D-04 分類進度](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/67) | `skill_categories`、`skills`、`user_skill_completions`、`user_progress_revisions` | `GET /api/skills` + `GET /api/progress` 可組合計算 | 分母應採啟用分類中的啟用技能；需和 B 核對目錄版本及排除規則。可由 D 聚合，或納入 dashboard API |
 | [P2-D-05 成就](https://github.com/Coding-Skill-Tree/Skill-Tree/issues/68) | 目前沒有 achievement definition／member achievement 資料表 | issue 要求的 `GET /api/progress/achievements` 尚未實作 | D 定義成就條件和欄位，再新增 migration、去重 constraint、取得紀錄與會員唯讀 API |
@@ -96,7 +96,7 @@ WHERE event.user_id = $1
 ORDER BY event.created_at DESC, event.event_id DESC;
 ```
 
-`GET /api/admin/members/:id` 是管理員專用 API；雖然目前管理後端會從 ledger 加總 XP，不能讓會員 Dashboard 拿 `admin_sid` 或管理員 API 代替自己的 member endpoint。`member_profiles.level` 現在有欄位和預設值，但沒有 threshold table、升級 service 或會員讀取 API；預設 `1` 不等於等級規則已實作。部分 D issue checkbox 已標示完成，但目前工作樹沒有對應 worker／會員 API；須以 D 實際分支或 PR 核對後，才能視為已整合。
+`GET /api/admin/members/:id` 是管理員專用 API；會員 Dashboard 仍應使用自己的 member session。XP worker 將 ledger 總額依 `shared/levelConfig.js` 計算後，在同一交易更新 `member_profiles.level`；migration 018 也會回填既有會員。`GET /api/me/xp` 只回傳 XP 總額，會員等級由會員資料回應提供。這條流程已由隔離 PostgreSQL 測試驗證；共享環境部署／migration 尚未在本機可證範圍內確認。
 
 資料流概覽：
 
@@ -109,8 +109,9 @@ flowchart LR
   H[completed quiz attempts] --> V[user_learning_activity_history view]
   V -->|GET /api/progress/history| UI[D 儀表板前端]
   P -->|GET /api/progress| UI
-  L -. 待 D/E 定 API .-> UI
-  A[member_profiles.level] -. 尚無升級規則 .-> UI
+  L -->|依共用門檻計算，同交易| A[member_profiles.level]
+  L -->|GET /api/me/xp| UI
+  A -->|會員資料 level| UI
   G[成就資料表／API 尚未建立] -. D 定義後 .-> UI
 ```
 

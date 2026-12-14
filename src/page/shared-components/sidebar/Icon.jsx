@@ -1,4 +1,3 @@
-import React from "react";
 const shapes = {
   logout: <> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path> <path d="m16 17 5-5-5-5"></path> <path d="M21 12H9"></path> </>,
   map: <> <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z M9 3v15m6-12v15"></path> </>,

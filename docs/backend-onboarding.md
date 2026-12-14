@@ -143,7 +143,7 @@ C 的測驗路由應在伺服器內呼叫 E 提供的題庫資料服務及 `reco
 4. 從只讀 API 開始，例如 GET /api/me、GET /api/skills、GET /api/admin/members 或 GET /api/admin/questions。密碼重設需要本機信箱服務寄來的六位數驗證碼；若本機 SMTP 未設定，API 終端機會顯示測試寄送內容。
 5. POST /api/admin/questions、PUT、DELETE 以及會員停權／恢復會變更資料；請使用自己的本機開發資料庫和測試帳號，不要對共用或正式資料執行。
 
-題庫管理 API 會回傳正解，僅供管理員使用；不要把該回應當成學生作答 API。此分支已掛載 C 的建立／讀題 routes；答案提交與結算 routes 仍待完成。會員可用 `GET /api/skills/{skillId}/quiz-availability` 檢查先修狀態和合格題數；建立測驗時 POST 會在 transaction 內重驗。題庫查詢、完成紀錄和 XP Outbox services 是 backend-only，不開成通用瀏覽器寫入端點。會員的 `GET /api/progress/history?skillId=...` 已納入 Explorer，讀取已完成測驗的學習歷史投影。建立測驗時，新的操作使用新 UUID `Idempotency-Key`；網路結果不確定時，重試要沿用同一 key 和同一 `skillId`，詳見[操作說明](idempotency-key-guide.md)。各模組採用的共用欄位、身份和資料責任仍以[API 契約](api-contract.md)為準。
+題庫管理 API 會回傳正解，僅供管理員使用；不要把該回應當成學生作答 API。會員流程已包含測驗建立、讀題、逐題作答、結算和結果查詢。會員可用 `GET /api/skills/{skillId}/quiz-availability` 檢查先修狀態和合格題數；建立測驗時 POST 會在 transaction 內重驗。題庫查詢、完成紀錄和 XP Outbox services 是 backend-only，不開成通用瀏覽器寫入端點。會員的 `GET /api/progress/history?skillId=...` 已納入 Explorer，讀取已完成測驗的學習歷史投影。建立測驗時，新的操作使用新 UUID `Idempotency-Key`；網路結果不確定時，重試要沿用同一 key 和同一 `skillId`，詳見[操作說明](idempotency-key-guide.md)。首次通過 XP 需啟動 `npm --prefix backend run worker:xp`。各模組採用的共用欄位、身份和資料責任仍以[API 契約](api-contract.md)為準。
 
 本機還提供只讀的[前後端開發工作台](http://localhost:5173/workbench)：它會顯示 API/資料庫健康狀態、OpenAPI 端點、migration 套用清單，以及固定白名單內的程式碼。若要實際呼叫 API，使用 `/api/docs`；工作台不會建立或修改資料。
 
