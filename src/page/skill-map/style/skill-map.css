@@ -1090,38 +1090,17 @@
 }
 
 /* 歷史紀錄視窗樣式 */
-.skill-map-page .skill-history-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.skill-map-page .skill-history-header h2 { margin: 0; }
-.skill-map-page .skill-history-dialog .skill-history-action {
-  min-height: 44px;
-  padding: 6px 12px;
+.skill-map-page .skill-history-dialog {
+  width: min(1040px, calc(100% - 28px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  white-space: nowrap;
 }
-.skill-map-page .skill-history-action:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.skill-map-page .skill-history-action:disabled { opacity: 0.6; cursor: wait; }
-.skill-map-page .skill-history-records { list-style: none; padding: 0; margin: 0 0 12px; }
-.skill-map-page .skill-history-records li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 0;
-  border-top: 1px solid var(--border);
-}
-.skill-map-page .skill-history-passed { color: var(--accent); }
-.skill-map-page .skill-history-failed { color: #f4a6a6; }
+.skill-map-page .skill-history-dialog::backdrop { background: #101416ba; }
+.skill-map-page .skill-history-dialog .quiz-history-modal { position: static; background: transparent; }
+.skill-map-page .skill-history-dialog .quiz-history-content { width: 100%; }
 
 /* Narrow reset: does not affect the team's shared Sidebar or PageHeader. */
 .skill-map-page .skill-selector :is(ul,ol),
@@ -1192,12 +1171,94 @@
 }
 .skill-map-page .catalog-learning-map { gap:18px; }
 .skill-map-page .catalog-learning-map .map-toolbar .view-switch button { padding:6px 10px; }
+.skill-map-page .catalog-material-link { padding:7px 11px; border:1px solid var(--accent); border-radius:7px; color:var(--accent-ink); background:var(--accent); font-size:12px; font-weight:700; cursor:pointer; }
+.skill-map-page .catalog-material-link:hover { filter:brightness(1.08); }
+.skill-map-page .catalog-material-link:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
 .skill-map-page .catalog-learning-map .map-viewport { flex:1 1 auto; min-height:420px; height:clamp(420px,58dvh,680px); }
 .skill-map-page .catalog-route { max-width:640px; margin:auto; }
 .skill-map-page .catalog-route-group + .catalog-route-group { margin-top:24px; }
-.skill-map-page .catalog-route-group .unit-header { grid-template-columns:1fr auto; }
-.skill-map-page .catalog-route-nodes { padding:17px 0 3px !important; }
+.skill-map-page .catalog-category-header,
+.skill-map-page .catalog-unit-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.skill-map-page .catalog-category-header {
+  align-items: flex-end;
+  padding: 4px 4px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.skill-map-page .catalog-category-heading {
+  min-width: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--accent);
+}
+.skill-map-page .catalog-category-label,
+.skill-map-page .catalog-unit-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.skill-map-page .catalog-category-heading h3 {
+  color: var(--text);
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.skill-map-page .catalog-category-count,
+.skill-map-page .catalog-unit-count {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: end;
+}
+.skill-map-page .catalog-category-header + .catalog-route-unit { margin-top:20px; }
+.skill-map-page .catalog-unit-header {
+  align-items: center;
+  padding: 14px 20px;
+  border: 1px solid #43543c;
+  border-radius: 10px;
+  background: #293425;
+}
+.skill-map-page .catalog-unit-heading { min-width:0; }
+.skill-map-page .catalog-unit-heading h4 {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.skill-map-page .catalog-route-nodes {
+  --catalog-list-start:17px;
+  --catalog-list-end:3px;
+  --catalog-node-center:38px;
+  padding:var(--catalog-list-start) 0 var(--catalog-list-end) !important;
+}
+.skill-map-page .catalog-route-viewport.map-list { --catalog-unit-list-gap:16px; }
+.skill-map-page .map-list .catalog-category-header + .catalog-route-unit {
+  margin-top:var(--catalog-unit-list-gap);
+}
+.skill-map-page .map-list .catalog-route-unit .catalog-route-nodes {
+  --catalog-list-start:var(--catalog-unit-list-gap);
+  --catalog-list-end:var(--catalog-unit-list-gap);
+}
 .skill-map-page .catalog-route-nodes .catalog-route-node { --x:var(--catalog-x); --skew:var(--catalog-skew); }
+.skill-map-page .catalog-route-node.has-unit-exit::after {
+  height:calc(var(--step) - var(--catalog-node-center) + var(--catalog-list-end));
+  transform:none;
+}
+.skill-map-page .catalog-route-node.has-unit-entry::before {
+  content:"";
+  position:absolute;
+  top:calc(-1 * var(--catalog-list-start));
+  left:calc(var(--anchor) + var(--x));
+  height:calc(var(--catalog-list-start) + var(--catalog-node-center));
+  border-left:2px dashed #626e70;
+  pointer-events:none;
+}
+.skill-map-page .map-list .catalog-route-node.has-unit-entry::before { display:none; }
 .skill-map-page .catalog-route-node .node-stars { color:var(--muted); font-size:11px; letter-spacing:0; }
 .skill-map-page .catalog-map-footer { color:var(--muted); font-size:11px; }
 .skill-map-page .catalog-coordinate-map .catalog-nodes { margin:0; padding:0; border:0; background:transparent; }
@@ -1220,5 +1281,13 @@
   .skill-map-page .catalog-coordinate-map .catalog-node-viewport { height:clamp(360px,55dvh,620px); min-height:360px; }
 }
 @media (max-width:600px) {
+  .skill-map-page .catalog-category-header { gap:8px; padding:4px 2px 14px; }
+  .skill-map-page .catalog-category-heading { padding-inline-start:9px; }
+  .skill-map-page .catalog-category-count,
+  .skill-map-page .catalog-unit-count { font-size:11px; }
+  .skill-map-page .catalog-category-header + .catalog-route-unit { margin-top:16px; }
+  .skill-map-page .catalog-unit-header { gap:8px; padding:11px 13px; }
+  .skill-map-page .catalog-unit-heading h4 { font-size:15px; }
+  .skill-map-page .catalog-route-nodes { --catalog-node-center:34px; }
   .skill-map-page .catalog-route-nodes .catalog-route-node { --x:var(--catalog-mobile-x); --skew:var(--catalog-mobile-skew); }
 }

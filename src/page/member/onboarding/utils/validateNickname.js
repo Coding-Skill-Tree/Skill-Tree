@@ -4,6 +4,7 @@
 export const NICKNAME_MESSAGES = {
   length: "暱稱需為 2 到 12 個字",
   chars: "暱稱只能包含中文、英文、數字與底線",
+  num: "暱稱不能只有數字"
 };
 
 const ALLOWED = /^[\p{Script=Han}A-Za-z0-9_]+$/u;
@@ -13,5 +14,6 @@ export function validateNickname(value) {
   const length = [...trimmed].length;
   if (length < 2 || length > 12) return NICKNAME_MESSAGES.length;
   if (!ALLOWED.test(trimmed)) return NICKNAME_MESSAGES.chars;
+  if (/^\d+$/.test(trimmed)) return NICKNAME_MESSAGES.num;
   return "";
 }

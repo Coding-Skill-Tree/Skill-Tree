@@ -70,7 +70,6 @@ function RecentQuestionsPanel({ questions }) {
           ))}
         </ul>
       )}
-      <a className="recent-add-link" href="/admin/questions/new"><span className="recent-add-icon"><AdminIcon name="plus" size={17}/></span><span><strong>新增題目</strong><small>建立新的技能題目與解析</small></span><AdminIcon name="arrow" size={16}/></a>
     </section>
   );
 }
@@ -96,7 +95,6 @@ export default function AdminDashboard({ admin, onLogout }) {
       <main className="admin-content">
         <section className="admin-page-heading">
           <div><span className="page-eyebrow">SKILL TREE <i>/</i> ADMIN</span><h1>管理員後台</h1><p>掌握題庫內容、分類分布與最近更新。</p></div>
-          <a className="admin-primary-button" href="/admin/questions/new"><AdminIcon name="plus" size={17}/>新增題目</a>
         </section>
 
         {error && <div className="admin-inline-error" role="alert"><span>{error}</span><button className="admin-secondary-button" type="button" onClick={() => { setError(""); setRetryKey((key) => key + 1); }}>重試</button></div>}

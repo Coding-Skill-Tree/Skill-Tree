@@ -17,7 +17,9 @@ export async function listPublishedQuestionsForSkill(database, skillId) {
   return result.rows;
 }
 
-const C_QUIZ_QUESTION_FILTER = `
+export const QUIZ_REQUIRED_QUESTION_COUNT = 5;
+
+export const C_QUIZ_QUESTION_FILTER = `
   q.active = true
   AND q.status = 'published'
   AND q.deleted_at IS NULL
@@ -40,7 +42,7 @@ const C_QUIZ_QUESTION_FILTER = `
  * share the same database transaction. No lesson-ready schema exists yet;
  * the gate is based on active catalog, prerequisites and eligible questions.
  */
-export async function getQuizAvailability(database, { userId, skillId, requiredQuestionCount = 5 }) {
+export async function getQuizAvailability(database, { userId, skillId, requiredQuestionCount = QUIZ_REQUIRED_QUESTION_COUNT }) {
   if (!/^[1-9]\d*$/u.test(String(userId))) {
     throw new TypeError('Quiz availability requires a verified member ID.');
   }

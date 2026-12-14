@@ -1,0 +1,462 @@
+{
+  "bankVersion": 1,
+  "catalogVersion": 2,
+  "catalogCommit": "90837569f9f0f4022a9f8cf44b5f9c51dcaa70d6",
+  "remoteMainAtPreparation": "9fb9b6ec17c56b4571512f859e49de09b1a51556",
+  "createdAt": "2026-12-08",
+  "preparedBy": "E",
+  "sourceUsePolicy": "原創題目；引用官方規格與教學文件核對技術概念，不複製來源原題。",
+  "scope": {
+    "track": "HTML",
+    "unitId": "02",
+    "unitTitle": "豐富網頁內容",
+    "skillIds": ["H06", "H07"],
+    "nodeTypes": {
+      "H06": "lesson",
+      "H07": "lesson"
+    },
+    "questionCount": 16,
+    "selectionNote": "目前只涵蓋 H06「清單與項目」及 H07「超連結」兩個 lesson，是 HTML 單元 02 的部分草稿；H08–H10 尚未開始，不代表整個單元完成，也不代表 B/C 已確認這些節點為正式測驗技能。"
+  },
+  "readiness": {
+    "status": "draft",
+    "readyForImport": false,
+    "reviewersPending": ["C 技術審題", "內容／繁中審稿", "B 確認學習目標"],
+    "notes": [
+      "依 Migration 013 的 H06、H07 topic 與 learning_items 撰寫；課程教材 ready 判準尚未確認。",
+      "新增 H07 超連結題，涵蓋 href、相對路徑、文件片段、target 與清楚連結文字；符合 C v1 題型外觀，但仍未經審查。",
+      "未匯入 seed 或資料庫，未發布。"
+    ]
+  },
+  "sources": [
+    {
+      "sourceId": "HTML-STD-LISTS",
+      "title": "HTML Standard — Grouping content (ol, ul, li)",
+      "url": "https://html.spec.whatwg.org/multipage/grouping-content.html",
+      "version": "Living Standard; page last updated 2026-12-07",
+      "checkedAt": "2026-12-08",
+      "usedFor": [
+        "ol 的順序語意",
+        "ul 的非順序清單語意",
+        "li 的清單項目語意與容器",
+        "ul／ol 允許的直接子項"
+      ]
+    },
+    {
+      "sourceId": "MDN-HTML-LISTS",
+      "title": "Lists — Learn web development | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Lists",
+      "version": "Living learning document; checked 2026-12-08",
+      "checkedAt": "2026-12-08",
+      "usedFor": [
+        "初學者用 ul／ol 的情境區分",
+        "巢狀清單需放在父清單的 li 內",
+        "巢狀清單可混用 ul 與 ol"
+      ]
+    },
+    {
+      "sourceId": "MDN-UL-REFERENCE",
+      "title": "The ul HTML element — HTML | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul",
+      "version": "Living reference; checked 2026-12-08",
+      "checkedAt": "2026-12-08",
+      "usedFor": [
+        "ul 項目順序不影響意思的語意判準",
+        "清單標記外觀由 CSS list-style-type 控制",
+        "巢狀清單結構"
+      ]
+    },
+    {
+      "sourceId": "HTML-STD-LINKS",
+      "title": "HTML Standard — Links",
+      "url": "https://html.spec.whatwg.org/multipage/links.html",
+      "version": "Living Standard; checked 2026-12-08",
+      "checkedAt": "2026-12-08",
+      "usedFor": [
+        "a 元素在具有 href 時建立超連結",
+        "href URL 與 target 導覽語意"
+      ]
+    },
+    {
+      "sourceId": "MDN-HTML-CREATING-LINKS",
+      "title": "Creating links — Learn web development | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+      "version": "Living learning document; checked 2026-12-08",
+      "checkedAt": "2026-12-08",
+      "usedFor": [
+        "同層、父層與網站根目錄相對路徑",
+        "文件片段連結與目標 id",
+        "清楚描述目的地的連結文字",
+        "target 開啟新瀏覽環境時提供提示"
+      ]
+    },
+    {
+      "sourceId": "MDN-HTML-A-REFERENCE",
+      "title": "<a>: The Anchor element — HTML | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+      "version": "Living reference; checked 2026-12-08",
+      "checkedAt": "2026-12-08",
+      "usedFor": [
+        "target 的 _self 與 _blank 關鍵字"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "H06-Q001",
+      "version": 1,
+      "skillId": "H06",
+      "learningObjective": "辨認項目順序不影響內容意思時，應使用無序清單。",
+      "prompt": "社團要列出一份器材清單，器材的先後順序可以任意調整而不改變意思。哪種標記方式最符合語意？",
+      "choices": [
+        "`<ul><li>鍵盤</li><li>滑鼠</li></ul>`",
+        "`<ol><li>鍵盤</li><li>滑鼠</li></ol>`",
+        "`<li>鍵盤</li><li>滑鼠</li>`"
+      ],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；ul 表示項目次序不具重要意義的清單，li 表示各個項目。",
+        "ol 表示項目順序有意義；題目已說明調換順序不改變意思。",
+        "li 是清單項目，應放在 ul、ol 或 menu 等清單容器中。"
+      ],
+      "explanation": "選擇清單元素時看內容是否依賴順序，不以瀏覽器預設的點或數字外觀決定語意。",
+      "difficulty": "beginner",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LISTS", "MDN-HTML-LISTS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H06-Q002",
+      "version": 1,
+      "skillId": "H06",
+      "learningObjective": "辨認流程步驟順序有意義時，應使用有序清單。",
+      "prompt": "操作說明包含「先登入、再開啟設定、最後儲存」，調換步驟會改變流程。哪個元素適合作為外層清單？",
+      "choices": [
+        "`<ul>`",
+        "`<ol>`",
+        "`<li>`"
+      ],
+      "answerMode": "single",
+      "correctChoices": [1],
+      "choiceExplanations": [
+        "ul 用於項目順序不重要的清單，無法表達這裡的流程順序。",
+        "正確；ol 表示項目順序有意義，適合按順序執行的步驟。",
+        "li 表示單一清單項目，不是整份清單的外層容器。"
+      ],
+      "explanation": "當清單項目的先後會影響意思或操作結果時，使用 ol。",
+      "difficulty": "beginner",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LISTS", "MDN-HTML-LISTS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H06-Q003",
+      "version": 1,
+      "skillId": "H06",
+      "learningObjective": "辨認 li 元素代表清單中的一個項目。",
+      "prompt": "在 ul 中要標記「HTML」和「CSS」兩個項目，各項目應使用哪個元素？",
+      "choices": [
+        "`<item>`",
+        "`<li>`",
+        "`<list>`"
+      ],
+      "answerMode": "single",
+      "correctChoices": [1],
+      "choiceExplanations": [
+        "item 不是 HTML 標準中的清單項目元素。",
+        "正確；li 是清單項目元素，放在 ul 或 ol 等清單容器中。",
+        "list 不是 HTML 標準中的清單容器元素；常見容器是 ul 和 ol。"
+      ],
+      "explanation": "ul 或 ol 表示清單，li 表示其中的一個項目。",
+      "difficulty": "beginner",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LISTS", "MDN-HTML-LISTS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H06-Q004",
+      "version": 1,
+      "skillId": "H06",
+      "learningObjective": "閱讀巢狀清單，區分外層清單的直接項目。",
+      "prompt": "以下標記中，外層 ul 有幾個直接的 li 項目？\n\n`<ul><li>飲品<ul><li>茶</li><li>咖啡</li></ul></li><li>水果</li></ul>`",
+      "choices": ["2 個", "3 個", "4 個"],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；外層直接項目是「飲品」和「水果」，茶與咖啡屬於內層 ul。",
+        "外層沒有三個直接 li；茶和咖啡是巢狀清單的項目。",
+        "4 是整段標記中所有 li 的總數，並非外層 ul 的直接項目數。"
+      ],
+      "explanation": "追蹤每個 li 所屬的最近清單容器，便能分清直接項目和巢狀項目。",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LISTS", "MDN-HTML-LISTS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H06-Q005",
+      "version": 1,
+      "skillId": "H06",
+      "learningObjective": "修正巢狀清單，讓子清單位於所屬父項目的 li 中。",
+      "prompt": "下面的子清單被寫成外層 ul 的直接子元素。要讓「蘋果」成為「水果」的子項目，應如何修正？\n\n`<ul><li>水果</li><ul><li>蘋果</li></ul></ul>`",
+      "choices": [
+        "把第二個 ul 移入「水果」的 li 內。",
+        "把第二個 ul 移到外層 ul 結束標籤之後。",
+        "把第二個 ul 改成 ol，仍放在外層 ul 的 li 之外。"
+      ],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；巢狀清單應放在它所屬父項目的 li 中。",
+        "移到外層 ul 之後會與「水果」清單分離，不再是其子項目。",
+        "改成 ol 仍是清單元素，直接放在 ul 中仍不是正確的巢狀位置。"
+      ],
+      "explanation": "巢狀清單要放入父清單中相對應的 li，讓 HTML 結構表達項目從屬關係。",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LISTS", "MDN-HTML-LISTS", "MDN-UL-REFERENCE"],
+      "authorship": "original"
+    },
+    {
+      "id": "H06-Q006",
+      "version": 1,
+      "skillId": "H06",
+      "learningObjective": "依項目是否有先後次序，選擇適當的清單容器。",
+      "prompt": "文章列出三種可並列選擇的學習資源，讀者可先看任何一項，順序不影響內容。哪種標記方式較合適？",
+      "choices": [
+        "使用 ol，因為它會自動顯示數字。",
+        "使用 ul，並以 li 標記每項資源。",
+        "直接把三個 li 放在 div 中，不需要清單容器。"
+      ],
+      "answerMode": "single",
+      "correctChoices": [1],
+      "choiceExplanations": [
+        "顯示數字不是選擇 ol 的理由；此處順序不影響意思。",
+        "正確；ul 表達無重要次序的集合，li 逐項標記資源。",
+        "li 應屬於清單容器；div 本身不會替 li 建立清單關係。"
+      ],
+      "explanation": "標記應反映內容關係；呈現外觀可再用 CSS 調整，不要為了預設標記而選錯語意。",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LISTS", "MDN-HTML-LISTS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H06-Q007",
+      "version": 1,
+      "skillId": "H06",
+      "learningObjective": "區分清單的 HTML 語意與 CSS 標記外觀。",
+      "prompt": "開發者用 CSS 將 ul 的項目標記改成數字。只改變這個外觀，會讓它在 HTML 語意上自動變成有序清單嗎？",
+      "choices": [
+        "會，因為數字標記會把 ul 轉成 ol。",
+        "不會；ul 仍表示順序不重要的清單，有序語意應由 ol 表達。",
+        "會，只有在 li 數量超過三個時才會轉成 ol。"
+      ],
+      "answerMode": "single",
+      "correctChoices": [1],
+      "choiceExplanations": [
+        "CSS 改變呈現方式，不會把 HTML 元素名稱或語意換成 ol。",
+        "正確；ul 與 ol 的差異是清單順序的語意，標記外觀不能取代這項選擇。",
+        "清單項目數量不會使 ul 自動轉換成 ol。"
+      ],
+      "explanation": "用 HTML 表達內容語意，再用 CSS 控制標記外觀；兩者是不同層次。",
+      "difficulty": "advanced",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LISTS", "MDN-HTML-LISTS", "MDN-UL-REFERENCE"],
+      "authorship": "original"
+    },
+    {
+      "id": "H06-Q008",
+      "version": 1,
+      "skillId": "H06",
+      "learningObjective": "組合有序步驟與無序的子項目，建立正確巢狀關係。",
+      "prompt": "一份流程有兩個必須依序執行的階段，每個階段下方有數個不分先後的備註。哪個結構最能表達這兩層關係？",
+      "choices": [
+        "`<ul><li>階段一<ul><li>備註</li></ul></li><li>階段二<ul><li>備註</li></ul></li></ul>`",
+        "`<ol><li>階段一<ul><li>備註</li></ul></li><li>階段二<ul><li>備註</li></ul></li></ol>`",
+        "`<ol><li>階段一</li><ul><li>備註</li></ul><li>階段二</li></ol>`"
+      ],
+      "answerMode": "single",
+      "correctChoices": [1],
+      "choiceExplanations": [
+        "外層 ul 表示階段順序不重要，與流程條件不符。",
+        "正確；外層 ol 表達階段順序，內層 ul 放在各自 li 中表示無順序備註。",
+        "階段順序雖用 ol，但內層 ul 沒有放在所屬階段的 li 中。"
+      ],
+      "explanation": "巢狀清單可混用 ul 和 ol；外層／內層各自依其項目的順序意義選擇，並將子清單放進所屬 li。",
+      "difficulty": "advanced",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LISTS", "MDN-HTML-LISTS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H07-Q001",
+      "version": 1,
+      "skillId": "H07",
+      "learningObjective": "辨認使用 href 建立的超連結。",
+      "prompt": "下列哪段標記會建立可前往課程頁的超連結？",
+      "choices": [
+        "`<a href=\"/courses\">課程</a>`",
+        "`<a>課程</a>`",
+        "`<link href=\"/courses\">課程</link>`"
+      ],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；a 元素有 href 時會建立超連結，/courses 是其目的地。",
+        "沒有 href 的 a 元素不會建立導覽超連結。",
+        "link 元素用於文件與外部資源等關係，不是包住可見連結文字的 a 元素。"
+      ],
+      "explanation": "連結文字放在 a 元素內，目的地由 href 指定。",
+      "difficulty": "beginner",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LINKS", "MDN-HTML-CREATING-LINKS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H07-Q002",
+      "version": 1,
+      "skillId": "H07",
+      "learningObjective": "為同一資料夾中的頁面設定相對連結。",
+      "prompt": "`index.html` 和 `about.html` 位於同一資料夾。從 `index.html` 連到 `about.html`，哪個 href 直接使用相對路徑？",
+      "choices": ["`about.html`", "`../about.html`", "`#about.html`"],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；未加資料夾前綴的檔名會相對目前文件所在資料夾解析。",
+        "`..` 會先移到父資料夾，並非題目指定的同一資料夾。",
+        "開頭的 # 表示文件片段，不是另一個 HTML 檔案的路徑。"
+      ],
+      "explanation": "同資料夾頁面可用檔名作為 href；相對路徑依目前文件 URL 的位置解析。",
+      "difficulty": "beginner",
+      "status": "draft",
+      "sourceRefs": ["MDN-HTML-CREATING-LINKS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H07-Q003",
+      "version": 1,
+      "skillId": "H07",
+      "learningObjective": "辨認將連結導覽保留在目前瀏覽環境的 target 值。",
+      "prompt": "在 a 元素上，哪個 target 關鍵字明確指定使用目前的瀏覽環境？",
+      "choices": ["`_self`", "`_blank`", "`_parent`"],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；_self 指目前的瀏覽環境，也是預設目標。",
+        "_blank 通常會開啟新的分頁或視窗。",
+        "_parent 指父層瀏覽環境；若沒有父層才退回目前環境。"
+      ],
+      "explanation": "target 控制導覽載入到哪個瀏覽環境；需要目前頁面時可指定 _self。",
+      "difficulty": "beginner",
+      "status": "draft",
+      "sourceRefs": ["HTML-STD-LINKS", "MDN-HTML-A-REFERENCE"],
+      "authorship": "original"
+    },
+    {
+      "id": "H07-Q004",
+      "version": 1,
+      "skillId": "H07",
+      "learningObjective": "使用片段識別碼連到目前文件中的指定元素。",
+      "prompt": "同一份文件中有 `<h2 id=\"faq\">常見問題</h2>`。哪個 href 會導覽到該標題？",
+      "choices": ["`#faq`", "`/faq`", "`faq#`"],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；# 後面接文件中元素的 id，可建立文件片段連結。",
+        "/faq 是從網站根目錄解析的路徑，不是 id 片段。",
+        "片段標記應放在識別碼前面，不是後面。"
+      ],
+      "explanation": "以 #id 指向文件中具有相同 id 值的元素。",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "sourceRefs": ["MDN-HTML-CREATING-LINKS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H07-Q005",
+      "version": 1,
+      "skillId": "H07",
+      "learningObjective": "連到另一份文件中的指定片段。",
+      "prompt": "同一資料夾的 `guide.html` 有 `<h2 id=\"setup\">安裝</h2>`。哪個 href 指向該文件的安裝標題？",
+      "choices": ["`guide.html#setup`", "`#setup`", "`guide.html/setup`"],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；先指定文件路徑，再以 #setup 指定該文件的片段。",
+        "#setup 只指目前文件中的片段，沒有切換到 guide.html。",
+        "斜線會成為路徑的一部分，不能代替文件片段分隔符 #。"
+      ],
+      "explanation": "跨文件片段連結由文件路徑與片段識別碼組成，例如 guide.html#setup。",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "sourceRefs": ["MDN-HTML-CREATING-LINKS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H07-Q006",
+      "version": 1,
+      "skillId": "H07",
+      "learningObjective": "撰寫可在脫離上下文時仍說明目的地的連結文字。",
+      "prompt": "螢幕閱讀器使用者可能會單獨瀏覽連結清單。哪種文字最能說明連結目的地？",
+      "choices": ["`點這裡`", "`閱讀 HTML 超連結指南`", "`https://example.com/guide.html`"],
+      "answerMode": "single",
+      "correctChoices": [1],
+      "choiceExplanations": [
+        "文字沒有說明按下後會前往哪裡。",
+        "正確；文字簡潔描述了連結的目的地，離開上下文仍可理解。",
+        "裸網址較難快速理解，也不如描述目的地的文字清楚。"
+      ],
+      "explanation": "連結文字應提供清楚、具體的目的地資訊，避免只依賴「點這裡」等上下文。",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "sourceRefs": ["MDN-HTML-CREATING-LINKS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H07-Q007",
+      "version": 1,
+      "skillId": "H07",
+      "learningObjective": "從巢狀目錄中的文件解析相對路徑。",
+      "prompt": "目前文件位於 `/courses/html/index.html`，目標圖片位於 `/courses/assets/diagram.svg`。哪個相對 href 會到達目標？",
+      "choices": ["`../assets/diagram.svg`", "`assets/diagram.svg`", "`../../assets/diagram.svg`"],
+      "answerMode": "single",
+      "correctChoices": [0],
+      "choiceExplanations": [
+        "正確；先從 html 資料夾回到 courses，再進入 assets。",
+        "這會從 html 資料夾進入其下的 assets 子資料夾。",
+        "兩次 .. 會移到 courses 的父層，超出目標所在的 courses 資料夾。"
+      ],
+      "explanation": "相對路徑以目前文件所在目錄為起點；.. 表示往上一層目錄。",
+      "difficulty": "advanced",
+      "status": "draft",
+      "sourceRefs": ["MDN-HTML-CREATING-LINKS"],
+      "authorship": "original"
+    },
+    {
+      "id": "H07-Q008",
+      "version": 1,
+      "skillId": "H07",
+      "learningObjective": "讓開啟新瀏覽環境的連結同時提供清楚預期。",
+      "prompt": "外部參考資料會以 `target=\"_blank\"` 開啟。哪段連結文字也清楚告知使用者目的地及開啟方式？",
+      "choices": [
+        "`<a href=\"https://example.com\" target=\"_blank\">點這裡</a>`",
+        "`<a href=\"https://example.com\" target=\"_blank\">閱讀外部參考資料（在新分頁開啟）</a>`",
+        "`<a href=\"https://example.com\" target=\"_self\">閱讀外部參考資料（在新分頁開啟）</a>`"
+      ],
+      "answerMode": "single",
+      "correctChoices": [1],
+      "choiceExplanations": [
+        "「點這裡」沒有說明目的地或新分頁行為。",
+        "正確；文字描述外部內容並預告新分頁，且 target 與提示一致。",
+        "target=_self 會使用目前瀏覽環境，與文字宣告的新分頁不一致。"
+      ],
+      "explanation": "若連結會帶來非預期導覽方式，應以連結文字提供清楚提示；文件也建議連結文字描述實際目的地。",
+      "difficulty": "advanced",
+      "status": "draft",
+      "sourceRefs": ["MDN-HTML-CREATING-LINKS", "MDN-HTML-A-REFERENCE"],
+      "authorship": "original"
+    }
+  ]
+}

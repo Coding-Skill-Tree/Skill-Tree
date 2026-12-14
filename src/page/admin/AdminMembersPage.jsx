@@ -69,7 +69,7 @@ export default function AdminMembersPage({ admin, onLogout }) {
       <main className="admin-content member-admin-content">
         <section className="admin-page-heading">
           <div>
-            <span className="page-eyebrow">MEMBER MANAGEMENT <i>/</i> A-09</span>
+            <span className="page-eyebrow">MEMBER MANAGEMENT</span>
             <h1>會員管理</h1>
             <p>搜尋會員資料，查看帳號狀態與學習概況。</p>
           </div>

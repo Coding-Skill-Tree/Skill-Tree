@@ -113,12 +113,12 @@ export default function AdminMemberDetailPage({ admin, onLogout }) {
         {notice && <div className={`member-notice is-${notice.type}`} role={notice.type === "error" ? "alert" : "status"}><span>{notice.text}</span>{notice.text.includes("重新登入") && <a href="/admin/login">重新登入</a>}</div>}
 
         {state.status === "loading" && <section className="admin-panel member-detail-state" role="status"><span className="member-state-indicator"/>正在載入會員資料…</section>}
-        {state.status === "error" && <section className="admin-panel member-detail-state"><span className="page-eyebrow">MEMBER PROFILE <i>/</i> A-10</span><h1>無法載入會員資料</h1><p>{state.error?.status === 401 ? "管理員登入已逾時，請重新登入。" : state.error?.message || "請檢查後端連線後重試。"}</p><button className="admin-secondary-button" type="button" onClick={retryLoad}>重試</button>{state.error?.status === 401 && <a className="admin-secondary-button" href="/admin/login">重新登入</a>}</section>}
-        {state.status === "not-found" && <section className="admin-panel member-detail-state"><span className="page-eyebrow">MEMBER PROFILE <i>/</i> A-10</span><h1>找不到這位會員</h1><p>會員可能已不存在，或網址中的會員編號有誤。</p><a className="admin-primary-button" href={backHref}>返回會員列表</a></section>}
+        {state.status === "error" && <section className="admin-panel member-detail-state"><span className="page-eyebrow">MEMBER PROFILE</span><h1>無法載入會員資料</h1><p>{state.error?.status === 401 ? "管理員登入已逾時，請重新登入。" : state.error?.message || "請檢查後端連線後重試。"}</p><button className="admin-secondary-button" type="button" onClick={retryLoad}>重試</button>{state.error?.status === 401 && <a className="admin-secondary-button" href="/admin/login">重新登入</a>}</section>}
+        {state.status === "not-found" && <section className="admin-panel member-detail-state"><span className="page-eyebrow">MEMBER PROFILE</span><h1>找不到這位會員</h1><p>會員可能已不存在，或網址中的會員編號有誤。</p><a className="admin-primary-button" href={backHref}>返回會員列表</a></section>}
 
         {state.status === "ready" && member && <>
           <section className="admin-page-heading member-detail-heading">
-            <div><span className="page-eyebrow">MEMBER PROFILE <i>/</i> A-10</span><h1>會員詳情</h1><p>檢視會員基本資料、帳號狀態與學習進度。</p></div>
+            <div><span className="page-eyebrow">MEMBER PROFILE</span><h1>會員詳情</h1><p>檢視會員基本資料、帳號狀態與學習進度。</p></div>
             <button ref={actionButtonRef} className={member.suspended ? "admin-secondary-button" : "member-suspend-button"} type="button" onClick={() => setAction(actionName)}>
               {member.suspended ? "恢復會員" : "停權會員"}
             </button>

@@ -73,4 +73,4 @@ const testFiles = (await readdir(path.join(backendDirectory, 'test')))
   .sort()
   .map((file) => path.join(backendDirectory, 'test', file));
 if (!testFiles.length) throw new Error('找不到 API 測試檔案。');
-run(['--test', ...testFiles]);
+run(['--test', '--test-concurrency=1', ...testFiles]);

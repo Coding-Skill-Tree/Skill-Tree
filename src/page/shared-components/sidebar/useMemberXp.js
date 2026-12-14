@@ -3,6 +3,7 @@ import { getMemberXp } from "../../dashboard/service/memberXpService.js";
 import { useMember } from "../memberContext.js";
 import { getCachedMember, getCachedXp, setCachedXp } from "./memberCache.js";
 import { toSidebarStats } from "./memberStats.js";
+import { subscribeToMemberStateUpdated } from "../../../services/memberStateEvents.js";
 
 // sidebar 的等級與累積經驗值，來自後端 GET /api/me/xp，回傳 { level, xp }。
 // 載入中、未登入或讀取失敗時是 { level: "—", xp: "—" }，不顯示錯誤、不導頁。
@@ -30,10 +31,10 @@ export function useMemberXp() {
         });
     }
     load();
-    window.addEventListener("xp-updated", load);
+    const unsubscribe = subscribeToMemberStateUpdated(load);
     return () => {
       alive = false;
-      window.removeEventListener("xp-updated", load);
+      unsubscribe();
     };
   }, [memberId]);
 

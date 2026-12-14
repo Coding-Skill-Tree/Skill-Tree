@@ -11,6 +11,7 @@ import SkillProgress from "./components/SkillProgress/SkillProgress.jsx";
 import RecentActivity from "./components/RecentActivity/RecentActivity.jsx";
 import AchievementList from "./components/AchievementList/AchievementList.jsx";
 import { observeDashboardSession } from "./service/observeDashboardSession.js";
+import { subscribeToMemberStateUpdated } from "../../services/memberStateEvents.js";
 import "./Dashboard.css";
 
 export default function Dashboard() {
@@ -71,7 +72,11 @@ export default function Dashboard() {
 function MemberDashboard({ onUnauthorized }) {
   const member = useSidebarMember();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [memberStateRevision, setMemberStateRevision] = useState(0);
   const mobileNavToggleRef = useRef(null);
+  useEffect(() => subscribeToMemberStateUpdated(() => {
+    setMemberStateRevision((revision) => revision + 1);
+  }), []);
   const openMobileNav = () => setIsMobileNavOpen(true);
   const closeMobileNav = () => {
     setIsMobileNavOpen(false);
@@ -97,29 +102,40 @@ function MemberDashboard({ onUnauthorized }) {
           />
         </div>
         <main className="dashboard-main">
-          <section className="dashboard-xp" aria-label="經驗值">
-            <XpOverview onUnauthorized={onUnauthorized} />
-          </section>
-          <section className="dashboard-level" aria-label="等級進度">
-            <LevelOverview onUnauthorized={onUnauthorized} />
+  <section
+  className="dashboard-xp"
+  aria-label="經驗值">
+  <XpOverview
+    key={memberStateRevision}
+    onUnauthorized={onUnauthorized}
+  />
+</section>
+
+  <section
+  className="dashboard-level"
+  aria-label="等級進度">
+  <LevelOverview
+    key={memberStateRevision}
+    onUnauthorized={onUnauthorized}
+   />
           </section>
           <section
             className="dashboard-skill-progress"
             aria-label="技能學習進度"
           >
-            <SkillProgress onUnauthorized={onUnauthorized} />
+            <SkillProgress  key={memberStateRevision} onUnauthorized={onUnauthorized} />
           </section>
           <section
             className="dashboard-recent-activity"
             aria-label="近期學習紀錄"
           >
-            <RecentActivity />
+            <RecentActivity key={memberStateRevision} />
           </section>
           <section
             className="dashboard-achievement-list"
             aria-label="已取得成就"
           >
-            <AchievementList onUnauthorized={onUnauthorized} />
+            <AchievementList key={memberStateRevision} onUnauthorized={onUnauthorized} />
           </section>
         </main>
       </div>

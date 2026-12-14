@@ -28,7 +28,7 @@ export default function AdminQuestionDetailPage({ admin, onLogout }) {
     return (
       <AdminLayout activePage="questions" breadcrumb="題目詳細資訊" admin={admin} onLogout={onLogout}>
         <main className="admin-content"><section className="admin-panel question-form-not-found" role={error ? "alert" : "status"}>
-          <span className="page-eyebrow">QUESTION LIBRARY <i>/</i> E-04</span>
+          <span className="page-eyebrow">QUESTION LIBRARY</span>
           <h1>{loading ? "正在載入題目…" : error ? "無法載入題目" : "找不到這道題目"}</h1>
           {error && <p>{error}</p>}
           <a className="admin-primary-button" href="/admin/questions">返回題庫列表</a>
@@ -41,7 +41,7 @@ export default function AdminQuestionDetailPage({ admin, onLogout }) {
   return (
     <AdminLayout activePage="questions" breadcrumb="題目詳細資訊" admin={admin} onLogout={onLogout}>
       <main className="admin-content question-detail-content">
-        <div className="question-detail-back-row"><a className="question-editor-back" href="/admin/questions"><AdminIcon name="chevron-left" size={16}/>返回題庫列表</a><span className="page-eyebrow">QUESTION LIBRARY <i>/</i> E-04</span></div>
+        <div className="question-detail-back-row"><a className="question-editor-back" href="/admin/questions"><AdminIcon name="chevron-left" size={16}/>返回題庫列表</a><span className="page-eyebrow">QUESTION LIBRARY</span></div>
 
         <section className="admin-page-heading question-detail-heading">
           <div><span className="page-eyebrow">題目詳細資訊</span><h1>#{question.id}</h1><div className="question-detail-heading-meta"><span className="question-category">{question.category}</span><span className={`question-status${question.status === "draft" ? " is-draft" : ""}`}><span />{statusLabel}</span></div></div>

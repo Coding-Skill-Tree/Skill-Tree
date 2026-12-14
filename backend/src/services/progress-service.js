@@ -13,6 +13,33 @@ export async function readActiveCatalogVersion(database) {
   return result.rows[0].version;
 }
 
+// Called after the member's first completion is recorded in the same transaction.
+export async function readNewlyUnlockedSkills(database, { userId, skillId }) {
+  const { rows } = await database.query(
+    `SELECT s.id AS "skillId", s.title, s.description,
+            c.id AS "categoryId", c.name AS "categoryName"
+     FROM skill_prerequisites unlocked_by
+     JOIN skills s ON s.id = unlocked_by.skill_id AND s.active = true
+     JOIN skill_categories c ON c.id = s.category_id AND c.active = true
+     WHERE unlocked_by.prerequisite_skill_id = $2
+       AND NOT EXISTS (
+         SELECT 1 FROM user_skill_completions done
+         WHERE done.user_id = $1 AND done.skill_id = s.id
+       )
+       AND NOT EXISTS (
+         SELECT 1 FROM skill_prerequisites prerequisite
+         WHERE prerequisite.skill_id = s.id
+           AND NOT EXISTS (
+             SELECT 1 FROM user_skill_completions done
+             WHERE done.user_id = $1 AND done.skill_id = prerequisite.prerequisite_skill_id
+           )
+       )
+     ORDER BY c.sort_order, s.sort_order, s.id`,
+    [userId, skillId],
+  );
+  return rows;
+}
+
 // Call only inside a transaction after C has finalized a passing attempt.
 // The user ID must come from the verified session, never from request input.
 export async function recordSkillCompletion(database, { userId, skillId, attemptId }) {
