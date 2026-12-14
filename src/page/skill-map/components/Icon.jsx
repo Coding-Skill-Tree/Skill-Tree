@@ -8,7 +8,12 @@ const shapes = {
   flag: <> <path d="M5 21V3m0 2c5-4 8 4 14 0v10c-6 4-9-4-14 0"></path> </>,
   lock: <> <rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path> </>,
   html: <> <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"></path> </>,
-  css: <> <path d="M4 3h16l-2 16-6 3-6-3L4 3Z M7 8h10l-1 4H8l1 4 3 1 3-1"></path> </>,
+  css: (
+    <>
+      <path d="M4 3h16l-2 16-6 3-6-3L4 3Z" />
+      <path d="M7.5 7.5h9l-.45 4.2H9 M16.05 11.7l-.5 4.3L12 17.1l-3.5-1-.3-2.2" />
+    </>
+  ),
   javascript: <> <rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="M10 8v7c0 2-2 2-3 1m7-1c1 2 4 2 4 0s-4-2-4-4 3-2 4-1"></path> </>,
   react: <> <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse><circle cx="12" cy="12" fill="currentColor" r="1" stroke="none"></circle> </>,
   git: <> <circle cx="6" cy="5" r="2"></circle><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="7" r="2"></circle><path d="M6 7v10m0-4c8 0 12-1 12-4"></path> </>,
