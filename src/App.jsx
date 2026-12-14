@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation, Navigate } from "react-router";
+import { Route, Routes, Navigate } from "react-router";
 import Profile from "./page/member/profile/ProfilePage.jsx";
 import SkillMap from "./page/skill-map/SkillMapPage.jsx";
 import QuizTutorialPage from "./page/quiz/QuizTutorialPage.jsx";
@@ -6,7 +6,6 @@ import QuizPage from "./page/quiz/QuizPage.jsx";
 import QuizResultPage from "./page/quiz/QuizResultPage.jsx";
 import Dashboard from "./page/dashboard/Dashboard.jsx";
 import AdminApp from "./page/admin/AdminApp.jsx";
-import Home from "./page/home/Home.jsx";
 import RequireMember from "./page/shared-components/RequireMember.jsx";
 import DemoPage from "./page/demo/DemoPage.jsx";
 import CharacterCreatePage from "./page/member/onboarding/CharacterCreatePage.jsx";
@@ -19,25 +18,10 @@ import DevWorkbench from "./page/dev-workbench/DevWorkbench.jsx";
 import WelcomePage from "./page/member/introduce/WelcomePage.jsx";
 
 function App() {
-  const { pathname } = useLocation();
-  const isDeveloperPage =
-    import.meta.env.DEV &&
-    (pathname.startsWith("/acceptance") || pathname === "/workbench");
-  const isAccountPage = [
-    "/login",
-    "/register",
-    "/forgot-password",
-    "/reset-password",
-    "/onboarding",
-  ].includes(pathname);
-  const isIntroPage = pathname.replace(/\/+$/, "") === "/skilltree";
-
   return (
     <div>
-      {!isDeveloperPage && !isAccountPage && !isIntroPage && (
-        <Home demo={pathname === "/demo"} />
-      )}
       <Routes>
+        <Route path="/" element={<Navigate to="/skilltree" replace />} />
         <Route path="/skilltree" element={<WelcomePage />} />
         <Route
           path="/profile"
