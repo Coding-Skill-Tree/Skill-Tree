@@ -101,15 +101,12 @@
   padding: 0 36px 48px;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-areas:
-    "profile profile profile xp xp xp level level level level level level"
+    "xp xp xp xp xp xp level level level level level level"
     "skills skills skills skills skills skills skills skills recent recent recent recent"
     "achievements achievements achievements achievements achievements achievements achievements achievements achievements achievements achievements achievements";
   gap: 18px;
 }
 
-.dashboard-profile {
-  grid-area: profile;
-}
 .dashboard-xp {
   grid-area: xp;
 }
@@ -129,7 +126,6 @@
   min-width: 0;
 }
 
-.dashboard-profile,
 .dashboard-xp,
 .dashboard-level {
   min-width: 0;
@@ -199,7 +195,6 @@
     padding-inline: 24px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      "profile profile"
       "xp level"
       "skills skills"
       "recent recent"
@@ -227,7 +222,6 @@
     gap: 14px;
     padding: 0 22px 34px;
     grid-template-areas:
-      "profile profile"
       "xp xp"
       "level level"
       "skills skills"
@@ -255,7 +249,6 @@
     padding: 0 16px 28px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "profile"
       "xp"
       "level"
       "skills"

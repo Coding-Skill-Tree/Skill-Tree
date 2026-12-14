@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, test } from 'node:test';
 import 'dotenv/config';
+import { grantEligibleAchievements, listMemberAchievements } from '../src/services/achievement-service.js';
+import { recordSkillCompletion } from '../src/services/progress-service.js';
 import {
   claimXpOutboxEvents,
   failXpOutboxEvent,
@@ -40,20 +42,22 @@ const staleFixtureEmailPattern = 'xp-worker-d01-%@example.test';
 let catalogVersion;
 let catalogSkills;
 
-async function createFixture({ userId: existingUserId, skillId, eventType = 'skill.first_pass', version = catalogVersion, attempts = 0 } = {}) {
-  let userId = existingUserId;
-  if (!userId) {
-    const userEmail = `xp-worker-d01-${randomUUID()}@example.test`;
-    const user = await pool.query(
-      `INSERT INTO users(email_normalized, password_hash, email_verified_at)
-       VALUES ($1, 'test-only-hash', now()) RETURNING id::text AS id`,
-      [userEmail],
-    );
-    userId = user.rows[0].id;
-  }
+async function createMember(database) {
+  const user = await database.query(
+    `INSERT INTO users(email_normalized, password_hash, email_verified_at)
+     VALUES ($1, 'test-only-hash', now()) RETURNING id::text AS id`,
+    [`xp-worker-d01-${randomUUID()}@example.test`],
+  );
+  return user.rows[0].id;
+}
+
+async function createFixture({ userId, skillId, eventType = 'skill.first_pass', version = catalogVersion, attempts = 0 } = {}) {
+  userId ??= await createMember(pool);
   const attemptId = randomUUID();
   const eventId = randomUUID();
   const actualSkillId = skillId ?? catalogSkills[0].skill_id;
+  const fixture = { eventId, userId, attemptId, skillId: actualSkillId };
+  fixtures.set(eventId, fixture);
   await pool.query(
     `INSERT INTO xp_outbox
        (event_id, user_id, source_type, source_id, event_type, amount, payload, attempts)
@@ -65,8 +69,6 @@ async function createFixture({ userId: existingUserId, skillId, eventType = 'ski
       completedAt: new Date().toISOString(),
     }), attempts],
   );
-  const fixture = { eventId, userId, attemptId, skillId: actualSkillId };
-  fixtures.set(eventId, fixture);
   return fixture;
 }
 
@@ -74,7 +76,8 @@ async function eventRow(eventId) {
   const result = await pool.query(
     `SELECT status, attempts, amount, lease_token::text AS lease_token,
             lease_expires_at, available_at, last_failed_at, last_error_code,
-            last_error, terminal_at
+            last_error, terminal_at,
+            EXTRACT(EPOCH FROM (available_at - last_failed_at))::double precision AS retry_delay_seconds
      FROM xp_outbox WHERE event_id = $1`,
     [eventId],
   );
@@ -147,15 +150,25 @@ before(async () => {
   await pool.query(`
     DROP TRIGGER IF EXISTS xp_worker_test_ledger_failpoint ON xp_ledger;
     DROP TRIGGER IF EXISTS xp_worker_test_outbox_failpoint ON xp_outbox;
+    DROP TRIGGER IF EXISTS xp_worker_test_achievement_failpoint ON member_achievements;
     DROP FUNCTION IF EXISTS xp_worker_test_failpoint();
     DROP TABLE IF EXISTS xp_worker_test_failpoints;
     CREATE TABLE xp_worker_test_failpoints (
       event_id UUID PRIMARY KEY,
-      action VARCHAR(32) NOT NULL CHECK (action IN ('ledger_insert', 'outbox_complete', 'failure_report'))
+      action VARCHAR(32) NOT NULL CHECK (action IN ('ledger_insert', 'outbox_complete', 'failure_report', 'achievement_insert'))
     );
     CREATE FUNCTION xp_worker_test_failpoint() RETURNS trigger LANGUAGE plpgsql AS $$
     DECLARE action_name text;
     BEGIN
+      IF TG_TABLE_NAME = 'member_achievements' THEN
+        IF NEW.source_type = 'xp_ledger' AND EXISTS (
+          SELECT 1 FROM xp_worker_test_failpoints
+          WHERE event_id::text = NEW.source_id AND action = 'achievement_insert'
+        ) THEN
+          RAISE EXCEPTION 'D-05 integration failpoint: achievement insert' USING ERRCODE = 'P0001';
+        END IF;
+        RETURN NEW;
+      END IF;
       SELECT action INTO action_name FROM xp_worker_test_failpoints WHERE event_id = NEW.event_id;
       IF TG_TABLE_NAME = 'xp_ledger' AND TG_OP = 'INSERT' AND action_name = 'ledger_insert' THEN
         RAISE EXCEPTION 'D-01 integration failpoint: ledger insert' USING ERRCODE = 'P0001';
@@ -173,6 +186,8 @@ before(async () => {
       BEFORE INSERT ON xp_ledger FOR EACH ROW EXECUTE FUNCTION xp_worker_test_failpoint();
     CREATE TRIGGER xp_worker_test_outbox_failpoint
       BEFORE UPDATE OF status ON xp_outbox FOR EACH ROW EXECUTE FUNCTION xp_worker_test_failpoint();
+    CREATE TRIGGER xp_worker_test_achievement_failpoint
+      BEFORE INSERT ON member_achievements FOR EACH ROW EXECUTE FUNCTION xp_worker_test_failpoint();
   `);
 });
 
@@ -181,10 +196,13 @@ after(async () => {
     await pool.query('DELETE FROM xp_worker_test_failpoints WHERE event_id = $1', [fixture.eventId]).catch(() => {});
     await pool.query('DELETE FROM xp_ledger WHERE event_id = $1', [fixture.eventId]).catch(() => {});
     await pool.query('DELETE FROM xp_outbox WHERE event_id = $1', [fixture.eventId]).catch(() => {});
-    await pool.query('DELETE FROM users WHERE id = $1', [fixture.userId]).catch(() => {});
+  }
+  for (const userId of new Set([...fixtures.values()].map((fixture) => fixture.userId))) {
+    await pool.query('DELETE FROM users WHERE id = $1', [userId]).catch(() => {});
   }
   await pool.query('DROP TRIGGER IF EXISTS xp_worker_test_ledger_failpoint ON xp_ledger').catch(() => {});
   await pool.query('DROP TRIGGER IF EXISTS xp_worker_test_outbox_failpoint ON xp_outbox').catch(() => {});
+  await pool.query('DROP TRIGGER IF EXISTS xp_worker_test_achievement_failpoint ON member_achievements').catch(() => {});
   await pool.query('DROP FUNCTION IF EXISTS xp_worker_test_failpoint()').catch(() => {});
   await pool.query('DROP TABLE IF EXISTS xp_worker_test_failpoints').catch(() => {});
   await closePool();
@@ -321,15 +339,19 @@ test('retry delays are stored in PostgreSQL and the fifth attempt becomes termin
     assert.equal(claimed.attempts, attempt);
     assert.equal(await failXpOutboxEvent(pool, claimed, Object.assign(new Error('temporary'), { code: '08006' })), true);
     const row = await eventRow(fixture.eventId);
+    assert.equal(row.attempts, attempt);
+    assert.equal(row.lease_token, null);
+    assert.equal(row.lease_expires_at, null);
     if (attempt < 5) {
       assert.equal(row.status, 'pending');
-      const remaining = (row.available_at.getTime() - Date.now()) / 1000;
-      assert.ok(remaining > delays[attempt - 1] - 2 && remaining <= delays[attempt - 1]);
+      assert.equal(row.retry_delay_seconds, delays[attempt - 1]);
+      assert.equal(row.terminal_at, null);
+      assert.deepEqual(await claimXpOutboxEvents(pool), []);
       await pool.query('UPDATE xp_outbox SET available_at = now() WHERE event_id = $1', [fixture.eventId]);
     } else {
       assert.equal(row.status, 'failed');
       assert.ok(row.terminal_at);
-      assert.equal(row.attempts, 5);
+      assert.equal(row.retry_delay_seconds, 0);
     }
   }
   assert.deepEqual(await claimXpOutboxEvents(pool), []);
@@ -349,4 +371,171 @@ test('failure-report SQL outage is recovered after an exhausted lease expires', 
   assert.equal(row.attempts, 5);
   assert.equal(row.last_error_code, 'MAX_ATTEMPTS_LEASE_EXPIRED');
   assert.ok(row.terminal_at);
+});
+
+async function seedPostedXp(fixture, amount) {
+  await pool.query(
+    `UPDATE xp_outbox SET status = 'completed', processed_at = now(), amount = $2 WHERE event_id = $1`,
+    [fixture.eventId, amount],
+  );
+  await pool.query(
+    `INSERT INTO xp_ledger(event_id, user_id, amount, reason)
+     VALUES ($1, $2, $3, 'skill.first_pass')`,
+    [fixture.eventId, fixture.userId, amount],
+  );
+}
+
+async function earnedIds(database, userId) {
+  return (await listMemberAchievements(database, userId))
+    .filter((item) => item.status === 'earned')
+    .map((item) => item.id);
+}
+
+test('D-05 awards all posted XP thresholds and preserves the first award under concurrent re-evaluation', async () => {
+  const lesson = catalogSkills.find((skill) => skill.node_type === 'lesson');
+  const first = await createFixture({ skillId: lesson.skill_id });
+  await seedPostedXp(first, 99);
+  const pending = await createFixture({ userId: first.userId, skillId: lesson.skill_id });
+  const source = { userId: first.userId, sourceType: 'xp_ledger', sourceId: first.eventId };
+  assert.deepEqual(await grantEligibleAchievements(pool, source), []);
+  const [claimed] = await claimXpOutboxEvents(pool);
+  assert.equal(claimed.eventId, pending.eventId);
+  assert.deepEqual(await grantEligibleAchievements(pool, source), []);
+
+  assert.equal(await failXpOutboxEvent(pool, claimed, { code: '22000' }), true);
+  const crossing = await createFixture({ userId: first.userId, skillId: lesson.skill_id });
+  await seedPostedXp(crossing, 401);
+  source.sourceId = crossing.eventId;
+  const results = await Promise.all([
+    grantEligibleAchievements(pool, source),
+    grantEligibleAchievements(pool, source),
+  ]);
+  assert.deepEqual(results.flat().map((row) => row.achievementId).sort(), ['first-steps', 'keep-improving']);
+  const original = await listMemberAchievements(pool, first.userId);
+  const other = await createFixture({ skillId: lesson.skill_id });
+  assert.deepEqual(await earnedIds(pool, other.userId), []);
+
+  const [otherEvent] = await claimXpOutboxEvents(pool);
+  assert.equal(otherEvent.eventId, other.eventId);
+  await processXpOutboxEvent(pool, otherEvent);
+  assert.deepEqual(await earnedIds(pool, other.userId), ['first-steps']);
+  const more = await createFixture({ userId: first.userId, skillId: lesson.skill_id });
+  await seedPostedXp(more, 1);
+  assert.deepEqual(await grantEligibleAchievements(pool, { ...source, sourceId: more.eventId }), []);
+  assert.deepEqual(await listMemberAchievements(pool, first.userId), original);
+  const above = await createFixture();
+  await seedPostedXp(above, 501);
+  await grantEligibleAchievements(pool, { userId: above.userId, sourceType: 'xp_ledger', sourceId: above.eventId });
+  assert.deepEqual(await earnedIds(pool, above.userId), ['first-steps', 'keep-improving']);
+});
+
+test('D05-E06 posted 499 XP leaves the 500 XP award locked', async () => {
+  const fixture = await createFixture();
+  await seedPostedXp(fixture, 499);
+  const awards = await grantEligibleAchievements(pool, {
+    userId: fixture.userId, sourceType: 'xp_ledger', sourceId: fixture.eventId,
+  });
+  assert.deepEqual(awards.map(({ achievementId }) => achievementId), ['first-steps']);
+  const items = await listMemberAchievements(pool, fixture.userId);
+  const next = items.find(({ id }) => id === 'keep-improving');
+  assert.equal(next.criterion.threshold, 500);
+  assert.equal(next.status, 'locked');
+  assert.equal(next.earnedAt, null);
+});
+
+test('D-05 skill awards count distinct passed skills at 1, 5 and 10', async () => {
+  const client = await pool.connect();
+  async function complete(userId, skillId, passed = true) {
+    const attemptId = randomUUID();
+    await client.query(
+      `INSERT INTO quiz_attempts(id, user_id, skill_id, skill_title_snapshot, catalog_version,
+                                 status, total_questions, correct_count, passed, completed_at)
+       VALUES ($1, $2, $3, $3, $4, 'completed', 5, $5, $6, now())`,
+      [attemptId, userId, skillId, catalogVersion, passed ? 5 : 0, passed],
+    );
+    return recordSkillCompletion(client, { userId, skillId, attemptId });
+  }
+  let userId;
+  try {
+    await client.query('BEGIN');
+    userId = await createMember(client);
+    assert.ok(catalogSkills.length >= 11, 'test snapshot needs 11 distinct skills');
+    await assert.rejects(complete(userId, catalogSkills[0].skill_id, false), {
+      code: 'SKILL_COMPLETION_REQUIRES_PASSED_ATTEMPT',
+    });
+    assert.deepEqual(await earnedIds(client, userId), []);
+
+    const expected = [];
+    const byCount = new Map([[1, 'learning-beginner'], [5, 'steady-growth'], [10, 'skill-explorer']]);
+    for (const [index, { skill_id: skillId }] of catalogSkills.slice(0, 11).entries()) {
+      assert.equal((await complete(userId, skillId)).newlyCompleted, true);
+      const award = byCount.get(index + 1);
+      if (award) expected.push(award);
+      assert.equal((await complete(userId, skillId)).newlyCompleted, false);
+      assert.deepEqual(await earnedIds(client, userId), expected);
+    }
+  } finally {
+    await client.query('ROLLBACK');
+    client.release();
+  }
+  assert.deepEqual(await earnedIds(pool, userId), []);
+});
+
+test('D-05 achievement insert failure rolls back XP and a retry persists one award', async () => {
+  const fixture = await createFixture();
+  await setFailpoint(fixture.eventId, 'achievement_insert');
+  assert.equal((await runXpOutboxBatch(pool))[0].status, 'retry_scheduled');
+  assert.deepEqual(await ledgerRows(fixture.eventId), []);
+  assert.deepEqual(await earnedIds(pool, fixture.userId), []);
+  assert.equal((await eventRow(fixture.eventId)).status, 'pending');
+  await removeFailpoint(fixture.eventId);
+  await pool.query('UPDATE xp_outbox SET available_at = now() WHERE event_id = $1', [fixture.eventId]);
+  assert.equal((await runXpOutboxBatch(pool))[0].status, 'completed');
+  assert.deepEqual(await runXpOutboxBatch(pool), []);
+  assert.equal((await ledgerRows(fixture.eventId)).length, 1);
+  assert.deepEqual(await earnedIds(pool, fixture.userId), ['first-steps']);
+});
+
+test('D-05 concurrent XP events cannot leave a reached threshold locked', { timeout: 10000 }, async () => {
+  const lesson = catalogSkills.find((skill) => skill.node_type === 'lesson');
+  const initial = await createFixture({ skillId: lesson.skill_id });
+  await seedPostedXp(initial, 300);
+  await grantEligibleAchievements(pool, { userId: initial.userId, sourceType: 'xp_ledger', sourceId: initial.eventId });
+  const claimed = [];
+  for (let index = 0; index < 2; index++) {
+    const fixture = await createFixture({ userId: initial.userId, skillId: lesson.skill_id });
+    const [event] = await claimXpOutboxEvents(pool);
+    assert.equal(event.eventId, fixture.eventId);
+    claimed.push(event);
+  }
+
+  // Pause the first ACK so both evaluations can finish before either commit.
+  // Release after a bounded interval so member-level serialization can also pass.
+  const { promise: beforeAck, resolve: releaseAck } = Promise.withResolvers();
+  let readyToAck = 0;
+  const timer = setTimeout(releaseAck, 2000);
+  const coordinatedPool = {
+    async connect() {
+      const client = await pool.connect();
+      return {
+        async query(sql, parameters) {
+          if (sql.includes("SET status = 'completed'")) {
+            if (++readyToAck === 2) releaseAck();
+            await beforeAck;
+          }
+          return client.query(sql, parameters);
+        },
+        release: (error) => client.release(error),
+      };
+    },
+  };
+  try {
+    const results = await Promise.allSettled(claimed.map((event) => processXpOutboxEvent(coordinatedPool, event)));
+    assert.deepEqual(results, claimed.map(() => ({ status: 'fulfilled', value: { status: 'completed', amount: 100 } })));
+  } finally {
+    clearTimeout(timer);
+  }
+  const total = await pool.query('SELECT sum(amount)::int AS total FROM xp_ledger WHERE user_id = $1', [initial.userId]);
+  assert.equal(total.rows[0].total, 500);
+  assert.deepEqual(await earnedIds(pool, initial.userId), ['first-steps', 'keep-improving']);
 });

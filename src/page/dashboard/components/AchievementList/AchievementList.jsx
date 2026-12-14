@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ApiRequestError } from "../../../../services/api.js";
 import { getMemberAchievements } from "../../service/achievementService.js";
 import "./AchievementList.css";
 
@@ -34,8 +35,8 @@ function normalizeAchievements(response) {
   return response.items;
 }
 
-const AchievementList = () => {
-  const [achievements, setAchievements] = useState([]);
+const AchievementList = ({ onUnauthorized }) => {
+  const [achievements, setAchievements] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [reloadCount, setReloadCount] = useState(0);
@@ -47,14 +48,17 @@ const AchievementList = () => {
     async function loadAchievements() {
       setIsLoading(true);
       setErrorMessage("");
+      setAchievements(null);
       try {
         const response = await getMemberAchievements();
         if (isMounted) setAchievements(normalizeAchievements(response));
-      } catch {
-        if (isMounted) {
-          setAchievements([]);
-          setErrorMessage("成就資料暫時無法載入，請稍後重試。");
+      } catch (error) {
+        if (!isMounted) return;
+        if (error instanceof ApiRequestError && error.status === 401) {
+          onUnauthorized();
+          return;
         }
+        setErrorMessage("成就資料暫時無法載入，請稍後重試。");
       } finally {
         if (isMounted) setIsLoading(false);
       }
@@ -64,14 +68,14 @@ const AchievementList = () => {
     return () => {
       isMounted = false;
     };
-  }, [reloadCount]);
+  }, [reloadCount, onUnauthorized]);
 
   function handleScroll(event) {
     const element = event.currentTarget;
     setIsAtBottom(element.scrollTop + element.clientHeight >= element.scrollHeight - 1);
   }
 
-  const earnedCount = achievements.filter((item) => item.status === "earned").length;
+  const hasAchievements = !isLoading && !errorMessage && achievements?.length > 0;
 
   return (
     <article className="panel-card achievement-panel">
@@ -79,9 +83,11 @@ const AchievementList = () => {
         <div>
           <h2>我的成就</h2>
         </div>
-        <span className="achievement-count" aria-live="polite">
-          已取得 {earnedCount} / {achievements.length} 項
-        </span>
+        {hasAchievements && (
+          <span className="achievement-count" aria-live="polite">
+            已取得 {achievements.filter((item) => item.status === "earned").length} / {achievements.length} 項
+          </span>
+        )}
       </header>
       <div
         className={`achievement-wrapper ${isAtBottom ? "at-bottom" : ""}`}
@@ -94,11 +100,14 @@ const AchievementList = () => {
           ) : errorMessage ? (
             <div className="achievement-message" role="alert">
               <p>{errorMessage}</p>
-              <button type="button" onClick={() => setReloadCount((count) => count + 1)}>
+              <button type="button" onClick={() => {
+                setIsLoading(true);
+                setReloadCount((count) => count + 1);
+              }}>
                 重新載入
               </button>
             </div>
-          ) : achievements.length > 0 ? (
+          ) : hasAchievements ? (
             achievements.map((item) => (
               <div className="achievement-card" data-status={item.status} key={item.id}>
                 <span className="achievement-icon" aria-hidden="true">

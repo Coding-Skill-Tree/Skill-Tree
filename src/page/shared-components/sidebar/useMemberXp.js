@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getMemberXp } from "../../dashboard/service/memberXpService.js";
-import { getCachedXp, setCachedXp } from "./memberCache.js";
+import { useMember } from "../memberContext.js";
+import { getCachedMember, getCachedXp, setCachedXp } from "./memberCache.js";
 import { toSidebarStats } from "./memberStats.js";
 import { subscribeToMemberStateUpdated } from "../../../services/memberStateEvents.js";
 
@@ -9,17 +10,24 @@ import { subscribeToMemberStateUpdated } from "../../../services/memberStateEven
 // 儀錶板完成學習後會發出 "xp-updated"，收到就重新讀取。
 // 訪客頁（/demo）不可使用：這裡會讀取會員資料。
 export function useMemberXp() {
-  const [totalXp, setTotalXp] = useState(getCachedXp);
+  const { user } = useMember();
+  const memberId = user.userId;
+  const [balance, setBalance] = useState(() => ({
+    memberId,
+    xp: getCachedMember()?.userId === memberId ? getCachedXp() : undefined,
+  }));
 
   useEffect(() => {
     let alive = true;
+    let latestRequest = 0;
     function load() {
+      const request = ++latestRequest;
       getMemberXp()
         .catch(() => null)
         .then((xp) => {
-          // 資料回來前就換頁也要記住，下一頁才不會又是占位
+          if (!alive || request !== latestRequest || getCachedMember()?.userId !== memberId) return;
           setCachedXp(xp);
-          if (alive) setTotalXp(xp);
+          setBalance({ memberId, xp });
         });
     }
     load();
@@ -28,7 +36,7 @@ export function useMemberXp() {
       alive = false;
       unsubscribe();
     };
-  }, []);
+  }, [memberId]);
 
-  return toSidebarStats(totalXp);
+  return toSidebarStats(balance.memberId === memberId ? balance.xp : undefined);
 }

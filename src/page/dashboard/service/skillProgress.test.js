@@ -22,7 +22,7 @@ test("aggregates overall and per-category completion, ignoring unknown completed
   const result = aggregateSkillProgress(catalog, {
     catalogVersion: 12,
     revision: "9223372036854775807",
-    completedSkillIds: ["h1", "c1", "unknown"],
+    completedSkillIds: ["h1", "h1", "c1", "unknown"],
   });
   assert.equal(result.total, 5);
   assert.equal(result.completed, 2);
@@ -65,25 +65,57 @@ function responseFor(version, revision = "0") {
     : { catalogVersion: version, revision, completedSkillIds: ["h1"] };
 }
 
-test("retries once when the catalog and progress versions differ, preserving revision", async () => {
-  const versions = [
-    { "/skills": 12, "/progress": 11 },
-    { "/skills": 12, "/progress": 12 },
-  ];
-  let requestCount = 0;
+test("loads matching versions once and shows zero progress for a new member", async () => {
+  const calls = [];
   const result = await loadSkillProgress({
     request: async (path) => {
-      const attempt = Math.floor(requestCount / 2);
-      requestCount += 1;
-      const data = responseFor(versions[attempt][path], "9223372036854775807")(path);
-      return data;
+      calls.push(path);
+      return path === "/skills" ? catalog : {
+        catalogVersion: 12,
+        revision: "0",
+        completedSkillIds: [],
+      };
     },
   });
 
-  assert.equal(requestCount, 4);
+  assert.deepEqual(calls, ["/skills", "/progress"]);
   assert.equal(result.catalogVersion, 12);
+  assert.equal(result.revision, "0");
+  assert.equal(result.total, 5);
+  assert.equal(result.completed, 0);
+  assert.equal(result.percent, 0);
+  assert.deepEqual(result.categories.map(({ completed, total, percent }) => [completed, total, percent]), [
+    [0, 2, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0],
+  ]);
+});
+
+test("uses both responses from the single retry and preserves the new revision", async () => {
+  const responses = [
+    {
+      "/skills": catalog,
+      "/progress": { catalogVersion: 11, revision: "2", completedSkillIds: ["h1"] },
+    },
+    {
+      "/skills": { ...catalog, catalogVersion: 13, skills: [{ skillId: "new", categoryId: "css" }] },
+      "/progress": { catalogVersion: 13, revision: "9223372036854775807", completedSkillIds: ["new"] },
+    },
+  ];
+  const calls = [];
+  const result = await loadSkillProgress({
+    request: async (path) => {
+      const attempt = Math.floor(calls.length / 2);
+      calls.push(path);
+      return responses[attempt][path];
+    },
+  });
+
+  assert.deepEqual(calls, ["/skills", "/progress", "/skills", "/progress"]);
+  assert.equal(result.catalogVersion, 13);
   assert.equal(result.revision, "9223372036854775807");
   assert.equal(result.completed, 1);
+  assert.equal(result.total, 1);
+  assert.equal(result.percent, 100);
+  assert.deepEqual(result.categories.map(({ id }) => id), ["css"]);
 });
 
 test("reports a version mismatch after the single retry", async () => {
@@ -100,19 +132,21 @@ test("reports a version mismatch after the single retry", async () => {
   assert.equal(requestCount, 4);
 });
 
-test("propagates API failures without retrying the request", async () => {
-  const failure = new Error("API unavailable");
-  let requestCount = 0;
-  await assert.rejects(
-    loadSkillProgress({
-      request: async (path) => {
-        requestCount += 1;
-        if (path === "/progress") throw failure;
-        return responseFor(12)(path);
-      },
-    }),
-    (error) => error === failure,
-  );
-  assert.equal(requestCount, 2);
-});
+for (const endpoint of ["/skills", "/progress"]) {
+  test(`propagates a failure from ${endpoint} without retrying`, async () => {
+    const failure = new Error("API unavailable");
+    const calls = [];
+    await assert.rejects(
+      loadSkillProgress({
+        request: async (path) => {
+          calls.push(path);
+          if (path === endpoint) throw failure;
+          return responseFor(12)(path);
+        },
+      }),
+      (error) => error === failure,
+    );
+    assert.deepEqual(calls, ["/skills", "/progress"]);
+  });
+}
 

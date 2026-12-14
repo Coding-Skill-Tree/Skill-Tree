@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ApiRequestError } from "../../../../services/api.js";
 import "./LevelOverview.css";
 import {
   getLevelProgress,
@@ -6,7 +7,7 @@ import {
 } from "../../service/levelService.js";
 import { getMemberXp } from "../../service/memberXpService.js";
 
-const LevelOverview = () => {
+const LevelOverview = ({ onUnauthorized }) => {
   //========升級通知關閉控制=========
   const [isVisible, setIsVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
@@ -33,8 +34,13 @@ const LevelOverview = () => {
         }
         previousXp.current = currentXp;
         setTotalXp(currentXp);
-      } catch {
-        if (isMounted) setErrorMessage("等級資料暫時無法載入，請稍後重試。");
+      } catch (error) {
+        if (!isMounted) return;
+        if (error instanceof ApiRequestError && error.status === 401) {
+          onUnauthorized();
+          return;
+        }
+        setErrorMessage("等級資料暫時無法載入，請稍後重試。");
       } finally {
         if (isMounted) setIsLoading(false);
       }
@@ -50,7 +56,7 @@ const LevelOverview = () => {
       isMounted = false;
       window.removeEventListener("xp-updated", handleXpUpdate);
     };
-  }, [reloadCount]);
+  }, [reloadCount, onUnauthorized]);
 
   if (errorMessage) {
     return (

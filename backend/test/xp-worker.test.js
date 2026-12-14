@@ -93,6 +93,10 @@ test('processing writes the ledger and acknowledges the event in the same transa
   assert.deepEqual(ledgerCall.values, [event.eventId, event.userId, 150, 'skill.first_pass']);
   assert.deepEqual(completeCall.values, [event.eventId, event.leaseToken, 150]);
   const snapshotCall = pool.calls.find((call) => call.sql.includes('SELECT event.event_id'));
+  assert.equal(pool.calls[0].sql, 'BEGIN ISOLATION LEVEL READ COMMITTED');
+  assert.match(pool.calls[1].sql, /pg_advisory_xact_lock/u);
+  assert.deepEqual(pool.calls[1].values, [event.userId]);
+  assert.equal(pool.calls[2], snapshotCall);
   assert.match(snapshotCall.sql, /skill_catalog_node_types/u);
   assert.deepEqual(snapshotCall.values, [event.eventId, event.payload.catalogVersion]);
   assert.equal(pool.calls.at(-2).sql, 'COMMIT');

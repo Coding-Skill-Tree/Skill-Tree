@@ -21,10 +21,10 @@ class XpEventError extends Error {
   }
 }
 
-async function inTransaction(pool, operation) {
+async function inTransaction(pool, operation, beginStatement = 'BEGIN') {
   const client = await pool.connect();
   try {
-    await client.query('BEGIN');
+    await client.query(beginStatement);
     const result = await operation(client);
     await client.query('COMMIT');
     return result;
@@ -116,6 +116,10 @@ function validateEnvelope(event) {
 export async function processXpOutboxEvent(pool, event) {
   validateEnvelope(event);
   return inTransaction(pool, async (client) => {
+    // 負數 advisory key 保留給同會員的 XP 入帳，與 migration 的正數鎖區隔。
+    // 先取鎖再執行查詢，讓 READ COMMITTED 看見前一筆入帳交易的提交。
+    await client.query('SELECT pg_advisory_xact_lock(-($1::bigint))', [event.userId]);
+
     const locked = await client.query(
       `SELECT event.event_id::text AS "eventId",
               event.user_id::text AS "userId",
@@ -124,7 +128,7 @@ export async function processXpOutboxEvent(pool, event) {
               event.source_id AS "sourceId",
               event.event_type AS "eventType",
               event.lease_token::text AS "leaseToken",
-              event.lease_expires_at > now() AS "leaseActive",
+              event.lease_expires_at > clock_timestamp() AS "leaseActive",
               event.payload,
               snapshot.node_type AS "nodeType"
        FROM xp_outbox AS event
@@ -212,14 +216,14 @@ export async function processXpOutboxEvent(pool, event) {
            lease_token = NULL, lease_expires_at = NULL, last_error = NULL,
            last_error_code = NULL, terminal_at = NULL
        WHERE event_id = $1 AND status = 'processing'
-         AND lease_token = $2 AND lease_expires_at > now()`,
+         AND lease_token = $2 AND lease_expires_at > clock_timestamp()`,
       [event.eventId, event.leaseToken, amount],
     );
     if (completed.rowCount !== 1) {
       throw new XpEventError('LEASE_LOST_DURING_PROCESSING', 'Lease expired before event acknowledgement');
     }
     return { status: 'completed', amount };
-  });
+  }, 'BEGIN ISOLATION LEVEL READ COMMITTED');
 }
 
 function isPermanentFailure(error) {
