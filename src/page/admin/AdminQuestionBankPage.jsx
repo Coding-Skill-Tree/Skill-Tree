@@ -84,7 +84,7 @@ export default function AdminQuestionBankPage({ admin, onLogout }) {
     <AdminLayout activePage="questions" breadcrumb="題庫管理" questionCount={total} admin={admin} onLogout={onLogout}>
       <main className="admin-content question-bank-content">
         <section className="admin-page-heading">
-          <div><span className="page-eyebrow">QUESTION LIBRARY <i>/</i> E-02</span><h1>題庫管理</h1><p>搜尋題目、瀏覽分類，並整理題庫內容。</p></div>
+          <div><span className="page-eyebrow">QUESTION LIBRARY</span><h1>題庫管理</h1><p>搜尋題目、瀏覽分類，並整理題庫內容。</p></div>
           <a className="admin-primary-button" href="/admin/questions/new"><AdminIcon name="plus" size={17}/>新增題目</a>
         </section>
 
