@@ -1,0 +1,90 @@
+/* B-04 preview animation for the skill unlock notice. */
+.sut-layer {
+  --sut-accent: #c6f36a;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.sut-layer[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sut-layer::backdrop {
+  background: rgba(5, 9, 5, .68);
+}
+
+.sut-card {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 394px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 21px 24px 22px;
+  border: 1px solid #4d6640;
+  border-radius: 21px;
+  background: radial-gradient(ellipse at 50% -10%, rgba(128,166,65,.15), transparent 53%), #1b2419;
+  box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 0 1px rgba(198,243,106,.035) inset;
+  color: #eef4e8;
+  text-align: center;
+  pointer-events: auto;
+  animation: sut-enter .48s cubic-bezier(.16,1,.3,1) both;
+}
+
+.sut-topline { position: absolute; inset: 0 65px auto; height: 2px; background: linear-gradient(90deg,transparent,var(--sut-accent),transparent); opacity: .8; }
+.sut-close { position: absolute; right: 16px; top: 15px; z-index: 2; width: 32px; height: 32px; border: 1px solid #364531; border-radius: 9px; background: #273126; color: #a9b8a3; font: inherit; font-size: 23px; line-height: 1; cursor: pointer; }
+.sut-close:hover { color: #fff; background: #354430; }
+.sut-close:focus-visible { outline: 2px solid var(--sut-accent); outline-offset: 3px; }
+.sut-header { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 6px 20px 0; }
+.sut-status-dot { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid #5f8d50; border-radius: 50%; color: #caeda6; background: #2f4a2c; font-size: 12px; }
+.sut-eyebrow { color: #b2d985; font-size: 10px; letter-spacing: .16em; font-weight: 850; }
+.sut-visual { position: relative; display: grid; place-items: center; height: 136px; margin-top: 4px; }
+.sut-halo { position: absolute; width: 130px; height: 130px; border-radius: 50%; border: 1px solid rgba(198,243,106,.18); background: radial-gradient(circle,rgba(178,225,91,.19), transparent 68%); animation: sut-halo 1.05s ease-out both; }
+.sut-halo::after { content: ''; position: absolute; inset: 12px; border-radius: 50%; border: 1px dashed rgba(198,243,106,.15); }
+.sut-icon-frame { position: relative; display: grid; place-items: center; width: 88px; height: 88px; border: 2px solid #e1ff9e; border-bottom: 6px solid #95c43b; border-radius: 25px; background: linear-gradient(140deg,#e0fb9c,#b9e85b 67%,#a0d444); color: #203212; box-shadow: 0 13px 26px rgba(104,155,38,.22), 0 0 30px rgba(198,243,106,.10); animation: sut-pop .6s .10s cubic-bezier(.2,1.4,.3,1) both; }
+.sut-icon-content { display: block; width: 40px; height: 40px; }
+.sut-spark { position: absolute; color: #dafa9a; line-height: 1; pointer-events: none; animation: sut-spark .62s .34s ease-out both; }
+.sut-spark-1 { top: 18px; left: calc(50% - 79px); font-size: 17px; }
+.sut-spark-2 { top: 25px; right: calc(50% - 83px); font-size: 24px; animation-delay: .46s; }
+.sut-spark-3 { bottom: 22px; left: calc(50% - 71px); font-size: 13px; animation-delay: .58s; }
+.sut-spark-4 { bottom: 20px; right: calc(50% - 73px); font-size: 16px; animation-delay: .52s; }
+.sut-title { margin: 0; color: #f0f8e7; font-size: 23px; letter-spacing: -.03em; line-height: 1.36; font-weight: 850; }
+.sut-subtitle { margin: 7px 0 20px; color: #a7b7a0; font-size: 12px; line-height: 1.6; }
+.sut-skill-list { display: grid; gap: 8px; max-height: min(40dvh, 330px); overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.sut-skill-block { border: 1px solid #3c5035; border-radius: 13px; background: #222f1f; padding: 14px 16px 16px; text-align: left; }
+.sut-skill-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sut-category { font-size: 10px; font-weight: 750; letter-spacing: .09em; color: #b6c8a9; }
+.sut-unlocked { flex: none; border: 1px solid #507347; border-radius: 99px; background: #30482b; padding: 4px 9px; color: #bbed9e; font-size: 10px; }
+.sut-skill-name { margin: 11px 0 6px; color: #ecf7e1; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+.sut-description { margin: 0; color: #a8b6a1; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.sut-hint { margin: 15px 0 0; color: #b1ce98; font-size: 11px; line-height: 1.65; }
+
+@keyframes sut-enter { from { opacity: 0; transform: translateY(-18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes sut-pop { 0% { transform: scale(.54) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.10) rotate(3deg); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes sut-halo { 0% { transform: scale(.63); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1.05); opacity: 1; } }
+@keyframes sut-spark { 0% { opacity: 0; transform: translateY(9px) scale(.5); } 60% { opacity: 1; } 100% { opacity: .86; transform: translateY(0) scale(1); } }
+
+@media (max-width: 600px) {
+  .sut-layer { align-items: center; justify-content: center; padding: 12px max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)); }
+  .sut-card { width: 100%; max-width: 410px; max-height: calc(100dvh - 24px); padding: 18px 18px 19px; border-radius: 18px; animation-name: sut-enter-mobile; }
+  .sut-visual { height: 118px; }
+  .sut-halo { width: 110px; height: 110px; }
+  .sut-icon-frame { width: 77px; height: 77px; border-radius: 21px; }
+  .sut-title { font-size: 21px; }
+  .sut-subtitle { margin-bottom: 15px; }
+  @keyframes sut-enter-mobile { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sut-card, .sut-icon-frame, .sut-halo, .sut-spark { animation: none !important; }
+}

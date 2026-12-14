@@ -2133,7 +2133,7 @@
           "Quizzes"
         ],
         "summary": "結算會員測驗",
-        "description": "重新由伺服器快照計分；五題都作答後才可結算。首次通過在同一交易寫入永久完成紀錄與 XP Outbox。",
+        "description": "重新由伺服器快照計分；五題都作答後才可結算。首次通過在同一交易寫入永久完成紀錄與 XP Outbox，並回傳本次新解鎖的節點。",
         "operationId": "completeQuizAttempt",
         "security": [
           {
@@ -4866,7 +4866,8 @@
               "correctCount",
               "passingScore",
               "passed",
-              "completedAt"
+              "completedAt",
+              "newlyUnlockedSkills"
             ],
             "properties": {
               "attemptId": {
@@ -4905,6 +4906,21 @@
               "completedAt": {
                 "type": "string",
                 "format": "date-time"
+              },
+              "newlyUnlockedSkills": {
+                "type": "array",
+                "description": "本次首次通過後滿足全部先修條件的新節點。未通過、重複結算或沒有新節點時為空陣列。",
+                "items": {
+                  "type": "object",
+                  "required": ["skillId", "title", "description", "categoryId", "categoryName"],
+                  "properties": {
+                    "skillId": { "type": "string" },
+                    "title": { "type": "string" },
+                    "description": { "type": "string" },
+                    "categoryId": { "type": "string" },
+                    "categoryName": { "type": "string" }
+                  }
+                }
               }
             }
           }

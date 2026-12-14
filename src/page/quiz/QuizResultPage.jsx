@@ -5,7 +5,8 @@ import { ArrowRight } from "iconoir-react";
 import { useState, useEffect } from "react";
 import { getQuizResult } from "../../services/quizzes.js";
 import { notifyMemberStateUpdated } from "../../services/memberStateEvents.js";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, useLocation } from "react-router";
+import SkillUnlockNotification from "../skill-map/components/SkillUnlockNotification.jsx";
 
 function isValidQuizResult(data, attemptId) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
@@ -118,10 +119,21 @@ function QuizResultPage() {
 
 function QuizResultContent({ attemptId }) {
   const navigate = useNavigate();
+  const { pathname, search, hash, state } = useLocation();
+  const notification = state?.newlyUnlockedSkills;
+  const [unlockedSkills, setUnlockedSkills] = useState(() =>
+    Array.isArray(notification) ? notification : [],
+  );
   const [result, setResult] = useState(null);
   const [isLoading, setIsLoading] = useState(Boolean(attemptId));
   const [loadError, setLoadError] = useState(attemptId ? "" : "缺少測驗識別碼");
   const [retryCount, setRetryCount] = useState(0);
+
+  useEffect(() => {
+    if (notification) {
+      navigate({ pathname, search, hash }, { replace: true, state: null });
+    }
+  }, [notification, navigate, pathname, search, hash]);
 
   // ============= 建立 useEffect 與依賴陣列 =============
   useEffect(() => {
@@ -311,6 +323,12 @@ function QuizResultContent({ attemptId }) {
           </button>
         </div>
       </div>
+      {isPassed && unlockedSkills.length > 0 && (
+        <SkillUnlockNotification
+          nodes={unlockedSkills}
+          onClose={() => setUnlockedSkills([])}
+        />
+      )}
     </section>
   );
 }

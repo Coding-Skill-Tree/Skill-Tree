@@ -868,7 +868,7 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal((await unknownSkill.json()).error.code, 'SKILL_NOT_FOUND');
   });
 
-  await t.test('member can complete a published node quiz and see its first-pass XP settle', async () => {
+  await t.test('member can complete a published node quiz and see its first-pass XP settle', async (t) => {
     const quizEmail = `it-quiz-${tag}@example.test`;
     const registration = await api('/api/auth/register', {
       method: 'POST',
@@ -888,6 +888,16 @@ test('Skill Tree API integration contract', async (t) => {
       body: { username: `Quiz_${tag.slice(0, 6)}`, avatarId: 'avatar-02' },
     });
     assert.equal(onboarding.status, 200);
+
+    // One branch opens immediately, while another still needs H02 as well.
+    await pool.query(
+      `INSERT INTO skill_prerequisites (skill_id, prerequisite_skill_id)
+       VALUES ('C01', 'H01'), ('J01', 'H01'), ('J01', 'H02')`,
+    );
+    t.after(() => pool.query(
+      `DELETE FROM skill_prerequisites
+       WHERE (skill_id, prerequisite_skill_id) IN (('C01', 'H01'), ('J01', 'H01'), ('J01', 'H02'))`,
+    ));
 
     const initialProgress = await api('/api/progress', { cookie: quizCookie });
     assert.deepEqual((await initialProgress.json()).data.completedSkillIds, []);
@@ -1015,7 +1025,18 @@ test('Skill Tree API integration contract', async (t) => {
       origin: appOrigin,
     });
     assert.equal(completed.status, 200);
-    assert.equal((await completed.json()).data.passed, true);
+    const firstPass = (await completed.json()).data;
+    assert.equal(firstPass.passed, true);
+    assert.deepEqual(firstPass.newlyUnlockedSkills.map((skill) => skill.skillId).sort(), ['C01', 'H02']);
+    assert.ok(firstPass.newlyUnlockedSkills[0].title);
+
+    const repeatedCompletion = await api('/api/quizzes/attempts/' + attempt.attemptId + '/complete', {
+      method: 'POST',
+      cookie: quizCookie,
+      origin: appOrigin,
+    });
+    assert.equal(repeatedCompletion.status, 200);
+    assert.deepEqual((await repeatedCompletion.json()).data.newlyUnlockedSkills, []);
 
     const anonymousResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result');
     assert.equal(anonymousResult.status, 401);
@@ -1086,7 +1107,9 @@ test('Skill Tree API integration contract', async (t) => {
       origin: appOrigin,
     });
     assert.equal(h02Completed.status, 200);
-    assert.equal((await h02Completed.json()).data.passed, true);
+    const h02Result = (await h02Completed.json()).data;
+    assert.equal(h02Result.passed, true);
+    assert.deepEqual(h02Result.newlyUnlockedSkills.map((skill) => skill.skillId).sort(), ['H03', 'J01']);
 
     const progressAfterH02 = await api('/api/progress', { cookie: quizCookie });
     assert.deepEqual((await progressAfterH02.json()).data.completedSkillIds, ['H01', 'H02']);
