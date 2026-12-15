@@ -5,12 +5,9 @@ export const MESSAGES = {
   email: "請輸入有效的 Email",
 };
 
-// Email：去掉前後空白，@ 後面的網域轉小寫，@ 前面保留大小寫
+// Email：去掉前後空白並整個轉小寫（同後端 backend/src/lib/validation.js 的 normalizeEmail）
 export function normalizeEmail(value) {
-  const trimmed = value.trim();
-  const at = trimmed.lastIndexOf("@");
-  if (at === -1) return trimmed;
-  return trimmed.slice(0, at) + "@" + trimmed.slice(at + 1).toLowerCase();
+  return value.trim().toLowerCase();
 }
 
 // 有效格式：local@domain，網域至少一個點、不含空白、最多 100 個字
