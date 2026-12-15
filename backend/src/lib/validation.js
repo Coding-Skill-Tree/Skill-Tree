@@ -12,16 +12,19 @@ export function isValidPassword(value) {
   return typeof value === 'string' && /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,25}$/.test(value);
 }
 
+// 與前端 src/page/member/reset_pwd/utils/validators.js 的 MESSAGES.password 相同
+const PASSWORD_MESSAGE = '密碼需由 8 ~ 25 個英文字母與數字組成';
+
 export function validateNewPassword(password, field = 'newPassword') {
   if (isValidPassword(password)) return;
-  throw validationError({ [field]: '密碼需為 8 到 25 個字，且包含英文字母與數字' });
+  throw validationError({ [field]: PASSWORD_MESSAGE });
 }
 
 export function validateRegistration(email, password) {
   const fields = {};
   if (!isValidEmail(email)) fields.email = '請輸入有效的 Email';
   if (!isValidPassword(password)) {
-    fields.password = '密碼需為 8 到 25 個字，且包含英文字母與數字';
+    fields.password = PASSWORD_MESSAGE;
   }
   if (Object.keys(fields).length) {
     throw validationError(fields);

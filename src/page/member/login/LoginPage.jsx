@@ -33,7 +33,7 @@ export default function LoginPage() {
       const member = await googleAuth(credential);
       navigate(member.onboardingCompleted ? ROUTES.learn : ROUTES.onboarding, { replace: true });
     } catch (error) {
-      const known = error instanceof ApiRequestError && ["ACCOUNT_SUSPENDED", "GOOGLE_ACCOUNT_MISMATCH", "GOOGLE_EMAIL_UNVERIFIED", "INVALID_GOOGLE_CREDENTIAL"].includes(error.code);
+      const known = error instanceof ApiRequestError && ["ACCOUNT_SUSPENDED", "GOOGLE_ACCOUNT_MISMATCH", "GOOGLE_EMAIL_UNVERIFIED", "INVALID_GOOGLE_CREDENTIAL", "RATE_LIMITED"].includes(error.code);
       setNotice({ id: Date.now(), text: known ? error.message : "系統錯誤，請稍後再試。" });
     } finally {
       setSubmitting(false);
@@ -58,7 +58,7 @@ export default function LoginPage() {
         setEmailError(error.fields.email);
       } else if (
         error instanceof ApiRequestError &&
-        (error.code === "TOO_MANY_ATTEMPTS" || error.code === "ACCOUNT_SUSPENDED")
+        ["TOO_MANY_ATTEMPTS", "RATE_LIMITED", "ACCOUNT_SUSPENDED"].includes(error.code)
       ) {
         setNotice({ id: Date.now(), text: error.message });
       } else if (error instanceof ApiRequestError && error.code === "INVALID_CREDENTIALS") {

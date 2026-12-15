@@ -14,7 +14,7 @@ export const RESET_TEXT = {
   invalidCode: "驗證碼無效、已過期或已達輸入次數上限。請重新申請驗證碼。",
   passwordLabel: "新密碼",
   confirmLabel: "確認新密碼",
-  passwordHint: "8 到 25 個字元，需含英文字母與數字",
+  passwordHint: "8 ~ 25 個英文字母與數字，兩者至少各包含一個",
   submitLabel: "重設密碼",
   sendingLabel: "重設中…",
   requestNewCode: "重新申請驗證碼",
