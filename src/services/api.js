@@ -12,7 +12,28 @@ export class ApiRequestError extends Error {
         this.fields = error.fields;
     }
 }
+let memberXpRequest;
+
+export function invalidateMemberXpRequest() {
+    memberXpRequest = undefined;
+}
+
 export async function apiRequest(path, init = {}) {
+    if (path !== "/me/xp" || Object.keys(init).length > 0) {
+        return requestJson(path, init);
+    }
+
+    // The sidebar and dashboard cards can all read XP in the same render.
+    if (!memberXpRequest) {
+        const request = requestJson(path, init).finally(() => {
+            if (memberXpRequest === request) invalidateMemberXpRequest();
+        });
+        memberXpRequest = request;
+    }
+    return memberXpRequest;
+}
+
+async function requestJson(path, init) {
     const headers = new Headers(init.headers);
     if (init.body !== undefined && !headers.has("Content-Type")) {
         headers.set("Content-Type", "application/json");

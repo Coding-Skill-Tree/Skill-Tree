@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
+import { invalidateMemberXpRequest } from "../../services/api.js";
 import { getMe } from "../../services/memberAuth.js";
+import { subscribeToMemberStateUpdated } from "../../services/memberStateEvents.js";
 import { ROUTES } from "../member/profile/data/profileContent.js";
 import PageStatus from "../member/profile/components/PageStatus/PageStatus.jsx";
 import { MemberContext } from "./memberContext.js";
@@ -19,6 +21,7 @@ export default function RequireMember({ children }) {
   const [status, setStatus] = useState(cached ? "ready" : "loading"); // loading | error | ready
   const [redirect, setRedirect] = useState(null);
   const [attempt, setAttempt] = useState(0);
+  const [memberDataRevision, setMemberDataRevision] = useState(0);
   // 幾個受保護的路由共用同一個 RequireMember 實例，換頁時要靠網址觸發重新確認，不然登入過期了也不會被導走
   const { pathname } = useLocation();
 
@@ -34,6 +37,7 @@ export default function RequireMember({ children }) {
       currentMember.current = null;
       setCachedMember(null);
       setCachedXp(undefined);
+      invalidateMemberXpRequest();
       setUser(null);
       setRedirect(outcome.redirect);
       return false;
@@ -46,6 +50,7 @@ export default function RequireMember({ children }) {
 
     if (currentMember.current?.userId !== outcome.user.userId) {
       setCachedXp(undefined);
+      invalidateMemberXpRequest();
     }
     currentMember.current = outcome.user;
     setCachedMember(outcome.user);
@@ -76,6 +81,24 @@ export default function RequireMember({ children }) {
     };
   }, [applySession, attempt, beginVerification, pathname]);
 
+  useEffect(() => {
+    function refreshMemberData() {
+      invalidateMemberXpRequest();
+      setMemberDataRevision((revision) => revision + 1);
+    }
+
+    function refreshWhenVisible() {
+      if (document.visibilityState === "visible") refreshMemberData();
+    }
+
+    const unsubscribe = subscribeToMemberStateUpdated(refreshMemberData);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      unsubscribe();
+    };
+  }, []);
+
   const updateMember = useCallback((updated) => {
     if (!updated || currentMember.current?.userId !== updated.userId) return;
     currentMember.current = updated;
@@ -83,8 +106,8 @@ export default function RequireMember({ children }) {
     setUser(updated);
   }, []);
   const value = useMemo(
-    () => ({ user, updateMember, beginVerification, acceptVerifiedMember, invalidateSession }),
-    [user, updateMember, beginVerification, acceptVerifiedMember, invalidateSession],
+    () => ({ user, updateMember, beginVerification, acceptVerifiedMember, invalidateSession, memberDataRevision }),
+    [user, updateMember, beginVerification, acceptVerifiedMember, invalidateSession, memberDataRevision],
   );
 
   if (redirect) return <Navigate to={redirect} replace />;

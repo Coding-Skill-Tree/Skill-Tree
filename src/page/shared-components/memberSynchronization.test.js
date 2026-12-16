@@ -27,7 +27,7 @@ test("shared session rejects old identity, unauthorized and XP responses", async
     export const useRef = value => useState(() => ({ current: value }))[0];
     export const useMemo = create => create();
     export const useCallback = callback => callback;
-    export const useEffect = effect => { state().effect = effect; };
+    export const useEffect = effect => { state().effects.push(effect); };
   `);
   const router = moduleUrl('export const Navigate = "navigate"; export const useLocation = () => ({ pathname: "/dashboard" });');
   const pageStatus = moduleUrl('export default "page-status";');
@@ -50,7 +50,10 @@ test("shared session rejects old identity, unauthorized and XP responses", async
     },
   });
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+  const originalDocument = Object.getOwnPropertyDescriptor(globalThis, "document");
+  const document = Object.assign(new EventTarget(), { visibilityState: "visible" });
   Object.defineProperty(globalThis, "window", { configurable: true, value: new EventTarget() });
+  Object.defineProperty(globalThis, "document", { configurable: true, value: document });
   t.after(() => {
     hooks.deregister();
     setCachedMember(undefined);
@@ -58,6 +61,8 @@ test("shared session rejects old identity, unauthorized and XP responses", async
     delete globalThis[key];
     if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow);
     else delete globalThis.window;
+    if (originalDocument) Object.defineProperty(globalThis, "document", originalDocument);
+    else delete globalThis.document;
   });
 
   const { default: RequireMember } = await import("./RequireMember.jsx");
@@ -68,6 +73,7 @@ test("shared session rejects old identity, unauthorized and XP responses", async
   const render = (state, component) => {
     globalThis[key] = state;
     state.index = 0;
+    state.effects = [];
     return component();
   };
   const renderProvider = (state) => render(state, () => RequireMember({ children: "protected" }));
@@ -82,7 +88,7 @@ test("shared session rejects old identity, unauthorized and XP responses", async
       setCachedXp(100);
       const provider = model();
       const operations = renderProvider(provider).props.value;
-      const stop = provider.effect();
+      const stop = provider.effects[0]();
       try {
         const outdated = operations.beginVerification();
         const current = operations.beginVerification();
@@ -124,7 +130,7 @@ test("shared session rejects old identity, unauthorized and XP responses", async
   });
 
   await t.test("unmounted and replaced member XP cannot contaminate B or its remount", async (caseTest) => {
-    const replies = Array.from({ length: 3 }, () => Promise.withResolvers());
+    const replies = Array.from({ length: 2 }, () => Promise.withResolvers());
     let index = 0;
     caseTest.mock.method(globalThis, "fetch", () => replies[index++].promise);
     setCachedMember(a);
@@ -132,23 +138,24 @@ test("shared session rejects old identity, unauthorized and XP responses", async
     const aMounted = { ...model(), context: { user: a } };
     const aUnmounted = { ...model(), context: { user: a } };
     render(aMounted, useMemberXp);
-    const stopMounted = aMounted.effect();
+    const stopMounted = aMounted.effects[0]();
     render(aUnmounted, useMemberXp);
-    const stopUnmounted = aUnmounted.effect();
+    const stopUnmounted = aUnmounted.effects[0]();
     stopUnmounted();
+    assert.equal(index, 1, "concurrent consumers for A share one network request");
 
     const provider = model();
     const operations = renderProvider(provider).props.value;
     operations.acceptVerifiedMember(operations.beginVerification(), b);
     const bMounted = { ...model(), context: { user: b } };
     assert.equal(render(bMounted, useMemberXp).xp, "—");
-    const stopB = bMounted.effect();
+    const stopB = bMounted.effects[0]();
     try {
-      replies[2].resolve(reply({ totalXp: "0" }));
+      assert.equal(index, 2, "B starts a separate request before A finishes");
+      replies[1].resolve(reply({ totalXp: "0" }));
       await setImmediate();
       assert.equal(render(bMounted, useMemberXp).xp, 0);
       replies[0].resolve(reply({ totalXp: "101" }));
-      replies[1].resolve(reply({ totalXp: "102" }));
       await setImmediate();
       assert.equal(getCachedXp(), 0);
       assert.equal(render(bMounted, useMemberXp).xp, 0);
@@ -157,5 +164,28 @@ test("shared session rejects old identity, unauthorized and XP responses", async
       stopMounted();
       stopB();
     }
+  });
+
+  await t.test("returning to the foreground refreshes only the current tab", (caseTest) => {
+    const setItem = caseTest.mock.fn();
+    globalThis.window.localStorage = { setItem };
+    setCachedMember(a);
+    const provider = model();
+    assert.equal(renderProvider(provider).props.value.memberDataRevision, 0);
+    const stop = provider.effects[1]();
+    function setVisibility(visibilityState) {
+      document.visibilityState = visibilityState;
+      document.dispatchEvent(new Event("visibilitychange"));
+    }
+
+    setVisibility("hidden");
+    assert.equal(renderProvider(provider).props.value.memberDataRevision, 0);
+    setVisibility("visible");
+    assert.equal(renderProvider(provider).props.value.memberDataRevision, 1);
+    assert.equal(setItem.mock.callCount(), 0);
+    stop();
+    setVisibility("hidden");
+    setVisibility("visible");
+    assert.equal(renderProvider(provider).props.value.memberDataRevision, 1);
   });
 });

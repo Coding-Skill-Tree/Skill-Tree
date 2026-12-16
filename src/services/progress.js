@@ -1,6 +1,6 @@
-import { apiRequest } from "./api";
-export function getMemberProgress() {
-  return apiRequest("/progress");
+import { apiRequest } from "./api.js";
+export function getMemberProgress({ signal } = {}) {
+  return apiRequest("/progress", { signal });
 }
 
 export function getMemberHistory(skillId, limit = 10, cursor = null) {
