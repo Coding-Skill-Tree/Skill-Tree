@@ -281,14 +281,10 @@
 .category-panel-foot b { width: 5px; height: 5px; border-radius: 50%; background: var(--color-primary); }
 
 .recent-list { display: grid; gap: 0; margin: 16px 0 15px; padding: 0; list-style: none; }
-.recent-item { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 67px; border-bottom: 1px solid #2a3227; }
-.recent-index { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #343d2d; border-radius: 8px; background: #20271d; color: #a9cf69; font-size: 9px; font-variant-numeric: tabular-nums; font-weight: 700; }
-.recent-index-2 { color: #8fc7d1; }.recent-index-3 { color: #d3af72; }
-.recent-copy { display: grid; min-width: 0; gap: 3px; }
-.recent-id { overflow: hidden; color: #a6ae9d; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-.recent-id i { padding: 0 3px; color: #596352; font-style: normal; }
-.recent-copy strong { overflow: hidden; color: #dbe1d4; font-size: 12px; font-weight: 570; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
-.recent-copy small { display: inline-flex; align-items: center; gap: 4px; color: #a6ae9d; font-size: 11px; }
+.recent-item { display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid #2a3227; }
+.recent-id { flex: 0 0 auto; max-width: 30%; overflow: hidden; padding: 3px 8px; border: 1px solid #34402f; border-radius: 999px; background: #1e251c; color: #b3bea8; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.recent-prompt { flex: 1 1 auto; min-width: 0; overflow: hidden; color: #dbe1d4; font-size: 12px; font-weight: 570; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+.recent-item .question-status { flex: 0 0 auto; }
 .question-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border: 1px solid #35432a; border-radius: 999px; background: #202a18; color: #bbd88e; font-size: 11px; white-space: nowrap; }
 .question-status > span { width: 5px; height: 5px; border-radius: 50%; background: #a6d75a; }
 .question-status.is-draft { border-color: #4a402b; background: #2b271c; color: #e1c27d; }
@@ -320,7 +316,7 @@
 
 .question-table-wrap { width: 100%; overflow-x: auto; }
 .question-table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
-.question-table th { height: 42px; padding: 0 13px; border-bottom: 1px solid #30392c; background: #1a2018; color: #939e88; font-size: 10px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.question-table th { height: 48px; padding: 0 13px; vertical-align: middle; border-bottom: 1px solid #30392c; background: #1a2018; color: #939e88; font-size: 10px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
 .question-table th:first-child,.question-table td:first-child { padding-left: 21px; }
 .question-table th:last-child,.question-table td:last-child { padding-right: 21px; }
 .question-table td { height: 62px; padding: 9px 13px; border-bottom: 1px solid #2a3227; color: #c5cdbd; font-size: 12px; vertical-align: middle; }
@@ -481,8 +477,8 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
 
 /* Match the shared UI guide's readable text and touch-target baseline. */
 .admin-breadcrumb,.admin-nav-link,.admin-primary-button,.admin-logout-button,.admin-page-heading p,
-.stat-label-row,.stat-helper,.panel-link,.category-name,.category-count,.recent-copy strong,
-.recent-copy small,.question-status,.admin-data-note,
+.stat-label-row,.stat-helper,.panel-link,.category-name,.category-count,.recent-prompt,
+.question-status,.admin-data-note,
 .question-list-heading h2,.question-total,.question-search-field input,.question-filter-select select,
 .filter-reset-button,.question-table th,.question-table td,.question-id,.question-prompt-link,
 .question-category,.question-updated,.admin-secondary-button,.question-editor-back,
@@ -765,11 +761,8 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
   .category-list { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
   .category-name { font-size: 12px; }
   .category-panel-foot { margin-top: 17px; }
-  .recent-item { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 8px 0; }
-  .recent-index { width: 25px; height: 25px; }
-  .question-status { grid-column: 2; width: max-content; margin-top: -1px; }
-  .recent-copy strong { white-space: normal; }
-  .admin-data-note { margin-top: 13px; font-size: 14px; }
+  .recent-item { padding: 8px 0; }
+  .question-status { grid-column: 2; width: max-content; margin-top: -1px; }  .admin-data-note { margin-top: 13px; font-size: 14px; }
   .question-list-heading { align-items: flex-start; flex-direction: column; gap: 10px; padding: 17px 14px 13px; }
   .question-toolbar { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 14px; }
   .question-search-field { grid-column: auto; }

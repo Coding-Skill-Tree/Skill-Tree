@@ -5,13 +5,6 @@ import AdminLayout from "./AdminLayout";
 
 const categoryColors = ["mint", "blue", "violet", "amber", "coral", "teal"];
 
-function formatDate(value) {
-  if (!value) return "—";
-  return new Intl.DateTimeFormat("zh-TW", {
-    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
-  }).format(new Date(value));
-}
-
 function StatCard({ icon, label, value, helper, tone }) {
   return (
     <article className="stat-card">
@@ -61,10 +54,10 @@ function RecentQuestionsPanel({ questions }) {
       </div>
       {questions.length === 0 ? <div className="admin-panel-empty">目前還沒有題目，新增後會顯示在這裡。</div> : (
         <ul className="recent-list">
-          {questions.map((question, index) => (
+          {questions.map((question) => (
             <li className="recent-item" key={question.id}>
-              <span className={`recent-index recent-index-${(index % 3) + 1}`}>{String(index + 1).padStart(2, "0")}</span>
-              <div className="recent-copy"><span className="recent-id">#{question.id} <i>·</i> {question.category}</span><strong>{question.prompt}</strong><small><AdminIcon name="clock" size={13}/>{formatDate(question.updatedAt)}</small></div>
+              <span className="recent-id">{question.category}</span>
+              <strong className="recent-prompt">{question.prompt}</strong>
               <span className={`question-status${question.status === "draft" ? " is-draft" : ""}`}><span />{question.status === "draft" ? "草稿" : "已發布"}</span>
             </li>
           ))}
