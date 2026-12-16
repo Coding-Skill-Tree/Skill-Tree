@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import PageHeader from "../shared-components/PageHeader.jsx";
 import Sidebar from "../shared-components/sidebar/Sidebar.jsx";
 import { useSidebarMember } from "../shared-components/sidebar/useSidebarMember.js";
-import CatalogSkillMap from "./components/CatalogSkillMap.jsx";
+import CatalogSkillMap from "./components/Catalog/CatalogSkillMap.jsx";
 import SkillMapEmptyState from "./components/SkillMapEmptyState.jsx";
 import { useSkillCatalog } from "./hooks/useSkillCatalog.js";
 import "./style/skill-map.css";
@@ -62,7 +62,13 @@ function OfficialSkillMapPage() {
           />
         )}
         {catalogStatus === "ready" && (
-          <CatalogSkillMap catalog={catalog} nodes={skillNodes} />
+          <CatalogSkillMap
+            key={member.user.userId}
+            catalog={catalog}
+            nodes={skillNodes}
+            memberStats={member.stats}
+            onRetryCatalog={retryCatalog}
+          />
         )}
       </main>
     </div>
