@@ -1,7 +1,7 @@
 import "./AuthCard.css";
 
 // 頁面外框：頁首下方置中的一張卡片，標題用 h1。
-function AuthCard({ title, description, children, footer }) {
+function AuthCard({ title, description, children }) {
   return (
     <main className="auth-main">
       <section className="auth-card" aria-labelledby="auth-card-title">
@@ -13,7 +13,6 @@ function AuthCard({ title, description, children, footer }) {
         </div>
         {children}
       </section>
-      {footer}
     </main>
   );
 }
