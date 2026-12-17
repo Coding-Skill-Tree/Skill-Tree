@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import { googleAuth } from "../../../services/memberAuth.js";
-import { ROUTES } from "../../member/forget_pwd/data/authContent.js";
+import { ROUTES } from "../data/authRoutes.js";
 import { getGoogleErrorMessage } from "./googleSignInErrors.js";
 
 // 登入頁與註冊頁共用的 Google 登入處理。

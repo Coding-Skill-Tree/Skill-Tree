@@ -9,7 +9,7 @@ import GoogleButton from "../../auth/components/GoogleButton.jsx";
 import { registerMember } from "../../../services/memberAuth.js";
 import { useGoogleSignIn } from "../../auth/hooks/useGoogleSignIn.js";
 import { normalizeEmail, validateConfirm, validateEmail, validatePassword } from "../../auth/utils/validators.js";
-import { ROUTES } from "../forget_pwd/data/authContent.js";
+import { ROUTES } from "../../auth/data/authRoutes.js";
 import "./RegisterPage.css";
 
 const TEXT = {

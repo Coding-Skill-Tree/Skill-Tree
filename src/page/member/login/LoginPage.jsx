@@ -9,7 +9,7 @@ import PasswordField from "../../auth/components/fields/PasswordField.jsx";
 import { loginMember } from "../../../services/memberAuth.js";
 import { useGoogleSignIn } from "../../auth/hooks/useGoogleSignIn.js";
 import { normalizeEmail, validateEmail } from "../../auth/utils/validators.js";
-import { ROUTES } from "../forget_pwd/data/authContent.js";
+import { ROUTES } from "../../auth/data/authRoutes.js";
 import "./LoginPage.css";
 
 export default function LoginPage() {

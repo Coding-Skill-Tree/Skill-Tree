@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { PROFILE_TEXT, ROUTES } from "../../data/profileContent.js";
+import { PROFILE_TEXT } from "../../data/profileContent.js";
+import { ROUTES } from "../../../../shared-components/memberShellContent.js";
 import { formatJoinDate } from "../../utils/formatJoinDate.js";
 import { ApiRequestError } from "../../../../../services/api.js";
 import { updateMe } from "../../../../../services/memberAuth.js";
