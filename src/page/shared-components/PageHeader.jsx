@@ -4,10 +4,9 @@ import Brand from "./Brand.jsx";
 import "./PageHeader.css";
 import AvatarMenu from "./AvatarMenu.jsx";
 
-// 登入後頁面共用的頁首。avatarSrc 由頁面傳入（通常是 useSidebarMember 的 avatar.image）；
-// 沒有圖片（null / undefined）時用預設頭像。
+
 export default function PageHeader({
-  title = "選擇前端學習技能",
+  title,
   description = "",
   eyebrow = "",
   onOpenMobileNav,

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { RESET_TEXT, ROUTES } from "./data/resetContent.js";
 import { normalizeEmail, validateConfirm, validateEmail, validatePassword } from "../../auth/utils/validators.js";
 import { ApiRequestError } from "../../../services/api.js";
@@ -80,9 +80,9 @@ function ResetPasswordPage() {
         description={done ? RESET_TEXT.successDescription : RESET_TEXT.description}
       >
         {done ? (
-          <a className="btn btn-primary btn-large btn-block" href={ROUTES.login}>
+          <Link className="btn btn-primary btn-large btn-block" to={ROUTES.login}>
             {RESET_TEXT.goLogin}
-          </a>
+          </Link>
         ) : (
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <TextField
@@ -138,7 +138,7 @@ function ResetPasswordPage() {
                 {sending ? RESET_TEXT.sendingLabel : RESET_TEXT.submitLabel}
               </button>
               {cooldown <= 0 ? (
-                <a className="auth-text-link" href={ROUTES.forgotPassword}>{RESET_TEXT.requestNewCode}</a>
+                <Link className="auth-text-link" to={ROUTES.forgotPassword}>{RESET_TEXT.requestNewCode}</Link>
               ) : (
                 <span className="auth-text-link" aria-disabled="true">{RESET_TEXT.requestNewCode}（{cooldown}）</span>
               )}

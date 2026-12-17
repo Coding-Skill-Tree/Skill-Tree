@@ -925,7 +925,6 @@ progress::-moz-progress-bar {
   .sidebar.is-mobile-open {
     transform: translateX(0);
     visibility: visible;
-    /* 打開時立即可見，關閉按鈕才接得到焦點 */
     transition: transform 0.25s ease;
   }
   .sidebar-close {

@@ -13,7 +13,7 @@ import "./style.css";
 export default function Sidebar({
   activePage = "map",
   stats,
-  nickname = "前端學習者",
+  nickname,
   avatar = null,
   isMobileNavOpen = false,
   onCloseMobileNav = () => {},

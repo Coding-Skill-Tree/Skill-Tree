@@ -1,4 +1,4 @@
-/* 會員表單共用欄位（TextField、PasswordField）。顏色來自 src/style/variables.css。 */
+/* 會員表單共用欄位（TextField、PasswordField）。 */
 .text-field {
   display: flex;
   flex-direction: column;
@@ -50,7 +50,6 @@
   cursor: not-allowed;
 }
 
-/* 錯誤狀態：紅框加粗＋下方 ⚠ 文字 */
 .text-field-input[aria-invalid="true"] {
   border-color: var(--color-danger);
   border-width: 2px;
@@ -75,7 +74,6 @@
   font-weight: 600;
 }
 
-/* 輸入框右邊的眼睛按鈕（顯示／隱藏） */
 .text-field .text-field-toggle {
   display: inline-flex;
   flex: 0 0 48px;
