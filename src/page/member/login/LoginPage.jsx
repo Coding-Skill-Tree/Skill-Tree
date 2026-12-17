@@ -6,7 +6,8 @@ import { ApiRequestError } from "../../../services/api.js";
 import GoogleButton from "../../auth/components/GoogleButton.jsx";
 import TextField from "../../auth/components/fields/TextField.jsx";
 import PasswordField from "../../auth/components/fields/PasswordField.jsx";
-import { googleAuth, loginMember } from "../../../services/memberAuth.js";
+import { loginMember } from "../../../services/memberAuth.js";
+import { useGoogleSignIn } from "../../auth/hooks/useGoogleSignIn.js";
 import { normalizeEmail, validateEmail } from "../../auth/utils/validators.js";
 import { ROUTES } from "../forget_pwd/data/authContent.js";
 import "./LoginPage.css";
@@ -20,23 +21,10 @@ export default function LoginPage() {
   const [emailError, setEmailError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState(null);
+  const handleGoogle = useGoogleSignIn({ onNotice: setNotice, setSubmitting });
 
   const shownEmailError = emailError || (touched ? validateEmail(email) : "");
   const passwordError = passwordTouched && !password ? "請輸入密碼" : "";
-
-  async function handleGoogle(credential) {
-    setSubmitting(true);
-    setNotice(null);
-    try {
-      const member = await googleAuth(credential);
-      navigate(member.onboardingCompleted ? ROUTES.learn : ROUTES.onboarding, { replace: true });
-    } catch (error) {
-      const known = error instanceof ApiRequestError && ["ACCOUNT_SUSPENDED", "GOOGLE_ACCOUNT_MISMATCH", "GOOGLE_EMAIL_UNVERIFIED", "INVALID_GOOGLE_CREDENTIAL", "RATE_LIMITED"].includes(error.code);
-      setNotice({ id: Date.now(), text: known ? error.message : "系統錯誤，請稍後再試。" });
-    } finally {
-      setSubmitting(false);
-    }
-  }
 
   async function handleSubmit(event) {
     event.preventDefault();
