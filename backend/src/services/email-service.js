@@ -79,7 +79,7 @@ Skill Tree 團隊`;
 export async function sendPasswordResetCodeEmail({ to, code }) {
   const resetUrl = new URL(
     "/reset-password",
-    process.env.PUBLIC_APP_URL || "http://localhost:5173",
+    process.env.PUBLIC_APP_URL
   );
   const subject = "Skill Tree 密碼重設驗證碼";
   const text = `你的密碼重設驗證碼是：${code}\n請在 10 分鐘內前往以下頁面，輸入註冊 Email、驗證碼並設定新密碼：\n${resetUrl.toString()}\n若你沒有提出申請，請忽略此信。`;
