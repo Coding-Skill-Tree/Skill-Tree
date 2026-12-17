@@ -1,4 +1,4 @@
-// 註冊、重設密碼等頁共用的欄位元件（外觀是 member/register/RegisterPage.css 的 st-register-* 樣式）。
+// 註冊頁的欄位元件（外觀是 member/register/RegisterPage.css 的 st-register-* 樣式）。
 // 頁面要自己引入 "../../member/register/RegisterPage.css"。
 import { useState } from "react";
 import { Eye, EyeClosed } from "iconoir-react";
@@ -16,7 +16,7 @@ function describedByOf(id, showingError, hint) {
   return [showingError && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
 }
 
-// 文字欄位：標籤、輸入框、錯誤（紅框＋⚠＋文字）、提示
+// 文字欄位：標籤、輸入框、錯誤（紅框＋⚠＋文字）
 export function Field({
   id,
   label,
@@ -25,10 +25,7 @@ export function Field({
   onChange,
   onBlur,
   error,
-  hint,
   autoComplete,
-  inputMode,
-  inputRef,
   disabled,
   placeholder,
   fieldClass = "",
@@ -38,21 +35,18 @@ export function Field({
       <label htmlFor={id}>{label}</label>
       <input
         id={id}
-        ref={inputRef}
         type={type}
         className="st-register-input"
         value={value}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        inputMode={inputMode}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
         aria-invalid={Boolean(error)}
-        aria-describedby={describedByOf(id, Boolean(error), hint)}
+        aria-describedby={describedByOf(id, Boolean(error))}
       />
       {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
-      {hint && <p className="st-register-hint" id={`${id}-hint`}>{hint}</p>}
     </div>
   );
 }
@@ -67,7 +61,6 @@ export function PasswordField({
   error,
   showError = true,
   hint,
-  inputRef,
   disabled,
   fieldClass = "",
 }) {
@@ -80,7 +73,6 @@ export function PasswordField({
       <div className="st-register-password-row">
         <input
           id={id}
-          ref={inputRef}
           type={visible ? "text" : "password"}
           autoComplete="new-password"
           className="st-register-input"

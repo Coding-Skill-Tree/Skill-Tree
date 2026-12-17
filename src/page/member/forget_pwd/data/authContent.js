@@ -1,10 +1,7 @@
 // 忘記密碼頁的文字與路徑。
 // 重設密碼頁的文字放在 src/page/member/reset_pwd/data/resetContent.js。
 
-export const SITE_NAME = "Skill Tree";
-
 export const ROUTES = {
-  home: "/",
   login: "/login",
   register: "/register",
   onboarding: "/onboarding",

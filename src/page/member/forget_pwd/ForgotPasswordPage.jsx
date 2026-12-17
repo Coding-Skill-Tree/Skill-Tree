@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { FORGOT_TEXT, ROUTES } from "./data/authContent.js";
+import { FORGOT_TEXT } from "./data/authContent.js";
 import { normalizeEmail, validateEmail } from "./utils/validators.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { requestPasswordReset } from "../../../services/memberAuth.js";
@@ -14,7 +14,7 @@ function ForgotPasswordPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [touched, setTouched] = useState(false);
-  const [serverError, setServerError] = useState(null); // { code, message }
+  const [serverError, setServerError] = useState(null); // { message }
   const [sending, setSending] = useState(false);
   const [sentOpen, setSentOpen] = useState(false);
   const [notice, setNotice] = useState(null);
@@ -83,9 +83,6 @@ function ForgotPasswordPage() {
             onChange={handleEmailChange}
             onBlur={() => setTouched(true)}
             error={visibleError}
-            errorAction={serverError?.code === "EMAIL_NOT_REGISTERED"
-              ? { href: ROUTES.register, label: FORGOT_TEXT.goToRegister }
-              : undefined}
           />
 
           <div className="auth-form-actions">

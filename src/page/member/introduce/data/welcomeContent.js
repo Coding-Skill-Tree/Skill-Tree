@@ -94,7 +94,7 @@ export const LEVEL_PREVIEW = {
   goal: "能夠獨立撰寫具有正確結構、語意及表單功能的網頁。",
   // desktopOnly：手機版只顯示等級和經驗值
   stats: [
-    { value: "Lv. 1", label: "目前等級" },
+    { value: "Lv. 3", label: "目前等級" },
     { value: "2 / 20", label: "已完成節點", desktopOnly: true },
     { value: "200 XP", label: "總獲得經驗", tone: "primary" },
     { value: "10%", label: "學習進度", tone: "accent", desktopOnly: true },
@@ -108,7 +108,7 @@ export const LEVEL_PREVIEW = {
   nodes: [
     { number: "01", title: "認識網頁與 HTML", status: "done" },
     { number: "02", title: "HTML 文件結構", status: "done" },
-    { number: "03", title: "元素與屬性", status: "current", note: "完成即可獲得 +50 XP" },
+    { number: "03", title: "元素與屬性", status: "current", note: "完成即可獲得 +100 XP" },
     { number: "04", title: "標題與文字段落", status: "locked", note: "完成上一關後解鎖" },
     { number: "05", title: "單元基礎挑戰", status: "locked", note: "單元結算 Boss 關卡", isBoss: true, desktopOnly: true },
   ],
@@ -118,9 +118,9 @@ export const LEVEL_PREVIEW = {
 // 展示文案（每日挑戰、徽章名稱等，之後依實際功能調整）
 export const REWARDS = {
   xp: {
-    value: "+50 XP",
+    value: "+100 XP",
     note: { mobile: "通過關卡即可累積 XP 經驗值", desktop: "通過「標籤結構」關卡" },
-    total: "1,250 XP 總獲得經驗",
+    total: "170 XP 總獲得經驗",
     title: "XP 經驗值",
     description: "通過關卡能獲得 XP，累積你的前端戰力。",
   },
@@ -132,7 +132,6 @@ export const REWARDS = {
     badges: [
       { label: "Hello World", tone: "primary" },
       { label: "HTML 勇者", tone: "accent" },
-      { label: "連續挑戰 7 天", tone: "info" },
     ],
   },
 };
