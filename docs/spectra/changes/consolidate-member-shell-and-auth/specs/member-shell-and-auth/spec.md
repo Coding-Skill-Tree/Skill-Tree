@@ -4,25 +4,6 @@ Defines the shared shell (sidebar, page header, avatar menu) and the authenticat
 
 ## ADDED Requirements
 
-### Requirement: Single route table
-
-The frontend SHALL define every member-facing route path in one module (`src/routes.js`) exporting a `ROUTES` object. Application routes, navigation links, redirects, and post-action navigation in the shell, the authentication pages, onboarding, and the profile page SHALL read paths from this object and SHALL NOT hand-write path strings.
-
-#### Scenario: Navigation items use the route table
-
-- **WHEN** the sidebar navigation items are built
-- **THEN** the hrefs of the map, dashboard, and profile items equal `ROUTES.skillMap`, `ROUTES.dashboard`, and `ROUTES.profile`
-
-#### Scenario: Path change is made in one place
-
-- **WHEN** a value in `ROUTES` is changed
-- **THEN** the sidebar brand link, the page header brand link, post-login redirect, logout redirect, and the `<Route path>` in `App.jsx` all follow the new value without further edits
-
-#### Scenario: Only one route table exists for the covered pages
-
-- **WHEN** the source under `src/page/member`, `src/page/shared-components`, and `src/page/auth` is searched for `export const ROUTES`
-- **THEN** no match is found
-
 ### Requirement: Shared auth components and validators
 
 Components and validators used by more than one authentication or profile page SHALL live under `src/page/auth/` and SHALL NOT live in the forgot-password or reset-password page folders. Email validation, password validation, and password confirmation validation SHALL be exported from a single validators module, with unchanged rules and messages.
@@ -73,7 +54,7 @@ The login, register, forgot-password, and reset-password pages SHALL render insi
 
 ### Requirement: Single Google sign-in handling
 
-Login and register pages SHALL share one Google credential handler. The handler SHALL send the credential to the Google auth API, navigate to onboarding when `onboardingCompleted` is false and to the skill map otherwise, and show the server message only for these error codes: `ACCOUNT_SUSPENDED`, `GOOGLE_ACCOUNT_MISMATCH`, `GOOGLE_EMAIL_UNVERIFIED`, `INVALID_GOOGLE_CREDENTIAL`, `RATE_LIMITED`. Any other failure SHALL show the generic message `系統錯誤，請稍後再試。`.
+Login and register pages SHALL share one Google credential handler. The handler SHALL send the credential to the Google auth API, navigate to `/onboarding` when `onboardingCompleted` is false and to `/skillmap` otherwise, and show the server message only for these error codes: `ACCOUNT_SUSPENDED`, `GOOGLE_ACCOUNT_MISMATCH`, `GOOGLE_EMAIL_UNVERIFIED`, `INVALID_GOOGLE_CREDENTIAL`, `RATE_LIMITED`. Any other failure SHALL show the generic message `系統錯誤，請稍後再試。`.
 
 #### Scenario: Known error code shows the server message
 
@@ -88,7 +69,7 @@ Login and register pages SHALL share one Google credential handler. The handler 
 #### Scenario: Successful sign-in routes by onboarding state
 
 - **WHEN** Google sign-in succeeds and the member has not completed onboarding
-- **THEN** the browser navigates to `ROUTES.onboarding` with history replaced
+- **THEN** the browser navigates to `/onboarding` with history replaced
 
 ### Requirement: Page header has no placeholder controls
 
