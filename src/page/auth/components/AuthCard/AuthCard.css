@@ -1,10 +1,4 @@
 /* ---------- 版面（Mobile-first） ---------- */
-.auth-page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
 .auth-main {
   flex: 1;
   display: flex;

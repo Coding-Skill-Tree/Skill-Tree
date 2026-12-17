@@ -6,7 +6,7 @@ import { useMemberXp } from "../../shared-components/sidebar/useMemberXp.js";
 import { useMember } from "../../shared-components/memberContext.js";
 import PageHeader from "../../shared-components/PageHeader.jsx";
 import { AVATARS } from "../onboarding/data/characterOptions.js";
-import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
+import FloatingNotice from "../../auth/components/FloatingNotice/FloatingNotice.jsx";
 import "./ProfilePage.css";
 
 // 登入與建立角色的檢查由 RequireMember 負責（App.jsx 的路由外層），

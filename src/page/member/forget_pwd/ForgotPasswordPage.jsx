@@ -1,14 +1,14 @@
 import { useCallback, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { FORGOT_TEXT } from "./data/authContent.js";
-import { normalizeEmail, validateEmail } from "./utils/validators.js";
+import { normalizeEmail, validateEmail } from "../../auth/utils/validators.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { requestPasswordReset } from "../../../services/memberAuth.js";
-import AuthHeader from "../../auth/components/AuthHeader.jsx";
-import AuthCard from "./components/AuthCard/AuthCard.jsx";
+import AuthLayout from "../../auth/components/AuthLayout.jsx";
+import AuthCard from "../../auth/components/AuthCard/AuthCard.jsx";
 import TextField from "../../auth/components/fields/TextField.jsx";
 import Modal from "./components/Modal/Modal.jsx";
-import FloatingNotice from "./components/FloatingNotice/FloatingNotice.jsx";
+import FloatingNotice from "../../auth/components/FloatingNotice/FloatingNotice.jsx";
 
 function ForgotPasswordPage() {
   const navigate = useNavigate();
@@ -63,8 +63,7 @@ function ForgotPasswordPage() {
   }
 
   return (
-    <div className="auth-page">
-      <AuthHeader LinkComponent={Link} />
+    <AuthLayout page="forgotPassword">
       <FloatingNotice notice={notice} onDone={clearNotice} />
 
       <AuthCard
@@ -116,7 +115,7 @@ function ForgotPasswordPage() {
           </div>
         </div>
       </Modal>
-    </div>
+    </AuthLayout>
   );
 }
 

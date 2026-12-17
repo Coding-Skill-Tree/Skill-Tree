@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import AuthLayout from "../../auth/components/AuthLayout.jsx";
-import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
+import FloatingNotice from "../../auth/components/FloatingNotice/FloatingNotice.jsx";
 import { ApiRequestError } from "../../../services/api.js";
 import GoogleButton from "../../auth/components/GoogleButton.jsx";
 import TextField from "../../auth/components/fields/TextField.jsx";
 import PasswordField from "../../auth/components/fields/PasswordField.jsx";
 import { googleAuth, loginMember } from "../../../services/memberAuth.js";
-import { normalizeEmail, validateEmail } from "../forget_pwd/utils/validators.js";
+import { normalizeEmail, validateEmail } from "../../auth/utils/validators.js";
 import { ROUTES } from "../forget_pwd/data/authContent.js";
 import "./LoginPage.css";
 
@@ -70,7 +70,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout page="login" loginPath={ROUTES.login} registerPath={ROUTES.register} LinkComponent={Link}>
+    <AuthLayout page="login">
       <FloatingNotice notice={notice} onDone={() => setNotice(null)} />
       <main className="st-login__main">
         <form className="st-login__form" noValidate onSubmit={handleSubmit} aria-labelledby="login-title">

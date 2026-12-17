@@ -3,12 +3,11 @@ import { Link, useNavigate } from "react-router";
 import AuthLayout from "../../auth/components/AuthLayout.jsx";
 import TextField from "../../auth/components/fields/TextField.jsx";
 import PasswordField from "../../auth/components/fields/PasswordField.jsx";
-import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
+import FloatingNotice from "../../auth/components/FloatingNotice/FloatingNotice.jsx";
 import { ApiRequestError } from "../../../services/api.js";
 import GoogleButton from "../../auth/components/GoogleButton.jsx";
 import { googleAuth, registerMember } from "../../../services/memberAuth.js";
-import { normalizeEmail, validateEmail } from "../forget_pwd/utils/validators.js";
-import { validateConfirm, validatePassword } from "../reset_pwd/utils/validators.js";
+import { normalizeEmail, validateConfirm, validateEmail, validatePassword } from "../../auth/utils/validators.js";
 import { ROUTES } from "../forget_pwd/data/authContent.js";
 import "./RegisterPage.css";
 
@@ -79,7 +78,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthLayout page="register" loginPath={ROUTES.login} registerPath={ROUTES.register} LinkComponent={Link}>
+    <AuthLayout page="register">
       <div className="st-register-page">
         <FloatingNotice notice={notice} onDone={() => setNotice(null)} />
         <main className="st-register-main">
