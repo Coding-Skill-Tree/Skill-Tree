@@ -5,10 +5,10 @@ import { validateConfirm, validatePassword } from "./utils/validators.js";
 import { normalizeEmail, validateEmail } from "../forget_pwd/utils/validators.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { resetPassword } from "../../../services/memberAuth.js";
-import PasswordField from "./components/PasswordField/PasswordField.jsx";
+import PasswordField from "../../auth/components/fields/PasswordField.jsx";
 import AuthHeader from "../../auth/components/AuthHeader.jsx";
 import AuthCard from "../forget_pwd/components/AuthCard/AuthCard.jsx";
-import TextField from "../forget_pwd/components/TextField/TextField.jsx";
+import TextField from "../../auth/components/fields/TextField.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
 
 // 與後端 forgot-password 的 60 秒重發間隔一致：進頁面（剛寄出驗證碼）後倒數，歸零才開放重新申請。

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import AuthLayout from "../../auth/components/AuthLayout.jsx";
-import { Field, PasswordField } from "../../auth/components/AuthFields.jsx";
+import TextField from "../../auth/components/fields/TextField.jsx";
+import PasswordField from "../../auth/components/fields/PasswordField.jsx";
 import FloatingNotice from "../forget_pwd/components/FloatingNotice/FloatingNotice.jsx";
 import { ApiRequestError } from "../../../services/api.js";
 import GoogleButton from "../../auth/components/GoogleButton.jsx";
@@ -87,14 +88,14 @@ export default function RegisterPage() {
               <legend>註冊</legend>
               <GoogleButton mode="signup" onCredential={handleGoogle} disabled={submitting} fallbackClassName="st-register-button st-register-google" />
               <div className="st-register-divider">或</div>
-              <Field
+              <TextField
                 id="register-email"
                 label="Email"
                 type="email"
                 value={email}
                 placeholder="you@example.com"
                 autoComplete="email"
-                fieldClass="st-register-email"
+                className="st-register-email"
                 onChange={(value) => { setEmail(value); setServerErrors((current) => ({ ...current, email: "" })); }}
                 onBlur={() => setTouched((current) => ({ ...current, email: true }))}
                 error={emailError}
@@ -106,7 +107,7 @@ export default function RegisterPage() {
                 value={password}
                 hint={TEXT.passwordHint}
                 showError={false}
-                fieldClass="st-register-password"
+                className="st-register-password"
                 onChange={(value) => { setPassword(value); setServerErrors((current) => ({ ...current, password: "" })); }}
                 onBlur={() => setTouched((current) => ({ ...current, password: true }))}
                 error={passwordError}
