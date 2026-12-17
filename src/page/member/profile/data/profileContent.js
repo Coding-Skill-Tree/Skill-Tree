@@ -1,14 +1,9 @@
-// 個人檔案頁的文字與路徑（第一階段靜態資料，不串 API）。
+// 個人檔案頁，以及登出按鈕、RequireMember 共用的文字與路徑。
 
-
-// 正式路由。第一階段建立角色頁還沒接路由，所以 onboarding 先指向它的 html 檔。
 export const ROUTES = {
-  home: "/",
   introduce: "/skilltree", // 介紹頁，登出後回到這裡
   login: "/login",
   onboarding: "/onboarding",
-  learn: "/skillmap",
-  profile: "/profile",
 };
 
 export const PROFILE_TEXT = {

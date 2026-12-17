@@ -69,17 +69,6 @@
   font-weight: 600;
 }
 
-.text-field-error-link {
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
-}
-
-.text-field-error-link:hover {
-  color: var(--color-text);
-}
-
 /* 輸入框右邊的眼睛按鈕（顯示／隱藏）：正方形，和輸入框同高 */
 .text-field-toggle {
   flex: 0 0 auto;

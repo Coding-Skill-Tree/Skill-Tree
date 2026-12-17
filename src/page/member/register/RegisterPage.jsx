@@ -12,7 +12,7 @@ import { ROUTES } from "../forget_pwd/data/authContent.js";
 import "./RegisterPage.css";
 
 const TEXT = {
-  passwordHint: "8 到 25 個英文字母與數字，且至少各包含一個。",
+  passwordHint: "8 ~ 25 個英文字母與數字，兩者至少各包含一個",
   submit: "註冊",
   submitting: "建立中…",
   genericError: "系統錯誤，請稍後再試。",
@@ -39,7 +39,7 @@ export default function RegisterPage() {
       const member = await googleAuth(credential);
       navigate(member.onboardingCompleted ? ROUTES.learn : ROUTES.onboarding, { replace: true });
     } catch (error) {
-      const known = error instanceof ApiRequestError && ["ACCOUNT_SUSPENDED", "GOOGLE_ACCOUNT_MISMATCH", "GOOGLE_EMAIL_UNVERIFIED", "INVALID_GOOGLE_CREDENTIAL"].includes(error.code);
+      const known = error instanceof ApiRequestError && ["ACCOUNT_SUSPENDED", "GOOGLE_ACCOUNT_MISMATCH", "GOOGLE_EMAIL_UNVERIFIED", "INVALID_GOOGLE_CREDENTIAL", "RATE_LIMITED"].includes(error.code);
       setNotice({ id: Date.now(), text: known ? error.message : TEXT.genericError });
     } finally {
       setSubmitting(false);
@@ -67,6 +67,8 @@ export default function RegisterPage() {
         setServerErrors({ email: error.message });
       } else if (error instanceof ApiRequestError && error.fields) {
         setServerErrors(error.fields);
+      } else if (error instanceof ApiRequestError && error.code === "RATE_LIMITED") {
+        setNotice({ id: Date.now(), text: error.message });
       } else {
         setNotice({ id: Date.now(), text: TEXT.genericError });
       }

@@ -1,8 +1,7 @@
 import "./TextField.css";
 
 // 文字欄位：標籤、輸入框、提示或錯誤訊息。
-// 錯誤訊息用 aria-describedby 連到欄位，以 ⚠＋文字＋紅框呈現，不只靠顏色；
-// errorAction 可以在錯誤後面接一個連結（例如「前往註冊」）。
+// 錯誤訊息用 aria-describedby 連到欄位，以 ⚠＋文字＋紅框呈現，不只靠顏色。
 // trailing 放在輸入框右邊（例如密碼的顯示／隱藏按鈕）。
 function TextField({
   id,
@@ -12,7 +11,6 @@ function TextField({
   onChange,
   onBlur,
   error,
-  errorAction,
   hint,
   placeholder,
   autoComplete,
@@ -50,17 +48,7 @@ function TextField({
       {hasError ? (
         <p id={`${id}-error`} className="text-field-error">
           <span aria-hidden="true">⚠</span>
-          <span>
-            {error}
-            {errorAction && (
-              <>
-                {" "}
-                <a className="text-field-error-link" href={errorAction.href}>
-                  {errorAction.label}
-                </a>
-              </>
-            )}
-          </span>
+          <span>{error}</span>
         </p>
       ) : (
         hint && (

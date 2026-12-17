@@ -188,4 +188,44 @@ test("shared session rejects old identity, unauthorized and XP responses", async
     setVisibility("visible");
     assert.equal(renderProvider(provider).props.value.memberDataRevision, 1);
   });
+
+  await t.test("failed XP refresh keeps the last value; a failed first load shows the placeholder", async (caseTest) => {
+    const offline = () => Promise.reject(new TypeError("Failed to fetch"));
+    const replies = [() => Promise.resolve(reply({ totalXp: "100" })), offline, offline];
+    let index = 0;
+    caseTest.mock.method(globalThis, "fetch", () => replies[index++]());
+    setCachedMember(a);
+    setCachedXp(undefined);
+    const mounted = { ...model(), context: { user: a, memberDataRevision: 0 } };
+    render(mounted, useMemberXp);
+    let stop = mounted.effects[0]();
+    try {
+      await setImmediate();
+      assert.equal(render(mounted, useMemberXp).xp, 100);
+
+      // RequireMember 要求更新會員資料：revision 改變後 effect 重新執行，這次讀取失敗
+      stop();
+      mounted.context = { ...mounted.context, memberDataRevision: 1 };
+      render(mounted, useMemberXp);
+      stop = mounted.effects[0]();
+      await setImmediate();
+      assert.equal(index, 2, "revision change triggers a refresh");
+      assert.equal(render(mounted, useMemberXp).xp, 100);
+      assert.equal(getCachedXp(), 100);
+    } finally {
+      stop();
+    }
+
+    setCachedXp(undefined);
+    const firstLoad = { ...model(), context: { user: a, memberDataRevision: 0 } };
+    assert.equal(render(firstLoad, useMemberXp).xp, "—");
+    const stopFirstLoad = firstLoad.effects[0]();
+    try {
+      await setImmediate();
+      assert.equal(render(firstLoad, useMemberXp).xp, "—");
+      assert.equal(getCachedXp(), null);
+    } finally {
+      stopFirstLoad();
+    }
+  });
 });
