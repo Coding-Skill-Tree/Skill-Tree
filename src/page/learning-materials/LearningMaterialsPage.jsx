@@ -109,7 +109,7 @@ export default function LearningMaterialsPage() {
   if (!material) {
     return (
       <div className="learning-materials-page app-layout">
-        <Sidebar activePage="map" {...member} showLogout isMobileNavOpen={isMobileNavOpen} onCloseMobileNav={closeMobileNav} />
+        <Sidebar activePage="map" {...member} isMobileNavOpen={isMobileNavOpen} onCloseMobileNav={closeMobileNav} />
         <main className="main-content" id="main-content">
           <PageHeader title="找不到這份主教材" description="請回到技能地圖選擇一條學習路線。" eyebrow="LEARNING MATERIAL" onOpenMobileNav={() => setIsMobileNavOpen(true)} mobileNavToggleRef={mobileNavToggleRef} avatarSrc={member.avatar?.image ?? null} />
           <button type="button" className="material-back-button" onClick={() => navigate("/skillmap")}>回到學習地圖</button>
@@ -123,7 +123,6 @@ export default function LearningMaterialsPage() {
       <Sidebar
         activePage="map"
         {...member}
-        showLogout
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />

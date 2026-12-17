@@ -15,6 +15,5 @@ export function useSidebarMember() {
     nickname: user?.username || "前端學習者",
     avatar: AVATARS.find((a) => a.id === user?.avatarId) ?? null,
     stats,
-    isMemberLoading: !user,
   };
 }

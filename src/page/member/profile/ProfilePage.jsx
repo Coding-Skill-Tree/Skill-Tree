@@ -35,7 +35,6 @@ function ProfilePage() {
       <div className="profile-body">
         <Sidebar
           activePage="user"
-          showLogout
           stats={totalStats}
           nickname={user.username || "前端學習者"}
           avatar={avatar}

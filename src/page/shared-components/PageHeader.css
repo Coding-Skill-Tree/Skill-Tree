@@ -54,34 +54,6 @@
   flex-shrink: 0;
   gap: 16px;
 }
-.st-notification-button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #f0f2f1;
-}
-.st-notification-button svg {
-  display: block;
-  width: 25px;
-  height: 25px;
-}
-.st-notification-dot {
-  position: absolute;
-  top: 6px;
-  right: 5px;
-  width: 7px;
-  height: 7px;
-  background: #e8cb78;
-  border: 1.5px solid #191d20;
-  border-radius: 50%;
-}
 .st-avatar-button {
   display: flex;
   align-items: center;
@@ -131,14 +103,10 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.st-notification-button:not(:disabled):hover {
-  color: #b3e77c;
-}
 .st-avatar-button:not(:disabled):hover {
   border-color: #b3e77c;
   background: #405a42;
 }
-.st-notification-button:disabled,
 .st-avatar-button:disabled {
   cursor: default;
   opacity: 1;
@@ -190,14 +158,6 @@
   .st-header-actions {
     gap: 8px;
   }
-  .st-notification-button {
-    width: 34px;
-    height: 38px;
-  }
-  .st-notification-button svg {
-    width: 22px;
-    height: 22px;
-  }
   .st-avatar-button {
     position: relative;
     width: 40px;
@@ -208,11 +168,6 @@
     overflow: visible;
   }
   /* 視覺大小不變，只把可點區域放大到 44px（RWD 原則 3：觸控高度至少 44px） */
-  .st-notification-button::after {
-    content: "";
-    position: absolute;
-    inset: -3px -5px;
-  }
   .st-avatar-button::after {
     content: "";
     position: absolute;
