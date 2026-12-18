@@ -40,7 +40,7 @@ button:not(:disabled) {
   flex: none;
   vertical-align: middle;
 }
-/* 02. Desktop shell and navigation */
+
 .app-layout {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -58,7 +58,6 @@ button:not(:disabled) {
   display: flex;
   flex-direction: column;
   gap: 34px;
-  /* 自己指定文字顏色、字型與行高，不跟著所在頁面（例如 .skill-map-page）改變；值同 App.css 的 body */
   color: var(--color-text);
   font-family: Inter, "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
   line-height: 1.55;
@@ -151,7 +150,6 @@ button:not(:disabled) {
 .daily-quote::before {
   content: "“";
   display: block;
-  /* 中文字型的「“」畫在字框右半邊，置中後看起來偏右；改用西文字型，字形才會落在字框中間 */
   font-family: Georgia, "Times New Roman", serif;
   color: var(--accent);
   font-size: 42px;
@@ -182,7 +180,7 @@ button:not(:disabled) {
   min-width: 0;
   padding: 24px var(--space) 28px;
 }
-/* 03. Responsive breakpoints */
+
 @media (max-width: 1350px) {
   :root {
     --sidebar-width: 190px;
@@ -236,7 +234,6 @@ button:not(:disabled) {
     inset: 0 0 0 auto;
     width: min(84vw, 320px);
     height: 100dvh;
-    /* 上方留給關閉按鈕；品牌已在頁首，抽屜內不再重複 */
     padding: 76px 16px 22px;
     gap: 24px;
     border-right: 0;
