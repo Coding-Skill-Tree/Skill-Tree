@@ -26,10 +26,6 @@
   border-top: 1px solid var(--color-border);
 }
 
-.empty-activity span {
-  color: var(--color-text-muted);
-}
-
 .activity-marker {
   width: 9px;
   height: 9px;

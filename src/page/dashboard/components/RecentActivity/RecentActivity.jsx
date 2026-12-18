@@ -81,7 +81,6 @@ const RecentActivity = () => {
           <div>
             <h2>近期學習紀錄</h2>
           </div>
-          <span className="text-link">本週</span>
         </header>
         <ol className="activity-list" aria-busy={loading}>
           {loading ? (
@@ -140,9 +139,6 @@ const RecentActivity = () => {
           )}
         </ol>
       </div>
-      <a href="#" className="watch-all-activity">
-        → 查看全部
-      </a>
     </article>
   );
 };

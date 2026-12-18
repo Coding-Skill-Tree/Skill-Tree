@@ -1,8 +1,4 @@
 /* Current level and progress toward the next level. */
-.level-icon {
-  color: var(--color-primary);
-  background: #c6f36a17;
-}
 .level-number {
   margin: 10px 0 13px;
   color: var(--color-primary);

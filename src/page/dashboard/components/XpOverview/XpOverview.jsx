@@ -51,18 +51,23 @@ const XpOverview = ({ onUnauthorized }) => {
         <span className="eyebrow">累積經驗值</span>
       </div>
       <p className="summary-number">
-        {isLoading && totalXp === null ? "—" : totalXp ?? "—"}
+        {isLoading && totalXp === null ? "—" : (totalXp ?? "—")}
         <span>XP</span>
       </p>
       {errorMessage ? (
         <div className="xp-message" role="alert">
           <span>{errorMessage}</span>
-          <button type="button" onClick={() => setReloadCount((count) => count + 1)}>
+          <button
+            type="button"
+            onClick={() => setReloadCount((count) => count + 1)}
+          >
             重新載入
           </button>
         </div>
       ) : isLoading ? (
-        <p className="xp-message" role="status">正在載入已入帳 XP…</p>
+        <p className="xp-message" role="status">
+          正在載入已入帳 XP…
+        </p>
       ) : (
         <p className="xp-message">目前會員已入帳的累積 XP</p>
       )}
