@@ -225,51 +225,11 @@ button:not(:disabled) {
   min-width: 0;
   padding: 24px var(--space) 28px;
 }
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 25px;
-}
-.page-heading > p:first-child,
 .map-intro > p:first-child {
   color: var(--accent);
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.11em;
-}
-.page-heading > p:first-child::after {
-  content: "";
-  display: inline-block;
-  width: 32px;
-  height: 1px;
-  background: var(--accent);
-  margin-left: 12px;
-  vertical-align: middle;
-}
-.page-heading h1 {
-  margin: 5px 0 4px;
-  font-size: clamp(23px, 2.2vw, 31px);
-  letter-spacing: -0.04em;
-  line-height: 1.3;
-}
-.page-heading > p:last-child {
-  color: var(--muted);
-  font-size: 13px;
-}
-.header-actions {
-  display: flex;
-  gap: 12px;
-}
-.header-actions button {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: var(--muted);
 }
 /* 03. Skill cards and React skill selection */
 .skill-selector {
@@ -343,9 +303,6 @@ button:not(:disabled) {
   grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
   align-items: start;
   gap: 16px;
-}
-.learning-maps {
-  min-width: 0;
 }
 .learning-map,
 .task-panel {
@@ -475,9 +432,6 @@ button:not(:disabled) {
   max-width: 640px;
   margin: auto;
 }
-.skill-unit + .skill-unit {
-  margin-top: 18px;
-}
 .unit-header {
   position: relative;
   z-index: 1;
@@ -543,16 +497,6 @@ button:not(:disabled) {
   border-left: 2px dashed #626e70;
   transform: skewX(var(--skew));
   transform-origin: top;
-  pointer-events: none;
-}
-/* A final short connector toward the next unit header. */
-.skill-unit:not(:last-child) .skill-node:last-child::after {
-  content: "";
-  position: absolute;
-  top: 38px;
-  bottom: -24px;
-  left: calc(var(--anchor) + var(--x));
-  border-left: 2px dashed #626e70;
   pointer-events: none;
 }
 .node-button {
@@ -646,18 +590,6 @@ button:not(:disabled) {
 .skill-node.is-completed::after {
   border-color: var(--accent);
   border-left-style: solid;
-}
-.node-unit-challenge .node-icon,
-.node-final-challenge .node-icon {
-  border-radius: 17px;
-  border-color: #857954;
-  color: #d8c48a;
-}
-.node-final-challenge .node-icon {
-  border: 2px solid #a89969;
-}
-.node-final-challenge .node-title {
-  color: #e6d6a8;
 }
 /* 06. Progress and task details */
 .map-footer {
@@ -1022,27 +954,6 @@ progress::-moz-progress-bar {
   .main-content {
     padding-top: 20px;
   }
-  .page-header {
-    gap: 5px;
-    margin-bottom: 17px;
-  }
-  .page-heading h1 {
-    font-size: 23px;
-  }
-  .page-heading > p:last-child {
-    font-size: 12px;
-  }
-  .header-actions {
-    gap: 2px;
-  }
-  .header-actions button {
-    width: 30px;
-    height: 32px;
-  }
-  .header-actions svg {
-    width: 18px;
-    height: 18px;
-  }
   .skill-selector {
     margin-bottom: 16px;
   }
@@ -1161,9 +1072,6 @@ progress::-moz-progress-bar {
   }
 }
 @media (max-width: 360px) {
-  .page-heading h1 {
-    font-size: 20px;
-  }
   .map-stats dt {
     font-size: 9px;
   }
@@ -1200,13 +1108,6 @@ progress::-moz-progress-bar {
 .node-button:hover .node-title {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.node-unit-challenge.is-completed .node-icon,
-.node-final-challenge.is-completed .node-icon,
-.node-unit-challenge.is-available .node-icon,
-.node-final-challenge.is-available .node-icon {
-  color: var(--accent-ink);
-  border-color: var(--accent);
 }
 .map-list .node-list {
   padding: 10px 0;
@@ -1252,93 +1153,7 @@ progress::-moz-progress-bar {
   background: #41494b;
   color: var(--muted);
 }
-.secondary-action {
-  grid-column: 1/-1;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  min-height: 40px;
-  color: var(--muted);
-}
-.reset-button {
-  margin-top: 12px;
-  grid-column: 1/-1;
-  padding: 7px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.header-actions .reset-small {
-  width: auto;
-  padding: 0 10px;
-  font-size: 12px;
-  border-color: var(--border);
-  white-space: nowrap;
-}
-.storage-warning {
-  color: #f2d998;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-.demo-banner {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 0 0 12px;
-}
-.learning-dialog {
-  width: min(480px, calc(100% - 28px));
-  max-height: 85dvh;
-  overflow: auto;
-  color: var(--text);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 24px;
-}
-.learning-dialog::backdrop {
-  background: #101416ba;
-}
-.learning-dialog h2 {
-  margin: 8px 0 12px;
-  font-size: 23px;
-}
-.learning-dialog p {
-  margin-bottom: 12px;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-.learning-dialog .dialog-eyebrow {
-  color: var(--accent);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-.dialog-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 20px;
-}
-.dialog-actions button {
-  min-height: 44px;
-  border-radius: 8px;
-  padding: 8px;
-}
-.dialog-actions .start-learning {
-  margin: 0;
-  grid-column: auto;
-}
-.dialog-actions .secondary-action {
-  grid-column: auto;
-}
-.task-state {
-  font-size: 12px;
-  color: var(--muted);
-}
 @media (max-width: 600px) {
-  .header-actions .reset-small {
-    font-size: 11px;
-    padding: 0 6px;
-  }
   .task-panel {
     scroll-margin-top: 12px;
   }
