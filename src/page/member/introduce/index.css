@@ -41,7 +41,8 @@ body:where(:has(.welcome-page)) {
 }
 
 .welcome-page progress {
-  /* 側邊欄 style.css 有全域的 progress 顏色，併入主網站後要在這裡改回繼承 */
+  display: block;
+  width: 100%;
   color: inherit;
   appearance: none;
   height: 8px;
@@ -52,6 +53,7 @@ body:where(:has(.welcome-page)) {
 }
 
 .welcome-page progress::-webkit-progress-bar {
+  border-radius: 99px;
   background: var(--color-bg);
 }
 
@@ -61,6 +63,7 @@ body:where(:has(.welcome-page)) {
 }
 
 .welcome-page progress::-moz-progress-bar {
+  border-radius: 99px;
   background: var(--color-accent);
 }
 
