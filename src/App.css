@@ -23,8 +23,10 @@ button,
 a {
   font: inherit;
 }
+/* :where() 權重為 0：只補沒有自訂 focus 樣式的元素，不蓋掉各頁的設定 */
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+:where(:focus-visible) {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
