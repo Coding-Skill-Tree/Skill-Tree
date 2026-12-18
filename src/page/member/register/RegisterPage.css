@@ -35,7 +35,7 @@
 /* 用連結做的按鈕：不要被 AuthLayout 的連結色（綠）蓋掉文字色 */
 .st-register-page a.st-register-button { color: var(--st-bg); text-decoration: none; }
 .st-register-login { margin: .75em 0 0; font-size: .9167em; }
-.st-register-login a { color: var(--st-accent); text-underline-offset: .14em; }
+.st-register-login a { color: var(--st-accent); text-decoration: none; }
 .st-register-page a:focus-visible, .st-register-page button:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 3px; }
 @media (max-width: 600px) {
   .st-register-page { font-size: 14px; }

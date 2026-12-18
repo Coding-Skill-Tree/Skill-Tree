@@ -22,6 +22,14 @@ body {
 button,
 a {
   font: inherit;
+  color: inherit;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+a,
+button:not(:disabled) {
+  cursor: pointer;
 }
 /* :where() 權重為 0：只補沒有自訂 focus 樣式的元素，不蓋掉各頁的設定 */
 button:focus-visible,
