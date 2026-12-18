@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { Eye, EyeClosed } from "iconoir-react";
-// 欄位外觀沿用忘記密碼頁的 TextField
-import TextField from "../../../forget_pwd/components/TextField/TextField.jsx";
+import TextField from "./TextField.jsx";
 
 // 密碼欄位：預設隱藏內容，右邊的眼睛按鈕可切換顯示／隱藏。
-// 圖示代表「按下去會怎樣」：隱藏中顯示睜眼（按了會顯示），顯示中顯示閉眼（按了會隱藏）。
-// 按鈕只有圖示，所以用 aria-label 和 title 提供文字說明。
-function PasswordField({ id, label, disabled = false, ...rest }) {
+// autoComplete：登入頁傳 "current-password"，註冊、重設密碼用預設的 "new-password"。
+function PasswordField({ id, label, disabled = false, autoComplete = "new-password", ...rest }) {
   const [visible, setVisible] = useState(false);
   const actionText = `${visible ? "隱藏" : "顯示"}${label}`;
   const Icon = visible ? EyeClosed : Eye;
@@ -17,11 +15,12 @@ function PasswordField({ id, label, disabled = false, ...rest }) {
       id={id}
       label={label}
       type={visible ? "text" : "password"}
+      autoComplete={autoComplete}
       disabled={disabled}
       trailing={
         <button
           type="button"
-          className="btn btn-ghost text-field-toggle"
+          className="text-field-toggle"
           aria-label={actionText}
           title={actionText}
           aria-controls={id}

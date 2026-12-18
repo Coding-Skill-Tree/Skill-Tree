@@ -4,7 +4,7 @@ import { isMobileNavLayout } from "./sidebar/mobileNav.js";
 
 // 圓形頭像：桌機點擊展開登出按鈕，點外面或按 Esc 收合；
 // 手機寬度（有 onOpenMobileNav 時）改為開啟側邊欄，登出在側邊欄最下方。
-export default function AvatarMenu({ imageSrc, onAvatarClick, onOpenMobileNav, mobileNavToggleRef }) {
+export default function AvatarMenu({ imageSrc, onOpenMobileNav, mobileNavToggleRef }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const toggleRef = useRef(null);
@@ -33,7 +33,6 @@ export default function AvatarMenu({ imageSrc, onAvatarClick, onOpenMobileNav, m
   }
 
   function handleToggle() {
-    onAvatarClick?.();
     if (onOpenMobileNav && isMobileNavLayout()) {
       onOpenMobileNav();
       return;

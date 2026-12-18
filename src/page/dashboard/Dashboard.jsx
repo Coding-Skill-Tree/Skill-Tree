@@ -88,7 +88,6 @@ function MemberDashboard({ onUnauthorized }) {
       <Sidebar
         activePage="dashboard"
         {...member}
-        showLogout
         isMobileNavOpen={isMobileNavOpen}
         onCloseMobileNav={closeMobileNav}
       />
