@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { logout } from "../../services/memberAuth.js";
-import { PROFILE_TEXT, ROUTES } from "../member/profile/data/profileContent.js";
+import { ROUTES, SHELL_TEXT } from "./memberShellContent.js";
 import "../../style/button.css";
 
 // 登出按鈕：頭像下拉選單與手機側邊欄共用；登出成功後回介紹頁，失敗時在按鈕下方顯示訊息。
@@ -23,9 +23,9 @@ export default function LogoutButton({ className = "btn btn-secondary btn-small"
   return (
     <>
       <button type="button" className={className} onClick={handleLogout} disabled={loggingOut}>
-        {loggingOut ? PROFILE_TEXT.loggingOut : (children ?? PROFILE_TEXT.logout)}
+        {loggingOut ? SHELL_TEXT.loggingOut : (children ?? SHELL_TEXT.logout)}
       </button>
-      {failed && <p role="alert">{PROFILE_TEXT.logoutFailed}</p>}
+      {failed && <p role="alert">{SHELL_TEXT.logoutFailed}</p>}
     </>
   );
 }

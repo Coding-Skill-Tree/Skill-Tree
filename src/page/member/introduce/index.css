@@ -278,7 +278,10 @@ body:where(:has(.welcome-page)) {
   color: var(--color-text);
   font: inherit;
   text-align: left;
-  cursor: pointer;
+}
+
+:where(.welcome-page) .skill-tile:not(:disabled) {
+  cursor: default;
 }
 
 :where(.welcome-page) .skill-tile:hover {
