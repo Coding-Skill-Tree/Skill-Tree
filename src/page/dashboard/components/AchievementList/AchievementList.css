@@ -23,19 +23,19 @@
 
 .achievement-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 13px;
   min-width: 0;
   padding: 15px;
   border: 1px solid var(--accent);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--accent-soft);
   color: var(--color-text);
 }
 
 .achievement-card.uneatned {
   border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--dashboard-inset);
   color: var(--color-text-muted);
 }
 
@@ -45,12 +45,24 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 1px solid #ebcb7245;
+  border: 1px solid var(--dashboard-border);
   border-radius: 12px;
   color: var(--color-accent);
-  background: #ebcb7212;
+  background: #28312e;
   font-size: 20px;
 }
+.achievement-card:nth-child(3n + 1) .achievement-icon {
+  color: var(--dashboard-lime);
+}
+
+.achievement-card:nth-child(3n + 2) .achievement-icon {
+  color: var(--dashboard-mint);
+}
+
+.achievement-card:nth-child(3n) .achievement-icon {
+  color: var(--dashboard-gold);
+}
+
 .achievement-card > div {
   min-width: 0;
 }
@@ -72,7 +84,7 @@
   gap: 20px;
 }
 
-.achievement-card[data-status="locked"] {
+.achievement-card[data-status="locked"] > div {
   opacity: 0.72;
 }
 

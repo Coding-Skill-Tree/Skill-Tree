@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./SkillProgress.css";
-import { Check, OpenBook, BookLock } from "iconoir-react";
+import { Archive, CheckCircle, OpenBook } from "iconoir-react";
 import { ApiRequestError } from "../../../../services/api.js";
 import { loadSkillProgress } from "../../service/skillProgress.js";
 
@@ -54,9 +54,7 @@ const SkillProgress = ({ onUnauthorized }) => {
       data-progress-revision={data?.revision}
     >
       <header className="panel-heading">
-        <div>
-          <h2>技能學習進度</h2>
-        </div>
+        <h2>技能學習進度</h2>
         {!loading && !error && data && (
           <span
             className="completion-rate"
@@ -83,7 +81,7 @@ const SkillProgress = ({ onUnauthorized }) => {
           <div className="skill-stats">
             <div>
               <span className="stat-symbol completed-symbol" aria-hidden="true">
-                <Check />
+                <CheckCircle />
               </span>
               <strong>{data.completed}</strong>
               <span>已完成</span>
@@ -96,8 +94,8 @@ const SkillProgress = ({ onUnauthorized }) => {
               <span>未完成</span>
             </div>
             <div>
-              <span className="stat-symbol locked-symbol" aria-hidden="true">
-                <BookLock />
+              <span className="stat-symbol total-symbol" aria-hidden="true">
+                <Archive />
               </span>
               <strong>{data.total}</strong>
               <span>技能總數</span>

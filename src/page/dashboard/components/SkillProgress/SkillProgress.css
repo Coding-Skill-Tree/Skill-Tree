@@ -1,5 +1,6 @@
 /* Overall skill completion summary and counts by learning state. */
 .completion-rate {
+  font-family: var(--dashboard-pixel-font);
   color: var(--color-primary);
   font-size: 38px;
   font-weight: 750;
@@ -7,14 +8,17 @@
 }
 .completion-rate small {
   font-size: 20px;
+  font-family: var(--dashboard-pixel-font-v2);
+  margin-left: 5px;
 }
 .skill-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
-  padding: 14px 0 18px;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  padding: 14px 12px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 6px;
+  background: var(--dashboard-inset);
   margin-top: 10px;
 }
 .skill-stats > div {
@@ -43,9 +47,9 @@
   color: var(--color-primary);
 }
 .progress-symbol {
-  color: var(--color-info);
+  color: var(--dashboard-mint);
 }
-.locked-symbol {
+.total-symbol {
   color: var(--color-text-muted);
 }
 .category-list {
@@ -65,7 +69,8 @@
 }
 .category-label strong {
   color: var(--color-text);
-  font-weight: 400;
+  font-family: var(--dashboard-pixel-font);
+  font-weight: 700;
   font-size: 1.1rem;
   overflow-wrap: anywhere;
 }
