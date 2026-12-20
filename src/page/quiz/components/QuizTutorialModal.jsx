@@ -8,7 +8,7 @@ import {
   startQuizAttempt,
 } from "../../../services/quizzes.js";
 
-function QuizTutorialModal({ skillId, node, onClose, onStarted }) {
+function QuizTutorialModal({ skillId, node, onClose, onStarted, reviewOnly = false }) {
   const [isStarting, setIsStarting] = useState(false);
   const [startError, setStartError] = useState("");
   const [availabilityResult, setAvailabilityResult] = useState({ skillId: null, availability: null, error: "" });
@@ -31,6 +31,8 @@ function QuizTutorialModal({ skillId, node, onClose, onStarted }) {
   const learningPoints = Array.isArray(tutorial.learningPoints) ? tutorial.learningPoints : [];
   const keyTerms = Array.isArray(tutorial.keyTerms) ? tutorial.keyTerms : [];
   const codeExample = tutorial.codeExample;
+  const title = node.title || tutorial.title || "";
+  const titleHighlight = node.categoryName && title.lastIndexOf(node.categoryName);
 
   const availabilityMessage = availabilityError || (availability === null
     ? "正在檢查節點解鎖狀態與可用題目…"
@@ -84,7 +86,8 @@ function QuizTutorialModal({ skillId, node, onClose, onStarted }) {
     <div className="quiz-tutorial-modal">
       <div className="quiz-tutorial-content">
         <header className="quiz-tutorial-header">
-          <span>{tutorial.label || `${node.categoryName} / ${skillId}`}</span>
+          <span className="quiz-tutorial-skill">{node.categoryName} / {skillId}</span>
+          {node.unit && <span className="quiz-tutorial-unit">UNIT {node.unit.id} · {node.unit.title}</span>}
           <button
             type="button"
             aria-label="關閉教學視窗"
@@ -96,14 +99,16 @@ function QuizTutorialModal({ skillId, node, onClose, onStarted }) {
           </button>
         </header>
 
-        <h2>{node.title || tutorial.title}</h2>
+        <h2>{titleHighlight > 0 ? <>{title.slice(0, titleHighlight)}<span>{title.slice(titleHighlight)}</span></> : title}</h2>
         <p>{node.description?.trim() || tutorial.description || "此節點將依技能地圖目標進行練習。"}</p>
 
         <section className="quiz-tutorial-lesson">
           <h3>教學內容</h3>
-          {lessons.map((lesson) => (
-            <p key={lesson}>{lesson}</p>
-          ))}
+          <div className="quiz-tutorial-lesson-body">
+            {lessons.map((lesson) => (
+              <p key={lesson}>{lesson}</p>
+            ))}
+          </div>
         </section>
         <section className="quiz-tutorial-points">
           <h3>學習重點</h3>
@@ -142,10 +147,10 @@ function QuizTutorialModal({ skillId, node, onClose, onStarted }) {
           <button
             type="button"
             className="quiz-tutorial-start"
-            onClick={handleStartQuiz}
-            disabled={isStarting || availability?.available !== true || Boolean(availabilityError)}
+            onClick={reviewOnly ? handleClose : handleStartQuiz}
+            disabled={!reviewOnly && (isStarting || availability?.available !== true || Boolean(availabilityError))}
           >
-            {isStarting ? "建立測驗中" : availability?.available ? "開始測驗" : "測驗尚未開放"}
+            {reviewOnly ? "返回測驗" : isStarting ? "建立測驗中" : availability?.available ? "開始測驗" : "測驗尚未開放"}
             <ArrowRightCircleSolid />
           </button>
         </footer>

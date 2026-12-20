@@ -313,7 +313,10 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
           onStartLearning={() =>
             navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`)
           }
-          onShowHistory={() => setHistoryNode(selectedNode)}
+          onShowHistory={() => setHistoryNode({
+            ...selectedNode,
+            unit: activeGroup.category.units?.find((unit) => unit.id === selectedNode.unitId),
+          })}
         />
       </div>
       {historyNode && (
@@ -321,6 +324,8 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
           key={historyNode.skillId}
           skillId={historyNode.skillId}
           skillTitle={historyNode.title}
+          categoryName={historyNode.categoryName}
+          unit={historyNode.unit}
           onClose={() => setHistoryNode(null)}
         />
       )}

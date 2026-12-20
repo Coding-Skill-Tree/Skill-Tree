@@ -2028,7 +2028,7 @@
           "Quizzes"
         ],
         "summary": "提交單題答案",
-        "description": "只接受本人進行中的測驗。每題只能提交一次；回應只含答對或答錯，不回傳正解索引或解析。",
+        "description": "只接受本人進行中的測驗。正式結算前可重複儲存及修改答案；回應只含使用者選擇，不回傳正誤、正解索引或解析。",
         "operationId": "submitQuizAnswer",
         "security": [
           {
@@ -2072,7 +2072,7 @@
         },
         "responses": {
           "200": {
-            "description": "答案已鎖定，只回傳是否答對",
+            "description": "答案已保存，正式結算前仍可修改",
             "content": {
               "application/json": {
                 "schema": {
@@ -2098,7 +2098,7 @@
             }
           },
           "409": {
-            "description": "測驗已完成或此題已提交",
+            "description": "測驗已完成，不可修改答案",
             "content": {
               "application/json": {
                 "schema": {
@@ -3197,8 +3197,7 @@
                       "type": "object",
                       "nullable": true,
                       "required": [
-                        "selectedChoices",
-                        "isCorrect"
+                        "selectedChoices"
                       ],
                       "properties": {
                         "selectedChoices": {
@@ -3210,9 +3209,6 @@
                             "minimum": 0,
                             "maximum": 2
                           }
-                        },
-                        "isCorrect": {
-                          "type": "boolean"
                         }
                       }
                     }
@@ -4816,8 +4812,7 @@
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
-                  "selectedChoices",
-                  "isCorrect"
+                  "selectedChoices"
                 ],
                 "properties": {
                   "selectedChoices": {
@@ -4832,9 +4827,6 @@
                         2
                       ]
                     }
-                  },
-                  "isCorrect": {
-                    "type": "boolean"
                   }
                 }
               }

@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, useLocation } from "react-router";
 import QuizTutorialModal from "./components/QuizTutorialModal.jsx";
 import { getSkillNode } from "../../services/skillCatalog.js";
 
 function QuizTutorialPage() {
   const { skillId } = useParams();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const returnToAttemptId = state?.returnToAttemptId;
   const [nodeResult, setNodeResult] = useState({ skillId: null, node: null, loadState: "loading" });
 
   useEffect(() => {
@@ -27,7 +29,7 @@ function QuizTutorialPage() {
   const loadState = isCurrentSkill ? nodeResult.loadState : "loading";
 
   function handleClose() {
-    navigate("/skillmap");
+    navigate(returnToAttemptId ? `/quiz/attempts/${encodeURIComponent(returnToAttemptId)}` : "/skillmap");
   }
 
   function handleQuizStarted(attemptId) {
@@ -48,6 +50,7 @@ function QuizTutorialPage() {
       node={node}
       onClose={handleClose}
       onStarted={handleQuizStarted}
+      reviewOnly={Boolean(returnToAttemptId)}
     />
   );
 }
