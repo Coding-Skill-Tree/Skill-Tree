@@ -9,6 +9,13 @@ const ACHIEVEMENT_ICONS = Object.freeze({
   "steady-growth": "⌁",
   "keep-improving": "✦",
   "skill-explorer": "✦",
+  "exploration-start": "↗",
+  "skill-adventurer": "⚑",
+  "learning-milestone": "✦",
+  "steady-practice": "⌁",
+  "skilled-practitioner": "★",
+  "frontend-expert": "★",
+  "skill-tree-complete": "⚑",
 });
 
 function formatEarnedDate(value) {
@@ -44,7 +51,6 @@ const AchievementList = ({ onUnauthorized }) => {
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [reloadCount, setReloadCount] = useState(0);
-  const [isAtBottom, setIsAtBottom] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -74,13 +80,6 @@ const AchievementList = ({ onUnauthorized }) => {
     };
   }, [reloadCount, onUnauthorized]);
 
-  function handleScroll(event) {
-    const element = event.currentTarget;
-    setIsAtBottom(
-      element.scrollTop + element.clientHeight >= element.scrollHeight - 1,
-    );
-  }
-
   const hasAchievements =
     !isLoading && !errorMessage && achievements?.length > 0;
 
@@ -98,11 +97,7 @@ const AchievementList = ({ onUnauthorized }) => {
           </span>
         )}
       </header>
-      <div
-        className={`achievement-wrapper ${isAtBottom ? "at-bottom" : errorMessage || isLoading ? "at-bottom" : ""}`}
-        onScroll={handleScroll}
-        aria-busy={isLoading}
-      >
+      <div className="achievement-wrapper" aria-busy={isLoading}>
         <div className="achievement-grid">
           {isLoading ? (
             <p className="achievement-message" role="status">

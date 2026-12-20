@@ -15,7 +15,7 @@ import { subscribeToMemberStateUpdated } from "../../services/memberStateEvents.
 import "./Dashboard.css";
 
 export default function Dashboard() {
-  const { user, beginVerification, acceptVerifiedMember, invalidateSession } =
+  const { beginVerification, acceptVerifiedMember, invalidateSession } =
     useMember();
   const [session, setSession] = useState({ status: "checking" });
   const [attempt, setAttempt] = useState(0);
@@ -51,17 +51,6 @@ export default function Dashboard() {
     });
   }, [acceptVerifiedMember, attempt, beginVerification, invalidateSession]);
 
-  // if (
-  //   session.status === "checking" ||
-  //   (session.status === "ready" && user.userId !== session.memberId)
-  // ) {
-  //   return (
-  //     <div className="dashboard">
-  //       <p role="status">正在確認會員登入狀態…</p>
-  //     </div>
-  //   );
-  // }
-
   if (session.status === "error") {
     return (
       <div role="alert">
@@ -96,7 +85,6 @@ function MemberDashboard({ onUnauthorized }) {
     () =>
       subscribeToMemberStateUpdated(() => {
         setMemberStateRevision((revision) => revision + 1);
-        setLoading(false);
       }),
     [],
   );
