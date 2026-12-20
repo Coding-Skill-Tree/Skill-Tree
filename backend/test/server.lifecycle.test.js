@@ -22,7 +22,15 @@ test('server starts, serves health, and closes cleanly on SIGTERM', { timeout: 1
   const databaseUrl = process.env.TEST_DATABASE_URL;
   assert.ok(databaseUrl, 'TEST_DATABASE_URL is required');
   const port = await findAvailablePort();
-  const child = spawn(process.execPath, ['src/server.js'], {
+  // Windows terminates children directly on kill('SIGTERM'). Deliver the
+  // event inside the child so the real server shutdown handler can run.
+  const useIpc = process.platform === 'win32';
+  const args = ['src/server.js'];
+  if (useIpc) {
+    const relay = "process.once('message', (signal) => { process.disconnect(); process.emit(signal); });";
+    args.unshift('--import', 'data:text/javascript,' + encodeURIComponent(relay));
+  }
+  const child = spawn(process.execPath, args, {
     cwd: backendDirectory,
     env: {
       PATH: process.env.PATH,
@@ -39,7 +47,7 @@ test('server starts, serves health, and closes cleanly on SIGTERM', { timeout: 1
       SMTP_PASSWORD: '',
       SMTP_FROM: '',
     },
-    stdio: ['ignore', 'pipe', 'pipe'],
+    stdio: useIpc ? ['ignore', 'pipe', 'pipe', 'ipc'] : ['ignore', 'pipe', 'pipe'],
   });
 
   let output = '';
@@ -74,7 +82,8 @@ test('server starts, serves health, and closes cleanly on SIGTERM', { timeout: 1
     assert.equal((await health.json()).data.database, 'connected');
 
     const closed = once(child, 'close');
-    child.kill('SIGTERM');
+    if (useIpc) child.send('SIGTERM');
+    else child.kill('SIGTERM');
     const [code, signal] = await closed;
     assert.equal(code, 0, output);
     assert.equal(signal, null);

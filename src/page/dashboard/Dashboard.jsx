@@ -15,7 +15,8 @@ import { subscribeToMemberStateUpdated } from "../../services/memberStateEvents.
 import "./Dashboard.css";
 
 export default function Dashboard() {
-  const { user, beginVerification, acceptVerifiedMember, invalidateSession } = useMember();
+  const { beginVerification, acceptVerifiedMember, invalidateSession } =
+    useMember();
   const [session, setSession] = useState({ status: "checking" });
   const [attempt, setAttempt] = useState(0);
   const handleUnauthorized = useCallback(() => {
@@ -50,23 +51,29 @@ export default function Dashboard() {
     });
   }, [acceptVerifiedMember, attempt, beginVerification, invalidateSession]);
 
-  if (session.status === "checking" || (session.status === "ready" && user.userId !== session.memberId)) {
-    return <p role="status">正在確認會員登入狀態…</p>;
-  }
-
   if (session.status === "error") {
     return (
       <div role="alert">
         <p>無法確認會員登入狀態，請稍後重試。</p>
-        <button type="button" onClick={() => {
-          setSession({ status: "checking" });
-          setAttempt((previous) => previous + 1);
-        }}>重新載入</button>
+        <button
+          type="button"
+          onClick={() => {
+            setSession({ status: "checking" });
+            setAttempt((previous) => previous + 1);
+          }}
+        >
+          重新載入
+        </button>
       </div>
     );
   }
 
-  return <MemberDashboard key={session.memberId} onUnauthorized={handleUnauthorized} />;
+  return (
+    <MemberDashboard
+      key={session.memberId}
+      onUnauthorized={handleUnauthorized}
+    />
+  );
 }
 
 function MemberDashboard({ onUnauthorized }) {
@@ -74,9 +81,13 @@ function MemberDashboard({ onUnauthorized }) {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [memberStateRevision, setMemberStateRevision] = useState(0);
   const mobileNavToggleRef = useRef(null);
-  useEffect(() => subscribeToMemberStateUpdated(() => {
-    setMemberStateRevision((revision) => revision + 1);
-  }), []);
+  useEffect(
+    () =>
+      subscribeToMemberStateUpdated(() => {
+        setMemberStateRevision((revision) => revision + 1);
+      }),
+    [],
+  );
   const openMobileNav = () => setIsMobileNavOpen(true);
   const closeMobileNav = () => {
     setIsMobileNavOpen(false);
@@ -101,28 +112,27 @@ function MemberDashboard({ onUnauthorized }) {
           />
         </div>
         <main className="dashboard-main">
-  <section
-  className="dashboard-xp"
-  aria-label="經驗值">
-  <XpOverview
-    key={memberStateRevision}
-    onUnauthorized={onUnauthorized}
-  />
-</section>
+          <section className="dashboard-xp" aria-label="經驗值">
+            <XpOverview
+              key={memberStateRevision}
+              onUnauthorized={onUnauthorized}
+            />
+          </section>
 
-  <section
-  className="dashboard-level"
-  aria-label="等級進度">
-  <LevelOverview
-    key={memberStateRevision}
-    onUnauthorized={onUnauthorized}
-   />
+          <section className="dashboard-level" aria-label="等級進度">
+            <LevelOverview
+              key={memberStateRevision}
+              onUnauthorized={onUnauthorized}
+            />
           </section>
           <section
             className="dashboard-skill-progress"
             aria-label="技能學習進度"
           >
-            <SkillProgress  key={memberStateRevision} onUnauthorized={onUnauthorized} />
+            <SkillProgress
+              key={memberStateRevision}
+              onUnauthorized={onUnauthorized}
+            />
           </section>
           <section
             className="dashboard-recent-activity"
@@ -134,7 +144,10 @@ function MemberDashboard({ onUnauthorized }) {
             className="dashboard-achievement-list"
             aria-label="已取得成就"
           >
-            <AchievementList key={memberStateRevision} onUnauthorized={onUnauthorized} />
+            <AchievementList
+              key={memberStateRevision}
+              onUnauthorized={onUnauthorized}
+            />
           </section>
         </main>
       </div>

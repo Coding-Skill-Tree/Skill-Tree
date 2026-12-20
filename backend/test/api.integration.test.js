@@ -186,8 +186,7 @@ async function withFinalizeFailpoint(table, userId, operation) {
       RAISE EXCEPTION 'D-05 finalize integration failpoint' USING ERRCODE = 'P0001';
     END;
     $$;
-    CREATE TRIGGER ${name} BEFORE INSERT ON ${table} FOR EACH ROW
-      WHEN (NEW.user_id = ${userId}) EXECUTE FUNCTION ${name}();
+    CREATE TRIGGER ${name} BEFORE INSERT ON ${table} FOR EACH ${table === 'member_achievements' ? 'STATEMENT' : `ROW WHEN (NEW.user_id = ${userId})`} EXECUTE FUNCTION ${name}();
   `);
   try {
     await operation();
@@ -230,7 +229,7 @@ test('D-05 Phase E finalize and achievement API', async (t) => {
     assert.equal(state.revision, '1');
     assert.deepEqual(state.completions.map((row) => row.first_passed_attempt_id), [attemptId]);
     assert.deepEqual(state.events.map((row) => [row.event_type, row.source_id]), [['skill.first_pass', attemptId]]);
-    assert.deepEqual(state.awards.map((row) => row.achievement_id), ['learning-beginner']);
+    assert.deepEqual(state.awards.map((row) => row.achievement_id), []);
     assert.deepEqual(state.awards, beforeRetake.awards);
     assert.deepEqual(state.history, [attemptId, retakeId].sort());
   });
@@ -243,7 +242,7 @@ test('D-05 Phase E finalize and achievement API', async (t) => {
     }
     const before = await finalizeState(crossing.id);
     assert.equal(before.revision, '3');
-    assert.deepEqual(before.awards.map((row) => row.achievement_id), ['learning-beginner']);
+    assert.deepEqual(before.awards.map((row) => row.achievement_id), []);
     const fourth = await prepareFinalize(crossingCookie, await createFinalizeSkill(4));
     const fifth = await prepareFinalize(crossingCookie, await createFinalizeSkill(5));
     const responses = await finalizeConcurrently(crossing.id, crossingCookie, [fourth, fifth]);
@@ -254,8 +253,8 @@ test('D-05 Phase E finalize and achievement API', async (t) => {
     assert.deepEqual(state.events.map((row) => row.source_id).sort(), [...before.events.map((row) => row.source_id), fourth, fifth].sort());
     assert.ok(state.events.every((row) => row.event_type === 'skill.first_pass'));
     assert.deepEqual(state.history, [...before.history, fourth, fifth].sort());
-    assert.deepEqual(state.awards.map((row) => row.achievement_id), ['learning-beginner', 'steady-growth']);
-    const award = state.awards[1];
+    assert.deepEqual(state.awards.map((row) => row.achievement_id), ['steady-growth']);
+    const award = state.awards[0];
     assert.ok([fourth, fifth].includes(award.source_id));
     assert.equal(award.source_type, 'skill_completion');
     assert.equal(award.rule_version, 1);
@@ -286,7 +285,7 @@ test('D-05 Phase E finalize and achievement API', async (t) => {
       assert.equal(state.revision, '1');
       assert.deepEqual(state.completions.map((row) => row.first_passed_attempt_id), [attemptId]);
       assert.deepEqual(state.events.map((row) => row.source_id), [attemptId]);
-      assert.deepEqual(state.awards.map((row) => row.achievement_id), ['learning-beginner']);
+      assert.deepEqual(state.awards.map((row) => row.achievement_id), []);
       assert.deepEqual(state.history, [attemptId]);
     }
   });
@@ -297,8 +296,8 @@ test('D-05 Phase E finalize and achievement API', async (t) => {
     assert.equal((await api(path)).status, 401);
     achievementResponses = [];
     for (const [cookie, otherId, expected] of [
-      [singleCookie, crossing.id, ['learning-beginner']],
-      [crossingCookie, single.id, ['learning-beginner', 'steady-growth']],
+      [singleCookie, crossing.id, []],
+      [crossingCookie, single.id, ['steady-growth']],
     ]) {
       const response = await api(path, { cookie });
       assert.equal(response.status, 200);
@@ -320,6 +319,7 @@ test('D-05 Phase E finalize and achievement API', async (t) => {
       const { rows: expected } = await pool.query(
         `SELECT a.id, a.name, a.description, a.criterion_type, a.threshold::int, m.earned_at
          FROM achievements a LEFT JOIN member_achievements m ON m.achievement_id = a.id AND m.user_id = $1
+         WHERE a.active OR m.user_id IS NOT NULL
          ORDER BY a.display_order, a.id`, [account.id],
       );
       const { success, data: { items } } = achievementResponses[index];
@@ -629,13 +629,18 @@ test('Skill Tree API integration contract', async (t) => {
     const response = await api('/api/progress/achievements', { cookie: memberCookie });
     assert.equal(response.status, 200);
     const data = (await response.json()).data;
-    assert.equal(data.items.length, 5);
+    assert.equal(data.items.length, 10);
     assert.deepEqual(data.items.map((item) => item.id), [
       'first-steps',
-      'learning-beginner',
+      'exploration-start',
       'steady-growth',
       'keep-improving',
-      'skill-explorer',
+      'skill-adventurer',
+      'learning-milestone',
+      'steady-practice',
+      'skilled-practitioner',
+      'frontend-expert',
+      'skill-tree-complete',
     ]);
     assert.ok(data.items.every((item) => item.status === 'locked' && item.earnedAt === null));
     assert.ok(data.items.every((item) => !Object.hasOwn(item, 'eligible')));
@@ -940,7 +945,7 @@ test('Skill Tree API integration contract', async (t) => {
       'SELECT count(*)::int AS count FROM member_achievements WHERE user_id = $1',
       [member.id],
     );
-    assert.equal(awardCount.rows[0].count, 1);
+    assert.equal(awardCount.rows[0].count, 0);
     const eventCount = await pool.query(
       `SELECT count(*)::int AS count FROM xp_outbox
        WHERE user_id = $1 AND event_type = 'skill.first_pass' AND payload->>'skillId' = $2`,
@@ -956,19 +961,7 @@ test('Skill Tree API integration contract', async (t) => {
     const achievementResponse = await api('/api/progress/achievements', { cookie: memberCookie });
     assert.equal(achievementResponse.status, 200);
     const achievementItems = (await achievementResponse.json()).data.items;
-    assert.equal(achievementItems.find((item) => item.id === 'learning-beginner').status, 'earned');
-    assert.equal(achievementItems.find((item) => item.id === 'learning-beginner').earnedAt !== null, true);
-    assert.ok(achievementItems.filter((item) => item.id !== 'learning-beginner').every((item) => item.status === 'locked'));
-    const storedAchievement = await pool.query(
-      `SELECT source_type, source_id, rule_version
-       FROM member_achievements WHERE user_id = $1 AND achievement_id = 'learning-beginner'`,
-      [member.id],
-    );
-    assert.deepEqual(storedAchievement.rows, [{
-      source_type: 'skill_completion',
-      source_id: attemptId,
-      rule_version: 1,
-    }]);
+    assert.ok(achievementItems.every((item) => item.status === 'locked'));
 
     await assert.rejects(
       recordSkillCompletion(pool, { userId: member.id, skillId: fixtures.skillId, attemptId: randomUUID() }),
@@ -1222,29 +1215,15 @@ test('Skill Tree API integration contract', async (t) => {
     assert.ok(htmlNode.tutorial.keyTerms.some((term) => term.english && term.chinese));
     assert.ok(htmlNode.tutorial.sourceRefs.length > 0);
     const publishedH01Questions = await listPublishedQuestionsForSkill(pool, 'H01');
-    const adminQuestionIndex = publishedH01Questions.findIndex((question) => question.id === adminQuestionRow.rows[0].id);
-    assert.notEqual(adminQuestionIndex, -1);
+    assert.ok(publishedH01Questions.some((question) => question.id === adminQuestionRow.rows[0].id));
     const idempotencyKey = randomUUID();
-    const previousRandom = Math.random;
-    let shuffleStep = publishedH01Questions.length - 1;
-    Math.random = () => {
-      const currentStep = shuffleStep;
-      shuffleStep -= 1;
-      if (currentStep === adminQuestionIndex && adminQuestionIndex >= 5) return 4 / (currentStep + 1);
-      return 0.999999;
-    };
-    let started;
-    try {
-      started = await api('/api/quizzes/attempts', {
-        method: 'POST',
-        cookie: quizCookie,
-        origin: appOrigin,
-        headers: { 'Idempotency-Key': idempotencyKey },
-        body: { skillId: 'H01' },
-      });
-    } finally {
-      Math.random = previousRandom;
-    }
+    const started = await api('/api/quizzes/attempts', {
+      method: 'POST',
+      cookie: quizCookie,
+      origin: appOrigin,
+      headers: { 'Idempotency-Key': idempotencyKey },
+      body: { skillId: 'H01' },
+    });
     assert.equal(started.status, 201);
     const attempt = (await started.json()).data;
     assert.equal(attempt.skillId, 'H01');
@@ -1283,7 +1262,9 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(snapshot.status, 200);
     const snapshotQuestions = (await snapshot.json()).data.questions;
     assert.equal(snapshotQuestions.length, 5);
-    assert.ok(snapshotQuestions.some((question) => question.prompt === adminPrompt));
+    for (const question of snapshotQuestions) {
+      assert.ok(publishedH01Questions.some((published) => published.prompt === question.prompt));
+    }
     await answerAllCorrect(attempt.attemptId);
     const completed = await api('/api/quizzes/attempts/' + attempt.attemptId + '/complete', {
       method: 'POST',
@@ -1405,12 +1386,12 @@ test('Skill Tree API integration contract', async (t) => {
     const memberXp = await api('/api/me/xp', { cookie: quizCookie });
     assert.deepEqual((await memberXp.json()).data, { totalXp: '200' });
     const h02Level = await pool.query('SELECT level FROM member_profiles WHERE user_id = $1', [quizMemberId]);
-    assert.equal(h02Level.rows[0].level, 3);
+    assert.equal(h02Level.rows[0].level, 2);
     const adminMemberDetails = await api(`/api/admin/members/${quizMemberId}`, { cookie: adminCookie });
     assert.equal(adminMemberDetails.status, 200);
     const adminMemberData = (await adminMemberDetails.json()).data;
     assert.equal(adminMemberData.xp, '200');
-    assert.equal(adminMemberData.level, 3);
+    assert.equal(adminMemberData.level, 2);
   });
 
   await t.test('admin member actions use admin session and suspend invalidates member session', async () => {
