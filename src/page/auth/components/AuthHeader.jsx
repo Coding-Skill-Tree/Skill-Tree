@@ -10,7 +10,7 @@ export default function AuthHeader({ page, homePath = '/skilltree', showNav = tr
   return (
     <header className="st-login__header">
       <div className="st-login__header-inner">
-        <Brand as={homePath ? 'a' : 'div'} href={homePath ?? undefined} hideTaglineOnMobile />
+        <Brand as={homePath ? 'a' : 'div'} href={homePath ?? undefined} />
         {showNav && (
           <nav className="st-login__nav" aria-label="會員導覽">
             <Link className="btn btn-secondary btn-small" to="/login" aria-current={page === 'login' ? 'page' : undefined}>登入</Link>
