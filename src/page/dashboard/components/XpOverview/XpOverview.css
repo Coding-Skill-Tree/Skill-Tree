@@ -1,19 +1,25 @@
 /* XP card: distinguish lifetime points from the recent reward. */
-.xp-icon {
-  color: var(--color-accent);
-  background: #ebcb7217;
+.summary-icon.xp-icon {
+  border-color: var(--dashboard-lime);
+  color: var(--dashboard-lime);
+  background: #2e3f29;
 }
 .summary-number {
-  margin: 14px 0 9px;
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--dashboard-pixel-font);
   font-size: clamp(29px, 3vw, 38px);
-  font-weight: 750;
+  overflow-wrap: anywhere;
+  font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1;
 }
 .summary-number span {
-  color: var(--color-text-muted);
+  margin-inline-start: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--dashboard-mint);
   font-size: 14px;
-  font-weight: 550;
   letter-spacing: 0;
 }
 .xp-message {
