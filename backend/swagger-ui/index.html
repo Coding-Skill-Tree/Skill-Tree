@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skill Tree Swagger UI</title>
+    <link rel="stylesheet" href="/api/swagger/swagger-ui.css" />
+    <link rel="stylesheet" href="/api/swagger/navigation.css" />
+    <script defer src="/api/swagger/swagger-ui-bundle.js"></script>
+    <script defer src="/api/swagger/initializer.js"></script>
+  </head>
+  <body>
+    <header class="swagger-ui">
+      <div class="wrapper">
+        <nav class="swagger-doc-links" aria-label="API 文件導覽">
+          <a class="swagger-doc-link swagger-doc-link-primary" href="/api/docs">
+            <span class="swagger-doc-link-icon" aria-hidden="true">←</span>
+            原有 API Explorer
+          </a>
+          <a class="swagger-doc-link" href="/api/openapi.json">
+            <span class="swagger-doc-link-code" aria-hidden="true">{ }</span>
+            OpenAPI JSON
+          </a>
+        </nav>
+        <p>請透過本機前端同源網址開啟。會員或管理員請先使用對應登入 API，瀏覽器會自動附帶 HttpOnly Session Cookie，無需在 Authorize 輸入 Cookie。寫入與刪除操作會修改本機資料庫。</p>
+      </div>
+    </header>
+    <main id="swagger-ui"></main>
+  </body>
+</html>
