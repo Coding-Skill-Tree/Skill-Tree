@@ -21,6 +21,14 @@
   font-weight: 500 600;
   font-display: swap;
 }
+@font-face {
+  font-family: "SkillMap Chakra Petch";
+  src: url("./fonts/chakra-petch-percent.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0025;
+}
 /* 01. Design tokens and reset */
 .skill-map-page {
   color-scheme: dark;
@@ -91,8 +99,8 @@
   --accent-border: var(--color-primary-strong);
   --shadow: #100d15;
   --radius: 14px;
-  --display-font: "SkillMap Silkscreen", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --label-font: "SkillMap Fira Code", "Noto Sans TC", "Microsoft JhengHei", monospace;
+  --display-font: "SkillMap Chakra Petch", "SkillMap Silkscreen", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --label-font: "SkillMap Chakra Petch", "SkillMap Fira Code", "Noto Sans TC", "Microsoft JhengHei", monospace;
   flex: 1;
   min-width: 0;
   margin-inline: calc(-1 * var(--space));
@@ -100,7 +108,7 @@
   padding: 16px var(--space) 28px;
   background: var(--bg);
   color: var(--text);
-  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-family: "SkillMap Chakra Petch", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;
 }
