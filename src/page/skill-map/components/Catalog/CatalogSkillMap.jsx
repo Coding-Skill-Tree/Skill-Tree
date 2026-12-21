@@ -11,6 +11,12 @@ import SkillHistoryModal from "../SkillHistoryModal.jsx";
 import SkillSelector from "../SkillSelector.jsx";
 
 const PROGRESS_REQUEST_TIMEOUT_MS = 12000;
+const CAMPFIRE_QUOTES = [
+  "「不必一次點亮整片森林，今天只要先學會一個新標籤，營火就會為你亮著。」",
+  "「每個資深工程師，都曾經卡在第一個 CSS 置中任務里。喝口熱茶再試一次！」",
+  "「Console 裡的紅色錯誤訊息不是失敗，而是魔法書給你的線索。」",
+  "「把大魔王拆成小關卡，每次推進 100 EXP，很快就能滿級轉職。」",
+];
 
 function getCatalogProgress(nodes, completedSkillIds) {
   const total = nodes.length;
@@ -136,9 +142,17 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
   const visibleProgress = showAllSkills ? totalProgress : activeGroup.progress;
   const categoryName = activeGroup.category.name;
   const mapTitle = showAllSkills ? "全部技能" : `${categoryName} 學習地圖`;
+  const mapDescription = showAllSkills
+    ? `${visibleGroups.length} 個分類 · ${visibleProgress.total} 個節點`
+    : activeGroup.category.goal?.trim() ||
+      activeGroup.category.description?.trim() ||
+      `探索${categoryName}的學習內容。`;
   const mapIcon = showAllSkills
     ? "map"
     : (CATEGORY_ICONS[activeGroup.category.id] ?? "map");
+  const campfireQuote = CAMPFIRE_QUOTES[
+    showAllSkills ? 0 : groups.indexOf(activeGroup) % CAMPFIRE_QUOTES.length
+  ];
 
   function selectCategory(categoryId) {
     if (categoryId === null) {
@@ -157,6 +171,12 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
 
   return (
     <>
+      <section className="catalog-hero" aria-labelledby="catalog-hero-title">
+        <div className="catalog-hero-content">
+          <h2 id="catalog-hero-title">{showAllSkills ? mapTitle : categoryName}</h2>
+          <p>{mapDescription}</p>
+        </div>
+      </section>
       {progressStatus === "loading" && (
         <p className="catalog-notice" role="status">
           技能進度載入中…
@@ -200,17 +220,7 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
                 <Icon name={mapIcon} className="map-icon" />
                 {mapTitle}
               </h2>
-              {showAllSkills ? (
-                <p>
-                  {visibleGroups.length} 個分類 · {visibleProgress.total} 個節點
-                </p>
-              ) : (
-                <p>
-                  {activeGroup.category.goal?.trim() ||
-                    activeGroup.category.description?.trim() ||
-                    `探索${categoryName}的學習內容。`}
-                </p>
-              )}
+              <p>{mapDescription}</p>
             </div>
             <dl className="map-stats">
               <div>
@@ -305,16 +315,36 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
           <p className="catalog-map-footer">
             節點位置與先修連線來自正式技能目錄。
           </p>
+          <div className="catalog-map-progress">
+            <label htmlFor="catalog-map-progress">學習進度</label>
+            <progress
+              id="catalog-map-progress"
+              max={100}
+              value={visibleProgress.percent ?? undefined}
+            />
+            <span>
+              {visibleProgress.completed ?? "—"} / {visibleProgress.total} 節點 ({visibleProgress.percent ?? "—"}%)
+            </span>
+          </div>
         </section>
-        <CatalogNodeDetails
-          node={selectedNode}
-          nodesById={nodesById}
-          completedSkillIds={completedSkillIds}
-          onStartLearning={() =>
-            navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`)
-          }
-          onShowHistory={() => setHistoryNode(selectedNode)}
-        />
+        <div className="catalog-task-column">
+          <CatalogNodeDetails
+            node={selectedNode}
+            nodesById={nodesById}
+            completedSkillIds={completedSkillIds}
+            onStartLearning={() =>
+              navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`)
+            }
+            onShowHistory={() => setHistoryNode(selectedNode)}
+          />
+          <section className="catalog-daily-tip" aria-labelledby="catalog-daily-tip-title">
+            <header>
+              <h2 id="catalog-daily-tip-title">DAILY TIP</h2>
+              <Icon name="fire" />
+            </header>
+            <p>{campfireQuote}</p>
+          </section>
+        </div>
       </div>
       {historyNode && (
         <SkillHistoryModal
