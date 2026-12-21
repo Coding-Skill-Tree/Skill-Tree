@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { PROFILE_TEXT, ROUTES } from "../../data/profileContent.js";
+import { PROFILE_TEXT } from "../../data/profileContent.js";
+import { ROUTES } from "../../../../shared-components/memberShellContent.js";
 import { formatJoinDate } from "../../utils/formatJoinDate.js";
 import { ApiRequestError } from "../../../../../services/api.js";
 import { updateMe } from "../../../../../services/memberAuth.js";
-// 角色圖片、角色選擇、暱稱欄位與暱稱規則都沿用建立角色頁，確保兩頁一致
 import { AVATARS } from "../../../onboarding/data/characterOptions.js";
 import { validateNickname } from "../../../onboarding/utils/validateNickname.js";
 import AvatarPicker from "../../../onboarding/components/AvatarPicker/AvatarPicker.jsx";
 import NicknameField from "../../../onboarding/components/NicknameField/NicknameField.jsx";
 import "./BasicInfo.css";
 
-// 基本資料：角色、暱稱、Email、加入日期。
-// 檢視狀態全部是文字；按「編輯」後，角色和暱稱在同一頁變成可以修改，Email 與加入日期維持唯讀。
-// onSaved(user)：儲存成功時把新的登入資料交給頁面；onNotice(text)：顯示浮動通知。
+
 function BasicInfo({ user, onSaved, onNotice }) {
   const { labels } = PROFILE_TEXT;
   const avatar = AVATARS.find((a) => a.id === user.avatarId);
@@ -26,7 +24,6 @@ function BasicInfo({ user, onSaved, onNotice }) {
   const editButtonRef = useRef(null);
   const firstRender = useRef(true);
 
-  // 切換狀態後移動焦點：進入編輯 → 暱稱輸入框；回到檢視 → 編輯按鈕
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
@@ -44,12 +41,12 @@ function BasicInfo({ user, onSaved, onNotice }) {
   }
 
   function cancelEditing() {
-    setEditing(false); // 放棄修改，不送出請求
+    setEditing(false); 
   }
 
   function handleNicknameChange(value) {
     setNickname(value);
-    setNicknameError(""); // 欄位錯誤保留到暱稱被修改為止
+    setNicknameError(""); 
   }
 
   function showNicknameError(message) {
@@ -70,7 +67,7 @@ function BasicInfo({ user, onSaved, onNotice }) {
 
     const trimmed = nickname.trim();
     if (trimmed === user.username && avatarId === user.avatarId) {
-      setEditing(false); // 沒有任何修改：直接回到檢視狀態
+      setEditing(false); 
       return;
     }
 
@@ -94,7 +91,6 @@ function BasicInfo({ user, onSaved, onNotice }) {
     }
   }
 
-  // Email 與加入日期：兩種狀態都一樣，只能看不能改
   const readOnlyItems = (
     <>
       <div className="basic-info-item">

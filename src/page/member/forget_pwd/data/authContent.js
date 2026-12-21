@@ -1,14 +1,3 @@
-// 忘記密碼頁的文字與路徑。
-// 重設密碼頁的文字放在 src/page/member/reset_pwd/data/resetContent.js。
-
-export const ROUTES = {
-  login: "/login",
-  register: "/register",
-  onboarding: "/onboarding",
-  learn: "/skillmap",
-  forgotPassword: "/forgot-password",
-};
-
 export const FORGOT_TEXT = {
   title: "忘記密碼",
   description: "輸入 Email 申請密碼重設；若此 Email 已註冊，驗證碼會寄到信箱。",

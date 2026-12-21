@@ -65,7 +65,7 @@ export const LEARNING_MATERIALS = {
       grid: { label: "MDN：CSS Grid（英文原文）", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids" },
       media: { label: "MDN：Media Queries（英文原文）", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using" },
       reducedMotion: { label: "MDN：prefers-reduced-motion（英文原文）", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion" },
-      focus: { label: "MDN：focus-visible（英文原文）", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/%3Afocus-visible" },
+      focus: { label: "MDN：focus-visible（英文原文）", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible" },
       wai: { label: "W3C WAI 網頁無障礙教學（英文原文）", url: "https://www.w3.org/WAI/tutorials/" },
       contrast: { label: "W3C WAI：WCAG 2.2 文字對比最低要求（英文原文）", url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum" },
     },

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { PAGE_TEXT, ROUTES } from "./data/characterOptions.js";
 import { validateNickname } from "./utils/validateNickname.js";
 import { ApiRequestError } from "../../../services/api.js";
-import { completeOnboarding } from "../../../services/memberAuth.js";
+import { updateMe } from "../../../services/memberAuth.js";
 import AuthHeader from "../../auth/components/AuthHeader.jsx";
 import NicknameField from "./components/NicknameField/NicknameField.jsx";
 import AvatarPicker from "./components/AvatarPicker/AvatarPicker.jsx";
@@ -44,7 +44,7 @@ function CharacterCreatePage() {
     setSubmitError("");
     setServerNicknameError("");
     try {
-      await completeOnboarding({ username: nickname.trim(), avatarId });
+      await updateMe({ username: nickname.trim(), avatarId });
       navigate(ROUTES.learn, { replace: true });
     } catch (error) {
       if (error instanceof ApiRequestError && error.code === "USERNAME_TAKEN") {

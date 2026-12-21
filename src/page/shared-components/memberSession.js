@@ -1,5 +1,5 @@
 import { ApiRequestError } from "../../services/api.js";
-import { ROUTES } from "../member/profile/data/profileContent.js";
+import { ROUTES } from "./memberShellContent.js";
 
 // 判斷「這個人現在能不能看需要登入的頁面」。回傳三種結果之一：
 //   { user }      已登入且完成建立角色 → 顯示頁面

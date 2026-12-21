@@ -14,7 +14,8 @@ export function securityHeaders(request, response, next) {
     response.set('Cross-Origin-Resource-Policy', 'same-origin');
     response.set(
       'Content-Security-Policy',
-      request.path.startsWith('/api/docs') ? DOCS_CONTENT_SECURITY_POLICY : API_CONTENT_SECURITY_POLICY,
+      request.path.startsWith('/api/docs') || request.path === '/api/swagger' || request.path.startsWith('/api/swagger/')
+        ? DOCS_CONTENT_SECURITY_POLICY : API_CONTENT_SECURITY_POLICY,
     );
     if (runtimeConfig.nodeEnv === 'production') {
       response.set('Strict-Transport-Security', 'max-age=31536000');

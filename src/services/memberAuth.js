@@ -68,10 +68,3 @@ export function resetPassword(email, code, password) {
     body: JSON.stringify({ email, code, password }),
   });
 }
-
-export function completeOnboarding({ username, avatarId }) {
-  return apiRequest("/me/profile", {
-    method: "PATCH",
-    body: JSON.stringify({ username, avatarId }),
-  });
-}

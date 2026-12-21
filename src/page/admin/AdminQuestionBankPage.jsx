@@ -10,6 +10,19 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("zh-TW", { dateStyle: "short", timeStyle: "short" }).format(new Date(value));
 }
 
+// 頁數多時只顯示第一頁、最後一頁和目前頁的前後各一頁，其餘用「…」代替
+function getPageItems(page, pageCount) {
+  if (pageCount <= 7) return Array.from({ length: pageCount }, (_, index) => index + 1);
+  const start = Math.max(2, Math.min(page - 1, pageCount - 4));
+  const end = Math.min(pageCount - 1, Math.max(page + 1, 5));
+  const items = [1];
+  if (start > 2) items.push("start-ellipsis");
+  for (let pageNumber = start; pageNumber <= end; pageNumber += 1) items.push(pageNumber);
+  if (end < pageCount - 1) items.push("end-ellipsis");
+  items.push(pageCount);
+  return items;
+}
+
 function Status({ value }) {
   const draft = value === "draft";
   return <span className={`question-status${draft ? " is-draft" : ""}`}><span />{draft ? "草稿" : "已發布"}</span>;
@@ -152,7 +165,7 @@ export default function AdminQuestionBankPage({ admin, onLogout }) {
             <span className="question-results-range">顯示 {firstResult}–{lastResult} 筆，共 {total} 筆符合條件</span>
             <nav className="pagination-controls" aria-label="題庫分頁">
               <button className="pagination-arrow" type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page <= 1} aria-label="上一頁"><AdminIcon name="chevron-left" size={16}/></button>
-              {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => <button className={`pagination-number${pageNumber === page ? " is-current" : ""}`} type="button" key={pageNumber} onClick={() => setPage(pageNumber)} aria-current={pageNumber === page ? "page" : undefined} aria-label={`第 ${pageNumber} 頁`}>{pageNumber}</button>)}
+              {getPageItems(page, pageCount).map((pageNumber) => typeof pageNumber === "string" ? <span className="pagination-ellipsis" key={pageNumber} aria-hidden="true">…</span> : <button className={`pagination-number${pageNumber === page ? " is-current" : pageNumber !== 1 && pageNumber !== pageCount ? " is-near" : ""}`} type="button" key={pageNumber} onClick={() => setPage(pageNumber)} aria-current={pageNumber === page ? "page" : undefined} aria-label={`第 ${pageNumber} 頁`}>{pageNumber}</button>)}
               <button className="pagination-arrow" type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page >= pageCount} aria-label="下一頁"><AdminIcon name="chevron-right" size={16}/></button>
             </nav>
           </div>}

@@ -16,6 +16,7 @@ import ResetPasswordPage from "./page/member/reset_pwd/ResetPasswordPage.jsx";
 import AcceptanceLab from "./page/acceptance/AcceptanceLab.jsx";
 import DevWorkbench from "./page/dev-workbench/DevWorkbench.jsx";
 import WelcomePage from "./page/member/introduce/WelcomePage.jsx";
+import NotFoundPage from "./page/not-found/NotFoundPage.jsx";
 
 function App() {
   return (
@@ -93,6 +94,7 @@ function App() {
         {import.meta.env.DEV && (
           <Route path="/workbench" element={<DevWorkbench />} />
         )}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </div>
   );

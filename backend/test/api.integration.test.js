@@ -431,6 +431,86 @@ after(async () => {
   }
 });
 
+test('P2-B-05 failed and abandoned quiz attempts', async (t) => {
+  async function startAttempt(cookie) {
+    const response = await api('/api/quizzes/attempts', {
+      method: 'POST', cookie, origin: appOrigin, body: { skillId: fixtures.skillId },
+      headers: { 'Idempotency-Key': randomUUID() },
+    });
+    assert.equal(response.status, 201);
+    const { data } = await response.json();
+    assert.equal(data.skillId, fixtures.skillId);
+    assert.equal(data.status, 'in_progress');
+    assert.equal(data.totalCount, 5);
+    return data.attemptId;
+  }
+
+  async function readProgress(cookie) {
+    const response = await api('/api/progress', { cookie });
+    assert.equal(response.status, 200);
+    return (await response.json()).data;
+  }
+
+  await t.test('a result of 3 out of 5 does not change permanent progress', async () => {
+    const account = await createMember('quizfail');
+    const cookie = await loginMember(account);
+    const initialProgress = await readProgress(cookie);
+    assert.deepEqual(initialProgress.completedSkillIds, []);
+    const attemptId = await startAttempt(cookie);
+
+    // All five fixture questions use choice 0 as the correct answer.
+    for (const [index, selectedChoice] of [0, 0, 0, 1, 1].entries()) {
+      const response = await api(`/api/quizzes/attempts/${attemptId}/answers`, {
+        method: 'POST', cookie, origin: appOrigin,
+        body: { ordinal: index + 1, selectedChoices: [selectedChoice] },
+      });
+      assert.equal(response.status, 200);
+    }
+
+    const completion = await finalize(cookie, attemptId);
+    assert.equal(completion.status, 200);
+    const result = await api(`/api/quizzes/attempts/${attemptId}/result`, { cookie });
+    assert.equal(result.status, 200);
+    const { data } = await result.json();
+    assert.equal(data.status, 'completed');
+    assert.equal(data.correctCount, 3);
+    assert.equal(data.totalCount, 5);
+    assert.equal(data.passed, false);
+    assert.deepEqual(await readProgress(cookie), initialProgress);
+  });
+
+  await t.test('starting the same skill again cancels the abandoned attempt', async () => {
+    const account = await createMember('quizexit');
+    const cookie = await loginMember(account);
+    const initialProgress = await readProgress(cookie);
+    const oldAttemptId = await startAttempt(cookie);
+    const answer = await api(`/api/quizzes/attempts/${oldAttemptId}/answers`, {
+      method: 'POST', cookie, origin: appOrigin,
+      body: { ordinal: 1, selectedChoices: [0] },
+    });
+    assert.equal(answer.status, 200);
+
+    // Leaving the quiz page sends no completion or cancellation request.
+    assert.deepEqual(await readProgress(cookie), initialProgress);
+    const newAttemptId = await startAttempt(cookie);
+    assert.notEqual(newAttemptId, oldAttemptId);
+    const { rows } = await pool.query(
+      'SELECT id, status FROM quiz_attempts WHERE user_id = $1 AND skill_id = $2',
+      [account.id, fixtures.skillId],
+    );
+    assert.deepEqual(new Map(rows.map(({ id, status }) => [id, status])), new Map([
+      [oldAttemptId, 'cancelled'],
+      [newAttemptId, 'in_progress'],
+    ]));
+
+    const oldAttempt = await api(`/api/quizzes/attempts/${oldAttemptId}`, { cookie });
+    assert.equal(oldAttempt.status, 404);
+    const oldCompletion = await finalize(cookie, oldAttemptId);
+    assert.equal(oldCompletion.status, 404);
+    assert.deepEqual(await readProgress(cookie), initialProgress);
+  });
+});
+
 test('Skill Tree API integration contract', async (t) => {
   await t.test('health and CORS permit the implemented PUT route', async () => {
     const openApi = await api('/api/openapi.json');
