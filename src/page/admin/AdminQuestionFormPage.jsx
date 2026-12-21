@@ -10,6 +10,7 @@ const emptyOption = () => ({ text: "", explanation: "" });
 const defaultValues = {
   skillId: "",
   prompt: "",
+  codeSnippet: "",
   difficulty: "intermediate",
   status: "draft",
   answerMode: "single",
@@ -26,6 +27,7 @@ function validate(values) {
   const errors = {};
   if (!values.prompt.trim()) errors.prompt = "請輸入題目敘述。";
   if (Array.from(values.prompt).length > 500) errors.prompt = "題目敘述最多 500 個字。";
+  if (Array.from(values.codeSnippet).length > 8000) errors.codeSnippet = "程式碼範例最多 8000 個字。";
   if (!values.skillId) errors.skillId = "請選擇對應的技能。";
   if (values.options.length < MIN_OPTIONS || values.options.length > MAX_OPTIONS) {
     errors.choices = `選項數量須介於 ${MIN_OPTIONS} 到 ${MAX_OPTIONS} 個。`;
@@ -92,6 +94,7 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
             ...defaultValues,
             skillId: question.skillId,
             prompt: question.prompt,
+            codeSnippet: question.codeSnippet || "",
             difficulty: question.difficulty,
             status: question.status,
             answerMode: question.answerMode || (question.correctChoices?.length > 1 ? "multiple" : "single"),
@@ -190,6 +193,7 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
     const payload = {
       skillId: values.skillId,
       prompt: values.prompt.trim(),
+      codeSnippet: values.codeSnippet.trim(),
       answerMode: values.answerMode,
       choices: values.options.map((option) => option.text.trim()),
       choiceExplanations: values.options.map((option) => option.explanation.trim()),
@@ -210,6 +214,7 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
         setServerErrors({
           ...(fieldErrors.skillId ? { skillId: fieldErrors.skillId } : {}),
           ...(fieldErrors.prompt ? { prompt: fieldErrors.prompt } : {}),
+          ...(fieldErrors.codeSnippet ? { codeSnippet: fieldErrors.codeSnippet } : {}),
           ...(fieldErrors.choices ? { choices: fieldErrors.choices } : {}),
           ...(fieldErrors.choiceExplanations ? { choiceExplanations: fieldErrors.choiceExplanations } : {}),
           ...(fieldErrors.answerMode ? { answerMode: fieldErrors.answerMode } : {}),
@@ -254,6 +259,11 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
                 <span className="question-form-label">題目敘述 <b>*</b></span>
                 <textarea id="question-prompt" className={fieldClass(Boolean(errors.prompt))} rows={5} maxLength={500} placeholder="輸入題目內容，最多 500 個字。" value={values.prompt} onChange={(event) => update("prompt", event.target.value)} aria-invalid={Boolean(errors.prompt)} aria-describedby={errors.prompt ? "question-prompt-error" : "question-prompt-hint"}/>
                 <span className="question-field-meta">{errors.prompt ? <span className="question-field-error" id="question-prompt-error" role="alert">{errors.prompt}</span> : <span id="question-prompt-hint">請使用簡潔、明確的文字。</span>}<span>{values.prompt.length}/500</span></span>
+              </label>
+              <label className="question-form-field" htmlFor="question-code-snippet">
+                <span className="question-form-label">程式碼範例 <span className="question-optional-label">選填</span></span>
+                <textarea id="question-code-snippet" className={fieldClass(Boolean(errors.codeSnippet))} rows={10} maxLength={8000} spellCheck={false} placeholder="貼上題目需要閱讀或執行的程式碼。" value={values.codeSnippet} onChange={(event) => update("codeSnippet", event.target.value)} aria-invalid={Boolean(errors.codeSnippet)} aria-describedby={errors.codeSnippet ? "question-code-snippet-error" : "question-code-snippet-hint"}/>
+                <span className="question-field-meta">{errors.codeSnippet ? <span className="question-field-error" id="question-code-snippet-error" role="alert">{errors.codeSnippet}</span> : <span id="question-code-snippet-hint">請只放作答所需的程式碼或命令。</span>}<span>{values.codeSnippet.length}/8000</span></span>
               </label>
             </section>
 

@@ -66,6 +66,7 @@ function parseQuestionBody(body) {
   const fields = {};
   const skillId = typeof body?.skillId === 'string' ? body.skillId.trim() : '';
   const prompt = typeof body?.prompt === 'string' ? body.prompt.trim() : '';
+  const codeSnippet = typeof body?.codeSnippet === 'string' ? body.codeSnippet.trim() : '';
   const explanation = typeof body?.explanation === 'string' ? body.explanation.trim() : '';
   const choices = Array.isArray(body?.choices) ? body.choices.map((choice) => typeof choice === 'string' ? choice.trim() : '') : [];
   const choiceExplanations = Array.isArray(body?.choiceExplanations)
@@ -81,6 +82,7 @@ function parseQuestionBody(body) {
 
   if (!skillId || skillId.length > 80) fields.skillId = '請選擇有效的技能節點';
   if (!prompt || Array.from(prompt).length > 500) fields.prompt = '題目敘述必填，最多 500 個字';
+  if (Array.from(codeSnippet).length > 8000) fields.codeSnippet = '程式碼範例最多 8000 個字';
   if (choices.length < MIN_CHOICES || choices.length > MAX_CHOICES || choices.some((choice) => !choice || Array.from(choice).length > 180)) {
     fields.choices = `請填寫 ${MIN_CHOICES} 到 ${MAX_CHOICES} 個選項，每個選項最多 180 個字`;
   }
@@ -103,7 +105,7 @@ function parseQuestionBody(body) {
   }
   if (Object.keys(fields).length) throw validationError(fields);
 
-  return { skillId, prompt, choices, choiceExplanations, answerMode, correctChoices, explanation, difficulty, status };
+  return { skillId, prompt, codeSnippet, choices, choiceExplanations, answerMode, correctChoices, explanation, difficulty, status };
 }
 
 function toQuestion(row) {
@@ -113,7 +115,10 @@ function toQuestion(row) {
     skillTitle: row.skillTitle,
     categoryId: row.categoryId,
     category: row.category,
+    questionType: row.questionType ?? null,
+    progressionLevel: row.progressionLevel ?? null,
     prompt: row.prompt,
+    codeSnippet: row.codeSnippet ?? '',
     choices: row.choices,
     answerMode: row.answerMode,
     correctChoices: row.correctChoices,
@@ -130,7 +135,8 @@ function toQuestion(row) {
 async function readQuestion(database, questionId) {
   const result = await database.query(
     `SELECT q.id::text AS id, q.skill_id AS "skillId", s.title AS "skillTitle",
-            c.id AS "categoryId", c.name AS category, q.prompt, q.choices,
+            c.id AS "categoryId", c.name AS category, q.prompt, q.code_snippet AS "codeSnippet", q.choices,
+            q.question_type AS "questionType", q.progression_level AS "progressionLevel",
             q.correct_choice AS "correctChoice", q.answer_mode AS "answerMode",
             q.correct_choices AS "correctChoices", q.choice_explanations AS "choiceExplanations",
             q.explanation, q.difficulty, q.status,
@@ -249,7 +255,8 @@ adminQuestionsRouter.get('/', async (request, response, next) => {
     const total = countResult.rows[0].total;
     const itemsResult = await client.query(
       `SELECT q.id::text AS id, q.skill_id AS "skillId", s.title AS "skillTitle",
-              c.id AS "categoryId", c.name AS category, q.prompt, q.status,
+              c.id AS "categoryId", c.name AS category, q.prompt,
+              q.question_type AS "questionType", q.progression_level AS "progressionLevel", q.status,
               q.difficulty, q.updated_at AS "updatedAt"
        FROM questions q JOIN skills s ON s.id = q.skill_id
        JOIN skill_categories c ON c.id = s.category_id
@@ -293,11 +300,11 @@ adminQuestionsRouter.post('/', async (request, response, next) => {
     await client.query('BEGIN');
     await assertActiveSkill(client, question.skillId);
     const inserted = await client.query(
-      `INSERT INTO questions(skill_id, prompt, choices, correct_choice, answer_mode,
+      `INSERT INTO questions(skill_id, prompt, code_snippet, choices, correct_choice, answer_mode,
                              correct_choices, choice_explanations, explanation, active, is_demo, difficulty, status)
-       VALUES ($1, $2, $3::jsonb, $4, $5, $6::jsonb, $7::jsonb, $8, $9, false, $10, $11)
+       VALUES ($1, $2, NULLIF($3, ''), $4::jsonb, $5, $6, $7::jsonb, $8::jsonb, $9, $10, false, $11, $12)
        RETURNING id::text AS id`,
-      [question.skillId, question.prompt, JSON.stringify(question.choices), question.correctChoices[0],
+      [question.skillId, question.prompt, question.codeSnippet, JSON.stringify(question.choices), question.correctChoices[0],
         question.answerMode, JSON.stringify(question.correctChoices), JSON.stringify(question.choiceExplanations),
         question.explanation, question.status === 'published', question.difficulty, question.status],
     );
@@ -328,11 +335,11 @@ adminQuestionsRouter.put('/:id', async (request, response, next) => {
     await assertActiveSkill(client, question.skillId);
     await client.query(
       `UPDATE questions
-       SET skill_id = $1, prompt = $2, choices = $3::jsonb, correct_choice = $4,
-           answer_mode = $5, correct_choices = $6::jsonb, choice_explanations = $7::jsonb,
-           explanation = $8, active = $9, difficulty = $10, status = $11, updated_at = now()
-       WHERE id = $12`,
-      [question.skillId, question.prompt, JSON.stringify(question.choices), question.correctChoices[0],
+       SET skill_id = $1, prompt = $2, code_snippet = NULLIF($3, ''), choices = $4::jsonb, correct_choice = $5,
+           answer_mode = $6, correct_choices = $7::jsonb, choice_explanations = $8::jsonb,
+           explanation = $9, active = $10, difficulty = $11, status = $12, updated_at = now()
+       WHERE id = $13`,
+      [question.skillId, question.prompt, question.codeSnippet, JSON.stringify(question.choices), question.correctChoices[0],
         question.answerMode, JSON.stringify(question.correctChoices), JSON.stringify(question.choiceExplanations),
         question.explanation, question.status === 'published', question.difficulty, question.status, questionId],
     );

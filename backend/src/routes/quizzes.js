@@ -152,7 +152,9 @@ quizzesRouter.post(
       const questionResult = await client.query(
         `SELECT id::text AS "questionId",
           prompt,
+          code_snippet AS "codeSnippet",
           choices,
+          progression_level AS "progressionLevel",
           answer_mode AS "answerMode",
           correct_choice AS "correctChoice",
           correct_choices AS "correctChoices",
@@ -233,13 +235,14 @@ quizzesRouter.post(
         const question = selectedQuestions[i];
         await client.query(
           `INSERT INTO quiz_attempt_questions (
-        attempt_id, question_id, ordinal, prompt_snapshot, choices_snapshot, correct_choice_snapshot, explanation_snapshot, answer_mode_snapshot, correct_choices_snapshot, choice_explanations_snapshot)
-        VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9::jsonb, $10::jsonb)`,
+        attempt_id, question_id, ordinal, prompt_snapshot, code_snippet_snapshot, choices_snapshot, correct_choice_snapshot, explanation_snapshot, answer_mode_snapshot, correct_choices_snapshot, choice_explanations_snapshot)
+        VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8, $9, $10::jsonb, $11::jsonb)`,
           [
             attemptId,
             question.questionId,
             i + 1,
             question.prompt,
+            question.codeSnippet ?? null,
             JSON.stringify(question.choices),
             question.correctChoice,
             question.explanation,
@@ -333,6 +336,7 @@ quizzesRouter.get(
         `SELECT question_id::text AS "questionId",
         ordinal,
         prompt_snapshot AS "prompt",
+        code_snippet_snapshot AS "codeSnippet",
         choices_snapshot AS "choices",
         answer_mode_snapshot AS "answerMode",
         selected_choices AS "selectedChoices",
@@ -386,6 +390,7 @@ quizzesRouter.get(
         return {
           ordinal: question.ordinal,
           prompt: question.prompt,
+          codeSnippet: question.codeSnippet ?? "",
           answerMode: question.answerMode,
           choices: question.choices,
           answer,
@@ -890,6 +895,7 @@ quizzesRouter.get(
       const questionsResult = await pool.query(
         `SELECT ordinal,
         prompt_snapshot AS "prompt",
+        code_snippet_snapshot AS "codeSnippet",
         answer_mode_snapshot AS "answerMode",
         choices_snapshot AS "choices",
         selected_choices AS "selectedChoices",
@@ -970,6 +976,7 @@ quizzesRouter.get(
         return {
           ordinal: question.ordinal,
           prompt: question.prompt,
+          codeSnippet: question.codeSnippet ?? "",
           answerMode: question.answerMode,
           choices: question.choices,
           answer: {

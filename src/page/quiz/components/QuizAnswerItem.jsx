@@ -4,6 +4,7 @@ import { CheckCircle, XmarkCircle } from "iconoir-react";
 function QuizAnswerItem({
   questionNumber,
   questionText,
+  codeSnippet,
   userAnswer,
   correctAnswer,
   isCorrect,
@@ -30,6 +31,11 @@ function QuizAnswerItem({
 
       {isOpen && (
         <div className="quiz-answer-detail">
+          {codeSnippet?.trim() && (
+            <pre className="quiz-answer-code-snippet" aria-label="題目程式碼範例">
+              <code>{codeSnippet}</code>
+            </pre>
+          )}
           <p className="quiz-answer-question-explanation">
             整題解析：{explanation}
           </p>
