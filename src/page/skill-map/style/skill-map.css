@@ -2,28 +2,28 @@
 /* Skill Tree — React / RWD dashboard. */
 @font-face {
   font-family: "SkillMap Silkscreen";
-  src: url("./fonts/silkscreen-regular.woff2") format("woff2");
+  src: url("../../../assets/fonts/silkscreen-regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "SkillMap Silkscreen";
-  src: url("./fonts/silkscreen-bold.woff2") format("woff2");
+  src: url("../../../assets/fonts/silkscreen-bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "SkillMap Fira Code";
-  src: url("./fonts/fira-code-latin.woff2") format("woff2");
+  src: url("../../../assets/fonts/fira-code-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 500 600;
   font-display: swap;
 }
 @font-face {
   font-family: "SkillMap Chakra Petch";
-  src: url("./fonts/chakra-petch-percent.woff2") format("woff2");
+  src: url("../../../assets/fonts/chakra-petch-percent.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
