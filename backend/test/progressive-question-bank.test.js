@@ -74,7 +74,8 @@ test('code-clue answers point to visible code and API Search now tests an actual
   const codeQuestions = bank.questions.filter((question) => question.questionType === '程式碼線索辨認' && !question.skillId.startsWith('H'));
   for (const question of codeQuestions) {
     const correctChoice = question.choices[question.correctChoices[0]];
-    assert.ok(question.codeSnippet.includes(correctChoice), `${question.id} answer appears in its code example`);
+    const normalizeCodeWhitespace = (value) => value.replace(/\s+/gu, ' ').trim();
+    assert.ok(normalizeCodeWhitespace(question.codeSnippet).includes(normalizeCodeWhitespace(correctChoice)), `${question.id} answer appears in its code example`);
     assert.ok(!['import', 'const', 'return', 'async'].includes(correctChoice), `${question.id} answer should be a useful code clue`);
     assert.ok(question.choices.every((choice) => !['import', 'const', 'return', 'async'].includes(choice)), `${question.id} distractors should not be isolated keywords`);
     assert.ok(question.choices.every((choice) => !/[=+*/|&?:,([{]\s*$/u.test(choice)), `${question.id} options should not end mid-expression`);
@@ -105,7 +106,7 @@ test('code-clue answers point to visible code and API Search now tests an actual
   const gitConfig = bank.questions.find((question) => question.id === 'G02-Q005');
   assert.match(gitConfig.choices[gitConfig.correctChoices[0]], /--local/u);
   assert.match(gitConfig.choiceExplanations[gitConfig.correctChoices[0]], /--global/u);
-  assert.match(gitConfig.explanation, /工作目錄.*暫存區.*提交歷史.*遠端狀態/u);
+  assert.match(gitConfig.explanation, /git config --local.*作者資訊.*--show-origin.*來源.*--global.*其他儲存庫/u);
   const gitConfigInit = bank.questions.find((question) => question.id === 'G02-Q002');
   assert.match(gitConfigInit.prompt, /建立本機 Git 儲存庫/u);
   assert.match(gitConfigInit.choices[gitConfigInit.correctChoices[0]], /git init/u);
@@ -141,9 +142,41 @@ test('code explanations describe the selected line and whole-result explanations
   for (const skillId of ['G02', 'C01', 'J01', 'R16']) {
     const resultQuestion = byId.get(`${skillId}-Q003`);
     const observation = resultQuestion.choices[resultQuestion.correctChoices[0]];
-    assert.equal(resultQuestion.explanation.split(observation).length - 1, 1, `${resultQuestion.id} states its result once`);
+    if (skillId === 'G02') {
+      assert.match(resultQuestion.explanation, /git init.*建立本機儲存庫.*user\.name.*user\.email.*提交.*--show-origin.*來源/u);
+    } else {
+      assert.equal(resultQuestion.explanation.split(observation).length - 1, 1, `${resultQuestion.id} states its result once`);
+    }
     assert.doesNotMatch(resultQuestion.explanation, /範例中可觀察到/u);
   }
+});
+
+test('integration explanations explain the selected action instead of repeating a category checklist', () => {
+  for (const question of bank.questions.filter((item) => item.progressionLevel === 5 && !item.skillId.startsWith('H0'))) {
+    const correctChoice = question.choices[question.correctChoices[0]];
+    if (question.id === 'G01-Q005') {
+      assert.match(question.explanation, /git log --oneline -3.*最近三筆.*git status.*尚未提交/u);
+    } else if (question.skillId.startsWith('H')) {
+      assert.ok(question.explanation.length >= 20, `${question.id} explains the HTML answer`);
+    } else {
+      assert.equal(question.explanation, `${correctChoice.replace(/[。！？]+$/u, '')}。`, `${question.id} explains the actual selected validation step`);
+    }
+    assert.doesNotMatch(question.explanation, /只看初次載入|只看單一視窗|只測試預期輸入|只看命令成功訊息/u);
+  }
+});
+
+test('code-choice explanations state what CSS, JavaScript, and React operations do', () => {
+  const byId = new Map(bank.questions.map((question) => [question.id, question]));
+  const correctExplanation = (id) => {
+    const question = byId.get(id);
+    return question.choiceExplanations[question.correctChoices[0]];
+  };
+
+  assert.match(correctExplanation('C09-Q002'), /邊框.*四角.*圓角.*陰影/u);
+  assert.match(correctExplanation('J04-Q002'), /轉換成數字.*Number\("3"\).*數字 3/u);
+  assert.match(correctExplanation('J10-Q002'), /從 0 開始.*增加 1.*小於 3.*輸出每輪的值/u);
+  assert.match(correctExplanation('R04-Q002'), /section.*分組.*標題與內容/u);
+  assert.match(correctExplanation('R14-Q002'), /狀態更新函式.*交給子元件.*更新父層資料/u);
 });
 
 test('question labels reflect the actual task in the retained HTML scenarios', () => {

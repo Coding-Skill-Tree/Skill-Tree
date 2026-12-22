@@ -259,14 +259,6 @@ const integrationNearMissReasons = {
   ],
 };
 
-const integrationVerificationPrinciples = {
-  H: 'HTML 需核對元素是否表達正確內容角色，必要時也要實際操作表單或連結。',
-  C: 'CSS 需確認選擇器有命中目標、宣告沒有被覆寫，並檢查不同視窗尺寸的版面。',
-  J: 'JavaScript 需比對預期輸入和實際輸出，也要檢查執行順序及錯誤處理。',
-  R: 'React 需操作元件並觀察資料、狀態和畫面是否同步更新。',
-  G: 'Git 需依操作目標核對工作目錄、暫存區、提交歷史或遠端狀態，命令成功訊息本身不足以驗收。',
-};
-
 const diagnosisVerificationSteps = {
   H: '修正後重新載入頁面，檢查標記結構和實際呈現。',
   C: '修正後重新載入頁面，檢查命中規則和計算樣式。',
@@ -595,6 +587,9 @@ function explainCodeOperation(category, fragment, tutorial) {
           'box-sizing': { 'border-box': '讓指定寬高包含內距與邊框' },
           'text-align': { start: '依文字方向對齊段落起始側', center: '將文字置中' },
           'overflow-wrap': { anywhere: '允許長字串在必要處換行，避免撐破容器' },
+          'font-family': { 'sans-serif': '指定無襯線字型；瀏覽器會依序嘗試字型清單' },
+          'font-weight': { '700': '使用較粗的字重' },
+          'border-radius': { '.5rem': '將邊框四角設為圓角' },
         }[property]?.[normalizedValue];
         if (behavior) return `將 ${property} 設為 ${value}，${behavior}`;
         const detail = {
@@ -608,6 +603,25 @@ function explainCodeOperation(category, fragment, tutorial) {
           'background-color': '設定背景顏色',
           'font-size': '設定文字大小',
           'line-height': '設定行與行之間的高度',
+          border: '設定邊框的寬度、樣式和顏色',
+          'border-radius': '將元素邊角設為圓角',
+          'box-shadow': '在元素周圍繪製陰影',
+          'font-weight': '設定文字筆畫粗細',
+          'font-family': '指定瀏覽器使用的字型',
+          'min-height': '設定元素高度下限，內容較多時仍可增高',
+          height: '設定元素高度',
+          'grid-template-rows': '設定 Grid 版面的列數和各列尺寸',
+          'grid-template-columns': '設定 Grid 版面的欄數和各欄尺寸',
+          'align-content': '分配多列或多行在容器交叉軸上的位置',
+          'align-self': '個別調整此項目在交叉軸上的對齊方式',
+          'flex-grow': '設定項目分配剩餘空間的比例',
+          'flex-basis': '設定 Flex 項目參與空間分配前的基準尺寸',
+          'object-fit': '設定圖片或影片如何填入指定尺寸',
+          'background-image': '設定元素背景使用的圖片',
+          'background-size': '設定背景圖片的顯示尺寸',
+          'border-collapse': '設定相鄰表格儲存格的邊框是否合併',
+          'table-layout': '設定表格欄寬的計算方式',
+          'z-index': '設定定位元素在堆疊中的前後順序',
         }[property];
         return `將 ${property} 設為 ${value}${detail ? `，${detail}` : ''}`;
       });
@@ -626,7 +640,24 @@ function explainCodeOperation(category, fragment, tutorial) {
       const source = /\bsrc="([^"]+)"/iu.exec(fragment)?.[1] ?? '指定檔案';
       return `載入 ${source}${/\bdefer\b/iu.test(fragment) ? '，並等 HTML 解析完成後才執行' : '並執行其中的程式碼'}`;
     }
+    if (/^for\s*\(/u.test(fragment)) {
+      const countedLoop = /for\s*\(\s*let\s+(\w+)\s*=\s*(\d+)\s*;\s*\1\s*<\s*(\d+)\s*;\s*\1\s*\+=\s*(\d+)\s*\)/u.exec(fragment);
+      if (countedLoop && /console\.log\s*\(/u.test(fragment)) {
+        return `從 ${countedLoop[2]} 開始，每輪將 ${countedLoop[1]} 增加 ${countedLoop[4]}，只在它小於 ${countedLoop[3]} 時執行區塊，並輸出每輪的值`;
+      }
+      return '依初始值、條件和每輪更新方式重複執行迴圈區塊';
+    }
     if (/console\.log\s*\(/u.test(fragment)) return '把括號中的值輸出到瀏覽器主控台';
+    if (/\bNumber\s*\(/u.test(fragment)) return '把括號中的值轉換成數字；例如 Number("3") 會得到數字 3';
+    if (/\bString\s*\(/u.test(fragment)) return '把括號中的值轉換成字串';
+    if (/\bparseInt\s*\(/u.test(fragment)) return '從字串開頭解析整數';
+    if (/\.toLocaleLowerCase\s*\(/u.test(fragment)) return '依使用者地區規則將字串轉成小寫';
+    if (/\.includes\s*\(/u.test(fragment)) return '檢查字串或陣列是否包含指定內容，並回傳布林值';
+    if (/\.map\s*\(/u.test(fragment)) return '逐一轉換陣列項目，並回傳包含轉換結果的新陣列';
+    if (/\.find\s*\(/u.test(fragment)) return '依條件尋找並回傳第一個符合的陣列項目';
+    if (/\.reduce\s*\(/u.test(fragment)) return '逐一處理陣列項目並累積成單一結果';
+    if (/\bif\s*\(/u.test(fragment)) return '先判斷括號中的條件，只有條件成立時才執行後續區塊';
+    if (/^function\s+/u.test(fragment)) return '宣告可重複呼叫的函式，執行時依參數處理資料';
     const declaration = /\b(const|let|var)\s+([\w$]+)\s*=\s*(.+?);?$/u.exec(fragment);
     if (declaration) {
       const [, keyword, name, value] = declaration;
@@ -658,6 +689,7 @@ function explainCodeOperation(category, fragment, tutorial) {
     if (/set\w+\s*\(\s*\(\s*(?:previous|current)/u.test(fragment)) return '依目前狀態計算下一個狀態，避免使用過期的值';
     if (/\.filter\s*\(/u.test(fragment)) return '依條件從陣列挑出符合的項目';
     if (/onClick\s*=/u.test(fragment)) return '把函式指定為按鈕的點擊處理程序';
+    if (/onChange=\{set\w+\}/u.test(fragment)) return '把父元件傳入的狀態更新函式交給子元件，讓欄位變更時更新父層資料';
     if (/onChange\s*=/u.test(fragment)) return '在欄位值改變時執行指定函式，通常用來更新 React 狀態';
     if (/useEffect\s*\(/u.test(fragment)) return '在元件渲染後執行副作用，並依設定的依賴值重新執行';
     if (/^return\s*\(\s*\)\s*=>/u.test(fragment)) return '回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器';
@@ -666,8 +698,15 @@ function explainCodeOperation(category, fragment, tutorial) {
       element: /\belement=\{<([\w$]+)/u.exec(fragment)?.[1],
     } : null;
     if (route) return `設定 ${route.path ? `${route.path} 路徑` : '一條路由'} 對應${route.element ? ` ${route.element} 元件` : '指定畫面'}`;
-    if (/^return\s*\(/u.test(fragment)) return '回傳括號中的 JSX，作為元件要呈現的畫面';
-    if (/^return\s*</u.test(fragment)) return '回傳這段 JSX，作為元件要呈現的畫面';
+    if (/^return\s*\(/u.test(fragment) || /^return\s*</u.test(fragment)) {
+      if (/<article\b/u.test(fragment)) return '回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容';
+      if (/<section\b/u.test(fragment)) return '回傳 JSX 畫面，並用 section 分組同一主題的標題與內容';
+      if (/<form\b/u.test(fragment)) return '回傳包含表單欄位的 JSX，供使用者輸入並提交資料';
+      if (/<ul\b/u.test(fragment) || /<ol\b/u.test(fragment)) return '回傳清單 JSX，呈現由資料產生的項目';
+      if (/<button\b/u.test(fragment)) return '回傳可操作的按鈕 JSX，並呈現指定標籤或事件處理函式';
+      if (/<h[1-6]\b/u.test(fragment)) return '回傳 JSX 標題，讓 React 將標題內容呈現在畫面上';
+      return '回傳這段 JSX，讓 React 將其中的元素和資料呈現在畫面上';
+    }
     if (/^function\s+[A-Z][\w]*\s*\(/u.test(fragment)) return '宣告一個大寫開頭的 React 函式元件';
     if (/<h1[^>]*>\{name\}<\/h1>/u.test(fragment)) return '將父層傳入的 name 顯示為 h1 標題';
     if (/<article\b/u.test(fragment)) return '用 article 包住標題，標示這是一段可獨立閱讀的內容';
@@ -688,9 +727,18 @@ function explainCodeOperation(category, fragment, tutorial) {
       if (name.toLowerCase() === 'label') return '提供表單欄位的可讀標籤，並可透過 for 關聯控制項';
       if (name.toLowerCase() === 'form') return '建立一組可提交的表單控制項';
       const meanings = {
-        h1: '標記頁面的主要標題', h2: '標記次一層級的標題',
+        h1: '標記頁面的主要標題', h2: '標記次一層級的標題', h3: '標記第三層級的標題',
         main: '標記頁面的主要內容區', nav: '標記導覽連結區',
         article: '標記可獨立閱讀或分發的內容', section: '分組同一主題的內容',
+        header: '標記頁面或區段的介紹內容，常放標題或導覽', footer: '標記頁面或區段的結尾資訊',
+        p: '標記一個文字段落', div: '建立沒有額外語意的一般區塊容器', span: '建立沒有額外語意的一般行內容器',
+        strong: '標示內容具有重要性', em: '標示語氣上的強調', br: '在文字中插入換行',
+        figure: '將圖片、圖表等可獨立參照的內容分組', figcaption: '提供 figure 內容的說明文字',
+        details: '建立可展開或收合的補充內容', summary: '提供 details 區塊的標題或摘要',
+        time: '標記日期或時間資訊', code: '標記程式碼文字', pre: '保留文字中的空白和換行格式',
+        fieldset: '將相關表單控制項分成一組', legend: '提供 fieldset 這組欄位的標題',
+        select: '建立可選取項目的下拉控制項', option: '定義 select 中的一個可選項目',
+        textarea: '建立可輸入多行文字的欄位', label: '提供表單欄位的可讀標籤',
         table: '建立呈現表格資料的區域', tr: '建立表格的一列',
         th: '標記表格標題儲存格', td: '標記表格資料儲存格',
         ul: '建立沒有固定先後順序的清單', ol: '建立有先後順序的清單',
@@ -712,7 +760,7 @@ function explainConceptDistractor(category, concept, neighbor, tutorial, current
       return `這些命令的作用是${meanings.join('，')}。這是在說「${neighbor}」，題目要判斷的是「${currentTopic}」，兩者處理的工作不同。`;
     }
   }
-  return `這項說法描述「${neighbor}」：${fullSentence(tutorial.expectedObservation)}題目要判斷的是「${currentTopic}」，所以它回答的是另一個概念。`;
+  return `這項說法在描述「${neighbor}」：${fullSentence(concept)}題目問的是「${currentTopic}」，這段內容沒有說明該節點的核心規則，因此不能作答。`;
 }
 
 function getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials) {
@@ -750,9 +798,13 @@ function getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials) {
   const uniqueCompleteLines = getCodeChoices(tutorial.codeExample);
   const neighborCodeLines = codeDistractorTutorials.flatMap((neighborTutorial) =>
     getCodeChoices(neighborTutorial.codeExample).map((fragment) => ({ fragment, tutorial: neighborTutorial })));
-  const answer = uniqueCompleteLines.find((fragment) => fragment === anchor)
+  let answer = uniqueCompleteLines.find((fragment) => fragment === anchor)
     ?? uniqueCompleteLines.filter((fragment) => fragment.includes(anchor)).sort((left, right) => left.length - right.length)[0]
     ?? anchor;
+  if (category === 'J' && answer === 'for') {
+    const completeLoop = /for\s*\([^)]*\)\s*\{[\s\S]*?\n\}/u.exec(code)?.[0]?.trim();
+    if (completeLoop && completeLoop.length <= 175) answer = completeLoop;
+  }
   const distractors = [...new Map(neighborCodeLines
     .filter(({ fragment }) => fragment !== answer && !fragment.includes(anchor) && !code.includes(fragment))
     .map((entry) => [entry.fragment, entry])).values()].slice(0, 3);
@@ -873,7 +925,7 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
     ];
     explanation = category === 'G' && skillId === 'G01'
       ? 'Git 的提交歷史保存在本機儲存庫，因此沒有網路時仍可查看和建立提交。要與團隊共享版本，才把本機儲存庫連到 GitHub 等遠端託管服務，再依權限推送或拉取提交。'
-      : `${fullSentence(concept)}${fullSentence(tutorial.expectedObservation)}`;
+      : `${fullSentence(concept)}判斷時要看敘述是否直接說明「${topic}」的核心規則，而不是只看它是否也屬於 ${trackNames[category]}。`;
     codeSnippet = null;
   } else if (questionNumber === 2) {
     const evidence = getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials);
@@ -881,8 +933,8 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
     correctText = evidence.answer;
     distractors = evidence.distractors.map((item) => item.fragment);
     reasons = [
-      `正確。${evidence.answer} 會${cleanSentence(explainCodeOperation(category, evidence.answer, tutorial))}，正好完成題目要求的操作。`,
-      ...evidence.distractors.map((item) => `${item.fragment} 會${cleanSentence(explainCodeOperation(category, item.fragment, item.tutorial))}，但它不會完成題目要求的「${topic}」。`),
+      `正確。此段會${cleanSentence(explainCodeOperation(category, evidence.answer, tutorial))}，正是題目範例中對應「${topic}」的操作。`,
+      ...evidence.distractors.map((item) => `此段會${cleanSentence(explainCodeOperation(category, item.fragment, item.tutorial))}。但題目程式碼沒有這段操作，且它對應「${item.tutorial.topic}」，所以不符合「${topic}」的題目目標。`),
     ];
     explanation = `${evidence.answer} 會${cleanSentence(explainCodeOperation(category, evidence.answer, tutorial))}，因此符合題目指定的操作。`;
   } else if (questionNumber === 3) {
@@ -905,9 +957,9 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
     distractors = diagnosisTutorials.map((neighborTutorial) => neighborTutorial.commonPitfall);
     reasons = [
       `正確。${sentenceEnding(ownPitfall)}若結果不符，先依這項線索檢查「${topic}」的程式或設定。`,
-      `這是「${firstDiagnosisNeighbor.topic}」常見的排查線索。本題範例沒有涉及該節點的操作，因此不能解釋這裡的結果。`,
-      `這是「${secondDiagnosisNeighbor.topic}」常見的排查線索。本題沒有呈現該情境，應先檢查「${topic}」相關程式。`,
-      `這是「${thirdDiagnosisNeighbor.topic}」的排查情境，和本題要檢查的「${topic}」不同。`,
+      `這項疏漏屬於「${firstDiagnosisNeighbor.topic}」：${fullSentence(diagnosisTutorials[0].expectedObservation)}題目程式碼沒有該節點的操作，因此它不能解釋本題結果。`,
+      `這項疏漏屬於「${secondDiagnosisNeighbor.topic}」：${fullSentence(diagnosisTutorials[1].expectedObservation)}本題沒有呈現這種操作，應檢查「${topic}」中的程式或設定。`,
+      `這項疏漏屬於「${thirdDiagnosisNeighbor.topic}」：${fullSentence(diagnosisTutorials[2].expectedObservation)}題目範例沒有該項操作，因此不是本題結果的原因。`,
     ];
     explanation = `題目預期的結果是：${fullSentence(tutorial.expectedObservation)}若結果不同，先檢查：${sentenceEnding(ownPitfall)}${diagnosisVerificationSteps[category]}`;
   } else {
@@ -929,7 +981,7 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
       integrationNearMissReasons[category][0],
       integrationNearMissReasons[category][1],
     ];
-    explanation = `這項驗收能直接檢查「${topic}」的實際效果。${integrationVerificationPrinciples[category]}`;
+    explanation = sentenceEnding(correctText);
   }
 
   if (questionPromptOverrides[skillId]?.[questionNumber]) {
