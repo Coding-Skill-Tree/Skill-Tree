@@ -7,9 +7,13 @@ import { getLoginQuote } from "../../../services/loginQuote.js";
 import { NAV_ITEMS } from "./navItems.js";
 import "./style.css";
 
+// 等級顯示成兩位數（LV 02）；沒有資料時的占位「—」原樣顯示
+function formatLevel(level) {
+  return typeof level === "number" ? String(level).padStart(2, "0") : level;
+}
+
 // activePage：目前頁面的導覽 key（map / dashboard / user）
 // avatar：角色資料 { image, name }，沒有時顯示 ST 字樣的預設圓
-// isMobileNavOpen / onCloseMobileNav：窄螢幕抽屜的開關狀態由頁面持有
 export default function Sidebar({
   activePage = "map",
   stats,
@@ -82,21 +86,38 @@ export default function Sidebar({
             ))}
           </ul>
         </nav>
-        <section className="user-profile">
-          <div className="user-profile-avatar">
-            {avatar ? <img src={avatar.image} alt="" /> : "ST"}
-          </div>
-          <h2>{nickname}</h2>
-          {stats && (
-            <>
-              <p>Lv. {stats.level}</p>
-              <p>累積經驗值：{stats.xp.toLocaleString()} XP</p>
-            </>
-          )}
-        </section>
         <blockquote className="daily-quote">
           <p>{quote}</p>
         </blockquote>
+        <section className="user-profile">
+          <div className="user-profile-head">
+            <div className="user-profile-avatar">
+              {avatar ? <img src={avatar.image} alt="" /> : "ST"}
+            </div>
+            <div className="user-profile-name">
+              <h2>{nickname}</h2>
+              {stats && <p className="user-profile-level">LV {formatLevel(stats.level)}</p>}
+            </div>
+          </div>
+          {stats && (
+            <div className="user-profile-exp">
+              <p className="user-profile-exp-row">
+                <span>EXP</span>
+                <span className="user-profile-xp">累積經驗值：{stats.xp.toLocaleString()} EXP</span>
+              </p>
+              <div
+                className="user-profile-exp-bar"
+                role="progressbar"
+                aria-label="目前等級進度"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={stats.percent}
+              >
+                <span style={{ width: `${stats.percent}%` }} />
+              </div>
+            </div>
+          )}
+        </section>
         <div className="sidebar-logout">
           <LogoutButton className="btn btn-ghost btn-block">
             <Icon name="logout" className="ui-icon sidebar-logout-icon" />

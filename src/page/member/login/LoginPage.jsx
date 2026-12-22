@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import AuthLayout from "../../auth/components/AuthLayout.jsx";
+import AuthCard from "../../auth/components/AuthCard/AuthCard.jsx";
 import FloatingNotice from "../../auth/components/FloatingNotice/FloatingNotice.jsx";
 import { ApiRequestError } from "../../../services/api.js";
 import GoogleButton from "../../auth/components/GoogleButton.jsx";
@@ -10,7 +11,6 @@ import { loginMember } from "../../../services/memberAuth.js";
 import { useGoogleSignIn } from "../../auth/hooks/useGoogleSignIn.js";
 import { normalizeEmail, validateEmail } from "../../auth/utils/validators.js";
 import { ROUTES } from "../../auth/data/authRoutes.js";
-import "./LoginPage.css";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -60,13 +60,12 @@ export default function LoginPage() {
   return (
     <AuthLayout page="login">
       <FloatingNotice notice={notice} onDone={() => setNotice(null)} />
-      <main className="st-login__main">
-        <form className="st-login__form" noValidate onSubmit={handleSubmit} aria-labelledby="login-title">
-          <fieldset className="st-login__panel" disabled={submitting}>
-            <legend className="st-login__title" id="login-title">登入</legend>
-            <p className="st-login__description">登入後繼續建立角色或回到你的學習進度。</p>
-            <GoogleButton mode="signin" onCredential={handleGoogle} disabled={submitting} fallbackClassName="st-login__button st-login__google" />
-            <div className="st-login__divider">或</div>
+      <AuthCard title="冒險者登入">
+        <form noValidate onSubmit={handleSubmit} aria-labelledby="auth-card-title">
+          {/* fieldset：送出中整張表單一起停用 */}
+          <fieldset className="auth-form auth-fieldset" disabled={submitting}>
+            <GoogleButton mode="signin" onCredential={handleGoogle} disabled={submitting} fallbackClassName="auth-google-fallback" />
+            <div className="auth-divider">或</div>
 
             <TextField
               id="login-email"
@@ -75,7 +74,6 @@ export default function LoginPage() {
               value={email}
               placeholder="you@example.com"
               autoComplete="email"
-              className="st-login__field"
               onChange={(value) => { setEmail(value); setEmailError(""); }}
               onBlur={() => setTouched(true)}
               error={shownEmailError}
@@ -86,22 +84,23 @@ export default function LoginPage() {
               label="密碼"
               value={password}
               autoComplete="current-password"
-              className="st-login__field"
               onChange={setPassword}
               onBlur={() => setPasswordTouched(true)}
               error={passwordError}
             />
 
-            <button className="st-login__button st-login__submit" type="submit">
-              {submitting ? "登入中…" : "登入"}
-            </button>
-            <div className="st-login__links">
+            <div className="auth-form-actions">
+              <button className="btn btn-primary btn-large btn-block" type="submit">
+                {submitting ? "登入中…" : "登入"}
+              </button>
+            </div>
+            <div className="auth-card-footer">
               <Link to={ROUTES.forgotPassword}>忘記密碼？</Link>
               <Link to={ROUTES.register}>還沒有帳號？註冊</Link>
             </div>
           </fieldset>
         </form>
-      </main>
+      </AuthCard>
     </AuthLayout>
   );
 }

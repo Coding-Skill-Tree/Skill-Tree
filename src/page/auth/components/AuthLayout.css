@@ -10,7 +10,11 @@
   --muted: #91a69a;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--page-bg);
+  /* 像素森林底圖：疊一層頁面底色的半透明漸層，卡片與文字才看得清楚；圖固定不跟著捲動 */
+  background:
+    linear-gradient(rgb(13 20 15 / 72%), rgb(13 20 15 / 82%)),
+    url("../../../assets/auth-forest.jpg") center / cover no-repeat fixed,
+    var(--page-bg);
   color: var(--text);
   font: 13px/1.5 Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   color-scheme: dark;
@@ -18,7 +22,8 @@
   flex-direction: column;
 }
 .st-login, .st-login * { box-sizing: border-box; }
-.st-login button, .st-login input { font: inherit; }
+/* :where() 讓這條權重降到最低：沒設字型的按鈕／輸入框沿用頁面字型，共用按鈕（.btn）自己的字級與粗體則不會被蓋掉 */
+:where(.st-login) button, :where(.st-login) input { font: inherit; }
 .st-login a { color: var(--accent); }
 /* 共用按鈕（button.css）做成的連結，文字色維持按鈕自己的設定，不要被上面的連結色蓋掉 */
 .st-login a.btn-primary { color: var(--color-bg, #10130f); }

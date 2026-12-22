@@ -1,8 +1,6 @@
 // 歡迎頁面的靜態展示內容（第一階段不串接 API）。
 // 手機和桌機文字不同的地方寫成 { mobile, desktop }，由 <Adaptive /> 依螢幕寬度切換。
 
-import growthImage from "../assets/placeholders/growth.svg";
-
 export const SITE_NAME = "Skill Tree";
 export const SITE_TAGLINE = "前端學習與實作平台";
 export const COPYRIGHT = `© 2026 ${SITE_NAME} ・ ${SITE_TAGLINE}`;
@@ -23,7 +21,7 @@ export const NAV_LINKS = [
 
 export const BANNER = {
   eyebrow: "START YOUR CODING ADVENTURE",
-  title: "打怪升級，學會寫程式",
+  title: "技能解鎖，學會寫程式",
   description: {
     mobile: "用遊戲化的技能樹，一關一關學會多種程式語言，累積 XP 並解鎖成就徽章。",
     desktop:
@@ -47,7 +45,7 @@ export const SKILLS = [
   { id: "git", name: "Git", icon: "git", description: { mobile: "版本控制與協作", desktop: "版本控制與團隊協作" } },
 ];
 
-// 示意圖二選一：art 用 skill-map 頁的縮圖元件，image 用圖檔
+// 示意圖二選一：art 用縮圖元件（skillMap、task、growth），image 用圖檔
 export const FEATURES = [
   {
     id: "skill-map",
@@ -78,7 +76,7 @@ export const FEATURES = [
     title: "成長紀錄",
     icon: "medal",
     tone: "info",
-    image: growthImage,
+    art: "growth",
     artLabel: "成長紀錄示意圖",
     description: {
       mobile: "學習者獲得 XP 並提升等級，紀錄每一次突破與成就徽章。",

@@ -8,8 +8,6 @@ import PageHeader from "../../shared-components/PageHeader.jsx";
 import FloatingNotice from "../../auth/components/FloatingNotice/FloatingNotice.jsx";
 import "./ProfilePage.css";
 
-// 登入與建立角色的檢查由 RequireMember 負責（App.jsx 的路由外層），
-// 這裡拿到的 user 一定是已登入且完成建立角色的會員。
 function ProfilePage() {
   const { updateMember } = useMember();
   // 會員資料、側欄暱稱／頭像與等級經驗值，和學習地圖、儀錶板同一個來源
@@ -46,8 +44,19 @@ function ProfilePage() {
           mobileNavToggleRef={mobileNavToggleRef}
         />
         <div className="profile-card">
-          {/* 儲存成功後用 API 回傳的會員資料同步此頁面。 */}
-          <BasicInfo user={user} onSaved={updateMember} onNotice={showNotice} />
+          {/* 卡片頂端橫幅：頭像與暱稱，和側邊欄同一份會員資料 */}
+          <div className="profile-banner">
+            {member.avatar && (
+              <span className="profile-banner-avatar">
+                <img src={member.avatar.image} alt="" width="80" height="80" />
+              </span>
+            )}
+            <p className="profile-banner-name">{member.nickname}</p>
+          </div>
+
+          <div className="profile-card-body">
+            <BasicInfo user={user} onSaved={updateMember} onNotice={showNotice} />
+          </div>
         </div>
 
         </main>
