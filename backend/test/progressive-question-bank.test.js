@@ -110,6 +110,16 @@ test('code-clue answers point to visible code and API Search now tests an actual
   const gitConfigInit = bank.questions.find((question) => question.id === 'G02-Q002');
   assert.match(gitConfigInit.prompt, /建立本機 Git 儲存庫/u);
   assert.match(gitConfigInit.choices[gitConfigInit.correctChoices[0]], /git init/u);
+  assert.match(gitConfigInit.choiceExplanations[0], /列出已設定遠端儲存庫的名稱和網址/u);
+  assert.match(gitConfigInit.choiceExplanations[1], /查看檔案是否未追蹤、已修改或已暫存/u);
+  assert.match(gitConfigInit.choiceExplanations[3], /指定檔案的變更放入索引.*下一次提交/u);
+  assert.doesNotMatch(gitConfigInit.choiceExplanations.join('\n'), /題目程式碼沒有這段操作|「undefined」|合併衝突解決/u);
+  for (const question of bank.questions.filter((item) => item.progressionLevel === 2 && !item.skillId.startsWith('H'))) {
+    assert.doesNotMatch(question.choiceExplanations.join('\n'), /這不是題目指定的操作|不能完成題目要求/u, `${question.id} should explain the option's actual behavior without filler`);
+  }
+  const cssRule = bank.questions.find((question) => question.id === 'C01-Q002');
+  assert.match(cssRule.prompt, /選取 \.card.*設定 color: #223、padding: 1rem/u);
+  assert.doesNotMatch(cssRule.prompt, /核心操作/u);
   const gitPagesBuild = bank.questions.find((question) => question.id === 'G20-Q002');
   assert.match(gitPagesBuild.prompt, /檢查專案能否成功建置/u);
   assert.match(gitPagesBuild.choices[gitPagesBuild.correctChoices[0]], /^npm run build -- --base=/u);
@@ -123,6 +133,10 @@ test('code-clue answers point to visible code and API Search now tests an actual
 
 test('code explanations describe the selected line and whole-result explanations avoid duplicated conclusions', () => {
   const byId = new Map(bank.questions.map((question) => [question.id, question]));
+  for (const question of bank.questions) {
+    assert.doesNotMatch(question.choiceExplanations.join('\n'), /「undefined」/u, `${question.id} must name every referenced skill`);
+  }
+
   const gitIndex = byId.get('G02-Q001');
   assert.match(gitIndex.choiceExplanations[0], /git status.*查看.*git add.*暫存/u);
   assert.match(gitIndex.choiceExplanations[2], /git commit.*版本快照.*git log.*提交歷史/u);
