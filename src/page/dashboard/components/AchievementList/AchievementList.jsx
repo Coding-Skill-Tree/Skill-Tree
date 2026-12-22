@@ -84,7 +84,7 @@ const AchievementList = ({ onUnauthorized }) => {
     !isLoading && !errorMessage && achievements?.length > 0;
 
   return (
-    <article className="panel-card achievement-panel">
+    <article className="panel-card">
       <header className="panel-heading">
         <div>
           <h2>我的成就</h2>

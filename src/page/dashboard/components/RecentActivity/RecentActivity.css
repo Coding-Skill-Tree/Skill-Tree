@@ -15,11 +15,6 @@
   flex-shrink: 0;
 }
 
-.text-link {
-  color: var(--color-text-muted);
-  font-size: 12px;
-  white-space: nowrap;
-}
 .activity-list {
   display: grid;
   gap: 0;
@@ -77,10 +72,6 @@
 .activity-message {
   padding: 15px 0;
   color: var(--color-text-muted);
-}
-
-.watch-all-activity {
-  align-self: flex-end;
 }
 
 /* Keep the activity status readable on narrow screens. */

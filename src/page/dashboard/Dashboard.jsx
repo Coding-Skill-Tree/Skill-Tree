@@ -112,14 +112,14 @@ function MemberDashboard({ onUnauthorized }) {
           />
         </div>
         <main className="dashboard-main">
-          <section className="dashboard-xp" aria-label="經驗值">
+          <section aria-label="經驗值">
             <XpOverview
               key={memberStateRevision}
               onUnauthorized={onUnauthorized}
             />
           </section>
 
-          <section className="dashboard-level" aria-label="等級進度">
+          <section aria-label="等級進度">
             <LevelOverview
               key={memberStateRevision}
               onUnauthorized={onUnauthorized}

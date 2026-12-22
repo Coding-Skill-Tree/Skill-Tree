@@ -50,7 +50,7 @@ const SkillProgress = ({ onUnauthorized }) => {
   }, [attempt, onUnauthorized]);
   return (
     <article
-      className="panel-card skill-panel"
+      className="panel-card"
       data-progress-revision={data?.revision}
     >
       <header className="panel-heading">

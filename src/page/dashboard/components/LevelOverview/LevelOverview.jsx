@@ -119,7 +119,6 @@ const LevelOverview = ({ onUnauthorized }) => {
         aria-valuemax="100"
       >
         <span
-          className="progress-level"
           style={{ width: `${levelPercent}%` }}
         />
       </div>
