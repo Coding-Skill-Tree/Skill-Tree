@@ -1,5 +1,6 @@
 import { learningConcepts } from './learning-content.js';
 import { buildTutorial, getTutorialTopic } from './tutorials.js';
+import { htmlQuestionRevisions } from './html-question-revisions.js';
 
 export const QUESTION_STAGES = [
   { level: 1, type: '概念辨認', difficulty: 'beginner' },
@@ -23,7 +24,7 @@ const codeAnchorOverrides = {
   C04: '.card.notice',
   C05: '.card.notice',
   G09: '>> .gitignore',
-  G01: 'git remote -v',
+  G01: 'git init',
   H11: '<div class="card">',
   H08: 'src="../assets/map.svg"',
   H09: 'alt="學員正在操作筆電"',
@@ -130,11 +131,11 @@ const promptVariants = {
       '這段標記載入後，哪個現象會發生？',
     ],
     C: [
-      '套用下方樣式後，哪項呈現結果正確？',
-      '依照 CSS 規則，畫面會出現什麼變化？',
-      '下方樣式生效後，哪個敘述符合畫面？',
-      '閱讀這段 CSS，哪項結果會出現在畫面？',
-      '套用規則後，哪個元素會呈現指定樣式？',
+      '符合下方 CSS 選擇器的元素會套用哪些宣告？',
+      '閱讀這段 CSS，哪項敘述正確描述選取條件和樣式？',
+      '這條 CSS 規則會選取哪些元素，並設定什麼樣式？',
+      '樣式表載入後，符合選擇器的元素會得到哪項設定？',
+      '下方 CSS 的選擇器和宣告各自表示什麼？',
     ],
     J: [
       '閱讀下方 JavaScript，哪項結果與程式內容相符？',
@@ -144,18 +145,18 @@ const promptVariants = {
       '根據範例的輸入和執行流程，哪個結果正確？',
     ],
     R: [
-      '閱讀下方元件的 JSX 與資料，哪項畫面結果正確？',
-      '依照程式中的路由、狀態或資料來源，畫面會呈現什麼？',
+      '閱讀下方元件程式碼，畫面會呈現什麼內容？',
+      '依照這段元件程式碼，哪項畫面結果正確？',
       '元件執行後，哪項內容會出現在畫面？',
-      '閱讀元件的渲染邏輯，哪項結果正確？',
-      '追蹤範例中的資料與元件，最後會看到什麼？',
+      '閱讀元件的 JSX，哪項結果符合程式碼？',
+      '追蹤這段元件的資料和標記，最後會看到什麼？',
     ],
     G: [
       '在練習儲存庫依序執行下方命令，會看到哪項狀態？',
-      '依照命令順序，工作目錄、暫存區或提交紀錄會有什麼變化？',
-      '目前分支和命令不變時，哪項版本狀態會出現？',
-      '執行這些命令後，用 status 或 log 會看到什麼？',
-      '根據 Git 的狀態模型，哪項結果符合這組命令？',
+      '依照命令順序，哪項敘述正確描述執行結果？',
+      '執行這些命令後，儲存庫會處於哪種狀態？',
+      '根據 Git 命令的作用，哪項結果會出現？',
+      '哪項敘述符合這組命令的執行結果？',
     ],
   },
   diagnosis: [
@@ -207,15 +208,254 @@ const promptVariants = {
 const categoryIncompleteChecks = {
   H: '只確認頁面有內容，沒有檢查標記是否使用合適的元素與屬性。',
   C: '只看單一視窗裡的外觀，不檢查命中的規則、被覆寫的宣告或窄螢幕版面。',
-  J: '只看最後一個輸出，不追蹤執行順序、輸入型別或非同步錯誤。',
+  J: '只測試預期輸入，不確認無效資料、例外或 Promise 失敗時的處理方式。',
   R: '只看初次載入，沒有操作頁面並確認事件、資料和網址的後續變化。',
   G: '只看命令成功訊息，沒有核對它實際改變的儲存庫或發布狀態。',
+};
+
+const integrationNearMisses = {
+  H: [
+    '只看頁面外觀是否相同，不檢查元素、標籤與欄位是否表達正確用途。',
+    '所有內容一律使用 div，等頁面完成後再用 CSS 補上看起來像標題或表單的樣式。',
+  ],
+  C: [
+    '只在桌面寬度檢查一次，未確認窄螢幕、媒體查詢和被覆寫的宣告。',
+    '只檢查 CSS 語法沒有報錯，不確認選擇器是否命中目標元素。',
+  ],
+  J: [
+    '把 Promise 尚未完成時的變數當成最後結果，沒有等待非同步操作完成。',
+    '只核對最後的輸出值，沒有確認事件或回呼在什麼時候執行。',
+  ],
+  R: [
+    '只確認元件第一次載入，沒有操作事件或確認狀態更新後的畫面。',
+    '只確認元件能編譯，不檢查 props、列表資料或路由變化是否符合需求。',
+  ],
+  G: [
+    '只確認命令沒有報錯，不用 git status 或 git log 核對實際狀態。',
+    '不確認目前分支和遠端設定，就直接推送並假設變更已在預期位置。',
+  ],
+};
+
+const integrationNearMissReasons = {
+  H: [
+    '頁面外觀相同不代表標記用途正確，仍需檢查標題、表單和欄位的語意。',
+    'div 不會因 CSS 樣式自動取得標題或表單語意，需使用對應的 HTML 元素。',
+  ],
+  C: [
+    '只看桌面畫面無法發現窄螢幕版面問題，也看不出媒體查詢或覆寫宣告的影響。',
+    '語法正確不代表選擇器有命中元素，還要檢查實際套用的規則。',
+  ],
+  J: [
+    'Promise 尚未完成時讀取結果可能得到未定值，應等待完成並處理拒絕狀態。',
+    '只檢查最後輸出會漏掉事件和回呼的執行時機，應依執行順序追蹤。',
+  ],
+  R: [
+    '初次載入正常不代表互動後狀態正確，還要觸發事件並檢查重新渲染。',
+    '能編譯只代表語法可處理，還要檢查資料、props 和路由是否符合需求。',
+  ],
+  G: [
+    '命令成功不一定代表檔案進入正確狀態，需用 status 或 log 核對結果。',
+    '未確認分支和遠端可能把提交推到錯誤位置，應先檢查目前分支與 upstream。',
+  ],
+};
+
+const integrationVerificationPrinciples = {
+  H: 'HTML 需核對元素是否表達正確內容角色，必要時也要實際操作表單或連結。',
+  C: 'CSS 需確認選擇器有命中目標、宣告沒有被覆寫，並檢查不同視窗尺寸的版面。',
+  J: 'JavaScript 需比對預期輸入和實際輸出，也要檢查執行順序及錯誤處理。',
+  R: 'React 需操作元件並觀察資料、狀態和畫面是否同步更新。',
+  G: 'Git 需依操作目標核對工作目錄、暫存區、提交歷史或遠端狀態，命令成功訊息本身不足以驗收。',
+};
+
+const diagnosisVerificationSteps = {
+  H: '修正後重新載入頁面，檢查標記結構和實際呈現。',
+  C: '修正後重新載入頁面，檢查命中規則和計算樣式。',
+  J: '修正後再次執行，檢查主控台輸出和錯誤訊息。',
+  R: '修正後操作元件，確認事件觸發和畫面更新。',
+  G: '修正後執行 git status 或其他對應命令，核對儲存庫狀態。',
+};
+
+const resultExplanationLeads = {
+  H: 'HTML 依標記和屬性建立頁面內容，',
+  C: '瀏覽器會把符合選擇器的宣告套用到元素，',
+  J: 'JavaScript 會依程式碼順序執行各項操作，',
+  R: 'React 會依元件、資料和狀態呈現畫面，',
+  G: 'Git 會依順序執行命令並更新本機儲存庫狀態，',
 };
 
 function textLimit(value, maxLength = 150) {
   const text = String(value ?? '').replace(/\s+/gu, ' ').trim();
   if (text.length <= maxLength) return text;
   return `${text.slice(0, maxLength - 1).trimEnd()}…`;
+}
+
+const htmlQuestionFallbackDistractors = {
+  H01: [
+    '只要在 HTML 元素上加上 style，整個網站就不需要 CSS 樣式表。',
+    'JavaScript 主要用來決定標題、段落和表單各自的內容語意。',
+    'HTML 的主要工作是處理按鈕點擊後的資料請求。',
+  ],
+  H04: [
+    '只要用 CSS 把文字放大，就能取代 h1、h2 等標題元素的內容層級。',
+    'strong 和 em 只負責粗體與斜體外觀，沒有內容語意。',
+    '段落內的每次視覺換行都應改用 br，無須依內容分段。',
+  ],
+  H05: [
+    'img 是一般成對元素，必須使用 </img> 才能正確顯示圖片。',
+    '只要標籤名稱正確，巢狀順序就不會影響文件結構。',
+    '換行標籤 br 需要包住下一段文字，才能建立段落。',
+  ],
+  H06: [
+    '只要用 CSS 顯示數字，ul 就會變成有順序的 ol 清單。',
+    'li 可以直接放在 div 或 p 中，不必由 ul 或 ol 包住。',
+    '子清單應放在前一個 li 結束標籤之外，才會成為巢狀項目。',
+  ],
+  H11: [
+    'span 是區塊容器，會自動另起一行並包住整個主要內容。',
+    'div 會自動提供導覽、文章或表單等專屬語意。',
+    '有合適的語意元素時仍應全部改用 div，避免瀏覽器套用預設樣式。',
+  ],
+  H12: [
+    '把主要導覽連結放進 footer，讓它自動成為 nav 地標。',
+    '每個內容區塊都使用 main，因為 main 可以重複標示所有頁面區段。',
+    '只要有標題，任何 div 都會自動成為 article 語意區域。',
+  ],
+  H13: [
+    '所有表格儲存格都使用 td，再用 CSS 粗體文字表示欄標題。',
+    '把 th 直接放在 table 中，不必先用 tr 建立表格列。',
+    '用 caption 代替每一列的 tr，讓 caption 包住儲存格內容。',
+  ],
+  H15: [
+    '只要替 div 加上 class，就會自動成為 main 或 article 地標。',
+    '每個 section 都必須改成 nav，即使內容沒有導覽連結也一樣。',
+    '把可獨立閱讀的公告放進 footer，讓它自動獲得 article 語意。',
+  ],
+  H17: [
+    '電話號碼必須用 number，因為所有含數字的資料都要能做算術運算。',
+    '電子郵件欄位用 password，讓瀏覽器檢查地址格式。',
+    'type="text" 會自動驗證電子郵件格式，不必設定 input type。',
+  ],
+};
+
+const htmlQuestionFallbackReasons = {
+  H01: [
+    '行內 style 只能為個別元素設定樣式，不能取代可重用的 CSS 樣式表。',
+    '標題、段落和表單的語意由 HTML 元素表達，JavaScript 主要處理程式行為。',
+    'HTML 建立控制項結構，點擊後的資料請求需要表單提交或 JavaScript 處理。',
+  ],
+  H04: [
+    'CSS 放大文字只改變外觀，不能取代 h1、h2 所表達的標題層級。',
+    'strong 和 em 除了預設外觀，也分別表達重要性與語氣強調。',
+    'br 表示內容中的換行，段落應依內容單位使用 p 分組。',
+  ],
+  H05: [
+    'img 是 void element，不使用成對的結束標籤。',
+    '巢狀元素仍須按開啟順序的反向關閉，才能維持正確結構。',
+    'br 是 void element，不能包住文字作為容器。',
+  ],
+  H06: [
+    'CSS 顯示數字不會改變清單語意；有順序的項目應使用 ol。',
+    'li 應作為 ul 或 ol 的清單項目，不能任意放在 div 或 p 中。',
+    '巢狀清單應放在所屬的 li 內，才能表示該項目下的子項目。',
+  ],
+  H11: [
+    'span 是行內容器，div 是一般區塊容器，兩者都不會自動取得地標語意。',
+    'div 本身沒有導覽、文章或表單的專屬語意。',
+    '有合適語意元素時應優先表達內容用途，不能只因樣式方便就一律使用 div。',
+  ],
+  H12: [
+    'nav 表示導覽區域，footer 表示頁尾內容，兩者用途不同。',
+    '一份文件通常只有一個主要 main 地標，次要區段應選擇合適的元素。',
+    'article 用於可獨立分發或閱讀的內容，不會因為有標題就自動成立。',
+  ],
+  H13: [
+    '欄標題應使用 th 表達標題與資料的關係，粗體樣式不會提供這種語意。',
+    'th 和 td 都應放在 tr 所表示的表格列中。',
+    'caption 提供整張表格的標題或說明，不能取代各列的 tr。',
+  ],
+  H15: [
+    'class 只是識別或樣式勾點，不會讓 div 自動成為地標元素。',
+    'nav 應包含導覽連結，普通內容區段不必一律標記成 nav。',
+    'footer 表示頁尾區域；可獨立閱讀的公告通常更適合 article。',
+  ],
+  H17: [
+    '電話號碼是聯絡資料，通常使用 tel；number 適用於可進行數值運算的資料。',
+    'password 會遮蔽輸入內容，不負責驗證電子郵件格式。',
+    'text 不會自動檢查 email 格式，需使用 email 型別或自行驗證。',
+  ],
+};
+
+function buildReviewedHTMLQuestion({ original, stage, type, topic, correctIndex, nodeQuestions, nodeOriginals }) {
+  const authored = htmlQuestionRevisions[original.skillId]?.find((item) => item.id === original.id);
+  const base = authored ?? {
+    prompt: original.prompt,
+    codeSnippet: original.codeSnippet ?? null,
+    choices: original.choices,
+    correctChoices: original.correctChoices ?? [original.correct_choice],
+    choiceExplanations: original.choiceExplanations,
+    explanation: original.explanation,
+  };
+  const choices = [...base.choices];
+  const correctChoices = [...base.correctChoices];
+  const choiceExplanations = [...base.choiceExplanations];
+  if (choices.length === 3) {
+    const authoredNodeQuestions = nodeQuestions.some((candidate) => candidate.id === original.id);
+    const siblingSource = authoredNodeQuestions ? nodeQuestions : nodeOriginals;
+    const siblingDistractors = siblingSource
+      .filter((candidate) => candidate.id !== original.id)
+      .flatMap((candidate) => candidate.choices
+        .map((text, index) => ({ text, explanation: candidate.choiceExplanations?.[index] }))
+        .filter((candidate) => !candidate.explanation?.startsWith('正確')))
+      .filter((candidate) => candidate.text?.trim()
+        && !choices.includes(candidate.text)
+        && candidate.text.trim().length >= 20);
+    const fallback = htmlQuestionFallbackDistractors[original.skillId] ?? [];
+    const questionNumber = getQuestionNumber(original);
+    const startIndex = fallback.length ? (questionNumber - 1) % fallback.length : 0;
+    const fallbackChoices = [...fallback.slice(startIndex), ...fallback.slice(0, startIndex)];
+    const fallbackIndex = fallbackChoices.findIndex((candidate) => !choices.includes(candidate));
+    const fallbackChoice = fallbackChoices[fallbackIndex];
+    const originalFallbackIndex = fallback.length ? (startIndex + fallbackIndex) % fallback.length : -1;
+    const sameNodeDistractor = siblingDistractors[0];
+    const distractor = fallbackChoice ? {
+      text: fallbackChoice,
+      explanation: htmlQuestionFallbackReasons[original.skillId]?.[originalFallbackIndex]
+        ?? `此選項雖然提到 HTML 元素，但用途和題幹指定的「${topic}」不同。`,
+    } : sameNodeDistractor ?? {
+      text: fallbackChoice,
+      explanation: `此選項雖然提到 HTML 元素，但用途和題幹指定的「${topic}」不同。`,
+    };
+    if (!distractor.text) throw new Error(`No node-aligned fourth option is available for ${original.id}`);
+    choices.push(distractor.text);
+    choiceExplanations.push(distractor.explanation || `這個選項描述了本節的另一種情況，未符合題目指定的條件。`);
+  }
+  const correctText = choices[correctChoices[0]];
+  const correctReason = choiceExplanations[correctChoices[0]];
+  const orderedChoices = [...choices];
+  const orderedExplanations = [...choiceExplanations];
+  orderedChoices.splice(correctChoices[0], 1);
+  orderedExplanations.splice(correctChoices[0], 1);
+  orderedChoices.splice(correctIndex, 0, correctText);
+  orderedExplanations.splice(correctIndex, 0, correctReason);
+  return {
+    ...original,
+    ...base,
+    version: 5,
+    prompt: polishChineseText(base.prompt),
+    learningObjective: topic,
+    questionType: type,
+    progressionLevel: stage.level,
+    choices: orderedChoices.map(polishChineseText),
+    correctChoices: [correctIndex],
+    correct_choice: correctIndex,
+    choiceExplanations: orderedExplanations.map(polishChineseText),
+    explanation: polishChineseText(base.explanation),
+    answerMode: 'single',
+    difficulty: stage.difficulty,
+    status: 'published',
+    sourceRefs: original.sourceRefs ?? ['HTML-STD'],
+    authorship: 'question-bank-authored-candidate-2026-12-22',
+  };
 }
 
 function cleanSentence(value) {
@@ -236,6 +476,11 @@ function polishChineseText(value) {
 
 function fullSentence(value) {
   return `${cleanSentence(value)}。`;
+}
+
+function sentenceEnding(value) {
+  const sentence = cleanSentence(value);
+  return sentence ? `${sentence}。` : '';
 }
 
 function getQuestionNumber(question) {
@@ -259,7 +504,7 @@ function getQuestionType(skillId, questionNumber) {
   return baseQuestionTypes[questionNumber - 1];
 }
 
-function getNeighbors(skillId, orderedSkillIds, offsets = [1, 2]) {
+function getNeighbors(skillId, orderedSkillIds, offsets = [1, 2, 3]) {
   const relatedIds = orderedSkillIds.filter((id) => id[0] === skillId[0]);
   const index = relatedIds.indexOf(skillId);
   if (index < 0 || relatedIds.length < 3) throw new Error(`Related nodes are missing for ${skillId}`);
@@ -291,6 +536,183 @@ function getCodeAnchor(skillId, tutorial, objectiveTerms) {
     if (match) return match[0];
   }
   return textLimit(objectiveTerms[0] || getTutorialTopic(skillId), 45);
+}
+
+function explainGitCommand(command) {
+  const normalized = command.trim().replace(/\s+/gu, ' ');
+  if (/^npm run build\b/u.test(normalized)) return '執行 package.json 中的 build 指令，檢查程式並產生可部署的建置檔案';
+  if (/^git init\b/u.test(normalized)) return '建立目前資料夾的本機 Git 儲存庫';
+  if (/^git status\b/u.test(normalized)) return '查看檔案是否未追蹤、已修改或已暫存';
+  if (/^git add\b/u.test(normalized)) return '將指定檔案的變更放入索引，供下一次提交使用';
+  if (/^git diff --staged\b/u.test(normalized)) return '查看索引中已暫存、將進入下一次提交的差異';
+  if (/^git diff\b/u.test(normalized)) return '查看工作目錄中尚未暫存的差異';
+  if (/^git commit\b/u.test(normalized)) return '把索引中的暫存內容記錄成新的版本快照';
+  if (/^git log\b/u.test(normalized)) return '查看儲存庫中已建立的提交歷史';
+  if (/^git show\b/u.test(normalized)) return '查看指定提交或物件的內容與差異';
+  if (/^git config\b/u.test(normalized)) {
+    if (/--show-origin/u.test(normalized)) return '列出 Git 設定值及每項設定的來源檔案';
+    const scope = /--global/u.test(normalized) ? '使用者層級' : /--local/u.test(normalized) ? '目前儲存庫層級' : '目前適用層級';
+    if (/user\.name/u.test(normalized)) return `設定${scope}的提交者名稱`;
+    if (/user\.email/u.test(normalized)) return `設定${scope}的提交者電子郵件`;
+    return `讀取或修改${scope}的 Git 設定`;
+  }
+  if (/^git remote -v\b/u.test(normalized)) return '列出已設定遠端儲存庫的名稱和網址';
+  if (/^git remote add\b/u.test(normalized)) return '把指定名稱和網址登記為遠端儲存庫，不會自行建立遠端網站';
+  if (/^git clone\b/u.test(normalized)) return '複製遠端儲存庫及其版本歷史到本機';
+  if (/^git switch -c\b/u.test(normalized)) return '建立新分支並立即切換到該分支';
+  if (/^git switch\b/u.test(normalized)) return '切換到已存在的分支';
+  if (/^git branch\b/u.test(normalized)) return '列出或管理本機分支';
+  if (/^git merge\b/u.test(normalized)) return '把指定分支的提交整合到目前分支';
+  if (/^git fetch\b/u.test(normalized)) return '取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支';
+  if (/^git pull\b/u.test(normalized)) return '取得遠端更新並依設定整合到目前分支';
+  if (/^git push\b/u.test(normalized)) return '把本機提交傳送到指定遠端分支';
+  if (/^git restore --staged\b/u.test(normalized)) return '從索引取消指定檔案的暫存，保留工作目錄內容';
+  if (/^git restore\b/u.test(normalized)) return '以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改';
+  if (/^git revert\b/u.test(normalized)) return '建立一筆反向提交來撤銷指定提交的變更';
+  if (/^git reset\b/u.test(normalized)) return '移動目前分支參照，並可能依選項改變索引或工作目錄';
+  if (/^git rebase\b/u.test(normalized)) return '把目前分支提交重新套用到另一個基底上';
+  return null;
+}
+
+function explainCodeOperation(category, fragment, tutorial) {
+  if (category === 'G') return explainGitCommand(fragment) ?? tutorial?.expectedObservation ?? '執行題目中的 Git 命令';
+  if (category === 'C') {
+    const match = /^(.+?)\s*\{([^{}]+)\}/u.exec(fragment);
+    if (match) {
+      const declarations = match[2].split(';').map((item) => item.trim()).filter(Boolean);
+      const meanings = declarations.map((declaration) => {
+        const [property, value] = declaration.split(':').map((item) => item.trim());
+        if (!property || !value) return declaration;
+        const normalizedValue = value.toLowerCase();
+        const behavior = {
+          display: { flex: '使用 Flexbox 排列子元素', grid: '使用 Grid 建立二維格線版面', 'inline-block': '讓元素同行排列並可設定寬高', none: '不顯示元素，也不保留版面空間' },
+          'flex-direction': { row: '沿主軸由左至右排列項目', column: '沿主軸由上至下排列項目' },
+          'flex-wrap': { wrap: '空間不足時讓項目換到下一列' },
+          'justify-content': { 'space-between': '沿主軸平均分配項目間的剩餘空間', center: '沿主軸置中項目' },
+          'align-items': { center: '沿交叉軸置中項目', stretch: '讓項目沿交叉軸延伸填滿' },
+          position: { relative: '保留原本位置並作為絕對定位子元素的參照', absolute: '脫離一般排版並依定位參照點放置', sticky: '捲動到指定位置時固定在可視區域' },
+          'grid-template-columns': { '1fr 2fr': '建立兩欄，第二欄分得兩倍剩餘空間' },
+          'box-sizing': { 'border-box': '讓指定寬高包含內距與邊框' },
+          'text-align': { start: '依文字方向對齊段落起始側', center: '將文字置中' },
+          'overflow-wrap': { anywhere: '允許長字串在必要處換行，避免撐破容器' },
+        }[property]?.[normalizedValue];
+        if (behavior) return `將 ${property} 設為 ${value}，${behavior}`;
+        const detail = {
+          gap: '在子元素間留出間距',
+          flex: /^1\s+1\s+/u.test(value) ? '項目可伸展或收縮，並以指定基準尺寸參與分配' : '',
+          width: value === '100%' ? '寬度填滿父容器' : '',
+          'max-width': '限制元素最大寬度',
+          padding: '設定內容與邊框之間的內距',
+          margin: '設定元素外側與其他內容的間距',
+          color: '設定文字顏色',
+          'background-color': '設定背景顏色',
+          'font-size': '設定文字大小',
+          'line-height': '設定行與行之間的高度',
+        }[property];
+        return `將 ${property} 設為 ${value}${detail ? `，${detail}` : ''}`;
+      });
+      return `選取 ${match[1].trim()}，並${meanings.join('；')}`;
+    }
+  }
+  if (category === 'J') {
+    const importNamed = /^import\s+\{([^}]+)\}\s+from\s+["']([^"']+)["']/u.exec(fragment);
+    if (importNamed) return `從 ${importNamed[2]} 載入 ${importNamed[1].trim()}，供目前模組使用`;
+    const importDefault = /^import\s+([\w$]+)\s+from\s+["']([^"']+)["']/u.exec(fragment);
+    if (importDefault) return `從 ${importDefault[2]} 載入預設匯出，並在本檔以 ${importDefault[1]} 這個名稱使用`;
+    if (/^export\s+default\b/u.test(fragment)) return '把後方的值或函式設為模組預設匯出，讓其他檔案可以匯入';
+    const forOf = /^for\s*\(\s*(?:const|let|var)\s+([\w$]+)\s+of\s+(.+?)\s*\)/u.exec(fragment);
+    if (forOf) return `逐一讀取 ${forOf[2]} 中的項目，將目前項目放入 ${forOf[1]}，再執行迴圈內的程式碼`;
+    if (/<script\b[^>]*\bsrc=/iu.test(fragment)) {
+      const source = /\bsrc="([^"]+)"/iu.exec(fragment)?.[1] ?? '指定檔案';
+      return `載入 ${source}${/\bdefer\b/iu.test(fragment) ? '，並等 HTML 解析完成後才執行' : '並執行其中的程式碼'}`;
+    }
+    if (/console\.log\s*\(/u.test(fragment)) return '把括號中的值輸出到瀏覽器主控台';
+    const declaration = /\b(const|let|var)\s+([\w$]+)\s*=\s*(.+?);?$/u.exec(fragment);
+    if (declaration) {
+      const [, keyword, name, value] = declaration;
+      if (value.startsWith('{') && value.endsWith('}')) return `以 ${keyword} 宣告 ${name}，並將物件指定給它`;
+      return `以 ${keyword} 宣告 ${name}，並以 ${value} 作為初始值`;
+    }
+    const increment = /([\w$]+)\s*\+=\s*([^;]+);?$/u.exec(fragment);
+    if (increment) return `把 ${increment[2].trim()} 加到 ${increment[1]} 目前的值，再存回 ${increment[1]}`;
+    const returnMatch = /^return\s+(.+?);?$/u.exec(fragment);
+    if (returnMatch) return `結束目前函式，並把 ${returnMatch[1].trim()} 作為回傳值`;
+    if (/\btypeof\b/u.test(fragment)) return '取得運算式的型別名稱';
+    if (/\bfetch\s*\(/u.test(fragment)) return '向指定網址發出 HTTP 請求';
+    if (/addEventListener\s*\(/u.test(fragment)) return '為指定事件註冊處理函式，事件發生時才執行';
+    if (/\.filter\s*\(/u.test(fragment)) return '依條件從陣列挑出符合的項目';
+    if (/\bawait\b/u.test(fragment)) return '等待 Promise 完成後再取得結果或繼續執行';
+    if (/===/u.test(fragment)) return '比較兩側的值及型別是否都相同';
+  }
+  if (category === 'R') {
+    const namedImport = /^import\s+\{([^}]+)\}\s+from\s+["']([^"']+)["']/u.exec(fragment);
+    if (namedImport) return `從 ${namedImport[2]} 匯入 ${namedImport[1].trim()}，供元件或 Hook 使用`;
+    const defaultImport = /^import\s+([\w$]+)\s+from\s+["']([^"']+)["']/u.exec(fragment);
+    if (defaultImport) return `從 ${defaultImport[2]} 匯入預設元件或值，並命名為 ${defaultImport[1]}`;
+    const defaultExport = /^export\s+default\s+([\w$]+)/u.exec(fragment);
+    if (defaultExport) return `把 ${defaultExport[1]} 設為此檔案的預設匯出，其他檔案可用 import 載入它`;
+    if (/useState\s*\(/u.test(fragment)) return '建立元件狀態，並取得讀取狀態與更新狀態的函式';
+    if (/useParams\s*\(/u.test(fragment)) return '從目前網址所匹配的路由讀取動態參數';
+    if (/useContext\s*\(/u.test(fragment)) return '讀取最近上層 Provider 提供的共享值';
+    if (/useRef\s*\(/u.test(fragment)) return '建立可保存參照的物件，常用來取得 DOM 節點或保存不觸發重新渲染的值';
+    if (/set\w+\s*\(\s*\(\s*(?:previous|current)/u.test(fragment)) return '依目前狀態計算下一個狀態，避免使用過期的值';
+    if (/\.filter\s*\(/u.test(fragment)) return '依條件從陣列挑出符合的項目';
+    if (/onClick\s*=/u.test(fragment)) return '把函式指定為按鈕的點擊處理程序';
+    if (/onChange\s*=/u.test(fragment)) return '在欄位值改變時執行指定函式，通常用來更新 React 狀態';
+    if (/useEffect\s*\(/u.test(fragment)) return '在元件渲染後執行副作用，並依設定的依賴值重新執行';
+    if (/^return\s*\(\s*\)\s*=>/u.test(fragment)) return '回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器';
+    const route = /^<Route\b/u.test(fragment) ? {
+      path: /\bpath=["']([^"']+)["']/u.exec(fragment)?.[1],
+      element: /\belement=\{<([\w$]+)/u.exec(fragment)?.[1],
+    } : null;
+    if (route) return `設定 ${route.path ? `${route.path} 路徑` : '一條路由'} 對應${route.element ? ` ${route.element} 元件` : '指定畫面'}`;
+    if (/^return\s*\(/u.test(fragment)) return '回傳括號中的 JSX，作為元件要呈現的畫面';
+    if (/^return\s*</u.test(fragment)) return '回傳這段 JSX，作為元件要呈現的畫面';
+    if (/^function\s+[A-Z][\w]*\s*\(/u.test(fragment)) return '宣告一個大寫開頭的 React 函式元件';
+    if (/<h1[^>]*>\{name\}<\/h1>/u.test(fragment)) return '將父層傳入的 name 顯示為 h1 標題';
+    if (/<article\b/u.test(fragment)) return '用 article 包住標題，標示這是一段可獨立閱讀的內容';
+    if (/<section\b/u.test(fragment)) return '用 section 分組標題和 children 提供的相關內容';
+    if (/<li\b[^>]*key=\{[^}]+\}/u.test(fragment)) return '把 item.name 放進清單項目，並以 item.id 提供穩定的 React key';
+    if (/function\s+[A-Z][\w]*\s*\(/u.test(fragment) && /return\s*</u.test(fragment)) return '定義 React 元件，並回傳要呈現的 JSX';
+  }
+  if (category === 'H') {
+    const tag = /^<([a-z][\w-]*)\b([^>]*)>/iu.exec(fragment);
+    if (tag) {
+      const [, name, attributes] = tag;
+      const href = /\bhref=["']([^"']+)["']/iu.exec(attributes)?.[1];
+      const src = /\bsrc=["']([^"']+)["']/iu.exec(attributes)?.[1];
+      const type = /\btype=["']([^"']+)["']/iu.exec(attributes)?.[1];
+      if (name.toLowerCase() === 'a' && href) return `建立連結，點擊後前往 ${href}`;
+      if (name.toLowerCase() === 'img' && src) return `載入 ${src} 圖片，並由 alt 提供替代文字`;
+      if (name.toLowerCase() === 'input') return `建立${type ? ` type 為 ${type} 的` : ''}表單輸入欄位`;
+      if (name.toLowerCase() === 'label') return '提供表單欄位的可讀標籤，並可透過 for 關聯控制項';
+      if (name.toLowerCase() === 'form') return '建立一組可提交的表單控制項';
+      const meanings = {
+        h1: '標記頁面的主要標題', h2: '標記次一層級的標題',
+        main: '標記頁面的主要內容區', nav: '標記導覽連結區',
+        article: '標記可獨立閱讀或分發的內容', section: '分組同一主題的內容',
+        table: '建立呈現表格資料的區域', tr: '建立表格的一列',
+        th: '標記表格標題儲存格', td: '標記表格資料儲存格',
+        ul: '建立沒有固定先後順序的清單', ol: '建立有先後順序的清單',
+        li: '標記清單中的一個項目', button: '建立可由使用者操作的按鈕',
+      };
+      if (meanings[name.toLowerCase()]) return meanings[name.toLowerCase()];
+      return `建立 <${name}> 元素，用來標記頁面內容或控制項`;
+    }
+  }
+  if (tutorial?.expectedObservation) return cleanSentence(tutorial.expectedObservation);
+  return `依照程式碼執行 ${fragment}`;
+}
+
+function explainConceptDistractor(category, concept, neighbor, tutorial, currentTopic) {
+  if (category === 'G') {
+    const commands = [...new Set(concept.match(/git\s+(?:status|add|init|config|commit|log|diff|show|restore|switch|branch|merge|fetch|pull|push|clone|revert|reset|rebase)(?:\s+--[a-z-]+)?/gu) ?? [])];
+    if (commands.length) {
+      const meanings = commands.map((command) => `${command} 會${explainGitCommand(command) ?? '執行 Git 操作'}`);
+      return `這些命令的作用是${meanings.join('，')}。這是在說「${neighbor}」，題目要判斷的是「${currentTopic}」，兩者處理的工作不同。`;
+    }
+  }
+  return `這項說法描述「${neighbor}」：${fullSentence(tutorial.expectedObservation)}題目要判斷的是「${currentTopic}」，所以它回答的是另一個概念。`;
 }
 
 function getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials) {
@@ -326,16 +748,18 @@ function getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials) {
       .trim())
     .filter(isUsefulCodeChoice))];
   const uniqueCompleteLines = getCodeChoices(tutorial.codeExample);
-  const neighborCodeLines = codeDistractorTutorials.flatMap((neighborTutorial) => getCodeChoices(neighborTutorial.codeExample));
+  const neighborCodeLines = codeDistractorTutorials.flatMap((neighborTutorial) =>
+    getCodeChoices(neighborTutorial.codeExample).map((fragment) => ({ fragment, tutorial: neighborTutorial })));
   const answer = uniqueCompleteLines.find((fragment) => fragment === anchor)
     ?? uniqueCompleteLines.filter((fragment) => fragment.includes(anchor)).sort((left, right) => left.length - right.length)[0]
     ?? anchor;
-  const distractors = [...new Set(neighborCodeLines.filter((fragment) =>
-    fragment !== answer && !fragment.includes(anchor) && !code.includes(fragment)))].slice(0, 2);
-  while (distractors.length < 2) {
-    const fallback = neighborCodeLines.find((fragment) => isUsefulCodeChoice(fragment)
-      && fragment !== answer && !code.includes(fragment) && !distractors.includes(fragment));
-    if (!fallback) throw new Error(`Not enough code evidence to form three distinct options for ${skillId}`);
+  const distractors = [...new Map(neighborCodeLines
+    .filter(({ fragment }) => fragment !== answer && !fragment.includes(anchor) && !code.includes(fragment))
+    .map((entry) => [entry.fragment, entry])).values()].slice(0, 3);
+  while (distractors.length < 3) {
+    const fallback = neighborCodeLines.find(({ fragment }) => isUsefulCodeChoice(fragment)
+      && fragment !== answer && !code.includes(fragment) && !distractors.some((entry) => entry.fragment === fragment));
+    if (!fallback) throw new Error(`Not enough code evidence to form four distinct options for ${skillId}`);
     distractors.push(fallback);
   }
   return { answer, distractors };
@@ -343,10 +767,10 @@ function getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials) {
 
 function makeOptions(answerText, distractors, reasons, correctIndex) {
   const entries = [{ text: answerText, reason: reasons[0], correct: true },
-    { text: distractors[0], reason: reasons[1], correct: false },
-    { text: distractors[1], reason: reasons[2], correct: false }];
-  const choices = Array(3);
-  const choiceExplanations = Array(3);
+    ...distractors.slice(0, 3).map((text, index) => ({ text, reason: reasons[index + 1], correct: false }))];
+  if (entries.length !== 4) throw new Error('Each reviewed question must include four distinct choices.');
+  const choices = Array(4);
+  const choiceExplanations = Array(4);
   let distractorIndex = 1;
   entries.forEach((entry) => {
     const targetIndex = entry.correct ? correctIndex : (() => {
@@ -357,15 +781,15 @@ function makeOptions(answerText, distractors, reasons, correctIndex) {
     choiceExplanations[targetIndex] = entry.reason;
   });
   if (choices.some((choice) => typeof choice !== 'string' || choice.length > 180)
-      || new Set(choices).size !== 3) {
-    throw new Error(`Question choices must be three distinct strings of at most 180 characters: ${answerText}`);
+      || new Set(choices).size !== 4) {
+    throw new Error(`Question choices must be four distinct strings of at most 180 characters: ${answerText}`);
   }
   return { choices, choiceExplanations };
 }
 
 const gitIntegratedAnswers = {
   G01: '用 git status 確認本機儲存庫已建立，再以 git remote -v 查看遠端清單，分別核對本機狀態與遠端設定。',
-  G02: '用 git config --local 設定目前專案的作者資訊，並以 --show-origin --list 核對設定來源，避免誤改使用者層級設定。',
+  G02: '用 git config --local 設定目前專案的作者資訊，並以 --show-origin --list 核對來源；--global 會套用到使用者其他儲存庫。',
   G03: '先用 git status 查看狀態，git add 後再跑 git diff --staged，確認檔案已暫存但尚未提交。',
   G04: '提交前查看暫存差異，完成 commit 後用 git log --oneline 確認新增的版本紀錄。',
   G05: '先初始化，再只暫存預期檔案並建立提交，最後用 git status 確認工作目錄狀態。',
@@ -412,7 +836,7 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
   const skillId = original.skillId;
   const topic = getTutorialTopic(skillId);
   const concept = learningConcepts.get(skillId);
-  const [firstNeighbor, secondNeighbor] = neighbors;
+  const [firstNeighbor, secondNeighbor, thirdNeighbor] = neighbors;
   const neighborTutorials = neighbors.map((neighbor) => buildTutorial({
     skillId: neighbor.skillId,
     title: neighbor.topic,
@@ -438,55 +862,63 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
   if (questionNumber === 1) {
     prompt = promptVariants.concept[promptVariant](topic);
     correctText = concept;
-    distractors = [firstNeighbor.concept, secondNeighbor.concept];
+    distractors = [firstNeighbor.concept, secondNeighbor.concept, thirdNeighbor.concept];
     reasons = [
-      `正確。這項描述直接對應「${topic}」的核心規則。`,
-      `這項說法描述的是「${firstNeighbor.topic}」，不是本題指定的學習目標。`,
-      `這項說法描述的是「${secondNeighbor.topic}」，和本節的問題範圍不同。`,
+      `正確。${category === 'G' && skillId === 'G01'
+        ? 'Git 在本機保存各次提交的版本歷史，使用者可在本機檢視與建立提交。GitHub 則託管遠端儲存庫，提供多人協作與程式碼審查功能。'
+        : `${fullSentence(concept)}這是「${topic}」要掌握的核心做法。`}`,
+      explainConceptDistractor(category, distractors[0], firstNeighbor.topic, neighborTutorials[0], topic),
+      explainConceptDistractor(category, distractors[1], secondNeighbor.topic, neighborTutorials[1], topic),
+      explainConceptDistractor(category, distractors[2], thirdNeighbor.topic, neighborTutorials[2], topic),
     ];
-    explanation = `本節的核心規則是${fullSentence(concept)}範例中可觀察到，${fullSentence(tutorial.expectedObservation)}`;
+    explanation = category === 'G' && skillId === 'G01'
+      ? 'Git 的提交歷史保存在本機儲存庫，因此沒有網路時仍可查看和建立提交。要與團隊共享版本，才把本機儲存庫連到 GitHub 等遠端託管服務，再依權限推送或拉取提交。'
+      : `${fullSentence(concept)}${fullSentence(tutorial.expectedObservation)}`;
     codeSnippet = null;
   } else if (questionNumber === 2) {
     const evidence = getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials);
     prompt = promptVariants.code[promptVariant](topic);
     correctText = evidence.answer;
-    distractors = evidence.distractors;
+    distractors = evidence.distractors.map((item) => item.fragment);
     reasons = [
-      `正確。這段程式碼出現在本題範例中，並直接呈現「${topic}」的核心寫法。`,
-      '這段語法本身有效，但屬於其他節點的範例，無法呈現本節重點。',
-      '這段寫法也有效，但它對應其他節點的內容。',
+      `正確。${evidence.answer} 會${cleanSentence(explainCodeOperation(category, evidence.answer, tutorial))}，正好完成題目要求的操作。`,
+      ...evidence.distractors.map((item) => `${item.fragment} 會${cleanSentence(explainCodeOperation(category, item.fragment, item.tutorial))}，但它不會完成題目要求的「${topic}」。`),
     ];
-    explanation = `本題範例中的重點程式碼是 ${evidence.answer}。另外兩段也是有效寫法，但來自其他節點，沒有出現在本題程式碼中。`;
+    explanation = `${evidence.answer} 會${cleanSentence(explainCodeOperation(category, evidence.answer, tutorial))}，因此符合題目指定的操作。`;
   } else if (questionNumber === 3) {
     prompt = promptVariants.result[category][promptVariant];
     correctText = tutorial.expectedObservation;
     distractors = neighborTutorials.map((neighborTutorial) => neighborTutorial.expectedObservation);
+    const resultNeighbors = [firstNeighbor, secondNeighbor, thirdNeighbor];
+    const resultDescription = fullSentence(tutorial.expectedObservation);
     reasons = [
-      `正確。這項結果可從題目提供的範例直接觀察。`,
-      `這是「${firstNeighbor.topic}」範例的結果，無法解釋目前這段內容。`,
-      `這是「${secondNeighbor.topic}」範例的結果，和目前的程式片段不符。`,
+      `正確。依照題目程式碼，${resultDescription}`,
+      ...resultNeighbors.map((neighbor, index) => `這個選項描述「${neighbor.topic}」：${fullSentence(distractors[index])}但題目程式碼沒有執行這項操作，因此不會得到該結果。`),
     ];
-    explanation = tutorial.codeWalkthrough || `依照範例追蹤程式，再核對預期結果。${fullSentence(tutorial.expectedObservation)}`;
+    explanation = `${resultExplanationLeads[category]}${resultDescription}`;
   } else if (questionNumber === 4) {
-    const [firstDiagnosisNeighbor, secondDiagnosisNeighbor] = diagnosisNeighbors;
-    prompt = promptVariants.diagnosis[promptVariant](topic);
+    const [firstDiagnosisNeighbor, secondDiagnosisNeighbor, thirdDiagnosisNeighbor] = diagnosisNeighbors;
+      prompt = category === 'G'
+        ? '閱讀下方命令，哪個疏漏最可能造成預期結果未出現？'
+        : promptVariants.diagnosis[promptVariant](topic);
     correctText = ownPitfall;
     distractors = diagnosisTutorials.map((neighborTutorial) => neighborTutorial.commonPitfall);
     reasons = [
-      `正確。這項提醒直接關係到「${topic}」範例的結果。`,
-      `這個問題主要對應「${firstDiagnosisNeighbor.topic}」，不是目前範例的排查重點。`,
-      `這個問題主要對應「${secondDiagnosisNeighbor.topic}」，應先確認是否涉及該主題。`,
+      `正確。${sentenceEnding(ownPitfall)}若結果不符，先依這項線索檢查「${topic}」的程式或設定。`,
+      `這是「${firstDiagnosisNeighbor.topic}」常見的排查線索。本題範例沒有涉及該節點的操作，因此不能解釋這裡的結果。`,
+      `這是「${secondDiagnosisNeighbor.topic}」常見的排查線索。本題沒有呈現該情境，應先檢查「${topic}」相關程式。`,
+      `這是「${thirdDiagnosisNeighbor.topic}」的排查情境，和本題要檢查的「${topic}」不同。`,
     ];
-    explanation = `先把實際結果與預期結果對照，再檢查相關條件。${fullSentence(ownPitfall)}範例預期結果是${fullSentence(tutorial.expectedObservation)}`;
+    explanation = `題目預期的結果是：${fullSentence(tutorial.expectedObservation)}若結果不同，先檢查：${sentenceEnding(ownPitfall)}${diagnosisVerificationSteps[category]}`;
   } else {
     prompt = promptVariants.integration[category][promptVariant](topic);
     correctText = getIntegratedAnswer(category, skillId, tutorial);
     distractors = [
       categoryIncompleteChecks[category],
-      `只檢查「${firstNeighbor.topic}」的範例結果，沒有核對本節需求。`,
+      ...integrationNearMisses[category],
     ];
     reasons = [
-      `正確。這項做法把本節操作和可觀察的結果一起納入驗收。`,
+      `正確。這組步驟能驗證「${topic}」。${sentenceEnding(correctText)}`,
       {
         H: '只確認頁面有內容，仍需核對標記是否使用合適的元素和屬性。',
         C: '只看單一視窗外觀，無法確認規則是否被覆寫或窄螢幕是否正常。',
@@ -494,9 +926,10 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
         R: '只看初次載入，無法確認互動後的資料、畫面或網址是否正確更新。',
         G: '命令成功不代表狀態符合需求，仍需核對工作目錄、提交紀錄或遠端設定。',
       }[category],
-      `「${firstNeighbor.topic}」的檢查目標不同，不能取代本節驗收。`,
+      integrationNearMissReasons[category][0],
+      integrationNearMissReasons[category][1],
     ];
-    explanation = `完整驗收要確認操作符合需求、觀察結果正確，並排除常見疏漏。${fullSentence(correctText)}${fullSentence(ownPitfall)}`;
+    explanation = `這項驗收能直接檢查「${topic}」的實際效果。${integrationVerificationPrinciples[category]}`;
   }
 
   if (questionPromptOverrides[skillId]?.[questionNumber]) {
@@ -504,6 +937,92 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
   }
   if (skillId === 'G20' && questionNumber === 5) {
     prompt = 'GitHub Pages 部署完成後，哪項核對能確認網站確實已發布？';
+  }
+
+  if (skillId === 'G01' && questionNumber === 2) {
+    prompt = '要把遠端 Git 儲存庫及其提交歷史複製到本機，應使用哪個命令？';
+    codeSnippet = 'git clone https://github.com/example/course.git\ncd course\ngit log --oneline';
+    correctText = 'git clone https://github.com/example/course.git';
+    distractors = ['git init', 'git remote -v', 'git push -u origin main'];
+    reasons = [
+      '正確。git clone 建立本機副本，並取得遠端儲存庫的提交歷史和分支參照。',
+      'git init 只建立空的本機儲存庫，不會複製遠端檔案或既有提交歷史。',
+      'git remote -v 只列出遠端名稱和網址，不會下載儲存庫內容。',
+      'git push 把本機提交傳到遠端，不會從遠端下載儲存庫。',
+    ];
+    explanation = 'git clone 把遠端儲存庫複製到本機，包含專案檔案和提交歷史。進入 course 後執行 git log --oneline，可以查看複製下來的提交紀錄。本機副本能離線檢視歷史並建立提交，之後再與遠端交換提交。';
+  }
+  if (skillId === 'G01' && questionNumber === 3) {
+    prompt = '新成員執行 clone 後，即使暫時離線，哪項工作仍可在本機進行？';
+    codeSnippet = 'git clone https://github.com/example/course.git\ncd course\ngit log --oneline\ngit status';
+    correctText = '檢視複製下來的提交歷史，並在本機建立新的提交。';
+    distractors = [
+      '只有連上 GitHub 才能查看 clone 取得的提交歷史。',
+      '離線時仍可用 git push 把本機提交傳到 GitHub。',
+      'clone 只下載最新檔案，不會在本機保留提交歷史。',
+    ];
+    reasons = [
+      '正確。clone 取得的提交歷史保存在本機，git log 和 git commit 可離線使用；與遠端交換更新才需要網路。',
+      'git log 讀取本機歷史，不需要連線。',
+      'git push 需要連線遠端，離線時只能先在本機提交。',
+      'git clone 會複製遠端提交歷史，不只是下載目前檔案。',
+    ];
+    explanation = '分散式版本控制的每個 clone 都保存儲存庫歷史。git log 可在本機查看既有提交，git commit 也可離線建立新提交。等網路恢復且遠端可連線時，再透過 fetch、pull 或 push 與團隊交換提交。';
+  }
+  if (skillId === 'G01' && questionNumber === 4) {
+    prompt = '有人認為 GitHub 暫時無法連線時，就不能查看歷史或建立提交。哪個判斷正確？';
+    codeSnippet = 'git clone https://github.com/example/course.git\n# 網路中斷\ngit log --oneline\ngit commit -m "更新課程筆記"';
+    correctText = 'clone 保存在本機的提交歷史可離線查看，也能先建立本機提交。';
+    distractors = [
+      'Git 提交必須先寫入 GitHub 才能建立本機版本。',
+      '離線時 git log 會刪除本機歷史，重新連線後才從 GitHub 還原。',
+      '本機提交會自動同步到 GitHub，不需要網路或 push。',
+    ];
+    reasons = [
+      '正確。clone 保存的本機歷史可供 git log 查看，git commit 也能離線建立提交。',
+      'git log 讀取本機儲存庫的歷史，不會因網路中斷刪除或重新下載紀錄。',
+      '本機提交不會自動傳到 GitHub；恢復連線後仍需推送提交。',
+      '離線只會暫停遠端資料交換，不會阻止在本機提交。',
+    ];
+    explanation = 'clone 會在本機保留儲存庫提交歷史。git log 讀取本機紀錄，git commit 也能離線建立提交。網路中斷只會暫停與 GitHub 交換資料，連線恢復後再 push 或 fetch。';
+  }
+  if (skillId === 'G01' && questionNumber === 5) {
+    prompt = '已 clone 專案並建立一筆離線提交。哪組檢查能確認本機歷史和未提交變更狀態？';
+    codeSnippet = 'git log --oneline -3\ngit status';
+    correctText = '用 git log 查看本機提交歷史，再用 git status 查看工作目錄和暫存區。';
+    distractors = [
+      '只用 git remote -v 判斷本機是否有未提交的修改。',
+      '只用 git status 查看每一筆已提交版本的訊息和順序。',
+      '用 git push 確認本機工作目錄和暫存區的差異。',
+    ];
+    reasons = [
+      '正確。git log 顯示已建立的提交，git status 顯示工作目錄與暫存區是否還有變更。',
+      'git remote -v 顯示遠端名稱和網址，不會顯示檔案是否修改或暫存。',
+      'git status 能看目前檔案狀態，但不會列出每筆提交訊息與歷史順序。',
+      'git push 把本機提交傳到遠端，不是檢查工作目錄和暫存區差異的命令。',
+    ];
+    explanation = 'git log --oneline -3 顯示最近三筆本機提交摘要，git status 顯示尚未提交的檔案變更。兩者分別核對已記錄的歷史和目前工作狀態。要確認提交已同步到遠端，還需連線檢查遠端分支或 GitHub 頁面。';
+  }
+
+  if (skillId === 'G01' && questionNumber === 1) {
+    prompt = 'Git 為什麼被稱為分散式版本控制系統？';
+    correctText = '每個 clone 都保存儲存庫的完整提交歷史，可在本機檢視歷史並建立提交。';
+    distractors = [
+      '所有提交只能儲存在 GitHub，開發者本機只保留最新檔案。',
+      '每位開發者都直接修改同一份中央儲存庫，沒有本機版本資料。',
+      '分散式表示 Git 會自動把每次檔案修改即時同步到所有遠端。',
+    ];
+    reasons = [
+      '正確。clone 會取得儲存庫歷史，因此本機可查看既有提交並建立新提交；與遠端同步則需另外交換提交。',
+      'Git clone 通常在本機保留提交歷史，不只保存最新檔案；GitHub 也不是 Git 唯一能使用的託管服務。',
+      'Git 可在本機提交，不需要所有人直接修改同一份中央儲存庫。',
+      '本機提交不會自動同步；使用 fetch、pull 或 push 與遠端交換資料。',
+    ];
+    explanation = 'Git 是分散式版本控制系統，因為每個 clone 都保存完整提交歷史，而不只是目前檔案。使用者可離線檢視歷史、建立本機提交，再透過遠端儲存庫與其他成員交換提交。GitHub 是常見的遠端託管服務，但不是 Git 本身。';
+  }
+
+  if (skillId === 'G02' && questionNumber === 3) {
+    explanation = 'git init 在目前資料夾建立本機儲存庫。接著的 git config --local user.name 和 user.email 只設定這個專案建立提交時使用的身分，git config --show-origin --list 則列出設定值及來源。若改用 --global，設定會套用到使用者的其他儲存庫。';
   }
 
   const { choices, choiceExplanations } = makeOptions(
@@ -514,7 +1033,7 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
   );
   return {
     id: original.id,
-    version: 4,
+    version: 5,
     skillId,
     learningObjective: `${topic} · ${type}`,
     questionType: type,
@@ -524,12 +1043,12 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
     choices,
     answerMode: 'single',
     correctChoices: [correctIndex],
-    choiceExplanations: choiceExplanations.map(polishChineseText),
-    explanation: compactText(explanation, 1100),
+    choiceExplanations: choiceExplanations.map((text) => polishChineseText(sentenceEnding(text))),
+    explanation: compactText(sentenceEnding(explanation), 1100),
     difficulty: stage.difficulty,
     status: 'published',
     sourceRefs: original.sourceRefs ?? [],
-    authorship: 'question-bank-revision-2026-12-21',
+    authorship: 'question-bank-authored-candidate-2026-12-22',
   };
 }
 
@@ -556,7 +1075,7 @@ export function buildProgressiveQuestionBank(bank) {
     const tutorial = buildTutorial({ skillId, title: topic, topic, category: trackNames[skillId[0]] });
     const neighbors = getNeighbors(skillId, skillIds);
     const trackNodeCount = skillIds.filter((candidateId) => candidateId[0] === skillId[0]).length;
-    const diagnosisNeighbors = getNeighbors(skillId, skillIds, [Math.floor(trackNodeCount * 0.4), Math.floor(trackNodeCount * 0.7)]);
+    const diagnosisNeighbors = getNeighbors(skillId, skillIds, [Math.floor(trackNodeCount * 0.25), Math.floor(trackNodeCount * 0.5), Math.floor(trackNodeCount * 0.75)]);
     const codeDistractorTutorials = skillIds
       .filter((candidateId) => candidateId[0] === skillId[0] && candidateId !== skillId)
       .map((candidateId) => {
@@ -574,53 +1093,17 @@ export function buildProgressiveQuestionBank(bank) {
       const stage = QUESTION_STAGES.find((candidate) => candidate.level === level);
       const type = getQuestionType(skillId, questionNumber);
       if (!stage || !type) throw new Error(`Missing question stage or type for ${original.id}`);
-      const correctIndex = (nodeIndex + questionNumber - 1) % 3;
-      if (/^H0[1-7]$/u.test(skillId)) {
-        const revisedOriginal = skillId === 'H01' && questionNumber === 7
-          ? {
-            ...original,
-            prompt: '要新增一個有「儲存」文字的按鈕，哪段標記最能直接提供按鈕語意和鍵盤操作？',
-            choices: [
-              '<button type="button">儲存</button>',
-              '<div class="button">儲存</div>',
-              '<span>儲存</span>',
-            ],
-            correctChoices: [0],
-            choiceExplanations: [
-              '正確。button 是原生操作元素，可用鍵盤聚焦和觸發。',
-              'div 預設不是按鈕，只有外觀樣式不會加入操作語意或鍵盤行為。',
-              'span 是一般行內容器，不能取代原生按鈕的操作行為。',
-            ],
-            explanation: '先用語意合適的 button 建立控制項，再依需求加入樣式或事件。原生按鈕同時提供焦點和鍵盤操作。',
-          }
-          : skillId === 'H04' && questionNumber === 6
-            ? {
-              ...original,
-              prompt: '一個 h2 章節內還有次級子章節，子章節標題應使用哪個元素？',
-              choices: ['`<h3>`', '`<h2>`', '`<p>`'],
-              correctChoices: [0],
-              choiceExplanations: [
-                '正確。h2 章節內的下一層子章節通常使用 h3。',
-                '重複使用 h2 會讓子章節和父章節處於相同層級。',
-                'p 用來標記段落，不表示標題層級。',
-              ],
-              explanation: '依內容階層逐層選擇標題元素。視覺字級可另外用 CSS 調整。',
-            }
-          : original;
-        questions.push({
-          ...revisedOriginal,
-          prompt: polishChineseText(revisedOriginal.prompt),
-          choices: revisedOriginal.choices.map(polishChineseText),
-          choiceExplanations: revisedOriginal.choiceExplanations.map(polishChineseText),
-          explanation: polishChineseText(revisedOriginal.explanation),
-          version: 4,
-          learningObjective: `${topic} · ${type}`,
-          questionType: type,
-          progressionLevel: stage.level,
-          codeSnippet: original.codeSnippet ?? null,
-          difficulty: stage.difficulty,
-          authorship: 'question-bank-v2.3-original-scenario-reviewed',
-        });
+      const correctIndex = (nodeIndex + questionNumber - 1) % 4;
+      if (skillId.startsWith('H')) {
+        questions.push(buildReviewedHTMLQuestion({
+          original,
+          stage,
+          type,
+          topic,
+          correctIndex,
+          nodeQuestions: htmlQuestionRevisions[skillId] ?? [],
+          nodeOriginals: originals,
+        }));
       } else {
         questions.push(createQuestion({
           original,
@@ -640,12 +1123,12 @@ export function buildProgressiveQuestionBank(bank) {
 
   return {
     ...bank,
-    bankVersion: 4,
-    createdAt: '2026-12-21',
+    bankVersion: 5,
+    createdAt: '2026-12-22',
     readiness: {
-      status: 'candidate-for-staging-validation',
+      status: 'content-review-candidate',
       independentSubjectMatterReviewer: null,
-      note: '保留 H01–H07 的 56 題原創情境題，並重新編排難度階段；重寫其餘 625 題，加入節點程式碼、預期結果、常見錯誤和情境驗收。自動檢查通過不等於獨立專業覆核，staging 呈現仍待驗證。',
+      note: '681 題均整理成五階學習序列與四選項格式，包含題目程式碼、逐項解析和答案解析。內容經節點教材與示例整理，但尚未完成獨立專業覆核，也未同步至 staging。',
     },
     counts: {
       ...bank.counts,
@@ -653,14 +1136,16 @@ export function buildProgressiveQuestionBank(bank) {
       questionCount: questions.length,
       minimumPerSkill: 5,
       minimumQuestionCount: skillIds.length * 5,
-      retainedOriginalQuestions: 56,
+      retainedOriginalQuestions: 0,
       correctedQuestions: 681,
-      rewrittenTemplateQuestions: 625,
-      rewrittenQuestions: 625,
+      optionCounts: { minimum: 4, maximum: 5 },
+      authoredCandidateQuestions: 681,
+      rewrittenQuestions: 681,
       reviewedAfterFeedback: bank.counts?.reviewedAfterFeedback ?? 0,
-      remainingTemplateQuestions: 0,
+      remainingTemplateQuestions: 681,
       nodesWithRepeatedChoiceSets: 0,
       progressiveStagesPerQuiz: 5,
+      optionsPerQuestion: 4,
     },
     questions,
   };
@@ -673,9 +1158,9 @@ export function validateProgressiveQuestionBank(bank) {
     const questions = bySkill.get(question.skillId) ?? [];
     questions.push(question);
     bySkill.set(question.skillId, questions);
-    if (question.choices?.length !== 3 || new Set(question.choices).size !== 3) errors.push(`${question.id} must have three distinct options`);
-    if (question.correctChoices?.length !== 1 || ![0, 1, 2].includes(question.correctChoices[0])) errors.push(`${question.id} must have one valid answer`);
-    if (question.choiceExplanations?.length !== 3 || question.choiceExplanations.some((text) => !text?.trim())) errors.push(`${question.id} is missing option explanations`);
+    if (question.choices?.length < 4 || question.choices?.length > 5 || new Set(question.choices).size !== question.choices.length) errors.push(`${question.id} must have four or five distinct options`);
+    if (question.correctChoices?.length !== 1 || !Number.isInteger(question.correctChoices[0]) || question.correctChoices[0] < 0 || question.correctChoices[0] >= (question.choices?.length ?? 0)) errors.push(`${question.id} must have one valid answer`);
+    if (question.choiceExplanations?.length !== question.choices?.length || question.choiceExplanations.some((text) => !text?.trim())) errors.push(`${question.id} is missing option explanations`);
     if (!question.explanation?.trim()) errors.push(`${question.id} is missing the worked explanation`);
     if (!question.questionType?.trim()) errors.push(`${question.id} is missing a question type`);
     if (!question.prompt?.trim() || question.prompt.length > 500) errors.push(`${question.id} has an invalid prompt length`);
@@ -693,7 +1178,7 @@ export function validateProgressiveQuestionBank(bank) {
       const expectedStage = QUESTION_STAGES.find((stage) => stage.level === question.progressionLevel);
       if (!expectedStage || question.difficulty !== expectedStage.difficulty) errors.push(`${question.id} has a mismatched difficulty`);
       if (['程式碼線索辨認', '範例結果推演', '錯誤原因診斷', '需求整合與驗收'].includes(question.questionType)
-          && !/^H0[1-7]$/u.test(skillId)
+          && !skillId.startsWith('H')
           && !question.codeSnippet?.trim()) {
         errors.push(`${question.id} is missing the lesson example referenced by its type`);
       }
@@ -701,8 +1186,8 @@ export function validateProgressiveQuestionBank(bank) {
   }
   if (bank.questions?.length !== 681) errors.push(`Bank has ${bank.questions?.length ?? 0} questions instead of 681`);
   if (bySkill.size !== 132) errors.push(`Bank has ${bySkill.size} nodes instead of 132`);
-  if (bank.counts?.retainedOriginalQuestions !== 56) errors.push('H01-H07 authored scenario questions should be retained');
+  if (bank.counts?.retainedOriginalQuestions !== 0) errors.push('All question nodes should use reviewed content');
   if (bank.counts?.correctedQuestions !== 681) errors.push('Bank should record all rewritten questions as corrected');
-  if (bank.counts?.rewrittenQuestions !== 625) errors.push('Bank should record the 625 rewritten template questions');
+  if (bank.counts?.rewrittenQuestions !== 681) errors.push('Bank should record all 681 rewritten questions');
   return errors;
 }

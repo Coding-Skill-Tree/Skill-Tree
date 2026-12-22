@@ -9,8 +9,8 @@ import {
 const backendDirectory = fileURLToPath(new URL('../', import.meta.url));
 const projectDirectory = path.resolve(backendDirectory, '..');
 const sourceBankPath = path.join(projectDirectory, 'docs/question-bank/bank-v2.3.json');
-const outputBankPath = path.join(projectDirectory, 'docs/question-bank/bank-v2.4.json');
-const migrationPath = path.join(backendDirectory, 'migrations/021_question_bank_v2_4_progression.sql');
+const outputBankPath = path.join(projectDirectory, 'docs/question-bank/bank-v2.5.json');
+const migrationPath = path.join(backendDirectory, 'migrations/024_question_bank_v2_5_content_corrections.sql');
 
 const sourceBank = JSON.parse(await readFile(sourceBankPath, 'utf8'));
 const bank = buildProgressiveQuestionBank(sourceBank);
@@ -37,7 +37,7 @@ const records = bank.questions.map((question) => ({
 }));
 
 const questionJson = JSON.stringify(records);
-const sql = `-- Skill Tree V2.4 progressive question bank, generated 2026-12-21.
+const sql = `-- Skill Tree V2.5 question bank content corrections, generated 2026-12-22.
 -- Adds a five-level teaching progression and updates the existing 681 coded questions.
 ALTER TABLE questions
   ADD COLUMN IF NOT EXISTS question_type TEXT,
@@ -47,8 +47,8 @@ ALTER TABLE questions
 ALTER TABLE quiz_attempt_questions
   ADD COLUMN IF NOT EXISTS code_snippet_snapshot TEXT;
 
-CREATE TEMPORARY TABLE skill_tree_question_bank_v24 ON COMMIT DROP AS
-SELECT * FROM jsonb_to_recordset($skill_tree_question_bank_v24$${questionJson}$skill_tree_question_bank_v24$::jsonb)
+CREATE TEMPORARY TABLE skill_tree_question_bank_v25 ON COMMIT DROP AS
+SELECT * FROM jsonb_to_recordset($skill_tree_question_bank_v25$${questionJson}$skill_tree_question_bank_v25$::jsonb)
 AS revision(
   id TEXT,
   "skillId" TEXT,
@@ -82,7 +82,7 @@ SET question_type = revision."questionType",
     source_refs = revision."sourceRefs",
     authorship = revision.authorship,
     updated_at = now()
-FROM skill_tree_question_bank_v24 revision
+FROM skill_tree_question_bank_v25 revision
 WHERE question.question_bank_code = revision.id
   AND question.skill_id = revision."skillId";
 
@@ -92,10 +92,10 @@ DECLARE
   matched_count INTEGER;
   valid_count INTEGER;
 BEGIN
-  SELECT COUNT(*) INTO matched_count FROM skill_tree_question_bank_v24;
+  SELECT COUNT(*) INTO matched_count FROM skill_tree_question_bank_v25;
   SELECT COUNT(*) INTO valid_count
   FROM questions question
-  JOIN skill_tree_question_bank_v24 revision
+  JOIN skill_tree_question_bank_v25 revision
     ON question.question_bank_code = revision.id
    AND question.skill_id = revision."skillId"
   WHERE question.question_type = revision."questionType"
@@ -106,22 +106,22 @@ BEGIN
     AND question.code_snippet IS NOT DISTINCT FROM revision."codeSnippet";
 
   IF matched_count <> expected_count OR valid_count <> expected_count THEN
-    RAISE EXCEPTION 'V2.4 question bank mismatch. Expected %, staged %, verified %',
+    RAISE EXCEPTION 'V2.5 question bank mismatch. Expected %, staged %, verified %',
       expected_count, matched_count, valid_count;
   END IF;
 
   IF EXISTS (
     SELECT 1 FROM questions question
-    JOIN skill_tree_question_bank_v24 revision
+    JOIN skill_tree_question_bank_v25 revision
       ON question.question_bank_code = revision.id
      AND question.skill_id = revision."skillId"
     WHERE question.progression_level NOT BETWEEN 1 AND 5
        OR question.question_type IS NULL
-       OR jsonb_array_length(question.choices) <> 3
+       OR jsonb_array_length(question.choices) NOT BETWEEN 4 AND 5
        OR jsonb_array_length(question.correct_choices) <> 1
-       OR jsonb_array_length(question.choice_explanations) <> 3
+       OR jsonb_array_length(question.choice_explanations) <> jsonb_array_length(question.choices)
   ) THEN
-    RAISE EXCEPTION 'V2.4 question bank failed content or progression checks';
+    RAISE EXCEPTION 'V2.5 question bank failed content or progression checks';
   END IF;
 END;
 $$;
@@ -130,4 +130,4 @@ $$;
 await writeFile(outputBankPath, `${JSON.stringify(bank, null, 2)}\n`);
 await writeFile(migrationPath, sql);
 console.log(`Prepared ${bank.questions.length} questions across ${bank.counts.activeSkillCount} skills.`);
-console.log(`Wrote docs/question-bank/bank-v2.4.json and backend/migrations/021_question_bank_v2_4_progression.sql.`);
+console.log(`Wrote docs/question-bank/bank-v2.5.json and backend/migrations/024_question_bank_v2_5_content_corrections.sql.`);
