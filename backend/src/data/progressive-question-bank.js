@@ -752,15 +752,26 @@ function explainCodeOperation(category, fragment, tutorial) {
   return `依照程式碼執行 ${fragment}`;
 }
 
+function describeCodeQuestionTask(category, fragment, tutorial) {
+  if (category === 'C') {
+    const rule = /^(.+?)\s*\{([^{}]+)\}/u.exec(fragment);
+    if (rule) {
+      const declarations = rule[2].split(';').map((item) => item.trim()).filter(Boolean);
+      return `選取 ${rule[1].trim()}，並設定 ${declarations.join('、')}`;
+    }
+  }
+  return cleanSentence(explainCodeOperation(category, fragment, tutorial));
+}
+
 function explainConceptDistractor(category, concept, neighbor, tutorial, currentTopic) {
   if (category === 'G') {
     const commands = [...new Set(concept.match(/git\s+(?:status|add|init|config|commit|log|diff|show|restore|switch|branch|merge|fetch|pull|push|clone|revert|reset|rebase)(?:\s+--[a-z-]+)?/gu) ?? [])];
     if (commands.length) {
       const meanings = commands.map((command) => `${command} 會${explainGitCommand(command) ?? '執行 Git 操作'}`);
-      return `這些命令的作用是${meanings.join('，')}。這是在說「${neighbor}」，題目要判斷的是「${currentTopic}」，兩者處理的工作不同。`;
+      return `這些命令的作用是${meanings.join('，')}。這是在說「${neighbor}」，本題問「${currentTopic}」，因此不是本題要找的操作。`;
     }
   }
-  return `這項說法在描述「${neighbor}」：${fullSentence(concept)}題目問的是「${currentTopic}」，這段內容沒有說明該節點的核心規則，因此不能作答。`;
+  return `這項說法描述「${neighbor}」：${fullSentence(concept)}本題問「${currentTopic}」，因此這項規則不能回答本題。`;
 }
 
 function getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials) {
@@ -918,25 +929,34 @@ function createQuestion({ original, questionNumber, stage, type, correctIndex, n
     reasons = [
       `正確。${category === 'G' && skillId === 'G01'
         ? 'Git 在本機保存各次提交的版本歷史，使用者可在本機檢視與建立提交。GitHub 則託管遠端儲存庫，提供多人協作與程式碼審查功能。'
-        : `${fullSentence(concept)}這是「${topic}」要掌握的核心做法。`}`,
+        : fullSentence(concept)}`,
       explainConceptDistractor(category, distractors[0], firstNeighbor.topic, neighborTutorials[0], topic),
       explainConceptDistractor(category, distractors[1], secondNeighbor.topic, neighborTutorials[1], topic),
       explainConceptDistractor(category, distractors[2], thirdNeighbor.topic, neighborTutorials[2], topic),
     ];
     explanation = category === 'G' && skillId === 'G01'
       ? 'Git 的提交歷史保存在本機儲存庫，因此沒有網路時仍可查看和建立提交。要與團隊共享版本，才把本機儲存庫連到 GitHub 等遠端託管服務，再依權限推送或拉取提交。'
-      : `${fullSentence(concept)}判斷時要看敘述是否直接說明「${topic}」的核心規則，而不是只看它是否也屬於 ${trackNames[category]}。`;
+      : fullSentence(concept);
     codeSnippet = null;
   } else if (questionNumber === 2) {
     const evidence = getCodeEvidence(skillId, tutorial, topic, codeDistractorTutorials);
-    prompt = promptVariants.code[promptVariant](topic);
+    const detailedOperation = cleanSentence(explainCodeOperation(category, evidence.answer, tutorial));
+    const targetOperation = describeCodeQuestionTask(category, evidence.answer, tutorial);
+    const operationPrompt = category === 'G'
+      ? `要${targetOperation}，應執行哪個命令？`
+      : `要${targetOperation}，應選哪段程式碼？`;
+    prompt = questionPromptOverrides[skillId]?.[questionNumber] ?? operationPrompt;
     correctText = evidence.answer;
     distractors = evidence.distractors.map((item) => item.fragment);
+    const codeSubject = { G: '這個命令', C: '這條 CSS 規則', J: '這段 JavaScript', R: '這段 React 程式碼', H: '這段 HTML' }[category];
     reasons = [
-      `正確。此段會${cleanSentence(explainCodeOperation(category, evidence.answer, tutorial))}，正是題目範例中對應「${topic}」的操作。`,
-      ...evidence.distractors.map((item) => `此段會${cleanSentence(explainCodeOperation(category, item.fragment, item.tutorial))}。但題目程式碼沒有這段操作，且它對應「${item.tutorial.topic}」，所以不符合「${topic}」的題目目標。`),
+      `正確。${codeSubject}會${detailedOperation}。`,
+      ...evidence.distractors.map((item) => {
+        const operation = sentenceEnding(cleanSentence(explainCodeOperation(category, item.fragment, item.tutorial)));
+        return `${codeSubject}會${operation}`;
+      }),
     ];
-    explanation = `${evidence.answer} 會${cleanSentence(explainCodeOperation(category, evidence.answer, tutorial))}，因此符合題目指定的操作。`;
+    explanation = `${evidence.answer} 會${detailedOperation}。`;
   } else if (questionNumber === 3) {
     prompt = promptVariants.result[category][promptVariant];
     correctText = tutorial.expectedObservation;
