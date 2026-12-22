@@ -2280,19 +2280,19 @@
 **選項與逐項解析**
 
 - A（正確答案）｜CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。
-  - 解析：正確。CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。這是「CSS 宣告與規則集」要掌握的核心做法。
+  - 解析：正確。CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。
 - B｜元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。
-  - 解析：這項說法在描述「CSS 選擇器」：元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。題目問的是「CSS 宣告與規則集」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 選擇器」：元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。本題問「CSS 宣告與規則集」，因此這項規則不能回答本題。
 - C｜空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。
-  - 解析：這項說法在描述「CSS 組合子與偽類」：空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。題目問的是「CSS 宣告與規則集」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 組合子與偽類」：空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。本題問「CSS 宣告與規則集」，因此這項規則不能回答本題。
 - D｜CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。
-  - 解析：這項說法在描述「CSS 層疊與特異性」：CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。題目問的是「CSS 宣告與規則集」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 層疊與特異性」：CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。本題問「CSS 宣告與規則集」，因此這項規則不能回答本題。
 
-**題目解析** CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。判斷時要看敘述是否直接說明「CSS 宣告與規則集」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「CSS 宣告與規則集」的具體例子？
+**題目** 要選取 .card，並設定 color: #223、padding: 1rem，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -2305,15 +2305,15 @@
 **選項與逐項解析**
 
 - A｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 宣告與規則集」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - B（正確答案）｜.card { color: #223; padding: 1rem; }
-  - 解析：正確。此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距，正是題目範例中對應「CSS 宣告與規則集」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - C｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 宣告與規則集」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 - D｜#main-title { color: navy; }
-  - 解析：此段會選取 #main-title，並將 color 設為 navy，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 宣告與規則集」的題目目標。
+  - 解析：這條 CSS 規則會選取 #main-title，並將 color 設為 navy，設定文字顏色。
 
-**題目解析** .card { color: #223; padding: 1rem; } 會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距，因此符合題目指定的操作。
+**題目解析** .card { color: #223; padding: 1rem; } 會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -2399,19 +2399,19 @@
 **選項與逐項解析**
 
 - A｜空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。
-  - 解析：這項說法在描述「CSS 組合子與偽類」：空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。題目問的是「CSS 選擇器」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 組合子與偽類」：空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。本題問「CSS 選擇器」，因此這項規則不能回答本題。
 - B（正確答案）｜元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。
-  - 解析：正確。元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。這是「CSS 選擇器」要掌握的核心做法。
+  - 解析：正確。元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。
 - C｜CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。
-  - 解析：這項說法在描述「CSS 層疊與特異性」：CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。題目問的是「CSS 選擇器」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 層疊與特異性」：CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。本題問「CSS 選擇器」，因此這項規則不能回答本題。
 - D｜遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。
-  - 解析：這項說法在描述「層疊優先順序除錯」：遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。題目問的是「CSS 選擇器」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「層疊優先順序除錯」：遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。本題問「CSS 選擇器」，因此這項規則不能回答本題。
 
-**題目解析** 元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。判斷時要看敘述是否直接說明「CSS 選擇器」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「CSS 選擇器」時，使用了哪段程式碼？
+**題目** 要選取 p，並設定 color: #333，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -2424,15 +2424,15 @@ p { color: #333; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 選擇器」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜.menu a { color: navy; }
-  - 解析：此段會選取 .menu a，並將 color 設為 navy，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 選擇器」的題目目標。
+  - 解析：這條 CSS 規則會選取 .menu a，並將 color 設為 navy，設定文字顏色。
 - C（正確答案）｜p { color: #333; }
-  - 解析：正確。此段會選取 p，並將 color 設為 #333，設定文字顏色，正是題目範例中對應「CSS 選擇器」的操作。
+  - 解析：正確。這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.menu > a { font-weight: 700; }
-  - 解析：此段會選取 .menu > a，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 選擇器」的題目目標。
+  - 解析：這條 CSS 規則會選取 .menu > a，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** p { color: #333; } 會選取 p，並將 color 設為 #333，設定文字顏色，因此符合題目指定的操作。
+**題目解析** p { color: #333; } 會選取 p，並將 color 設為 #333，設定文字顏色。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -2518,19 +2518,19 @@ p { color: #333; }
 **選項與逐項解析**
 
 - A｜CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。
-  - 解析：這項說法在描述「CSS 層疊與特異性」：CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。題目問的是「CSS 組合子與偽類」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 層疊與特異性」：CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。本題問「CSS 組合子與偽類」，因此這項規則不能回答本題。
 - B｜遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。
-  - 解析：這項說法在描述「層疊優先順序除錯」：遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。題目問的是「CSS 組合子與偽類」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「層疊優先順序除錯」：遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。本題問「CSS 組合子與偽類」，因此這項規則不能回答本題。
 - C（正確答案）｜空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。
-  - 解析：正確。空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。這是「CSS 組合子與偽類」要掌握的核心做法。
+  - 解析：正確。空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。
 - D｜color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。
-  - 解析：這項說法在描述「CSS 色彩與不透明度」：color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。題目問的是「CSS 組合子與偽類」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 色彩與不透明度」：color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。本題問「CSS 組合子與偽類」，因此這項規則不能回答本題。
 
-**題目解析** 空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。判斷時要看敘述是否直接說明「CSS 組合子與偽類」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「CSS 組合子與偽類」的核心操作？
+**題目** 要選取 .menu a，並設定 color: navy，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -2543,15 +2543,15 @@ button:hover { opacity: .8; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 組合子與偽類」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 組合子與偽類」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 組合子與偽類」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 - D（正確答案）｜.menu a { color: navy; }
-  - 解析：正確。此段會選取 .menu a，並將 color 設為 navy，設定文字顏色，正是題目範例中對應「CSS 組合子與偽類」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .menu a，並將 color 設為 navy，設定文字顏色。
 
-**題目解析** .menu a { color: navy; } 會選取 .menu a，並將 color 設為 navy，設定文字顏色，因此符合題目指定的操作。
+**題目解析** .menu a { color: navy; } 會選取 .menu a，並將 color 設為 navy，設定文字顏色。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -2637,19 +2637,19 @@ button:hover { opacity: .8; }
 **選項與逐項解析**
 
 - A｜遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。
-  - 解析：這項說法在描述「層疊優先順序除錯」：遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。題目問的是「CSS 層疊與特異性」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「層疊優先順序除錯」：遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。本題問「CSS 層疊與特異性」，因此這項規則不能回答本題。
 - B｜color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。
-  - 解析：這項說法在描述「CSS 色彩與不透明度」：color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。題目問的是「CSS 層疊與特異性」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 色彩與不透明度」：color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。本題問「CSS 層疊與特異性」，因此這項規則不能回答本題。
 - C｜font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。
-  - 解析：這項說法在描述「CSS 文字排印」：font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。題目問的是「CSS 層疊與特異性」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 文字排印」：font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。本題問「CSS 層疊與特異性」，因此這項規則不能回答本題。
 - D（正確答案）｜CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。
-  - 解析：正確。CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。這是「CSS 層疊與特異性」要掌握的核心做法。
+  - 解析：正確。CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。
 
-**題目解析** CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。判斷時要看敘述是否直接說明「CSS 層疊與特異性」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** CSS Cascade 先依來源與重要性、級聯層（cascade layer）等規則比較宣告，再比較 specificity 與來源順序，屬性是否繼承取決於其規則，並非所有屬性都會繼承。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「CSS 層疊與特異性」？
+**題目** 要選取 .card.notice，並設定 color: navy，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -2661,15 +2661,15 @@ button:hover { opacity: .8; }
 **選項與逐項解析**
 
 - A（正確答案）｜.card.notice { color: navy; }
-  - 解析：正確。此段會選取 .card.notice，並將 color 設為 navy，設定文字顏色，正是題目範例中對應「CSS 層疊與特異性」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .card.notice，並將 color 設為 navy，設定文字顏色。
 - B｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 層疊與特異性」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 層疊與特異性」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 層疊與特異性」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .card.notice { color: navy; } 會選取 .card.notice，並將 color 設為 navy，設定文字顏色，因此符合題目指定的操作。
+**題目解析** .card.notice { color: navy; } 會選取 .card.notice，並將 color 設為 navy，設定文字顏色。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -2752,19 +2752,19 @@ button:hover { opacity: .8; }
 **選項與逐項解析**
 
 - A（正確答案）｜遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。
-  - 解析：正確。遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。這是「層疊優先順序除錯」要掌握的核心做法。
+  - 解析：正確。遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。
 - B｜color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。
-  - 解析：這項說法在描述「CSS 色彩與不透明度」：color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。題目問的是「層疊優先順序除錯」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 色彩與不透明度」：color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。本題問「層疊優先順序除錯」，因此這項規則不能回答本題。
 - C｜font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。
-  - 解析：這項說法在描述「CSS 文字排印」：font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。題目問的是「層疊優先順序除錯」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 文字排印」：font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。本題問「層疊優先順序除錯」，因此這項規則不能回答本題。
 - D｜CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。
-  - 解析：這項說法在描述「CSS 長度單位」：CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。題目問的是「層疊優先順序除錯」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 長度單位」：CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。本題問「層疊優先順序除錯」，因此這項規則不能回答本題。
 
-**題目解析** 遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。判斷時要看敘述是否直接說明「層疊優先順序除錯」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 遇到衝突宣告時，先確認選擇器匹配，再依 Cascade 優先順序判斷最後的計算值。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「層疊優先順序除錯」？
+**題目** 要選取 .card.notice，並設定 color: navy，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -2776,15 +2776,15 @@ button:hover { opacity: .8; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「層疊優先順序除錯」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B（正確答案）｜.card.notice { color: navy; }
-  - 解析：正確。此段會選取 .card.notice，並將 color 設為 navy，設定文字顏色，正是題目範例中對應「層疊優先順序除錯」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .card.notice，並將 color 設為 navy，設定文字顏色。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「層疊優先順序除錯」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「層疊優先順序除錯」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .card.notice { color: navy; } 會選取 .card.notice，並將 color 設為 navy，設定文字顏色，因此符合題目指定的操作。
+**題目解析** .card.notice { color: navy; } 會選取 .card.notice，並將 color 設為 navy，設定文字顏色。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -2867,19 +2867,19 @@ button:hover { opacity: .8; }
 **選項與逐項解析**
 
 - A｜font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。
-  - 解析：這項說法在描述「CSS 文字排印」：font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。題目問的是「CSS 色彩與不透明度」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 文字排印」：font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。本題問「CSS 色彩與不透明度」，因此這項規則不能回答本題。
 - B（正確答案）｜color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。
-  - 解析：正確。color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。這是「CSS 色彩與不透明度」要掌握的核心做法。
+  - 解析：正確。color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。
 - C｜CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。
-  - 解析：這項說法在描述「CSS 長度單位」：CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。題目問的是「CSS 色彩與不透明度」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 長度單位」：CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。本題問「CSS 色彩與不透明度」，因此這項規則不能回答本題。
 - D｜border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。
-  - 解析：這項說法在描述「CSS 邊框與陰影」：border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。題目問的是「CSS 色彩與不透明度」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 邊框與陰影」：border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。本題問「CSS 色彩與不透明度」，因此這項規則不能回答本題。
 
-**題目解析** color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。判斷時要看敘述是否直接說明「CSS 色彩與不透明度」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** color 設定文字色，background-color 或 background 設定背景，opacity 會影響元素及其子孫。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「CSS 色彩與不透明度」的具體例子？
+**題目** 要選取 .alert，並設定 color: #7a1f1f、background-color: #fff2f2，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -2890,15 +2890,15 @@ button:hover { opacity: .8; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 色彩與不透明度」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 色彩與不透明度」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C（正確答案）｜.alert { color: #7a1f1f; background-color: #fff2f2; }
-  - 解析：正確。此段會選取 .alert，並將 color 設為 #7a1f1f，設定文字顏色，將 background-color 設為 #fff2f2，設定背景顏色，正是題目範例中對應「CSS 色彩與不透明度」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .alert，並將 color 設為 #7a1f1f，設定文字顏色，將 background-color 設為 #fff2f2，設定背景顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 色彩與不透明度」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .alert { color: #7a1f1f; background-color: #fff2f2; } 會選取 .alert，並將 color 設為 #7a1f1f，設定文字顏色，將 background-color 設為 #fff2f2，設定背景顏色，因此符合題目指定的操作。
+**題目解析** .alert { color: #7a1f1f; background-color: #fff2f2; } 會選取 .alert，並將 color 設為 #7a1f1f，設定文字顏色，將 background-color 設為 #fff2f2，設定背景顏色。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -2978,19 +2978,19 @@ button:hover { opacity: .8; }
 **選項與逐項解析**
 
 - A｜CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。
-  - 解析：這項說法在描述「CSS 長度單位」：CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。題目問的是「CSS 文字排印」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 長度單位」：CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。本題問「CSS 文字排印」，因此這項規則不能回答本題。
 - B｜border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。
-  - 解析：這項說法在描述「CSS 邊框與陰影」：border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。題目問的是「CSS 文字排印」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 邊框與陰影」：border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。本題問「CSS 文字排印」，因此這項規則不能回答本題。
 - C（正確答案）｜font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。
-  - 解析：正確。font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。這是「CSS 文字排印」要掌握的核心做法。
+  - 解析：正確。font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。
 - D｜資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。
-  - 解析：這項說法在描述「內容與呈現分離」：資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。題目問的是「CSS 文字排印」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「內容與呈現分離」：資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。本題問「CSS 文字排印」，因此這項規則不能回答本題。
 
-**題目解析** font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。判斷時要看敘述是否直接說明「CSS 文字排印」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** font-size、font-family、font-weight、line-height 和 text-align 分別控制不同的文字呈現需求。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「CSS 文字排印」時，使用了哪段程式碼？
+**題目** 要選取 p，並設定 font-family: sans-serif、font-size: 1rem、line-height: 1.6、text-align: start，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3001,15 +3001,15 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 文字排印」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 文字排印」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 文字排印」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 - D（正確答案）｜p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: start; }
-  - 解析：正確。此段會選取 p，並將 font-family 設為 sans-serif，指定無襯線字型，瀏覽器會依序嘗試字型清單，將 font-size 設為 1rem，設定文字大小，將 line-height 設為 1.6，設定行與行之間的高度，將 text-align 設為 start，依文字方向對齊段落起始側，正是題目範例中對應「CSS 文字排印」的操作。
+  - 解析：正確。這條 CSS 規則會選取 p，並將 font-family 設為 sans-serif，指定無襯線字型，瀏覽器會依序嘗試字型清單，將 font-size 設為 1rem，設定文字大小，將 line-height 設為 1.6，設定行與行之間的高度，將 text-align 設為 start，依文字方向對齊段落起始側。
 
-**題目解析** p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: start; } 會選取 p，並將 font-family 設為 sans-serif，指定無襯線字型，瀏覽器會依序嘗試字型清單，將 font-size 設為 1rem，設定文字大小，將 line-height 設為 1.6，設定行與行之間的高度，將 text-align 設為 start，依文字方向對齊段落起始側，因此符合題目指定的操作。
+**題目解析** p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: start; } 會選取 p，並將 font-family 設為 sans-serif，指定無襯線字型，瀏覽器會依序嘗試字型清單，將 font-size 設為 1rem，設定文字大小，將 line-height 設為 1.6，設定行與行之間的高度，將 text-align 設為 start，依文字方向對齊段落起始側。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -3089,19 +3089,19 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。
-  - 解析：這項說法在描述「CSS 邊框與陰影」：border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。題目問的是「CSS 長度單位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 邊框與陰影」：border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。本題問「CSS 長度單位」，因此這項規則不能回答本題。
 - B｜資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。
-  - 解析：這項說法在描述「內容與呈現分離」：資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。題目問的是「CSS 長度單位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「內容與呈現分離」：資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。本題問「CSS 長度單位」，因此這項規則不能回答本題。
 - C｜content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。
-  - 解析：這項說法在描述「CSS 盒模型」：content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。題目問的是「CSS 長度單位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 盒模型」：content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。本題問「CSS 長度單位」，因此這項規則不能回答本題。
 - D（正確答案）｜CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。
-  - 解析：正確。CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。這是「CSS 長度單位」要掌握的核心做法。
+  - 解析：正確。CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。
 
-**題目解析** CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。判斷時要看敘述是否直接說明「CSS 長度單位」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** CSS px 是絕對長度單位中的參考像素，不等同裝置實體像素，rem 依根元素字級，em 依其使用情境中的字級，vw 和 vh 分別依視窗寬、高度計算。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「CSS 長度單位」的核心操作？
+**題目** 要選取 :root，並設定 font-size: 16px，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3113,15 +3113,15 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A（正確答案）｜:root { font-size: 16px; }
-  - 解析：正確。此段會選取 :root，並將 font-size 設為 16px，設定文字大小，正是題目範例中對應「CSS 長度單位」的操作。
+  - 解析：正確。這條 CSS 規則會選取 :root，並將 font-size 設為 16px，設定文字大小。
 - B｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 長度單位」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 長度單位」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 長度單位」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** :root { font-size: 16px; } 會選取 :root，並將 font-size 設為 16px，設定文字大小，因此符合題目指定的操作。
+**題目解析** :root { font-size: 16px; } 會選取 :root，並將 font-size 設為 16px，設定文字大小。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -3204,19 +3204,19 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A（正確答案）｜border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。
-  - 解析：正確。border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。這是「CSS 邊框與陰影」要掌握的核心做法。
+  - 解析：正確。border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。
 - B｜資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。
-  - 解析：這項說法在描述「內容與呈現分離」：資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。題目問的是「CSS 邊框與陰影」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「內容與呈現分離」：資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。本題問「CSS 邊框與陰影」，因此這項規則不能回答本題。
 - C｜content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。
-  - 解析：這項說法在描述「CSS 盒模型」：content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。題目問的是「CSS 邊框與陰影」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 盒模型」：content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。本題問「CSS 邊框與陰影」，因此這項規則不能回答本題。
 - D｜block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。
-  - 解析：這項說法在描述「CSS 顯示類型」：block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。題目問的是「CSS 邊框與陰影」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 顯示類型」：block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。本題問「CSS 邊框與陰影」，因此這項規則不能回答本題。
 
-**題目解析** border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。判斷時要看敘述是否直接說明「CSS 邊框與陰影」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** border 設定邊線、border-radius 設定圓角、box-shadow 加上陰影，這些樣式不會改變 HTML 語意。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「CSS 邊框與陰影」？
+**題目** 要選取 .card，並設定 border: 1px solid #ccd、border-radius: .5rem、box-shadow: 0 2px 8px #0002，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3227,15 +3227,15 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 邊框與陰影」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B（正確答案）｜.card { border: 1px solid #ccd; border-radius: .5rem; box-shadow: 0 2px 8px #0002; }
-  - 解析：正確。此段會選取 .card，並將 border 設為 1px solid #ccd，設定邊框的寬度、樣式和顏色，將 border-radius 設為 .5rem，將邊框四角設為圓角，將 box-shadow 設為 0 2px 8px #0002，在元素周圍繪製陰影，正是題目範例中對應「CSS 邊框與陰影」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .card，並將 border 設為 1px solid #ccd，設定邊框的寬度、樣式和顏色，將 border-radius 設為 .5rem，將邊框四角設為圓角，將 box-shadow 設為 0 2px 8px #0002，在元素周圍繪製陰影。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 邊框與陰影」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 邊框與陰影」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .card { border: 1px solid #ccd; border-radius: .5rem; box-shadow: 0 2px 8px #0002; } 會選取 .card，並將 border 設為 1px solid #ccd，設定邊框的寬度、樣式和顏色，將 border-radius 設為 .5rem，將邊框四角設為圓角，將 box-shadow 設為 0 2px 8px #0002，在元素周圍繪製陰影，因此符合題目指定的操作。
+**題目解析** .card { border: 1px solid #ccd; border-radius: .5rem; box-shadow: 0 2px 8px #0002; } 會選取 .card，並將 border 設為 1px solid #ccd，設定邊框的寬度、樣式和顏色，將 border-radius 設為 .5rem，將邊框四角設為圓角，將 box-shadow 設為 0 2px 8px #0002，在元素周圍繪製陰影。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -3315,19 +3315,19 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。
-  - 解析：這項說法在描述「CSS 盒模型」：content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。題目問的是「內容與呈現分離」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 盒模型」：content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。本題問「內容與呈現分離」，因此這項規則不能回答本題。
 - B（正確答案）｜資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。
-  - 解析：正確。資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。這是「內容與呈現分離」要掌握的核心做法。
+  - 解析：正確。資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。
 - C｜block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。
-  - 解析：這項說法在描述「CSS 顯示類型」：block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。題目問的是「內容與呈現分離」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 顯示類型」：block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。本題問「內容與呈現分離」，因此這項規則不能回答本題。
 - D｜max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。
-  - 解析：這項說法在描述「CSS 尺寸與溢出」：max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。題目問的是「內容與呈現分離」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 尺寸與溢出」：max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。本題問「內容與呈現分離」，因此這項規則不能回答本題。
 
-**題目解析** 資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。判斷時要看敘述是否直接說明「內容與呈現分離」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 資訊卡片的 HTML 內容與 CSS 版面、間距、色彩、邊框和字體規則應分開管理。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「內容與呈現分離」？
+**題目** 要選取 .card，並設定 border: 1px solid #ccd、padding: 1rem，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3342,15 +3342,15 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「內容與呈現分離」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「內容與呈現分離」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C（正確答案）｜.card { border: 1px solid #ccd; padding: 1rem; }
-  - 解析：正確。此段會選取 .card，並將 border 設為 1px solid #ccd，設定邊框的寬度、樣式和顏色，將 padding 設為 1rem，設定內容與邊框之間的內距，正是題目範例中對應「內容與呈現分離」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .card，並將 border 設為 1px solid #ccd，設定邊框的寬度、樣式和顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「內容與呈現分離」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .card { border: 1px solid #ccd; padding: 1rem; } 會選取 .card，並將 border 設為 1px solid #ccd，設定邊框的寬度、樣式和顏色，將 padding 設為 1rem，設定內容與邊框之間的內距，因此符合題目指定的操作。
+**題目解析** .card { border: 1px solid #ccd; padding: 1rem; } 會選取 .card，並將 border 設為 1px solid #ccd，設定邊框的寬度、樣式和顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -3442,19 +3442,19 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。
-  - 解析：這項說法在描述「CSS 顯示類型」：block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。題目問的是「CSS 盒模型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 顯示類型」：block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。本題問「CSS 盒模型」，因此這項規則不能回答本題。
 - B｜max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。
-  - 解析：這項說法在描述「CSS 尺寸與溢出」：max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。題目問的是「CSS 盒模型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 尺寸與溢出」：max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。本題問「CSS 盒模型」，因此這項規則不能回答本題。
 - C（正確答案）｜content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。
-  - 解析：正確。content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。這是「CSS 盒模型」要掌握的核心做法。
+  - 解析：正確。content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。
 - D｜relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。
-  - 解析：這項說法在描述「CSS 定位」：relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。題目問的是「CSS 盒模型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 定位」：relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。本題問「CSS 盒模型」，因此這項規則不能回答本題。
 
-**題目解析** content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。判斷時要看敘述是否直接說明「CSS 盒模型」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** content-box 的 width 不含 padding 和 border，border-box 會納入兩者，margin 始終位於 border 外。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「CSS 盒模型」的具體例子？
+**題目** 要選取 *，並設定 box-sizing: border-box，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3466,15 +3466,15 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 盒模型」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 盒模型」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 盒模型」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 - D（正確答案）｜* { box-sizing: border-box; }
-  - 解析：正確。此段會選取 *，並將 box-sizing 設為 border-box，讓指定寬高包含內距與邊框，正是題目範例中對應「CSS 盒模型」的操作。
+  - 解析：正確。這條 CSS 規則會選取 *，並將 box-sizing 設為 border-box，讓指定寬高包含內距與邊框。
 
-**題目解析** * { box-sizing: border-box; } 會選取 *，並將 box-sizing 設為 border-box，讓指定寬高包含內距與邊框，因此符合題目指定的操作。
+**題目解析** * { box-sizing: border-box; } 會選取 *，並將 box-sizing 設為 border-box，讓指定寬高包含內距與邊框。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -3557,19 +3557,19 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。
-  - 解析：這項說法在描述「CSS 尺寸與溢出」：max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。題目問的是「CSS 顯示類型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 尺寸與溢出」：max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。本題問「CSS 顯示類型」，因此這項規則不能回答本題。
 - B｜relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。
-  - 解析：這項說法在描述「CSS 定位」：relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。題目問的是「CSS 顯示類型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 定位」：relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。本題問「CSS 顯示類型」，因此這項規則不能回答本題。
 - C｜角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。
-  - 解析：這項說法在描述「定位版面配置」：角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。題目問的是「CSS 顯示類型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「定位版面配置」：角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。本題問「CSS 顯示類型」，因此這項規則不能回答本題。
 - D（正確答案）｜block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。
-  - 解析：正確。block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。這是「CSS 顯示類型」要掌握的核心做法。
+  - 解析：正確。block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。
 
-**題目解析** block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。判斷時要看敘述是否直接說明「CSS 顯示類型」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** block 會另起一行，inline 隨文字排列，inline-block 可在行內設定盒子尺寸，display:none 不參與版面配置。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「CSS 顯示類型」時，使用了哪段程式碼？
+**題目** 要選取 .item，並設定 display: inline-block、width: 8rem，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3581,15 +3581,15 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A（正確答案）｜.item { display: inline-block; width: 8rem; }
-  - 解析：正確。此段會選取 .item，並將 display 設為 inline-block，讓元素同行排列並可設定寬高，將 width 設為 8rem，正是題目範例中對應「CSS 顯示類型」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .item，並將 display 設為 inline-block，讓元素同行排列並可設定寬高，將 width 設為 8rem。
 - B｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 顯示類型」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 顯示類型」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 顯示類型」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .item { display: inline-block; width: 8rem; } 會選取 .item，並將 display 設為 inline-block，讓元素同行排列並可設定寬高，將 width 設為 8rem，因此符合題目指定的操作。
+**題目解析** .item { display: inline-block; width: 8rem; } 會選取 .item，並將 display 設為 inline-block，讓元素同行排列並可設定寬高，將 width 設為 8rem。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -3672,19 +3672,19 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A（正確答案）｜max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。
-  - 解析：正確。max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。這是「CSS 尺寸與溢出」要掌握的核心做法。
+  - 解析：正確。max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。
 - B｜relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。
-  - 解析：這項說法在描述「CSS 定位」：relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。題目問的是「CSS 尺寸與溢出」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 定位」：relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。本題問「CSS 尺寸與溢出」，因此這項規則不能回答本題。
 - C｜角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。
-  - 解析：這項說法在描述「定位版面配置」：角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。題目問的是「CSS 尺寸與溢出」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「定位版面配置」：角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。本題問「CSS 尺寸與溢出」，因此這項規則不能回答本題。
 - D｜display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。
-  - 解析：這項說法在描述「Flexbox 主軸與交叉軸模型」：display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。題目問的是「CSS 尺寸與溢出」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 主軸與交叉軸模型」：display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。本題問「CSS 尺寸與溢出」，因此這項規則不能回答本題。
 
-**題目解析** max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。判斷時要看敘述是否直接說明「CSS 尺寸與溢出」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** max-width 限制元素可增長的最大寬度，overflow 控制超出元素盒子的內容如何呈現。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「CSS 尺寸與溢出」的核心操作？
+**題目** 要選取 .content，並設定 width: 100%、max-width: 60rem、overflow-wrap: anywhere，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3695,15 +3695,15 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 尺寸與溢出」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B（正確答案）｜.content { width: 100%; max-width: 60rem; overflow-wrap: anywhere; }
-  - 解析：正確。此段會選取 .content，並將 width 設為 100%，寬度填滿父容器，將 max-width 設為 60rem，限制元素最大寬度，將 overflow-wrap 設為 anywhere，允許長字串在必要處換行，避免撐破容器，正是題目範例中對應「CSS 尺寸與溢出」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .content，並將 width 設為 100%，寬度填滿父容器，將 max-width 設為 60rem，限制元素最大寬度，將 overflow-wrap 設為 anywhere，允許長字串在必要處換行，避免撐破容器。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 尺寸與溢出」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 尺寸與溢出」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .content { width: 100%; max-width: 60rem; overflow-wrap: anywhere; } 會選取 .content，並將 width 設為 100%，寬度填滿父容器，將 max-width 設為 60rem，限制元素最大寬度，將 overflow-wrap 設為 anywhere，允許長字串在必要處換行，避免撐破容器，因此符合題目指定的操作。
+**題目解析** .content { width: 100%; max-width: 60rem; overflow-wrap: anywhere; } 會選取 .content，並將 width 設為 100%，寬度填滿父容器，將 max-width 設為 60rem，限制元素最大寬度，將 overflow-wrap 設為 anywhere，允許長字串在必要處換行，避免撐破容器。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -3783,19 +3783,19 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。
-  - 解析：這項說法在描述「定位版面配置」：角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。題目問的是「CSS 定位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「定位版面配置」：角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。本題問「CSS 定位」，因此這項規則不能回答本題。
 - B（正確答案）｜relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。
-  - 解析：正確。relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。這是「CSS 定位」要掌握的核心做法。
+  - 解析：正確。relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。
 - C｜display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。
-  - 解析：這項說法在描述「Flexbox 主軸與交叉軸模型」：display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。題目問的是「CSS 定位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 主軸與交叉軸模型」：display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。本題問「CSS 定位」，因此這項規則不能回答本題。
 - D｜flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。
-  - 解析：這項說法在描述「Flexbox 排列方向與換行」：flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。題目問的是「CSS 定位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 排列方向與換行」：flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。本題問「CSS 定位」，因此這項規則不能回答本題。
 
-**題目解析** relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。判斷時要看敘述是否直接說明「CSS 定位」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** relative 依正常流程定位並可建立後代 absolute 元素的定位包含區塊，absolute 依其定位包含區塊，fixed 通常依視窗但可能受祖先的 transform 等屬性影響，sticky 則受最近的捲動容器與 inset 條件限制。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「CSS 定位」？
+**題目** 要選取 .card，並設定 position: relative，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3807,15 +3807,15 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 定位」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 定位」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C（正確答案）｜.card { position: relative; }
-  - 解析：正確。此段會選取 .card，並將 position 設為 relative，保留原本位置並作為絕對定位子元素的參照，正是題目範例中對應「CSS 定位」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .card，並將 position 設為 relative，保留原本位置並作為絕對定位子元素的參照。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS 定位」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .card { position: relative; } 會選取 .card，並將 position 設為 relative，保留原本位置並作為絕對定位子元素的參照，因此符合題目指定的操作。
+**題目解析** .card { position: relative; } 會選取 .card，並將 position 設為 relative，保留原本位置並作為絕對定位子元素的參照。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -3898,19 +3898,19 @@ p { font-family: sans-serif; font-size: 1rem; line-height: 1.6; text-align: star
 **選項與逐項解析**
 
 - A｜display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。
-  - 解析：這項說法在描述「Flexbox 主軸與交叉軸模型」：display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。題目問的是「定位版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 主軸與交叉軸模型」：display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。本題問「定位版面配置」，因此這項規則不能回答本題。
 - B｜flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。
-  - 解析：這項說法在描述「Flexbox 排列方向與換行」：flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。題目問的是「定位版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 排列方向與換行」：flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。本題問「定位版面配置」，因此這項規則不能回答本題。
 - C（正確答案）｜角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。
-  - 解析：正確。角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。這是「定位版面配置」要掌握的核心做法。
+  - 解析：正確。角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。
 - D｜justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。
-  - 解析：這項說法在描述「Flexbox 對齊」：justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。題目問的是「定位版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 對齊」：justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。本題問「定位版面配置」，因此這項規則不能回答本題。
 
-**題目解析** 角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。判斷時要看敘述是否直接說明「定位版面配置」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 角標可在已定位的卡片內使用 absolute，導覽列依需求使用 fixed 或 sticky。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「定位版面配置」？
+**題目** 要選取 .card，並設定 position: relative，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -3923,15 +3923,15 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「定位版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「定位版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「定位版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 - D（正確答案）｜.card { position: relative; }
-  - 解析：正確。此段會選取 .card，並將 position 設為 relative，保留原本位置並作為絕對定位子元素的參照，正是題目範例中對應「定位版面配置」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .card，並將 position 設為 relative，保留原本位置並作為絕對定位子元素的參照。
 
-**題目解析** .card { position: relative; } 會選取 .card，並將 position 設為 relative，保留原本位置並作為絕對定位子元素的參照，因此符合題目指定的操作。
+**題目解析** .card { position: relative; } 會選取 .card，並將 position 設為 relative，保留原本位置並作為絕對定位子元素的參照。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4017,19 +4017,19 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。
-  - 解析：這項說法在描述「Flexbox 排列方向與換行」：flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。題目問的是「Flexbox 主軸與交叉軸模型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 排列方向與換行」：flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。本題問「Flexbox 主軸與交叉軸模型」，因此這項規則不能回答本題。
 - B｜justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。
-  - 解析：這項說法在描述「Flexbox 對齊」：justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。題目問的是「Flexbox 主軸與交叉軸模型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 對齊」：justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。本題問「Flexbox 主軸與交叉軸模型」，因此這項規則不能回答本題。
 - C｜flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。
-  - 解析：這項說法在描述「Flex 項目尺寸計算」：flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。題目問的是「Flexbox 主軸與交叉軸模型」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flex 項目尺寸計算」：flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。本題問「Flexbox 主軸與交叉軸模型」，因此這項規則不能回答本題。
 - D（正確答案）｜display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。
-  - 解析：正確。display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。這是「Flexbox 主軸與交叉軸模型」要掌握的核心做法。
+  - 解析：正確。display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。
 
-**題目解析** display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。判斷時要看敘述是否直接說明「Flexbox 主軸與交叉軸模型」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** display:flex 建立 Flex 格式，flex-direction 決定主軸方向，交叉軸與主軸垂直。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「Flexbox 主軸與交叉軸模型」的具體例子？
+**題目** 要選取 .row，並設定 display: flex、flex-direction: row，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4040,15 +4040,15 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A（正確答案）｜.row { display: flex; flex-direction: row; }
-  - 解析：正確。此段會選取 .row，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-direction 設為 row，沿主軸由左至右排列項目，正是題目範例中對應「Flexbox 主軸與交叉軸模型」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .row，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-direction 設為 row，沿主軸由左至右排列項目。
 - B｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 主軸與交叉軸模型」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 主軸與交叉軸模型」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 主軸與交叉軸模型」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .row { display: flex; flex-direction: row; } 會選取 .row，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-direction 設為 row，沿主軸由左至右排列項目，因此符合題目指定的操作。
+**題目解析** .row { display: flex; flex-direction: row; } 會選取 .row，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-direction 設為 row，沿主軸由左至右排列項目。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4128,19 +4128,19 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A（正確答案）｜flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。
-  - 解析：正確。flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。這是「Flexbox 排列方向與換行」要掌握的核心做法。
+  - 解析：正確。flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。
 - B｜justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。
-  - 解析：這項說法在描述「Flexbox 對齊」：justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。題目問的是「Flexbox 排列方向與換行」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flexbox 對齊」：justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。本題問「Flexbox 排列方向與換行」，因此這項規則不能回答本題。
 - C｜flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。
-  - 解析：這項說法在描述「Flex 項目尺寸計算」：flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。題目問的是「Flexbox 排列方向與換行」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flex 項目尺寸計算」：flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。本題問「Flexbox 排列方向與換行」，因此這項規則不能回答本題。
 - D｜Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。
-  - 解析：這項說法在描述「一維版面配置」：Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。題目問的是「Flexbox 排列方向與換行」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「一維版面配置」：Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。本題問「Flexbox 排列方向與換行」，因此這項規則不能回答本題。
 
-**題目解析** flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。判斷時要看敘述是否直接說明「Flexbox 排列方向與換行」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** flex-direction 設定主軸方向，flex-wrap 決定項目是否能換到下一行。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「Flexbox 排列方向與換行」時，使用了哪段程式碼？
+**題目** 要選取 .cards，並設定 display: flex、flex-direction: row、flex-wrap: wrap，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4151,15 +4151,15 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 排列方向與換行」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B（正確答案）｜.cards { display: flex; flex-direction: row; flex-wrap: wrap; }
-  - 解析：正確。此段會選取 .cards，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-direction 設為 row，沿主軸由左至右排列項目，將 flex-wrap 設為 wrap，空間不足時讓項目換到下一列，正是題目範例中對應「Flexbox 排列方向與換行」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .cards，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-direction 設為 row，沿主軸由左至右排列項目，將 flex-wrap 設為 wrap，空間不足時讓項目換到下一列。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 排列方向與換行」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 排列方向與換行」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .cards { display: flex; flex-direction: row; flex-wrap: wrap; } 會選取 .cards，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-direction 設為 row，沿主軸由左至右排列項目，將 flex-wrap 設為 wrap，空間不足時讓項目換到下一列，因此符合題目指定的操作。
+**題目解析** .cards { display: flex; flex-direction: row; flex-wrap: wrap; } 會選取 .cards，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-direction 設為 row，沿主軸由左至右排列項目，將 flex-wrap 設為 wrap，空間不足時讓項目換到下一列。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4239,19 +4239,19 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。
-  - 解析：這項說法在描述「Flex 項目尺寸計算」：flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。題目問的是「Flexbox 對齊」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Flex 項目尺寸計算」：flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。本題問「Flexbox 對齊」，因此這項規則不能回答本題。
 - B（正確答案）｜justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。
-  - 解析：正確。justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。這是「Flexbox 對齊」要掌握的核心做法。
+  - 解析：正確。justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。
 - C｜Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。
-  - 解析：這項說法在描述「一維版面配置」：Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。題目問的是「Flexbox 對齊」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「一維版面配置」：Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。本題問「Flexbox 對齊」，因此這項規則不能回答本題。
 - D｜display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。
-  - 解析：這項說法在描述「CSS Grid 格線軌道」：display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。題目問的是「Flexbox 對齊」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS Grid 格線軌道」：display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。本題問「Flexbox 對齊」，因此這項規則不能回答本題。
 
-**題目解析** justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。判斷時要看敘述是否直接說明「Flexbox 對齊」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** justify-content 對齊主軸，align-items 對齊交叉軸，align-self 單獨調整項目，gap 設定間距。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「Flexbox 對齊」的核心操作？
+**題目** 要選取 .toolbar，並設定 display: flex、justify-content: space-between、align-items: center、gap: 1rem，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4262,15 +4262,15 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 對齊」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 對齊」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C（正確答案）｜.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  - 解析：正確。此段會選取 .toolbar，並將 display 設為 flex，使用 Flexbox 排列子元素，將 justify-content 設為 space-between，沿主軸平均分配項目間的剩餘空間，將 align-items 設為 center，沿交叉軸置中項目，將 gap 設為 1rem，在子元素間留出間距，正是題目範例中對應「Flexbox 對齊」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .toolbar，並將 display 設為 flex，使用 Flexbox 排列子元素，將 justify-content 設為 space-between，沿主軸平均分配項目間的剩餘空間，將 align-items 設為 center，沿交叉軸置中項目，將 gap 設為 1rem，在子元素間留出間距。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flexbox 對齊」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } 會選取 .toolbar，並將 display 設為 flex，使用 Flexbox 排列子元素，將 justify-content 設為 space-between，沿主軸平均分配項目間的剩餘空間，將 align-items 設為 center，沿交叉軸置中項目，將 gap 設為 1rem，在子元素間留出間距，因此符合題目指定的操作。
+**題目解析** .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } 會選取 .toolbar，並將 display 設為 flex，使用 Flexbox 排列子元素，將 justify-content 設為 space-between，沿主軸平均分配項目間的剩餘空間，將 align-items 設為 center，沿交叉軸置中項目，將 gap 設為 1rem，在子元素間留出間距。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4350,19 +4350,19 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。
-  - 解析：這項說法在描述「一維版面配置」：Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。題目問的是「Flex 項目尺寸計算」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「一維版面配置」：Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。本題問「Flex 項目尺寸計算」，因此這項規則不能回答本題。
 - B｜display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。
-  - 解析：這項說法在描述「CSS Grid 格線軌道」：display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。題目問的是「Flex 項目尺寸計算」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS Grid 格線軌道」：display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。本題問「Flex 項目尺寸計算」，因此這項規則不能回答本題。
 - C（正確答案）｜flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。
-  - 解析：正確。flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。這是「Flex 項目尺寸計算」要掌握的核心做法。
+  - 解析：正確。flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。
 - D｜grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。
-  - 解析：這項說法在描述「Grid 格線定位」：grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。題目問的是「Flex 項目尺寸計算」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Grid 格線定位」：grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。本題問「Flex 項目尺寸計算」，因此這項規則不能回答本題。
 
-**題目解析** flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。判斷時要看敘述是否直接說明「Flex 項目尺寸計算」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** flex-basis 設定主軸初始尺寸，flex-grow 分配剩餘空間，flex-shrink 控制空間不足時的收縮。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「Flex 項目尺寸計算」？
+**題目** 要選取 .item，並設定 flex: 1 1 14rem，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4373,15 +4373,15 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flex 項目尺寸計算」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flex 項目尺寸計算」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Flex 項目尺寸計算」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 - D（正確答案）｜.item { flex: 1 1 14rem; }
-  - 解析：正確。此段會選取 .item，並將 flex 設為 1 1 14rem，項目可伸展或收縮，並以指定基準尺寸參與分配，正是題目範例中對應「Flex 項目尺寸計算」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .item，並將 flex 設為 1 1 14rem，項目可伸展或收縮，並以指定基準尺寸參與分配。
 
-**題目解析** .item { flex: 1 1 14rem; } 會選取 .item，並將 flex 設為 1 1 14rem，項目可伸展或收縮，並以指定基準尺寸參與分配，因此符合題目指定的操作。
+**題目解析** .item { flex: 1 1 14rem; } 會選取 .item，並將 flex 設為 1 1 14rem，項目可伸展或收縮，並以指定基準尺寸參與分配。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4461,19 +4461,19 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。
-  - 解析：這項說法在描述「CSS Grid 格線軌道」：display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。題目問的是「一維版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS Grid 格線軌道」：display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。本題問「一維版面配置」，因此這項規則不能回答本題。
 - B｜grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。
-  - 解析：這項說法在描述「Grid 格線定位」：grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。題目問的是「一維版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Grid 格線定位」：grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。本題問「一維版面配置」，因此這項規則不能回答本題。
 - C｜repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。
-  - 解析：這項說法在描述「響應式格線軌道」：repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。題目問的是「一維版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式格線軌道」：repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。本題問「一維版面配置」，因此這項規則不能回答本題。
 - D（正確答案）｜Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。
-  - 解析：正確。Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。這是「一維版面配置」要掌握的核心做法。
+  - 解析：正確。Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。
 
-**題目解析** Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。判斷時要看敘述是否直接說明「一維版面配置」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** Flex 適合一維卡片列或導覽列，再依主軸和交叉軸設定項目的排列與對齊。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「一維版面配置」？
+**題目** 要選取 .cards，並設定 display: flex、flex-wrap: wrap、gap: 1rem，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4485,15 +4485,15 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A（正確答案）｜.cards { display: flex; flex-wrap: wrap; gap: 1rem; }
-  - 解析：正確。此段會選取 .cards，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-wrap 設為 wrap，空間不足時讓項目換到下一列，將 gap 設為 1rem，在子元素間留出間距，正是題目範例中對應「一維版面配置」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .cards，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-wrap 設為 wrap，空間不足時讓項目換到下一列，將 gap 設為 1rem，在子元素間留出間距。
 - B｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「一維版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「一維版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「一維版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .cards { display: flex; flex-wrap: wrap; gap: 1rem; } 會選取 .cards，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-wrap 設為 wrap，空間不足時讓項目換到下一列，將 gap 設為 1rem，在子元素間留出間距，因此符合題目指定的操作。
+**題目解析** .cards { display: flex; flex-wrap: wrap; gap: 1rem; } 會選取 .cards，並將 display 設為 flex，使用 Flexbox 排列子元素，將 flex-wrap 設為 wrap，空間不足時讓項目換到下一列，將 gap 設為 1rem，在子元素間留出間距。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4576,19 +4576,19 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A（正確答案）｜display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。
-  - 解析：正確。display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。這是「CSS Grid 格線軌道」要掌握的核心做法。
+  - 解析：正確。display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。
 - B｜grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。
-  - 解析：這項說法在描述「Grid 格線定位」：grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。題目問的是「CSS Grid 格線軌道」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Grid 格線定位」：grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。本題問「CSS Grid 格線軌道」，因此這項規則不能回答本題。
 - C｜repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。
-  - 解析：這項說法在描述「響應式格線軌道」：repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。題目問的是「CSS Grid 格線軌道」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式格線軌道」：repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。本題問「CSS Grid 格線軌道」，因此這項規則不能回答本題。
 - D｜儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。
-  - 解析：這項說法在描述「儀表板二維版面配置」：儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。題目問的是「CSS Grid 格線軌道」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「儀表板二維版面配置」：儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。本題問「CSS Grid 格線軌道」，因此這項規則不能回答本題。
 
-**題目解析** display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。判斷時要看敘述是否直接說明「CSS Grid 格線軌道」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** display:grid 建立格線，grid-template-columns 和 grid-template-rows 定義軌道，fr 分配可用空間。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「CSS Grid 格線軌道」的具體例子？
+**題目** 要選取 .layout，並設定 display: grid、grid-template-columns: 1fr 2fr、gap: 1rem，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4599,15 +4599,15 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS Grid 格線軌道」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B（正確答案）｜.layout { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }
-  - 解析：正確。此段會選取 .layout，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr 2fr，建立兩欄，第二欄分得兩倍剩餘空間，將 gap 設為 1rem，在子元素間留出間距，正是題目範例中對應「CSS Grid 格線軌道」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .layout，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr 2fr，建立兩欄，第二欄分得兩倍剩餘空間，將 gap 設為 1rem，在子元素間留出間距。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS Grid 格線軌道」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「CSS Grid 格線軌道」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .layout { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; } 會選取 .layout，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr 2fr，建立兩欄，第二欄分得兩倍剩餘空間，將 gap 設為 1rem，在子元素間留出間距，因此符合題目指定的操作。
+**題目解析** .layout { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; } 會選取 .layout，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr 2fr，建立兩欄，第二欄分得兩倍剩餘空間，將 gap 設為 1rem，在子元素間留出間距。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4687,19 +4687,19 @@ nav { position: sticky; top: 0; }
 **選項與逐項解析**
 
 - A｜repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。
-  - 解析：這項說法在描述「響應式格線軌道」：repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。題目問的是「Grid 格線定位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式格線軌道」：repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。本題問「Grid 格線定位」，因此這項規則不能回答本題。
 - B（正確答案）｜grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。
-  - 解析：正確。grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。這是「Grid 格線定位」要掌握的核心做法。
+  - 解析：正確。grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。
 - C｜儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。
-  - 解析：這項說法在描述「儀表板二維版面配置」：儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。題目問的是「Grid 格線定位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「儀表板二維版面配置」：儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。本題問「Grid 格線定位」，因此這項規則不能回答本題。
 - D｜依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。
-  - 解析：這項說法在描述「響應式媒體查詢」：依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。題目問的是「Grid 格線定位」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式媒體查詢」：依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。本題問「Grid 格線定位」，因此這項規則不能回答本題。
 
-**題目解析** grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。判斷時要看敘述是否直接說明「Grid 格線定位」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** grid-column 和 grid-row 指定項目跨越的格線，grid-area 可指定命名或編號區域。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「Grid 格線定位」時，使用了哪段程式碼？
+**題目** 要選取 .layout，並設定 display: grid、grid-template-areas: "nav main"，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4711,15 +4711,15 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Grid 格線定位」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Grid 格線定位」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C（正確答案）｜.layout { display: grid; grid-template-areas: "nav main"; }
-  - 解析：正確。此段會選取 .layout，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-areas 設為 "nav main"，正是題目範例中對應「Grid 格線定位」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .layout，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-areas 設為 "nav main"。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Grid 格線定位」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .layout { display: grid; grid-template-areas: "nav main"; } 會選取 .layout，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-areas 設為 "nav main"，因此符合題目指定的操作。
+**題目解析** .layout { display: grid; grid-template-areas: "nav main"; } 會選取 .layout，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-areas 設為 "nav main"。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4802,19 +4802,19 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。
-  - 解析：這項說法在描述「儀表板二維版面配置」：儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。題目問的是「響應式格線軌道」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「儀表板二維版面配置」：儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。本題問「響應式格線軌道」，因此這項規則不能回答本題。
 - B｜依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。
-  - 解析：這項說法在描述「響應式媒體查詢」：依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。題目問的是「響應式格線軌道」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式媒體查詢」：依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。本題問「響應式格線軌道」，因此這項規則不能回答本題。
 - C（正確答案）｜repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。
-  - 解析：正確。repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。這是「響應式格線軌道」要掌握的核心做法。
+  - 解析：正確。repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。
 - D｜以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。
-  - 解析：這項說法在描述「流動尺寸與圖片適配」：以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。題目問的是「響應式格線軌道」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「流動尺寸與圖片適配」：以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。本題問「響應式格線軌道」，因此這項規則不能回答本題。
 
-**題目解析** repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。判斷時要看敘述是否直接說明「響應式格線軌道」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** repeat() 簡化重複軌道，minmax() 設定軌道尺寸範圍，auto-fill 保留可容納的空軌道，auto-fit 會折疊沒有項目的重複軌道，兩者常與 minmax() 建立響應式欄列。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「響應式格線軌道」的核心操作？
+**題目** 要選取 .cards，並設定 display: grid、grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr))、gap: 1rem，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4825,15 +4825,15 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式格線軌道」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式格線軌道」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式格線軌道」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 - D（正確答案）｜.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
-  - 解析：正確。此段會選取 .cards，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 repeat(auto-fit, minmax(14rem, 1fr))，設定 Grid 版面的欄數和各欄尺寸，將 gap 設為 1rem，在子元素間留出間距，正是題目範例中對應「響應式格線軌道」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .cards，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 repeat(auto-fit, minmax(14rem, 1fr))，設定 Grid 版面的欄數和各欄尺寸，將 gap 設為 1rem，在子元素間留出間距。
 
-**題目解析** .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; } 會選取 .cards，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 repeat(auto-fit, minmax(14rem, 1fr))，設定 Grid 版面的欄數和各欄尺寸，將 gap 設為 1rem，在子元素間留出間距，因此符合題目指定的操作。
+**題目解析** .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; } 會選取 .cards，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 repeat(auto-fit, minmax(14rem, 1fr))，設定 Grid 版面的欄數和各欄尺寸，將 gap 設為 1rem，在子元素間留出間距。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -4913,19 +4913,19 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。
-  - 解析：這項說法在描述「響應式媒體查詢」：依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。題目問的是「儀表板二維版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式媒體查詢」：依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。本題問「儀表板二維版面配置」，因此這項規則不能回答本題。
 - B｜以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。
-  - 解析：這項說法在描述「流動尺寸與圖片適配」：以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。題目問的是「儀表板二維版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「流動尺寸與圖片適配」：以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。本題問「儀表板二維版面配置」，因此這項規則不能回答本題。
 - C｜提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。
-  - 解析：這項說法在描述「焦點提示與減少動態效果」：提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。題目問的是「儀表板二維版面配置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「焦點提示與減少動態效果」：提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。本題問「儀表板二維版面配置」，因此這項規則不能回答本題。
 - D（正確答案）｜儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。
-  - 解析：正確。儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。這是「儀表板二維版面配置」要掌握的核心做法。
+  - 解析：正確。儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。
 
-**題目解析** 儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。判斷時要看敘述是否直接說明「儀表板二維版面配置」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 儀表板可用二維 CSS Grid 定義列與欄，再將各面板放進指定格線區域。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「儀表板二維版面配置」？
+**題目** 要選取 .dashboard，並設定 display: grid、grid-template-columns: 16rem 1fr、grid-template-areas: "nav main"，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -4936,15 +4936,15 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A（正確答案）｜.dashboard { display: grid; grid-template-columns: 16rem 1fr; grid-template-areas: "nav main"; }
-  - 解析：正確。此段會選取 .dashboard，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 16rem 1fr，設定 Grid 版面的欄數和各欄尺寸，將 grid-template-areas 設為 "nav main"，正是題目範例中對應「儀表板二維版面配置」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .dashboard，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 16rem 1fr，設定 Grid 版面的欄數和各欄尺寸，將 grid-template-areas 設為 "nav main"。
 - B｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「儀表板二維版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「儀表板二維版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「儀表板二維版面配置」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .dashboard { display: grid; grid-template-columns: 16rem 1fr; grid-template-areas: "nav main"; } 會選取 .dashboard，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 16rem 1fr，設定 Grid 版面的欄數和各欄尺寸，將 grid-template-areas 設為 "nav main"，因此符合題目指定的操作。
+**題目解析** .dashboard { display: grid; grid-template-columns: 16rem 1fr; grid-template-areas: "nav main"; } 會選取 .dashboard，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 16rem 1fr，設定 Grid 版面的欄數和各欄尺寸，將 grid-template-areas 設為 "nav main"。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -5024,19 +5024,19 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A（正確答案）｜依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。
-  - 解析：正確。依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。這是「響應式媒體查詢」要掌握的核心做法。
+  - 解析：正確。依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。
 - B｜以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。
-  - 解析：這項說法在描述「流動尺寸與圖片適配」：以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。題目問的是「響應式媒體查詢」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「流動尺寸與圖片適配」：以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。本題問「響應式媒體查詢」，因此這項規則不能回答本題。
 - C｜提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。
-  - 解析：這項說法在描述「焦點提示與減少動態效果」：提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。題目問的是「響應式媒體查詢」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「焦點提示與減少動態效果」：提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。本題問「響應式媒體查詢」，因此這項規則不能回答本題。
 - D｜響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。
-  - 解析：這項說法在描述「響應式網頁設計」：響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。題目問的是「響應式媒體查詢」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式網頁設計」：響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。本題問「響應式媒體查詢」，因此這項規則不能回答本題。
 
-**題目解析** 依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。判斷時要看敘述是否直接說明「響應式媒體查詢」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 依內容需要設定 media query 斷點，Mobile First 先定義小螢幕版面，再增加較寬螢幕規則。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「響應式媒體查詢」？
+**題目** 要選取 .cards，並設定 display: grid、grid-template-columns: 1fr，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -5048,15 +5048,15 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式媒體查詢」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B（正確答案）｜.cards { display: grid; grid-template-columns: 1fr; }
-  - 解析：正確。此段會選取 .cards，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr，設定 Grid 版面的欄數和各欄尺寸，正是題目範例中對應「響應式媒體查詢」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .cards，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr，設定 Grid 版面的欄數和各欄尺寸。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式媒體查詢」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式媒體查詢」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .cards { display: grid; grid-template-columns: 1fr; } 會選取 .cards，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr，設定 Grid 版面的欄數和各欄尺寸，因此符合題目指定的操作。
+**題目解析** .cards { display: grid; grid-template-columns: 1fr; } 會選取 .cards，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr，設定 Grid 版面的欄數和各欄尺寸。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -5139,19 +5139,19 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。
-  - 解析：這項說法在描述「焦點提示與減少動態效果」：提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。題目問的是「流動尺寸與圖片適配」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「焦點提示與減少動態效果」：提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。本題問「流動尺寸與圖片適配」，因此這項規則不能回答本題。
 - B（正確答案）｜以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。
-  - 解析：正確。以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。這是「流動尺寸與圖片適配」要掌握的核心做法。
+  - 解析：正確。以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。
 - C｜響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。
-  - 解析：這項說法在描述「響應式網頁設計」：響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。題目問的是「流動尺寸與圖片適配」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式網頁設計」：響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。本題問「流動尺寸與圖片適配」，因此這項規則不能回答本題。
 - D｜CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。
-  - 解析：這項說法在描述「CSS 宣告與規則集」：CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。題目問的是「流動尺寸與圖片適配」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 宣告與規則集」：CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。本題問「流動尺寸與圖片適配」，因此這項規則不能回答本題。
 
-**題目解析** 以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。判斷時要看敘述是否直接說明「流動尺寸與圖片適配」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 以彈性尺寸和 max-width 避免溢出，用 clamp() 限制響應值範圍，並以 object-fit 控制圖片裁切。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「流動尺寸與圖片適配」的具體例子？
+**題目** 要選取 .title，並設定 font-size: clamp(1.5rem, 4vw, 3rem)，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -5168,15 +5168,15 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「流動尺寸與圖片適配」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「流動尺寸與圖片適配」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C（正確答案）｜.title { font-size: clamp(1.5rem, 4vw, 3rem); }
-  - 解析：正確。此段會選取 .title，並將 font-size 設為 clamp(1.5rem, 4vw, 3rem)，設定文字大小，正是題目範例中對應「流動尺寸與圖片適配」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .title，並將 font-size 設為 clamp(1.5rem, 4vw, 3rem)，設定文字大小。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「流動尺寸與圖片適配」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .title { font-size: clamp(1.5rem, 4vw, 3rem); } 會選取 .title，並將 font-size 設為 clamp(1.5rem, 4vw, 3rem)，設定文字大小，因此符合題目指定的操作。
+**題目解析** .title { font-size: clamp(1.5rem, 4vw, 3rem); } 會選取 .title，並將 font-size 設為 clamp(1.5rem, 4vw, 3rem)，設定文字大小。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -5274,19 +5274,19 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。
-  - 解析：這項說法在描述「響應式網頁設計」：響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。題目問的是「焦點提示與減少動態效果」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「響應式網頁設計」：響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。本題問「焦點提示與減少動態效果」，因此這項規則不能回答本題。
 - B｜CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。
-  - 解析：這項說法在描述「CSS 宣告與規則集」：CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。題目問的是「焦點提示與減少動態效果」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 宣告與規則集」：CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。本題問「焦點提示與減少動態效果」，因此這項規則不能回答本題。
 - C（正確答案）｜提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。
-  - 解析：正確。提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。這是「焦點提示與減少動態效果」要掌握的核心做法。
+  - 解析：正確。提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。
 - D｜元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。
-  - 解析：這項說法在描述「CSS 選擇器」：元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。題目問的是「焦點提示與減少動態效果」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 選擇器」：元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。本題問「焦點提示與減少動態效果」，因此這項規則不能回答本題。
 
-**題目解析** 提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。判斷時要看敘述是否直接說明「焦點提示與減少動態效果」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 提供清楚的鍵盤焦點樣式，適度使用 transition，並尊重使用者減少動態效果的偏好。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「焦點提示與減少動態效果」時，使用了哪段程式碼？
+**題目** 要選取 .animated，並設定 transition: transform 300ms ease，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -5303,15 +5303,15 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「焦點提示與減少動態效果」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - B｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「焦點提示與減少動態效果」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - C｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「焦點提示與減少動態效果」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 - D（正確答案）｜.animated { transition: transform 300ms ease; }
-  - 解析：正確。此段會選取 .animated，並將 transition 設為 transform 300ms ease，正是題目範例中對應「焦點提示與減少動態效果」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .animated，並將 transition 設為 transform 300ms ease。
 
-**題目解析** .animated { transition: transform 300ms ease; } 會選取 .animated，並將 transition 設為 transform 300ms ease，因此符合題目指定的操作。
+**題目解析** .animated { transition: transform 300ms ease; } 會選取 .animated，並將 transition 設為 transform 300ms ease。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -5409,19 +5409,19 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A｜CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。
-  - 解析：這項說法在描述「CSS 宣告與規則集」：CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。題目問的是「響應式網頁設計」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 宣告與規則集」：CSS 宣告由屬性和值組成，規則將宣告套用到選取的元素，HTML 可連結外部樣式表。本題問「響應式網頁設計」，因此這項規則不能回答本題。
 - B｜元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。
-  - 解析：這項說法在描述「CSS 選擇器」：元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。題目問的是「響應式網頁設計」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 選擇器」：元素選擇器比對標籤名稱，.class 比對 class，#id 比對 ID，* 則比對所有元素。本題問「響應式網頁設計」，因此這項規則不能回答本題。
 - C｜空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。
-  - 解析：這項說法在描述「CSS 組合子與偽類」：空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。題目問的是「響應式網頁設計」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「CSS 組合子與偽類」：空格選後代、> 選直接子元素、+ 選緊鄰的兄弟元素，偽類表示狀態，偽元素表示元素的一部分。本題問「響應式網頁設計」，因此這項規則不能回答本題。
 - D（正確答案）｜響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。
-  - 解析：正確。響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。這是「響應式網頁設計」要掌握的核心做法。
+  - 解析：正確。響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。
 
-**題目解析** 響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。判斷時要看敘述是否直接說明「響應式網頁設計」的核心規則，而不是只看它是否也屬於 CSS。
+**題目解析** 響應式網站結合彈性版面、合適的媒體查詢，以及不超出容器的媒體內容。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「響應式網頁設計」的核心操作？
+**題目** 要選取 .page，並設定 display: grid、grid-template-columns: 1fr，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -5433,15 +5433,15 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A（正確答案）｜.page { display: grid; grid-template-columns: 1fr; }
-  - 解析：正確。此段會選取 .page，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr，設定 Grid 版面的欄數和各欄尺寸，正是題目範例中對應「響應式網頁設計」的操作。
+  - 解析：正確。這條 CSS 規則會選取 .page，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr，設定 Grid 版面的欄數和各欄尺寸。
 - B｜.card { color: #223; padding: 1rem; }
-  - 解析：此段會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式網頁設計」的題目目標。
+  - 解析：這條 CSS 規則會選取 .card，並將 color 設為 #223，設定文字顏色，將 padding 設為 1rem，設定內容與邊框之間的內距。
 - C｜p { color: #333; }
-  - 解析：此段會選取 p，並將 color 設為 #333，設定文字顏色。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式網頁設計」的題目目標。
+  - 解析：這條 CSS 規則會選取 p，並將 color 設為 #333，設定文字顏色。
 - D｜.notice { font-weight: 700; }
-  - 解析：此段會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「響應式網頁設計」的題目目標。
+  - 解析：這條 CSS 規則會選取 .notice，並將 font-weight 設為 700，使用較粗的字重。
 
-**題目解析** .page { display: grid; grid-template-columns: 1fr; } 會選取 .page，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr，設定 Grid 版面的欄數和各欄尺寸，因此符合題目指定的操作。
+**題目解析** .page { display: grid; grid-template-columns: 1fr; } 會選取 .page，並將 display 設為 grid，使用 Grid 建立二維格線版面，將 grid-template-columns 設為 1fr，設定 Grid 版面的欄數和各欄尺寸。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -5526,19 +5526,19 @@ nav { grid-area: nav; } main { grid-area: main; }
 **選項與逐項解析**
 
 - A（正確答案）｜瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。
-  - 解析：正確。瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。這是「瀏覽器中的 JavaScript 執行」要掌握的核心做法。
+  - 解析：正確。瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。
 - B｜let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。
-  - 解析：這項說法在描述「變數宣告與綁定」：let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。題目問的是「瀏覽器中的 JavaScript 執行」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「變數宣告與綁定」：let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。本題問「瀏覽器中的 JavaScript 執行」，因此這項規則不能回答本題。
 - C｜JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。
-  - 解析：這項說法在描述「JavaScript 基本型別」：JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。題目問的是「瀏覽器中的 JavaScript 執行」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JavaScript 基本型別」：JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。本題問「瀏覽器中的 JavaScript 執行」，因此這項規則不能回答本題。
 - D｜算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。
-  - 解析：這項說法在描述「算術運算與型別轉換」：算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。題目問的是「瀏覽器中的 JavaScript 執行」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「算術運算與型別轉換」：算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。本題問「瀏覽器中的 JavaScript 執行」，因此這項規則不能回答本題。
 
-**題目解析** 瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。判斷時要看敘述是否直接說明「瀏覽器中的 JavaScript 執行」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「瀏覽器中的 JavaScript 執行」？
+**題目** 要載入 app.js，並等 HTML 解析完成後才執行，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -5551,15 +5551,15 @@ console.log("頁面已載入");
 **選項與逐項解析**
 
 - A｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「瀏覽器中的 JavaScript 執行」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - B（正確答案）｜<script src="app.js" defer></script>
-  - 解析：正確。此段會載入 app.js，並等 HTML 解析完成後才執行，正是題目範例中對應「瀏覽器中的 JavaScript 執行」的操作。
+  - 解析：正確。這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜const learner = { name: "小安" };
-  - 解析：此段會以 const 宣告 learner，並將物件指定給它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「瀏覽器中的 JavaScript 執行」的題目目標。
+  - 解析：這段 JavaScript 會以 const 宣告 learner，並將物件指定給它。
 - D｜score += 1;
-  - 解析：此段會把 1 加到 score 目前的值，再存回 score。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「瀏覽器中的 JavaScript 執行」的題目目標。
+  - 解析：這段 JavaScript 會把 1 加到 score 目前的值，再存回 score。
 
-**題目解析** <script src="app.js" defer></script> 會載入 app.js，並等 HTML 解析完成後才執行，因此符合題目指定的操作。
+**題目解析** <script src="app.js" defer></script> 會載入 app.js，並等 HTML 解析完成後才執行。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -5645,19 +5645,19 @@ console.log("頁面已載入");
 **選項與逐項解析**
 
 - A｜JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。
-  - 解析：這項說法在描述「JavaScript 基本型別」：JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。題目問的是「變數宣告與綁定」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JavaScript 基本型別」：JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。本題問「變數宣告與綁定」，因此這項規則不能回答本題。
 - B（正確答案）｜let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。
-  - 解析：正確。let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。這是「變數宣告與綁定」要掌握的核心做法。
+  - 解析：正確。let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。
 - C｜算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。
-  - 解析：這項說法在描述「算術運算與型別轉換」：算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。題目問的是「變數宣告與綁定」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「算術運算與型別轉換」：算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。本題問「變數宣告與綁定」，因此這項規則不能回答本題。
 - D｜Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。
-  - 解析：這項說法在描述「範本字面值與字串方法」：Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。題目問的是「變數宣告與綁定」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「範本字面值與字串方法」：Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。本題問「變數宣告與綁定」，因此這項規則不能回答本題。
 
-**題目解析** let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。判斷時要看敘述是否直接說明「變數宣告與綁定」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「變數宣告與綁定」？
+**題目** 要以 let 宣告 score，並以 0 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -5672,15 +5672,15 @@ console.log(score, learner.name); // 1 小美
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「變數宣告與綁定」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「變數宣告與綁定」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜let score = 0;
-  - 解析：正確。此段會以 let 宣告 score，並以 0 作為初始值，正是題目範例中對應「變數宣告與綁定」的操作。
+  - 解析：正確。這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D｜typeof "HTML"; // "string"
-  - 解析：此段會取得運算式的型別名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「變數宣告與綁定」的題目目標。
+  - 解析：這段 JavaScript 會取得運算式的型別名稱。
 
-**題目解析** let score = 0; 會以 let 宣告 score，並以 0 作為初始值，因此符合題目指定的操作。
+**題目解析** let score = 0; 會以 let 宣告 score，並以 0 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -5772,19 +5772,19 @@ console.log(score, learner.name); // 1 小美
 **選項與逐項解析**
 
 - A｜算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。
-  - 解析：這項說法在描述「算術運算與型別轉換」：算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。題目問的是「JavaScript 基本型別」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「算術運算與型別轉換」：算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。本題問「JavaScript 基本型別」，因此這項規則不能回答本題。
 - B｜Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。
-  - 解析：這項說法在描述「範本字面值與字串方法」：Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。題目問的是「JavaScript 基本型別」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「範本字面值與字串方法」：Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。本題問「JavaScript 基本型別」，因此這項規則不能回答本題。
 - C（正確答案）｜JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。
-  - 解析：正確。JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。這是「JavaScript 基本型別」要掌握的核心做法。
+  - 解析：正確。JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。
 - D｜依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。
-  - 解析：這項說法在描述「程式執行追蹤」：依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。題目問的是「JavaScript 基本型別」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「程式執行追蹤」：依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。本題問「JavaScript 基本型別」，因此這項規則不能回答本題。
 
-**題目解析** JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。判斷時要看敘述是否直接說明「JavaScript 基本型別」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「JavaScript 基本型別」的具體例子？
+**題目** 要取得運算式的型別名稱，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -5797,15 +5797,15 @@ typeof null; // "object"（歷史相容結果）
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JavaScript 基本型別」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JavaScript 基本型別」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JavaScript 基本型別」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D（正確答案）｜typeof 3; // "number"
-  - 解析：正確。此段會取得運算式的型別名稱，正是題目範例中對應「JavaScript 基本型別」的操作。
+  - 解析：正確。這段 JavaScript 會取得運算式的型別名稱。
 
-**題目解析** typeof 3; // "number" 會取得運算式的型別名稱，因此符合題目指定的操作。
+**題目解析** typeof 3; // "number" 會取得運算式的型別名稱。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -5891,19 +5891,19 @@ typeof null; // "object"（歷史相容結果）
 **選項與逐項解析**
 
 - A｜Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。
-  - 解析：這項說法在描述「範本字面值與字串方法」：Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。題目問的是「算術運算與型別轉換」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「範本字面值與字串方法」：Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。本題問「算術運算與型別轉換」，因此這項規則不能回答本題。
 - B｜依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。
-  - 解析：這項說法在描述「程式執行追蹤」：依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。題目問的是「算術運算與型別轉換」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「程式執行追蹤」：依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。本題問「算術運算與型別轉換」，因此這項規則不能回答本題。
 - C｜=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。
-  - 解析：這項說法在描述「嚴格相等與邏輯運算子」：=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。題目問的是「算術運算與型別轉換」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「嚴格相等與邏輯運算子」：=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。本題問「算術運算與型別轉換」，因此這項規則不能回答本題。
 - D（正確答案）｜算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。
-  - 解析：正確。算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。這是「算術運算與型別轉換」要掌握的核心做法。
+  - 解析：正確。算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。
 
-**題目解析** 算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。判斷時要看敘述是否直接說明「算術運算與型別轉換」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 算術運算子計算數值，指定運算子儲存值，用 Number 或 String 明確轉型可讓型別變化清楚。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「算術運算與型別轉換」時，使用了哪段程式碼？
+**題目** 要把括號中的值轉換成數字，例如 Number("3") 會得到數字 3，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -5915,15 +5915,15 @@ const total = quantity * 2; // 6
 **選項與逐項解析**
 
 - A（正確答案）｜const quantity = Number("3");
-  - 解析：正確。此段會把括號中的值轉換成數字，例如 Number("3") 會得到數字 3，正是題目範例中對應「算術運算與型別轉換」的操作。
+  - 解析：正確。這段 JavaScript 會把括號中的值轉換成數字，例如 Number("3") 會得到數字 3。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「算術運算與型別轉換」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「算術運算與型別轉換」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「算術運算與型別轉換」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const quantity = Number("3"); 會把括號中的值轉換成數字，例如 Number("3") 會得到數字 3，因此符合題目指定的操作。
+**題目解析** const quantity = Number("3"); 會把括號中的值轉換成數字，例如 Number("3") 會得到數字 3。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6006,19 +6006,19 @@ const total = quantity * 2; // 6
 **選項與逐項解析**
 
 - A（正確答案）｜Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。
-  - 解析：正確。Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。這是「範本字面值與字串方法」要掌握的核心做法。
+  - 解析：正確。Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。
 - B｜依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。
-  - 解析：這項說法在描述「程式執行追蹤」：依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。題目問的是「範本字面值與字串方法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「程式執行追蹤」：依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。本題問「範本字面值與字串方法」，因此這項規則不能回答本題。
 - C｜=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。
-  - 解析：這項說法在描述「嚴格相等與邏輯運算子」：=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。題目問的是「範本字面值與字串方法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「嚴格相等與邏輯運算子」：=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。本題問「範本字面值與字串方法」，因此這項規則不能回答本題。
 - D｜if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。
-  - 解析：這項說法在描述「條件陳述式」：if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。題目問的是「範本字面值與字串方法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「條件陳述式」：if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。本題問「範本字面值與字串方法」，因此這項規則不能回答本題。
 
-**題目解析** Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。判斷時要看敘述是否直接說明「範本字面值與字串方法」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** Template Literal 使用反引號和 ${…} 插值，字串 length 回傳 UTF-16 code units 數量，includes 可檢查是否含有指定子字串。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「範本字面值與字串方法」的核心操作？
+**題目** 要以 const 宣告 name，並以 "小安" 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6031,15 +6031,15 @@ message.includes("小安"); // true
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「範本字面值與字串方法」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B（正確答案）｜const name = "小安";
-  - 解析：正確。此段會以 const 宣告 name，並以 "小安" 作為初始值，正是題目範例中對應「範本字面值與字串方法」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 name，並以 "小安" 作為初始值。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「範本字面值與字串方法」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「範本字面值與字串方法」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const name = "小安"; 會以 const 宣告 name，並以 "小安" 作為初始值，因此符合題目指定的操作。
+**題目解析** const name = "小安"; 會以 const 宣告 name，並以 "小安" 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6125,19 +6125,19 @@ message.includes("小安"); // true
 **選項與逐項解析**
 
 - A｜=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。
-  - 解析：這項說法在描述「嚴格相等與邏輯運算子」：=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。題目問的是「程式執行追蹤」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「嚴格相等與邏輯運算子」：=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。本題問「程式執行追蹤」，因此這項規則不能回答本題。
 - B（正確答案）｜依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。
-  - 解析：正確。依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。這是「程式執行追蹤」要掌握的核心做法。
+  - 解析：正確。依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。
 - C｜if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。
-  - 解析：這項說法在描述「條件陳述式」：if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。題目問的是「程式執行追蹤」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「條件陳述式」：if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。本題問「程式執行追蹤」，因此這項規則不能回答本題。
 - D｜switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。
-  - 解析：這項說法在描述「switch 陳述式與條件運算式」：switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。題目問的是「程式執行追蹤」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「switch 陳述式與條件運算式」：switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。本題問「程式執行追蹤」，因此這項規則不能回答本題。
 
-**題目解析** 依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。判斷時要看敘述是否直接說明「程式執行追蹤」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 依程式執行順序追蹤每個變數目前的值和型別，再判斷最後輸出。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「程式執行追蹤」？
+**題目** 要以 let 宣告 total，並以 2 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6150,15 +6150,15 @@ console.log(total); // 5
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「程式執行追蹤」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「程式執行追蹤」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜let total = 2;
-  - 解析：正確。此段會以 let 宣告 total，並以 2 作為初始值，正是題目範例中對應「程式執行追蹤」的操作。
+  - 解析：正確。這段 JavaScript 會以 let 宣告 total，並以 2 作為初始值。
 - D｜const learner = { name: "小安" };
-  - 解析：此段會以 const 宣告 learner，並將物件指定給它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「程式執行追蹤」的題目目標。
+  - 解析：這段 JavaScript 會以 const 宣告 learner，並將物件指定給它。
 
-**題目解析** let total = 2; 會以 let 宣告 total，並以 2 作為初始值，因此符合題目指定的操作。
+**題目解析** let total = 2; 會以 let 宣告 total，並以 2 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6244,19 +6244,19 @@ console.log(total); // 5
 **選項與逐項解析**
 
 - A｜if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。
-  - 解析：這項說法在描述「條件陳述式」：if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。題目問的是「嚴格相等與邏輯運算子」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「條件陳述式」：if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。本題問「嚴格相等與邏輯運算子」，因此這項規則不能回答本題。
 - B｜switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。
-  - 解析：這項說法在描述「switch 陳述式與條件運算式」：switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。題目問的是「嚴格相等與邏輯運算子」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「switch 陳述式與條件運算式」：switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。本題問「嚴格相等與邏輯運算子」，因此這項規則不能回答本題。
 - C（正確答案）｜=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。
-  - 解析：正確。=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。這是「嚴格相等與邏輯運算子」要掌握的核心做法。
+  - 解析：正確。=== 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。
 - D｜for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。
-  - 解析：這項說法在描述「for 迴圈」：for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。題目問的是「嚴格相等與邏輯運算子」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「for 迴圈」：for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。本題問「嚴格相等與邏輯運算子」，因此這項規則不能回答本題。
 
-**題目解析** === 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。判斷時要看敘述是否直接說明「嚴格相等與邏輯運算子」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** === 以嚴格相等比較而不做型別轉換，&& 與 || 會短路並回傳其中一個運算元（不一定是布林值），! 則回傳布林值並反轉 truthiness。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「嚴格相等與邏輯運算子」？
+**題目** 要比較兩側的值及型別是否都相同，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6269,15 +6269,15 @@ console.log(total); // 5
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「嚴格相等與邏輯運算子」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「嚴格相等與邏輯運算子」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「嚴格相等與邏輯運算子」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D（正確答案）｜0 === false; // false
-  - 解析：正確。此段會比較兩側的值及型別是否都相同，正是題目範例中對應「嚴格相等與邏輯運算子」的操作。
+  - 解析：正確。這段 JavaScript 會比較兩側的值及型別是否都相同。
 
-**題目解析** 0 === false; // false 會比較兩側的值及型別是否都相同，因此符合題目指定的操作。
+**題目解析** 0 === false; // false 會比較兩側的值及型別是否都相同。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6363,19 +6363,19 @@ console.log(total); // 5
 **選項與逐項解析**
 
 - A｜switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。
-  - 解析：這項說法在描述「switch 陳述式與條件運算式」：switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。題目問的是「條件陳述式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「switch 陳述式與條件運算式」：switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。本題問「條件陳述式」，因此這項規則不能回答本題。
 - B｜for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。
-  - 解析：這項說法在描述「for 迴圈」：for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。題目問的是「條件陳述式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「for 迴圈」：for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。本題問「條件陳述式」，因此這項規則不能回答本題。
 - C｜while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。
-  - 解析：這項說法在描述「while 迴圈與迴圈控制」：while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。題目問的是「條件陳述式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「while 迴圈與迴圈控制」：while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。本題問「條件陳述式」，因此這項規則不能回答本題。
 - D（正確答案）｜if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。
-  - 解析：正確。if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。這是「條件陳述式」要掌握的核心做法。
+  - 解析：正確。if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。
 
-**題目解析** if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。判斷時要看敘述是否直接說明「條件陳述式」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** if 和 else if 依序檢查條件，前面的條件都不符合時才執行 else。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「條件陳述式」的具體例子？
+**題目** 要以 const 宣告 score，並以 82 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6388,15 +6388,15 @@ else console.log("再練習");
 **選項與逐項解析**
 
 - A（正確答案）｜const score = 82;
-  - 解析：正確。此段會以 const 宣告 score，並以 82 作為初始值，正是題目範例中對應「條件陳述式」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 score，並以 82 作為初始值。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「條件陳述式」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「條件陳述式」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「條件陳述式」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const score = 82; 會以 const 宣告 score，並以 82 作為初始值，因此符合題目指定的操作。
+**題目解析** const score = 82; 會以 const 宣告 score，並以 82 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6482,19 +6482,19 @@ else console.log("再練習");
 **選項與逐項解析**
 
 - A（正確答案）｜switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。
-  - 解析：正確。switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。這是「switch 陳述式與條件運算式」要掌握的核心做法。
+  - 解析：正確。switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。
 - B｜for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。
-  - 解析：這項說法在描述「for 迴圈」：for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。題目問的是「switch 陳述式與條件運算式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「for 迴圈」：for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。本題問「switch 陳述式與條件運算式」，因此這項規則不能回答本題。
 - C｜while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。
-  - 解析：這項說法在描述「while 迴圈與迴圈控制」：while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。題目問的是「switch 陳述式與條件運算式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「while 迴圈與迴圈控制」：while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。本題問「switch 陳述式與條件運算式」，因此這項規則不能回答本題。
 - D｜重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。
-  - 解析：這項說法在描述「累加器模式」：重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。題目問的是「switch 陳述式與條件運算式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「累加器模式」：重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。本題問「switch 陳述式與條件運算式」，因此這項規則不能回答本題。
 
-**題目解析** switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。判斷時要看敘述是否直接說明「switch 陳述式與條件運算式」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** switch 以嚴格相等方式比對 case，符合後若沒有 break 可能繼續執行後續分支，三元運算子以條件選出兩個表達式之一。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「switch 陳述式與條件運算式」時，使用了哪段程式碼？
+**題目** 要以 const 宣告 day，並以 "Mon" 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6506,15 +6506,15 @@ const label = day === "Mon" ? "週一" : "其他日期";
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「switch 陳述式與條件運算式」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B（正確答案）｜const day = "Mon";
-  - 解析：正確。此段會以 const 宣告 day，並以 "Mon" 作為初始值，正是題目範例中對應「switch 陳述式與條件運算式」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 day，並以 "Mon" 作為初始值。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「switch 陳述式與條件運算式」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「switch 陳述式與條件運算式」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const day = "Mon"; 會以 const 宣告 day，並以 "Mon" 作為初始值，因此符合題目指定的操作。
+**題目解析** const day = "Mon"; 會以 const 宣告 day，並以 "Mon" 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6597,19 +6597,19 @@ const label = day === "Mon" ? "週一" : "其他日期";
 **選項與逐項解析**
 
 - A｜while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。
-  - 解析：這項說法在描述「while 迴圈與迴圈控制」：while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。題目問的是「for 迴圈」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「while 迴圈與迴圈控制」：while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。本題問「for 迴圈」，因此這項規則不能回答本題。
 - B（正確答案）｜for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。
-  - 解析：正確。for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。這是「for 迴圈」要掌握的核心做法。
+  - 解析：正確。for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。
 - C｜重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。
-  - 解析：這項說法在描述「累加器模式」：重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。題目問的是「for 迴圈」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「累加器模式」：重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。本題問「for 迴圈」，因此這項規則不能回答本題。
 - D｜函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。
-  - 解析：這項說法在描述「函式宣告與呼叫」：函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。題目問的是「for 迴圈」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式宣告與呼叫」：函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。本題問「for 迴圈」，因此這項規則不能回答本題。
 
-**題目解析** for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。判斷時要看敘述是否直接說明「for 迴圈」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** for 迴圈每輪先檢查條件，執行本輪內容後才執行更新運算式。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「for 迴圈」的核心操作？
+**題目** 要從 0 開始，每輪將 i 增加 1，只在它小於 3 時執行區塊，並輸出每輪的值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6622,15 +6622,15 @@ for (let i = 0; i < 3; i += 1) {
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「for 迴圈」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「for 迴圈」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜for (let i = 0; i < 3; i += 1) { console.log(i); }
-  - 解析：正確。此段會從 0 開始，每輪將 i 增加 1，只在它小於 3 時執行區塊，並輸出每輪的值，正是題目範例中對應「for 迴圈」的操作。
+  - 解析：正確。這段 JavaScript 會從 0 開始，每輪將 i 增加 1，只在它小於 3 時執行區塊，並輸出每輪的值。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「for 迴圈」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** for (let i = 0; i < 3; i += 1) { console.log(i); } 會從 0 開始，每輪將 i 增加 1，只在它小於 3 時執行區塊，並輸出每輪的值，因此符合題目指定的操作。
+**題目解析** for (let i = 0; i < 3; i += 1) { console.log(i); } 會從 0 開始，每輪將 i 增加 1，只在它小於 3 時執行區塊，並輸出每輪的值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6716,19 +6716,19 @@ for (let i = 0; i < 3; i += 1) {
 **選項與逐項解析**
 
 - A｜重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。
-  - 解析：這項說法在描述「累加器模式」：重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。題目問的是「while 迴圈與迴圈控制」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「累加器模式」：重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。本題問「while 迴圈與迴圈控制」，因此這項規則不能回答本題。
 - B｜函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。
-  - 解析：這項說法在描述「函式宣告與呼叫」：函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。題目問的是「while 迴圈與迴圈控制」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式宣告與呼叫」：函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。本題問「while 迴圈與迴圈控制」，因此這項規則不能回答本題。
 - C（正確答案）｜while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。
-  - 解析：正確。while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。這是「while 迴圈與迴圈控制」要掌握的核心做法。
+  - 解析：正確。while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。
 - D｜Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。
-  - 解析：這項說法在描述「參數、引數與回傳值」：Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。題目問的是「while 迴圈與迴圈控制」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「參數、引數與回傳值」：Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。本題問「while 迴圈與迴圈控制」，因此這項規則不能回答本題。
 
-**題目解析** while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。判斷時要看敘述是否直接說明「while 迴圈與迴圈控制」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** while 在條件為真時重複，break 結束迴圈，continue 跳到下一輪。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「while 迴圈與迴圈控制」？
+**題目** 要以 let 宣告 i，並以 0 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6740,15 +6740,15 @@ while (i < 3) { i += 1; if (i === 2) continue; console.log(i); }
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「while 迴圈與迴圈控制」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「while 迴圈與迴圈控制」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜const learner = { name: "小安" };
-  - 解析：此段會以 const 宣告 learner，並將物件指定給它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「while 迴圈與迴圈控制」的題目目標。
+  - 解析：這段 JavaScript 會以 const 宣告 learner，並將物件指定給它。
 - D（正確答案）｜let i = 0;
-  - 解析：正確。此段會以 let 宣告 i，並以 0 作為初始值，正是題目範例中對應「while 迴圈與迴圈控制」的操作。
+  - 解析：正確。這段 JavaScript 會以 let 宣告 i，並以 0 作為初始值。
 
-**題目解析** let i = 0; 會以 let 宣告 i，並以 0 作為初始值，因此符合題目指定的操作。
+**題目解析** let i = 0; 會以 let 宣告 i，並以 0 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6831,19 +6831,19 @@ while (i < 3) { i += 1; if (i === 2) continue; console.log(i); }
 **選項與逐項解析**
 
 - A｜函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。
-  - 解析：這項說法在描述「函式宣告與呼叫」：函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。題目問的是「累加器模式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式宣告與呼叫」：函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。本題問「累加器模式」，因此這項規則不能回答本題。
 - B｜Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。
-  - 解析：這項說法在描述「參數、引數與回傳值」：Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。題目問的是「累加器模式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「參數、引數與回傳值」：Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。本題問「累加器模式」，因此這項規則不能回答本題。
 - C｜變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。
-  - 解析：這項說法在描述「詞法作用域」：變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。題目問的是「累加器模式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「詞法作用域」：變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。本題問「累加器模式」，因此這項規則不能回答本題。
 - D（正確答案）｜重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。
-  - 解析：正確。重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。這是「累加器模式」要掌握的核心做法。
+  - 解析：正確。重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。
 
-**題目解析** 重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。判斷時要看敘述是否直接說明「累加器模式」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 重複計算時先初始化累計值，在迴圈中更新，並仔細檢查停止條件。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「累加器模式」？
+**題目** 要以 const 宣告 scores，並以 [70, 90] 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6856,15 +6856,15 @@ for (const score of scores) total += score;
 **選項與逐項解析**
 
 - A（正確答案）｜const scores = [70, 90];
-  - 解析：正確。此段會以 const 宣告 scores，並以 [70, 90] 作為初始值，正是題目範例中對應「累加器模式」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 scores，並以 [70, 90] 作為初始值。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「累加器模式」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「累加器模式」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「累加器模式」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const scores = [70, 90]; 會以 const 宣告 scores，並以 [70, 90] 作為初始值，因此符合題目指定的操作。
+**題目解析** const scores = [70, 90]; 會以 const 宣告 scores，並以 [70, 90] 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -6950,19 +6950,19 @@ for (const score of scores) total += score;
 **選項與逐項解析**
 
 - A（正確答案）｜函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。
-  - 解析：正確。函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。這是「函式宣告與呼叫」要掌握的核心做法。
+  - 解析：正確。函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。
 - B｜Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。
-  - 解析：這項說法在描述「參數、引數與回傳值」：Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。題目問的是「函式宣告與呼叫」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「參數、引數與回傳值」：Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。本題問「函式宣告與呼叫」，因此這項規則不能回答本題。
 - C｜變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。
-  - 解析：這項說法在描述「詞法作用域」：變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。題目問的是「函式宣告與呼叫」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「詞法作用域」：變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。本題問「函式宣告與呼叫」，因此這項規則不能回答本題。
 - D｜箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。
-  - 解析：這項說法在描述「箭頭函式」：箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。題目問的是「函式宣告與呼叫」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「箭頭函式」：箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。本題問「函式宣告與呼叫」，因此這項規則不能回答本題。
 
-**題目解析** 函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。判斷時要看敘述是否直接說明「函式宣告與呼叫」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 函式宣告定義可重複使用的行為，呼叫函式時才會執行其內容。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「函式宣告與呼叫」的具體例子？
+**題目** 要宣告可重複呼叫的函式，執行時依參數處理資料，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -6974,15 +6974,15 @@ greet("小安");
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式宣告與呼叫」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B（正確答案）｜function greet(name) { return `你好，${name}`; }
-  - 解析：正確。此段會宣告可重複呼叫的函式，執行時依參數處理資料，正是題目範例中對應「函式宣告與呼叫」的操作。
+  - 解析：正確。這段 JavaScript 會宣告可重複呼叫的函式，執行時依參數處理資料。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式宣告與呼叫」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式宣告與呼叫」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** function greet(name) { return `你好，${name}`; } 會宣告可重複呼叫的函式，執行時依參數處理資料，因此符合題目指定的操作。
+**題目解析** function greet(name) { return `你好，${name}`; } 會宣告可重複呼叫的函式，執行時依參數處理資料。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -7065,19 +7065,19 @@ greet("小安");
 **選項與逐項解析**
 
 - A｜變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。
-  - 解析：這項說法在描述「詞法作用域」：變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。題目問的是「參數、引數與回傳值」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「詞法作用域」：變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。本題問「參數、引數與回傳值」，因此這項規則不能回答本題。
 - B（正確答案）｜Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。
-  - 解析：正確。Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。這是「參數、引數與回傳值」要掌握的核心做法。
+  - 解析：正確。Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。
 - C｜箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。
-  - 解析：這項說法在描述「箭頭函式」：箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。題目問的是「參數、引數與回傳值」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「箭頭函式」：箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。本題問「參數、引數與回傳值」，因此這項規則不能回答本題。
 - D｜SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。
-  - 解析：這項說法在描述「JavaScript 例外」：SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。題目問的是「參數、引數與回傳值」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JavaScript 例外」：SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。本題問「參數、引數與回傳值」，因此這項規則不能回答本題。
 
-**題目解析** Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。判斷時要看敘述是否直接說明「參數、引數與回傳值」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** Parameter 是函式定義中的參數名稱，Argument 是呼叫時傳入的值，return 將結果交回呼叫端。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「參數、引數與回傳值」時，使用了哪段程式碼？
+**題目** 要宣告可重複呼叫的函式，執行時依參數處理資料，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -7089,15 +7089,15 @@ add(2, 3); // left/right 是 parameters，2/3 是 arguments
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「參數、引數與回傳值」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「參數、引數與回傳值」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜function add(left, right) { return left + right; }
-  - 解析：正確。此段會宣告可重複呼叫的函式，執行時依參數處理資料，正是題目範例中對應「參數、引數與回傳值」的操作。
+  - 解析：正確。這段 JavaScript 會宣告可重複呼叫的函式，執行時依參數處理資料。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「參數、引數與回傳值」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** function add(left, right) { return left + right; } 會宣告可重複呼叫的函式，執行時依參數處理資料，因此符合題目指定的操作。
+**題目解析** function add(left, right) { return left + right; } 會宣告可重複呼叫的函式，執行時依參數處理資料。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -7180,19 +7180,19 @@ add(2, 3); // left/right 是 parameters，2/3 是 arguments
 **選項與逐項解析**
 
 - A｜箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。
-  - 解析：這項說法在描述「箭頭函式」：箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。題目問的是「詞法作用域」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「箭頭函式」：箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。本題問「詞法作用域」，因此這項規則不能回答本題。
 - B｜SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。
-  - 解析：這項說法在描述「JavaScript 例外」：SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。題目問的是「詞法作用域」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JavaScript 例外」：SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。本題問「詞法作用域」，因此這項規則不能回答本題。
 - C（正確答案）｜變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。
-  - 解析：正確。變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。這是「詞法作用域」要掌握的核心做法。
+  - 解析：正確。變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。
 - D｜將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。
-  - 解析：這項說法在描述「函式抽象化」：將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。題目問的是「詞法作用域」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式抽象化」：將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。本題問「詞法作用域」，因此這項規則不能回答本題。
 
-**題目解析** 變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。判斷時要看敘述是否直接說明「詞法作用域」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 變數可見範圍由宣告方式與執行環境決定：函式作用域綁定只在函式內可見，let 和 const 是區塊作用域，script、module 與全域物件的關係也不同。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「詞法作用域」的核心操作？
+**題目** 要以 const 宣告 message，並以 "函式作用域" 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -7209,15 +7209,15 @@ console.log(show()); // 函式作用域
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「詞法作用域」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「詞法作用域」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「詞法作用域」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D（正確答案）｜const message = "函式作用域";
-  - 解析：正確。此段會以 const 宣告 message，並以 "函式作用域" 作為初始值，正是題目範例中對應「詞法作用域」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 message，並以 "函式作用域" 作為初始值。
 
-**題目解析** const message = "函式作用域"; 會以 const 宣告 message，並以 "函式作用域" 作為初始值，因此符合題目指定的操作。
+**題目解析** const message = "函式作用域"; 會以 const 宣告 message，並以 "函式作用域" 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -7315,19 +7315,19 @@ console.log(show()); // 函式作用域
 **選項與逐項解析**
 
 - A｜SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。
-  - 解析：這項說法在描述「JavaScript 例外」：SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。題目問的是「箭頭函式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JavaScript 例外」：SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。本題問「箭頭函式」，因此這項規則不能回答本題。
 - B｜將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。
-  - 解析：這項說法在描述「函式抽象化」：將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。題目問的是「箭頭函式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式抽象化」：將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。本題問「箭頭函式」，因此這項規則不能回答本題。
 - C｜陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。
-  - 解析：這項說法在描述「陣列方法與原地修改」：陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。題目問的是「箭頭函式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列方法與原地修改」：陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。本題問「箭頭函式」，因此這項規則不能回答本題。
 - D（正確答案）｜箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。
-  - 解析：正確。箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。這是「箭頭函式」要掌握的核心做法。
+  - 解析：正確。箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。
 
-**題目解析** 箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。判斷時要看敘述是否直接說明「箭頭函式」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 箭頭函式使用 =>，單一表達式主體會隱含回傳，使用大括號主體時則須明確寫 return。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「箭頭函式」？
+**題目** 要以 const 宣告 double，並以 (number) => number * 2 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -7339,15 +7339,15 @@ const label = (value) => { return String(value); };
 **選項與逐項解析**
 
 - A（正確答案）｜const double = (number) => number * 2;
-  - 解析：正確。此段會以 const 宣告 double，並以 (number) => number * 2 作為初始值，正是題目範例中對應「箭頭函式」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 double，並以 (number) => number * 2 作為初始值。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「箭頭函式」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「箭頭函式」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「箭頭函式」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const double = (number) => number * 2; 會以 const 宣告 double，並以 (number) => number * 2 作為初始值，因此符合題目指定的操作。
+**題目解析** const double = (number) => number * 2; 會以 const 宣告 double，並以 (number) => number * 2 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -7430,19 +7430,19 @@ const label = (value) => { return String(value); };
 **選項與逐項解析**
 
 - A（正確答案）｜SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。
-  - 解析：正確。SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。這是「JavaScript 例外」要掌握的核心做法。
+  - 解析：正確。SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。
 - B｜將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。
-  - 解析：這項說法在描述「函式抽象化」：將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。題目問的是「JavaScript 例外」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式抽象化」：將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。本題問「JavaScript 例外」，因此這項規則不能回答本題。
 - C｜陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。
-  - 解析：這項說法在描述「陣列方法與原地修改」：陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。題目問的是「JavaScript 例外」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列方法與原地修改」：陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。本題問「JavaScript 例外」，因此這項規則不能回答本題。
 - D｜for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。
-  - 解析：這項說法在描述「可迭代物與陣列走訪」：for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。題目問的是「JavaScript 例外」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「可迭代物與陣列走訪」：for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。本題問「JavaScript 例外」，因此這項規則不能回答本題。
 
-**題目解析** SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。判斷時要看敘述是否直接說明「JavaScript 例外」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** SyntaxError 表示語法無效，ReferenceError 可能表示找不到綁定，也可能是在 let 或 const 初始化前讀取暫時性死區中的綁定，TypeError 表示值不支援該操作。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「JavaScript 例外」？
+**題目** 要 let accountId 初始化前的讀取因暫時性死區拋出 ReferenceError，未宣告名稱也會拋出 ReferenceError，但原因是找不到綁定，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -7464,15 +7464,15 @@ try {
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JavaScript 例外」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B（正確答案）｜try
-  - 解析：正確。此段會 let accountId 初始化前的讀取因暫時性死區拋出 ReferenceError，未宣告名稱也會拋出 ReferenceError，但原因是找不到綁定，正是題目範例中對應「JavaScript 例外」的操作。
+  - 解析：正確。這段 JavaScript 會 let accountId 初始化前的讀取因暫時性死區拋出 ReferenceError，未宣告名稱也會拋出 ReferenceError，但原因是找不到綁定。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JavaScript 例外」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JavaScript 例外」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** try 會 let accountId 初始化前的讀取因暫時性死區拋出 ReferenceError，未宣告名稱也會拋出 ReferenceError，但原因是找不到綁定，因此符合題目指定的操作。
+**題目解析** try 會 let accountId 初始化前的讀取因暫時性死區拋出 ReferenceError，未宣告名稱也會拋出 ReferenceError，但原因是找不到綁定。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -7585,19 +7585,19 @@ try {
 **選項與逐項解析**
 
 - A｜陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。
-  - 解析：這項說法在描述「陣列方法與原地修改」：陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。題目問的是「函式抽象化」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列方法與原地修改」：陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。本題問「函式抽象化」，因此這項規則不能回答本題。
 - B（正確答案）｜將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。
-  - 解析：正確。將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。這是「函式抽象化」要掌握的核心做法。
+  - 解析：正確。將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。
 - C｜for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。
-  - 解析：這項說法在描述「可迭代物與陣列走訪」：for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。題目問的是「函式抽象化」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「可迭代物與陣列走訪」：for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。本題問「函式抽象化」，因此這項規則不能回答本題。
 - D｜物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。
-  - 解析：這項說法在描述「物件屬性存取」：物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。題目問的是「函式抽象化」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「物件屬性存取」：物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。本題問「函式抽象化」，因此這項規則不能回答本題。
 
-**題目解析** 將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。判斷時要看敘述是否直接說明「函式抽象化」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 將重複邏輯封裝為有明確輸入和回傳值的函式，再於需要處呼叫。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「函式抽象化」的具體例子？
+**題目** 要宣告可重複呼叫的函式，執行時依參數處理資料，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -7609,15 +7609,15 @@ formatPrice(12);
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式抽象化」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式抽象化」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜function formatPrice(amount) { return `$${amount.toFixed(2)}`; }
-  - 解析：正確。此段會宣告可重複呼叫的函式，執行時依參數處理資料，正是題目範例中對應「函式抽象化」的操作。
+  - 解析：正確。這段 JavaScript 會宣告可重複呼叫的函式，執行時依參數處理資料。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式抽象化」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** function formatPrice(amount) { return `$${amount.toFixed(2)}`; } 會宣告可重複呼叫的函式，執行時依參數處理資料，因此符合題目指定的操作。
+**題目解析** function formatPrice(amount) { return `$${amount.toFixed(2)}`; } 會宣告可重複呼叫的函式，執行時依參數處理資料。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -7700,19 +7700,19 @@ formatPrice(12);
 **選項與逐項解析**
 
 - A｜for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。
-  - 解析：這項說法在描述「可迭代物與陣列走訪」：for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。題目問的是「陣列方法與原地修改」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「可迭代物與陣列走訪」：for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。本題問「陣列方法與原地修改」，因此這項規則不能回答本題。
 - B｜物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。
-  - 解析：這項說法在描述「物件屬性存取」：物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。題目問的是「陣列方法與原地修改」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「物件屬性存取」：物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。本題問「陣列方法與原地修改」，因此這項規則不能回答本題。
 - C（正確答案）｜陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。
-  - 解析：正確。陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。這是「陣列方法與原地修改」要掌握的核心做法。
+  - 解析：正確。陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。
 - D｜map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。
-  - 解析：這項說法在描述「陣列走訪方法」：map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。題目問的是「陣列方法與原地修改」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列走訪方法」：map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。本題問「陣列方法與原地修改」，因此這項規則不能回答本題。
 
-**題目解析** 陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。判斷時要看敘述是否直接說明「陣列方法與原地修改」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 陣列索引從 0 開始，push 和 pop 會修改尾端，slice 不修改原陣列，splice 會直接編輯原陣列。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「陣列方法與原地修改」時，使用了哪段程式碼？
+**題目** 要以 const 宣告 values，並以 [1, 2] 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -7727,15 +7727,15 @@ console.log(copy);   // [1, 2]
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列方法與原地修改」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列方法與原地修改」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列方法與原地修改」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D（正確答案）｜const values = [1, 2];
-  - 解析：正確。此段會以 const 宣告 values，並以 [1, 2] 作為初始值，正是題目範例中對應「陣列方法與原地修改」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 values，並以 [1, 2] 作為初始值。
 
-**題目解析** const values = [1, 2]; 會以 const 宣告 values，並以 [1, 2] 作為初始值，因此符合題目指定的操作。
+**題目解析** const values = [1, 2]; 會以 const 宣告 values，並以 [1, 2] 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -7827,19 +7827,19 @@ console.log(copy);   // [1, 2]
 **選項與逐項解析**
 
 - A｜物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。
-  - 解析：這項說法在描述「物件屬性存取」：物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。題目問的是「可迭代物與陣列走訪」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「物件屬性存取」：物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。本題問「可迭代物與陣列走訪」，因此這項規則不能回答本題。
 - B｜map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。
-  - 解析：這項說法在描述「陣列走訪方法」：map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。題目問的是「可迭代物與陣列走訪」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列走訪方法」：map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。本題問「可迭代物與陣列走訪」，因此這項規則不能回答本題。
 - C｜解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。
-  - 解析：這項說法在描述「解構、展開與其餘項目語法」：解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。題目問的是「可迭代物與陣列走訪」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「解構、展開與其餘項目語法」：解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。本題問「可迭代物與陣列走訪」，因此這項規則不能回答本題。
 - D（正確答案）｜for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。
-  - 解析：正確。for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。這是「可迭代物與陣列走訪」要掌握的核心做法。
+  - 解析：正確。for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。
 
-**題目解析** for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。判斷時要看敘述是否直接說明「可迭代物與陣列走訪」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** for...of 逐一取得可迭代值，forEach 對陣列項目呼叫 callback，但不能用 break 提前離開。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「可迭代物與陣列走訪」的核心操作？
+**題目** 要逐一讀取 ["小安", "小美"] 中的項目，將目前項目放入 learner，再執行迴圈內的程式碼，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -7850,15 +7850,15 @@ for (const learner of ["小安", "小美"]) console.log(learner);
 **選項與逐項解析**
 
 - A（正確答案）｜for (const learner of ["小安", "小美"]) console.log(learner);
-  - 解析：正確。此段會逐一讀取 ["小安", "小美"] 中的項目，將目前項目放入 learner，再執行迴圈內的程式碼，正是題目範例中對應「可迭代物與陣列走訪」的操作。
+  - 解析：正確。這段 JavaScript 會逐一讀取 ["小安", "小美"] 中的項目，將目前項目放入 learner，再執行迴圈內的程式碼。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「可迭代物與陣列走訪」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「可迭代物與陣列走訪」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「可迭代物與陣列走訪」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** for (const learner of ["小安", "小美"]) console.log(learner); 會逐一讀取 ["小安", "小美"] 中的項目，將目前項目放入 learner，再執行迴圈內的程式碼，因此符合題目指定的操作。
+**題目解析** for (const learner of ["小安", "小美"]) console.log(learner); 會逐一讀取 ["小安", "小美"] 中的項目，將目前項目放入 learner，再執行迴圈內的程式碼。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -7938,19 +7938,19 @@ for (const learner of ["小安", "小美"]) console.log(learner);
 **選項與逐項解析**
 
 - A（正確答案）｜物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。
-  - 解析：正確。物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。這是「物件屬性存取」要掌握的核心做法。
+  - 解析：正確。物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。
 - B｜map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。
-  - 解析：這項說法在描述「陣列走訪方法」：map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。題目問的是「物件屬性存取」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列走訪方法」：map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。本題問「物件屬性存取」，因此這項規則不能回答本題。
 - C｜解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。
-  - 解析：這項說法在描述「解構、展開與其餘項目語法」：解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。題目問的是「物件屬性存取」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「解構、展開與其餘項目語法」：解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。本題問「物件屬性存取」，因此這項規則不能回答本題。
 - D｜處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。
-  - 解析：這項說法在描述「陣列轉換與篩選」：處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。題目問的是「物件屬性存取」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列轉換與篩選」：處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。本題問「物件屬性存取」，因此這項規則不能回答本題。
 
-**題目解析** 物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。判斷時要看敘述是否直接說明「物件屬性存取」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 物件以 key-value 儲存屬性，固定識別字可用點記法，動態 key 則用中括號記法。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「物件屬性存取」？
+**題目** 要以 const 宣告 name，並以 learner.name 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -7964,15 +7964,15 @@ console.log(name, score); // 小安 90
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「物件屬性存取」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B（正確答案）｜const name = learner.name;
-  - 解析：正確。此段會以 const 宣告 name，並以 learner.name 作為初始值，正是題目範例中對應「物件屬性存取」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 name，並以 learner.name 作為初始值。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「物件屬性存取」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「物件屬性存取」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const name = learner.name; 會以 const 宣告 name，並以 learner.name 作為初始值，因此符合題目指定的操作。
+**題目解析** const name = learner.name; 會以 const 宣告 name，並以 learner.name 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -8061,19 +8061,19 @@ console.log(name, score); // 小安 90
 **選項與逐項解析**
 
 - A｜解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。
-  - 解析：這項說法在描述「解構、展開與其餘項目語法」：解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。題目問的是「陣列走訪方法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「解構、展開與其餘項目語法」：解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。本題問「陣列走訪方法」，因此這項規則不能回答本題。
 - B（正確答案）｜map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。
-  - 解析：正確。map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。這是「陣列走訪方法」要掌握的核心做法。
+  - 解析：正確。map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。
 - C｜處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。
-  - 解析：這項說法在描述「陣列轉換與篩選」：處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。題目問的是「陣列走訪方法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列轉換與篩選」：處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。本題問「陣列走訪方法」，因此這項規則不能回答本題。
 - D｜querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。
-  - 解析：這項說法在描述「DOM 查詢」：querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。題目問的是「陣列走訪方法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 查詢」：querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。本題問「陣列走訪方法」，因此這項規則不能回答本題。
 
-**題目解析** map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。判斷時要看敘述是否直接說明「陣列走訪方法」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** map 轉換每個項目並回傳新陣列，filter 保留符合項目，find 找第一個匹配或回傳 undefined，some 回傳布林值。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「陣列走訪方法」？
+**題目** 要以 const 宣告 passing，並以 scores 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -8088,15 +8088,15 @@ console.log(passing); // [85, 100]
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列走訪方法」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列走訪方法」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜const passing = scores
-  - 解析：正確。此段會以 const 宣告 passing，並以 scores 作為初始值，正是題目範例中對應「陣列走訪方法」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 passing，並以 scores 作為初始值。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列走訪方法」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const passing = scores 會以 const 宣告 passing，並以 scores 作為初始值，因此符合題目指定的操作。
+**題目解析** const passing = scores 會以 const 宣告 passing，並以 scores 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -8188,19 +8188,19 @@ console.log(passing); // [85, 100]
 **選項與逐項解析**
 
 - A｜處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。
-  - 解析：這項說法在描述「陣列轉換與篩選」：處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。題目問的是「解構、展開與其餘項目語法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「陣列轉換與篩選」：處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。本題問「解構、展開與其餘項目語法」，因此這項規則不能回答本題。
 - B｜querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。
-  - 解析：這項說法在描述「DOM 查詢」：querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。題目問的是「解構、展開與其餘項目語法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 查詢」：querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。本題問「解構、展開與其餘項目語法」，因此這項規則不能回答本題。
 - C（正確答案）｜解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。
-  - 解析：正確。解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。這是「解構、展開與其餘項目語法」要掌握的核心做法。
+  - 解析：正確。解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。
 - D｜textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。
-  - 解析：這項說法在描述「DOM 文字與類別操作」：textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。題目問的是「解構、展開與其餘項目語法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 文字與類別操作」：textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。本題問「解構、展開與其餘項目語法」，因此這項規則不能回答本題。
 
-**題目解析** 解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。判斷時要看敘述是否直接說明「解構、展開與其餘項目語法」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 解構讀取指定值，spread 展開或淺層複製資料，rest 收集其餘值。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「解構、展開與其餘項目語法」的具體例子？
+**題目** 要 first 為 1、others 為 [2, 3]，新物件名稱為小安，原物件仍是小美，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -8215,15 +8215,15 @@ console.log(profile.name, updated.name); // 小美 小安
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「解構、展開與其餘項目語法」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「解構、展開與其餘項目語法」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「解構、展開與其餘項目語法」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D（正確答案）｜const [first, ...others] = [1, 2, 3];
-  - 解析：正確。此段會 first 為 1、others 為 [2, 3]，新物件名稱為小安，原物件仍是小美，正是題目範例中對應「解構、展開與其餘項目語法」的操作。
+  - 解析：正確。這段 JavaScript 會 first 為 1、others 為 [2, 3]，新物件名稱為小安，原物件仍是小美。
 
-**題目解析** const [first, ...others] = [1, 2, 3]; 會 first 為 1、others 為 [2, 3]，新物件名稱為小安，原物件仍是小美，因此符合題目指定的操作。
+**題目解析** const [first, ...others] = [1, 2, 3]; 會 first 為 1、others 為 [2, 3]，新物件名稱為小安，原物件仍是小美。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -8315,19 +8315,19 @@ console.log(profile.name, updated.name); // 小美 小安
 **選項與逐項解析**
 
 - A｜querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。
-  - 解析：這項說法在描述「DOM 查詢」：querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。題目問的是「陣列轉換與篩選」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 查詢」：querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。本題問「陣列轉換與篩選」，因此這項規則不能回答本題。
 - B｜textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。
-  - 解析：這項說法在描述「DOM 文字與類別操作」：textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。題目問的是「陣列轉換與篩選」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 文字與類別操作」：textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。本題問「陣列轉換與篩選」，因此這項規則不能回答本題。
 - C｜createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。
-  - 解析：這項說法在描述「DOM 節點建立」：createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。題目問的是「陣列轉換與篩選」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 節點建立」：createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。本題問「陣列轉換與篩選」，因此這項規則不能回答本題。
 - D（正確答案）｜處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。
-  - 解析：正確。處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。這是「陣列轉換與篩選」要掌握的核心做法。
+  - 解析：正確。處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。
 
-**題目解析** 處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。判斷時要看敘述是否直接說明「陣列轉換與篩選」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 處理商品或成績清單時，map 用來轉換、filter 用來篩選、find 用來尋找單筆資料。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「陣列轉換與篩選」時，使用了哪段程式碼？
+**題目** 要以 const 宣告 affordable，並以 products.filter((item) => item.price < 10) 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -8343,15 +8343,15 @@ console.log(affordable.map((item) => item.name)); // ["筆記本"]
 **選項與逐項解析**
 
 - A（正確答案）｜const affordable = products.filter((item) => item.price < 10);
-  - 解析：正確。此段會以 const 宣告 affordable，並以 products.filter((item) => item.price < 10) 作為初始值，正是題目範例中對應「陣列轉換與篩選」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 affordable，並以 products.filter((item) => item.price < 10) 作為初始值。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列轉換與篩選」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列轉換與篩選」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「陣列轉換與篩選」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const affordable = products.filter((item) => item.price < 10); 會以 const 宣告 affordable，並以 products.filter((item) => item.price < 10) 作為初始值，因此符合題目指定的操作。
+**題目解析** const affordable = products.filter((item) => item.price < 10); 會以 const 宣告 affordable，並以 products.filter((item) => item.price < 10) 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -8446,19 +8446,19 @@ console.log(affordable.map((item) => item.name)); // ["筆記本"]
 **選項與逐項解析**
 
 - A（正確答案）｜querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。
-  - 解析：正確。querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。這是「DOM 查詢」要掌握的核心做法。
+  - 解析：正確。querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。
 - B｜textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。
-  - 解析：這項說法在描述「DOM 文字與類別操作」：textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。題目問的是「DOM 查詢」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 文字與類別操作」：textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。本題問「DOM 查詢」，因此這項規則不能回答本題。
 - C｜createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。
-  - 解析：這項說法在描述「DOM 節點建立」：createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。題目問的是「DOM 查詢」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 節點建立」：createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。本題問「DOM 查詢」，因此這項規則不能回答本題。
 - D｜addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。
-  - 解析：這項說法在描述「DOM 事件處理」：addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。題目問的是「DOM 查詢」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 事件處理」：addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。本題問「DOM 查詢」，因此這項規則不能回答本題。
 
-**題目解析** querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。判斷時要看敘述是否直接說明「DOM 查詢」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** querySelector 回傳第一個匹配的 DOM 元素或 null，querySelectorAll 回傳靜態 NodeList。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「DOM 查詢」的核心操作？
+**題目** 要以 const 宣告 buttons，並以 document.querySelectorAll("button") 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -8474,15 +8474,15 @@ console.log(heading.textContent, buttons.length); // 課程 1
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 查詢」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B（正確答案）｜const buttons = document.querySelectorAll("button");
-  - 解析：正確。此段會以 const 宣告 buttons，並以 document.querySelectorAll("button") 作為初始值，正是題目範例中對應「DOM 查詢」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 buttons，並以 document.querySelectorAll("button") 作為初始值。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 查詢」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 查詢」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const buttons = document.querySelectorAll("button"); 會以 const 宣告 buttons，並以 document.querySelectorAll("button") 作為初始值，因此符合題目指定的操作。
+**題目解析** const buttons = document.querySelectorAll("button"); 會以 const 宣告 buttons，並以 document.querySelectorAll("button") 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -8577,19 +8577,19 @@ console.log(heading.textContent, buttons.length); // 課程 1
 **選項與逐項解析**
 
 - A｜createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。
-  - 解析：這項說法在描述「DOM 節點建立」：createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。題目問的是「DOM 文字與類別操作」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 節點建立」：createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。本題問「DOM 文字與類別操作」，因此這項規則不能回答本題。
 - B（正確答案）｜textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。
-  - 解析：正確。textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。這是「DOM 文字與類別操作」要掌握的核心做法。
+  - 解析：正確。textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。
 - C｜addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。
-  - 解析：這項說法在描述「DOM 事件處理」：addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。題目問的是「DOM 文字與類別操作」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 事件處理」：addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。本題問「DOM 文字與類別操作」，因此這項規則不能回答本題。
 - D｜用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。
-  - 解析：這項說法在描述「表單提交與預設行為」：用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。題目問的是「DOM 文字與類別操作」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「表單提交與預設行為」：用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。本題問「DOM 文字與類別操作」，因此這項規則不能回答本題。
 
-**題目解析** textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。判斷時要看敘述是否直接說明「DOM 文字與類別操作」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** textContent 設定純文字，value 讀寫表單欄位值，classList 可新增、移除或切換 CSS 類別。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「DOM 文字與類別操作」？
+**題目** 要以 const 宣告 output，並以 document.querySelector("#output") 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -8605,15 +8605,15 @@ console.log(output.textContent); // 已完成
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 文字與類別操作」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 文字與類別操作」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜const output = document.querySelector("#output");
-  - 解析：正確。此段會以 const 宣告 output，並以 document.querySelector("#output") 作為初始值，正是題目範例中對應「DOM 文字與類別操作」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 output，並以 document.querySelector("#output") 作為初始值。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 文字與類別操作」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const output = document.querySelector("#output"); 會以 const 宣告 output，並以 document.querySelector("#output") 作為初始值，因此符合題目指定的操作。
+**題目解析** const output = document.querySelector("#output"); 會以 const 宣告 output，並以 document.querySelector("#output") 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -8708,19 +8708,19 @@ console.log(output.textContent); // 已完成
 **選項與逐項解析**
 
 - A｜addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。
-  - 解析：這項說法在描述「DOM 事件處理」：addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。題目問的是「DOM 節點建立」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「DOM 事件處理」：addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。本題問「DOM 節點建立」，因此這項規則不能回答本題。
 - B｜用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。
-  - 解析：這項說法在描述「表單提交與預設行為」：用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。題目問的是「DOM 節點建立」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「表單提交與預設行為」：用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。本題問「DOM 節點建立」，因此這項規則不能回答本題。
 - C（正確答案）｜createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。
-  - 解析：正確。createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。這是「DOM 節點建立」要掌握的核心做法。
+  - 解析：正確。createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。
 - D｜依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。
-  - 解析：這項說法在描述「事件驅動的 DOM 更新」：依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。題目問的是「DOM 節點建立」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「事件驅動的 DOM 更新」：依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。本題問「DOM 節點建立」，因此這項規則不能回答本題。
 
-**題目解析** createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。判斷時要看敘述是否直接說明「DOM 節點建立」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** createElement 建立尚未掛入頁面的節點，append 將節點加入父元素，remove 移除現有節點。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「DOM 節點建立」？
+**題目** 要以 const 宣告 item，並以 document.createElement("li") 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -8736,15 +8736,15 @@ document.querySelector("#topics").append(item);
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 節點建立」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 節點建立」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 節點建立」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D（正確答案）｜const item = document.createElement("li");
-  - 解析：正確。此段會以 const 宣告 item，並以 document.createElement("li") 作為初始值，正是題目範例中對應「DOM 節點建立」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 item，並以 document.createElement("li") 作為初始值。
 
-**題目解析** const item = document.createElement("li"); 會以 const 宣告 item，並以 document.createElement("li") 作為初始值，因此符合題目指定的操作。
+**題目解析** const item = document.createElement("li"); 會以 const 宣告 item，並以 document.createElement("li") 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -8839,19 +8839,19 @@ document.querySelector("#topics").append(item);
 **選項與逐項解析**
 
 - A｜用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。
-  - 解析：這項說法在描述「表單提交與預設行為」：用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。題目問的是「DOM 事件處理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「表單提交與預設行為」：用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。本題問「DOM 事件處理」，因此這項規則不能回答本題。
 - B｜依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。
-  - 解析：這項說法在描述「事件驅動的 DOM 更新」：依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。題目問的是「DOM 事件處理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「事件驅動的 DOM 更新」：依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。本題問「DOM 事件處理」，因此這項規則不能回答本題。
 - C｜ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。
-  - 解析：這項說法在描述「ECMAScript 模組」：ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。題目問的是「DOM 事件處理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「ECMAScript 模組」：ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。本題問「DOM 事件處理」，因此這項規則不能回答本題。
 - D（正確答案）｜addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。
-  - 解析：正確。addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。這是「DOM 事件處理」要掌握的核心做法。
+  - 解析：正確。addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。
 
-**題目解析** addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。判斷時要看敘述是否直接說明「DOM 事件處理」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** addEventListener 註冊 click、input 或 change 等事件處理函式，不會取代其他監聽器。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「DOM 事件處理」的具體例子？
+**題目** 要以 const 宣告 button，並以 document.querySelector("#save") 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -8868,15 +8868,15 @@ button.addEventListener("click", (event) => {
 **選項與逐項解析**
 
 - A（正確答案）｜const button = document.querySelector("#save");
-  - 解析：正確。此段會以 const 宣告 button，並以 document.querySelector("#save") 作為初始值，正是題目範例中對應「DOM 事件處理」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 button，並以 document.querySelector("#save") 作為初始值。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 事件處理」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 事件處理」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「DOM 事件處理」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const button = document.querySelector("#save"); 會以 const 宣告 button，並以 document.querySelector("#save") 作為初始值，因此符合題目指定的操作。
+**題目解析** const button = document.querySelector("#save"); 會以 const 宣告 button，並以 document.querySelector("#save") 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -8974,19 +8974,19 @@ button.addEventListener("click", (event) => {
 **選項與逐項解析**
 
 - A（正確答案）｜用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。
-  - 解析：正確。用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。這是「表單提交與預設行為」要掌握的核心做法。
+  - 解析：正確。用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。
 - B｜依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。
-  - 解析：這項說法在描述「事件驅動的 DOM 更新」：依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。題目問的是「表單提交與預設行為」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「事件驅動的 DOM 更新」：依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。本題問「表單提交與預設行為」，因此這項規則不能回答本題。
 - C｜ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。
-  - 解析：這項說法在描述「ECMAScript 模組」：ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。題目問的是「表單提交與預設行為」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「ECMAScript 模組」：ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。本題問「表單提交與預設行為」，因此這項規則不能回答本題。
 - D｜JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。
-  - 解析：這項說法在描述「JSON 序列化與網頁儲存空間」：JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。題目問的是「表單提交與預設行為」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JSON 序列化與網頁儲存空間」：JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。本題問「表單提交與預設行為」，因此這項規則不能回答本題。
 
-**題目解析** 用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。判斷時要看敘述是否直接說明「表單提交與預設行為」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 用 submit 事件處理表單，要改由程式接手時呼叫 preventDefault，再驗證 event.target 的欄位值。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「表單提交與預設行為」時，使用了哪段程式碼？
+**題目** 要送出不會重新載入頁面，FormData 讀取 name 欄位後印出小安，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -9008,15 +9008,15 @@ form.addEventListener("submit", (event) => {
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「表單提交與預設行為」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B（正確答案）｜<form id="profile-form">
-  - 解析：正確。此段會送出不會重新載入頁面，FormData 讀取 name 欄位後印出小安，正是題目範例中對應「表單提交與預設行為」的操作。
+  - 解析：正確。這段 JavaScript 會送出不會重新載入頁面，FormData 讀取 name 欄位後印出小安。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「表單提交與預設行為」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「表單提交與預設行為」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** <form id="profile-form"> 會送出不會重新載入頁面，FormData 讀取 name 欄位後印出小安，因此符合題目指定的操作。
+**題目解析** <form id="profile-form"> 會送出不會重新載入頁面，FormData 讀取 name 欄位後印出小安。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -9129,19 +9129,19 @@ form.addEventListener("submit", (event) => {
 **選項與逐項解析**
 
 - A｜ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。
-  - 解析：這項說法在描述「ECMAScript 模組」：ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。題目問的是「事件驅動的 DOM 更新」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「ECMAScript 模組」：ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。本題問「事件驅動的 DOM 更新」，因此這項規則不能回答本題。
 - B（正確答案）｜依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。
-  - 解析：正確。依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。這是「事件驅動的 DOM 更新」要掌握的核心做法。
+  - 解析：正確。依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。
 - C｜JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。
-  - 解析：這項說法在描述「JSON 序列化與網頁儲存空間」：JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。題目問的是「事件驅動的 DOM 更新」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JSON 序列化與網頁儲存空間」：JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。本題問「事件驅動的 DOM 更新」，因此這項規則不能回答本題。
 - D｜Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。
-  - 解析：這項說法在描述「非同步程式設計與期約」：Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。題目問的是「事件驅動的 DOM 更新」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步程式設計與期約」：Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。本題問「事件驅動的 DOM 更新」，因此這項規則不能回答本題。
 
-**題目解析** 依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。判斷時要看敘述是否直接說明「事件驅動的 DOM 更新」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 依事件更新相應資料和 DOM 狀態，並明確處理動態元件的新增與刪除。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「事件驅動的 DOM 更新」的核心操作？
+**題目** 要以 let 宣告 count，並以 0 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -9162,15 +9162,15 @@ button.addEventListener("click", () => {
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「事件驅動的 DOM 更新」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「事件驅動的 DOM 更新」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜let count = 0;
-  - 解析：正確。此段會以 let 宣告 count，並以 0 作為初始值，正是題目範例中對應「事件驅動的 DOM 更新」的操作。
+  - 解析：正確。這段 JavaScript 會以 let 宣告 count，並以 0 作為初始值。
 - D｜const learner = { name: "小安" };
-  - 解析：此段會以 const 宣告 learner，並將物件指定給它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「事件驅動的 DOM 更新」的題目目標。
+  - 解析：這段 JavaScript 會以 const 宣告 learner，並將物件指定給它。
 
-**題目解析** let count = 0; 會以 let 宣告 count，並以 0 作為初始值，因此符合題目指定的操作。
+**題目解析** let count = 0; 會以 let 宣告 count，並以 0 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -9280,19 +9280,19 @@ button.addEventListener("click", () => {
 **選項與逐項解析**
 
 - A｜JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。
-  - 解析：這項說法在描述「JSON 序列化與網頁儲存空間」：JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。題目問的是「ECMAScript 模組」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JSON 序列化與網頁儲存空間」：JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。本題問「ECMAScript 模組」，因此這項規則不能回答本題。
 - B｜Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。
-  - 解析：這項說法在描述「非同步程式設計與期約」：Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。題目問的是「ECMAScript 模組」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步程式設計與期約」：Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。本題問「ECMAScript 模組」，因此這項規則不能回答本題。
 - C（正確答案）｜ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。
-  - 解析：正確。ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。這是「ECMAScript 模組」要掌握的核心做法。
+  - 解析：正確。ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。
 - D｜fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。
-  - 解析：這項說法在描述「Fetch API 與 HTTP 回應」：fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。題目問的是「ECMAScript 模組」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Fetch API 與 HTTP 回應」：fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。本題問「ECMAScript 模組」，因此這項規則不能回答本題。
 
-**題目解析** ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。判斷時要看敘述是否直接說明「ECMAScript 模組」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** ES module 透過 export 提供可重用值，並依模組路徑 import，default 和 named export 的匯入語法不同。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「ECMAScript 模組」？
+**題目** 要 add 可由另一個模組具名匯入，add(2, 3) 的回傳值為 5，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -9304,15 +9304,15 @@ export function add(a, b) { return a + b; }
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「ECMAScript 模組」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「ECMAScript 模組」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「ECMAScript 模組」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D（正確答案）｜export function add(a, b) { return a + b; }
-  - 解析：正確。此段會 add 可由另一個模組具名匯入，add(2, 3) 的回傳值為 5，正是題目範例中對應「ECMAScript 模組」的操作。
+  - 解析：正確。這段 JavaScript 會 add 可由另一個模組具名匯入，add(2, 3) 的回傳值為 5。
 
-**題目解析** export function add(a, b) { return a + b; } 會 add 可由另一個模組具名匯入，add(2, 3) 的回傳值為 5，因此符合題目指定的操作。
+**題目解析** export function add(a, b) { return a + b; } 會 add 可由另一個模組具名匯入，add(2, 3) 的回傳值為 5。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -9395,19 +9395,19 @@ export function add(a, b) { return a + b; }
 **選項與逐項解析**
 
 - A｜Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。
-  - 解析：這項說法在描述「非同步程式設計與期約」：Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。題目問的是「JSON 序列化與網頁儲存空間」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步程式設計與期約」：Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。本題問「JSON 序列化與網頁儲存空間」，因此這項規則不能回答本題。
 - B｜fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。
-  - 解析：這項說法在描述「Fetch API 與 HTTP 回應」：fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。題目問的是「JSON 序列化與網頁儲存空間」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Fetch API 與 HTTP 回應」：fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。本題問「JSON 序列化與網頁儲存空間」，因此這項規則不能回答本題。
 - C｜try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。
-  - 解析：這項說法在描述「例外處理與介面狀態」：try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。題目問的是「JSON 序列化與網頁儲存空間」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「例外處理與介面狀態」：try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。本題問「JSON 序列化與網頁儲存空間」，因此這項規則不能回答本題。
 - D（正確答案）｜JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。
-  - 解析：正確。JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。這是「JSON 序列化與網頁儲存空間」要掌握的核心做法。
+  - 解析：正確。JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。
 
-**題目解析** JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。判斷時要看敘述是否直接說明「JSON 序列化與網頁儲存空間」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** JSON.stringify 將 JavaScript 資料轉成 JSON 字串，JSON.parse 將 JSON 字串還原成資料，localStorage 儲存字串。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「JSON 序列化與網頁儲存空間」？
+**題目** 要以 const 宣告 data，並以 JSON.parse(localStorage.getItem("progress")) 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -9419,15 +9419,15 @@ const data = JSON.parse(localStorage.getItem("progress"));
 **選項與逐項解析**
 
 - A（正確答案）｜const data = JSON.parse(localStorage.getItem("progress"));
-  - 解析：正確。此段會以 const 宣告 data，並以 JSON.parse(localStorage.getItem("progress")) 作為初始值，正是題目範例中對應「JSON 序列化與網頁儲存空間」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 data，並以 JSON.parse(localStorage.getItem("progress")) 作為初始值。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JSON 序列化與網頁儲存空間」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JSON 序列化與網頁儲存空間」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JSON 序列化與網頁儲存空間」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const data = JSON.parse(localStorage.getItem("progress")); 會以 const 宣告 data，並以 JSON.parse(localStorage.getItem("progress")) 作為初始值，因此符合題目指定的操作。
+**題目解析** const data = JSON.parse(localStorage.getItem("progress")); 會以 const 宣告 data，並以 JSON.parse(localStorage.getItem("progress")) 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -9510,19 +9510,19 @@ const data = JSON.parse(localStorage.getItem("progress"));
 **選項與逐項解析**
 
 - A（正確答案）｜Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。
-  - 解析：正確。Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。這是「非同步程式設計與期約」要掌握的核心做法。
+  - 解析：正確。Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。
 - B｜fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。
-  - 解析：這項說法在描述「Fetch API 與 HTTP 回應」：fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。題目問的是「非同步程式設計與期約」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Fetch API 與 HTTP 回應」：fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。本題問「非同步程式設計與期約」，因此這項規則不能回答本題。
 - C｜try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。
-  - 解析：這項說法在描述「例外處理與介面狀態」：try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。題目問的是「非同步程式設計與期約」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「例外處理與介面狀態」：try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。本題問「非同步程式設計與期約」，因此這項規則不能回答本題。
 - D｜搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。
-  - 解析：這項說法在描述「非同步搜尋應用程式」：搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。題目問的是「非同步程式設計與期約」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步搜尋應用程式」：搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。本題問「非同步程式設計與期約」，因此這項規則不能回答本題。
 
-**題目解析** Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。判斷時要看敘述是否直接說明「非同步程式設計與期約」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** Promise 表示稍後才會完成的結果，async 函式回傳 Promise，await 會在該非同步函式中等待結果。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「非同步程式設計與期約」的具體例子？
+**題目** 要結束目前函式，並把 `${message}，可以顯示畫面` 作為回傳值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -9542,15 +9542,15 @@ load().then(console.log); // 資料已準備好，可以顯示畫面
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步程式設計與期約」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B（正確答案）｜return `${message}，可以顯示畫面`;
-  - 解析：正確。此段會結束目前函式，並把 `${message}，可以顯示畫面` 作為回傳值，正是題目範例中對應「非同步程式設計與期約」的操作。
+  - 解析：正確。這段 JavaScript 會結束目前函式，並把 `${message}，可以顯示畫面` 作為回傳值。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步程式設計與期約」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步程式設計與期約」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** return `${message}，可以顯示畫面`; 會結束目前函式，並把 `${message}，可以顯示畫面` 作為回傳值，因此符合題目指定的操作。
+**題目解析** return `${message}，可以顯示畫面`; 會結束目前函式，並把 `${message}，可以顯示畫面` 作為回傳值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -9657,19 +9657,19 @@ load().then(console.log); // 資料已準備好，可以顯示畫面
 **選項與逐項解析**
 
 - A｜try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。
-  - 解析：這項說法在描述「例外處理與介面狀態」：try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。題目問的是「Fetch API 與 HTTP 回應」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「例外處理與介面狀態」：try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。本題問「Fetch API 與 HTTP 回應」，因此這項規則不能回答本題。
 - B（正確答案）｜fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。
-  - 解析：正確。fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。這是「Fetch API 與 HTTP 回應」要掌握的核心做法。
+  - 解析：正確。fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。
 - C｜搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。
-  - 解析：這項說法在描述「非同步搜尋應用程式」：搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。題目問的是「Fetch API 與 HTTP 回應」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步搜尋應用程式」：搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。本題問「Fetch API 與 HTTP 回應」，因此這項規則不能回答本題。
 - D｜瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。
-  - 解析：這項說法在描述「瀏覽器中的 JavaScript 執行」：瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。題目問的是「Fetch API 與 HTTP 回應」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「瀏覽器中的 JavaScript 執行」：瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。本題問「Fetch API 與 HTTP 回應」，因此這項規則不能回答本題。
 
-**題目解析** fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。判斷時要看敘述是否直接說明「Fetch API 與 HTTP 回應」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** fetch 傳送 HTTP 請求並回傳 Promise<Response>，HTTP 404 或 500 通常仍會完成為 Response，應先檢查 response.ok，再用 await response.json() 解析內容。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「Fetch API 與 HTTP 回應」時，使用了哪段程式碼？
+**題目** 要以 const 宣告 response，並以 await fetch("/api/items") 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -9690,15 +9690,15 @@ loadItems().then(console.log).catch(console.error);
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Fetch API 與 HTTP 回應」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Fetch API 與 HTTP 回應」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C（正確答案）｜const response = await fetch("/api/items");
-  - 解析：正確。此段會以 const 宣告 response，並以 await fetch("/api/items") 作為初始值，正是題目範例中對應「Fetch API 與 HTTP 回應」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 response，並以 await fetch("/api/items") 作為初始值。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Fetch API 與 HTTP 回應」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const response = await fetch("/api/items"); 會以 const 宣告 response，並以 await fetch("/api/items") 作為初始值，因此符合題目指定的操作。
+**題目解析** const response = await fetch("/api/items"); 會以 const 宣告 response，並以 await fetch("/api/items") 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -9808,19 +9808,19 @@ loadItems().then(console.log).catch(console.error);
 **選項與逐項解析**
 
 - A｜搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。
-  - 解析：這項說法在描述「非同步搜尋應用程式」：搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。題目問的是「例外處理與介面狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步搜尋應用程式」：搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。本題問「例外處理與介面狀態」，因此這項規則不能回答本題。
 - B｜瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。
-  - 解析：這項說法在描述「瀏覽器中的 JavaScript 執行」：瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。題目問的是「例外處理與介面狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「瀏覽器中的 JavaScript 執行」：瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。本題問「例外處理與介面狀態」，因此這項規則不能回答本題。
 - C（正確答案）｜try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。
-  - 解析：正確。try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。這是「例外處理與介面狀態」要掌握的核心做法。
+  - 解析：正確。try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。
 - D｜let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。
-  - 解析：這項說法在描述「變數宣告與綁定」：let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。題目問的是「例外處理與介面狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「變數宣告與綁定」：let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。本題問「例外處理與介面狀態」，因此這項規則不能回答本題。
 
-**題目解析** try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。判斷時要看敘述是否直接說明「例外處理與介面狀態」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** try/catch 會捕捉同步拋出的錯誤，以及在 try 中 await 或 return 的 rejected Promise，finally 適合清除載入狀態。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「例外處理與介面狀態」的核心操作？
+**題目** 要等待 Promise 完成後再取得結果或繼續執行，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -9848,15 +9848,15 @@ submitForm();
 **選項與逐項解析**
 
 - A｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「例外處理與介面狀態」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - B｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「例外處理與介面狀態」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - C｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「例外處理與介面狀態」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 - D（正確答案）｜await save();
-  - 解析：正確。此段會等待 Promise 完成後再取得結果或繼續執行，正是題目範例中對應「例外處理與介面狀態」的操作。
+  - 解析：正確。這段 JavaScript 會等待 Promise 完成後再取得結果或繼續執行。
 
-**題目解析** await save(); 會等待 Promise 完成後再取得結果或繼續執行，因此符合題目指定的操作。
+**題目解析** await save(); 會等待 Promise 完成後再取得結果或繼續執行。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -9987,19 +9987,19 @@ submitForm();
 **選項與逐項解析**
 
 - A｜瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。
-  - 解析：這項說法在描述「瀏覽器中的 JavaScript 執行」：瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。題目問的是「非同步搜尋應用程式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「瀏覽器中的 JavaScript 執行」：瀏覽器會執行由 script 載入的 JavaScript，console.log 可將值輸出到開發者主控台檢查。本題問「非同步搜尋應用程式」，因此這項規則不能回答本題。
 - B｜let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。
-  - 解析：這項說法在描述「變數宣告與綁定」：let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。題目問的是「非同步搜尋應用程式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「變數宣告與綁定」：let 和 const 綁定在區塊作用域，const 禁止重新指定綁定，但不會讓物件內容不可變，var 以函式作用域為主，並有不同的提升與重複宣告行為。本題問「非同步搜尋應用程式」，因此這項規則不能回答本題。
 - C｜JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。
-  - 解析：這項說法在描述「JavaScript 基本型別」：JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。題目問的是「非同步搜尋應用程式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JavaScript 基本型別」：JavaScript 的基本型別包含 string、number、boolean、null、undefined、bigint 和 symbol，String、Number、Boolean 是對應的內建建構函式名稱，不是基本型別名稱。null 表示刻意的空值，undefined 常表示尚未指定值。本題問「非同步搜尋應用程式」，因此這項規則不能回答本題。
 - D（正確答案）｜搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。
-  - 解析：正確。搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。這是「非同步搜尋應用程式」要掌握的核心做法。
+  - 解析：正確。搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。
 
-**題目解析** 搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。判斷時要看敘述是否直接說明「非同步搜尋應用程式」的核心規則，而不是只看它是否也屬於 JavaScript。
+**題目解析** 搜尋功能需編碼查詢、等待 fetch、檢查 HTTP 狀態、解析 JSON、篩選結果並更新畫面，收藏清單應同步更新資料與儲存內容。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「非同步搜尋應用程式」？
+**題目** 要以 const 宣告 products，並以 await response.json() 作為初始值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -10056,15 +10056,15 @@ searchProducts("鍵盤");
 **選項與逐項解析**
 
 - A（正確答案）｜const products = await response.json();
-  - 解析：正確。此段會以 const 宣告 products，並以 await response.json() 作為初始值，正是題目範例中對應「非同步搜尋應用程式」的操作。
+  - 解析：正確。這段 JavaScript 會以 const 宣告 products，並以 await response.json() 作為初始值。
 - B｜<script src="app.js" defer></script>
-  - 解析：此段會載入 app.js，並等 HTML 解析完成後才執行。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步搜尋應用程式」的題目目標。
+  - 解析：這段 JavaScript 會載入 app.js，並等 HTML 解析完成後才執行。
 - C｜console.log("頁面已載入");
-  - 解析：此段會把括號中的值輸出到瀏覽器主控台。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步搜尋應用程式」的題目目標。
+  - 解析：這段 JavaScript 會把括號中的值輸出到瀏覽器主控台。
 - D｜let score = 0;
-  - 解析：此段會以 let 宣告 score，並以 0 作為初始值。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步搜尋應用程式」的題目目標。
+  - 解析：這段 JavaScript 會以 let 宣告 score，並以 0 作為初始值。
 
-**題目解析** const products = await response.json(); 會以 const 宣告 products，並以 await response.json() 作為初始值，因此符合題目指定的操作。
+**題目解析** const products = await response.json(); 會以 const 宣告 products，並以 await response.json() 作為初始值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -10284,19 +10284,19 @@ searchProducts("鍵盤");
 **選項與逐項解析**
 
 - A（正確答案）｜React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。
-  - 解析：正確。React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。這是「元件化使用者介面」要掌握的核心做法。
+  - 解析：正確。React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。
 - B｜JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。
-  - 解析：這項說法在描述「JSX 語法」：JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。題目問的是「元件化使用者介面」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JSX 語法」：JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。本題問「元件化使用者介面」，因此這項規則不能回答本題。
 - C｜函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。
-  - 解析：這項說法在描述「函式元件」：函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。題目問的是「元件化使用者介面」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式元件」：函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。本題問「元件化使用者介面」，因此這項規則不能回答本題。
 - D｜父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。
-  - 解析：這項說法在描述「props 與巢狀內容」：父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。題目問的是「元件化使用者介面」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「props 與巢狀內容」：父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。本題問「元件化使用者介面」，因此這項規則不能回答本題。
 
-**題目解析** React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。判斷時要看敘述是否直接說明「元件化使用者介面」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「元件化使用者介面」？
+**題目** 要宣告一個大寫開頭的 React 函式元件，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -10308,15 +10308,15 @@ export default App;
 **選項與逐項解析**
 
 - A｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「元件化使用者介面」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - B（正確答案）｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：正確。此段會宣告一個大寫開頭的 React 函式元件，正是題目範例中對應「元件化使用者介面」的操作。
+  - 解析：正確。這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - C｜return <article><h2>HTML 入門</h2></article>;
-  - 解析：此段會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「元件化使用者介面」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容。
 - D｜return <section><h2>{name}</h2>{children}</section>;
-  - 解析：此段會回傳 JSX 畫面，並用 section 分組同一主題的標題與內容。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「元件化使用者介面」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 畫面，並用 section 分組同一主題的標題與內容。
 
-**題目解析** function App() { return <h1>課程首頁</h1>; } 會宣告一個大寫開頭的 React 函式元件，因此符合題目指定的操作。
+**題目解析** function App() { return <h1>課程首頁</h1>; } 會宣告一個大寫開頭的 React 函式元件。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -10399,19 +10399,19 @@ export default App;
 **選項與逐項解析**
 
 - A｜函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。
-  - 解析：這項說法在描述「函式元件」：函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。題目問的是「JSX 語法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式元件」：函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。本題問「JSX 語法」，因此這項規則不能回答本題。
 - B（正確答案）｜JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。
-  - 解析：正確。JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。這是「JSX 語法」要掌握的核心做法。
+  - 解析：正確。JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。
 - C｜父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。
-  - 解析：這項說法在描述「props 與巢狀內容」：父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。題目問的是「JSX 語法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「props 與巢狀內容」：父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。本題問「JSX 語法」，因此這項規則不能回答本題。
 - D｜可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。
-  - 解析：這項說法在描述「可重用元件設計」：可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。題目問的是「JSX 語法」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「可重用元件設計」：可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。本題問「JSX 語法」，因此這項規則不能回答本題。
 
-**題目解析** JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。判斷時要看敘述是否直接說明「JSX 語法」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「JSX 語法」的具體例子？
+**題目** 要回傳 JSX 標題，讓 React 將標題內容呈現在畫面上，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -10424,15 +10424,15 @@ function Title({ name }) {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JSX 語法」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JSX 語法」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C（正確答案）｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：正確。此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上，正是題目範例中對應「JSX 語法」的操作。
+  - 解析：正確。這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - D｜return <article><h2>HTML 入門</h2></article>;
-  - 解析：此段會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「JSX 語法」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容。
 
-**題目解析** return <><h1 className="title">{name}</h1><p>歡迎</p></>; 會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上，因此符合題目指定的操作。
+**題目解析** return <><h1 className="title">{name}</h1><p>歡迎</p></>; 會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -10518,19 +10518,19 @@ function Title({ name }) {
 **選項與逐項解析**
 
 - A｜父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。
-  - 解析：這項說法在描述「props 與巢狀內容」：父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。題目問的是「函式元件」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「props 與巢狀內容」：父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。本題問「函式元件」，因此這項規則不能回答本題。
 - B｜可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。
-  - 解析：這項說法在描述「可重用元件設計」：可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。題目問的是「函式元件」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「可重用元件設計」：可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。本題問「函式元件」，因此這項規則不能回答本題。
 - C（正確答案）｜函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。
-  - 解析：正確。函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。這是「函式元件」要掌握的核心做法。
+  - 解析：正確。函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。
 - D｜用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。
-  - 解析：這項說法在描述「條件式渲染」：用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。題目問的是「函式元件」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「條件式渲染」：用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。本題問「函式元件」，因此這項規則不能回答本題。
 
-**題目解析** 函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。判斷時要看敘述是否直接說明「函式元件」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「函式元件」時，使用了哪段程式碼？
+**題目** 要回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -10543,15 +10543,15 @@ function CourseCard() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式元件」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式元件」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「函式元件」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - D（正確答案）｜return <article><h2>HTML 入門</h2></article>;
-  - 解析：正確。此段會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容，正是題目範例中對應「函式元件」的操作。
+  - 解析：正確。這段 React 程式碼會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容。
 
-**題目解析** return <article><h2>HTML 入門</h2></article>; 會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容，因此符合題目指定的操作。
+**題目解析** return <article><h2>HTML 入門</h2></article>; 會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -10637,19 +10637,19 @@ function CourseCard() {
 **選項與逐項解析**
 
 - A｜可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。
-  - 解析：這項說法在描述「可重用元件設計」：可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。題目問的是「props 與巢狀內容」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「可重用元件設計」：可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。本題問「props 與巢狀內容」，因此這項規則不能回答本題。
 - B｜用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。
-  - 解析：這項說法在描述「條件式渲染」：用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。題目問的是「props 與巢狀內容」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「條件式渲染」：用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。本題問「props 與巢狀內容」，因此這項規則不能回答本題。
 - C｜可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。
-  - 解析：這項說法在描述「列表渲染與識別鍵」：可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。題目問的是「props 與巢狀內容」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「列表渲染與識別鍵」：可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。本題問「props 與巢狀內容」，因此這項規則不能回答本題。
 - D（正確答案）｜父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。
-  - 解析：正確。父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。這是「props 與巢狀內容」要掌握的核心做法。
+  - 解析：正確。父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。
 
-**題目解析** 父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。判斷時要看敘述是否直接說明「props 與巢狀內容」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 父元件以唯讀 props 傳值給子元件，children 代表元件標籤之間的巢狀內容。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「props 與巢狀內容」的核心操作？
+**題目** 要回傳 JSX 畫面，並用 section 分組同一主題的標題與內容，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -10662,15 +10662,15 @@ function Greeting({ name, children }) {
 **選項與逐項解析**
 
 - A（正確答案）｜return <section><h2>{name}</h2>{children}</section>;
-  - 解析：正確。此段會回傳 JSX 畫面，並用 section 分組同一主題的標題與內容，正是題目範例中對應「props 與巢狀內容」的操作。
+  - 解析：正確。這段 React 程式碼會回傳 JSX 畫面，並用 section 分組同一主題的標題與內容。
 - B｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「props 與巢狀內容」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「props 與巢狀內容」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「props 與巢狀內容」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** return <section><h2>{name}</h2>{children}</section>; 會回傳 JSX 畫面，並用 section 分組同一主題的標題與內容，因此符合題目指定的操作。
+**題目解析** return <section><h2>{name}</h2>{children}</section>; 會回傳 JSX 畫面，並用 section 分組同一主題的標題與內容。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -10756,19 +10756,19 @@ function Greeting({ name, children }) {
 **選項與逐項解析**
 
 - A（正確答案）｜可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。
-  - 解析：正確。可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。這是「可重用元件設計」要掌握的核心做法。
+  - 解析：正確。可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。
 - B｜用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。
-  - 解析：這項說法在描述「條件式渲染」：用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。題目問的是「可重用元件設計」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「條件式渲染」：用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。本題問「可重用元件設計」，因此這項規則不能回答本題。
 - C｜可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。
-  - 解析：這項說法在描述「列表渲染與識別鍵」：可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。題目問的是「可重用元件設計」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「列表渲染與識別鍵」：可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。本題問「可重用元件設計」，因此這項規則不能回答本題。
 - D｜使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。
-  - 解析：這項說法在描述「React 事件處理」：使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。題目問的是「可重用元件設計」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 事件處理」：使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。本題問「可重用元件設計」，因此這項規則不能回答本題。
 
-**題目解析** 可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。判斷時要看敘述是否直接說明「可重用元件設計」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 可重用商品卡片透過 props 接收各商品資料，並以相同結構呈現不同商品。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「可重用元件設計」？
+**題目** 要回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -10781,15 +10781,15 @@ function ProductCard({ product }) {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「可重用元件設計」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B（正確答案）｜return <article><h2>{product.name}</h2><p>{product.price}</p></article>;
-  - 解析：正確。此段會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容，正是題目範例中對應「可重用元件設計」的操作。
+  - 解析：正確。這段 React 程式碼會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「可重用元件設計」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「可重用元件設計」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** return <article><h2>{product.name}</h2><p>{product.price}</p></article>; 會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容，因此符合題目指定的操作。
+**題目解析** return <article><h2>{product.name}</h2><p>{product.price}</p></article>; 會回傳 JSX 畫面，並用 article 標示可獨立閱讀的內容。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -10875,19 +10875,19 @@ function ProductCard({ product }) {
 **選項與逐項解析**
 
 - A｜可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。
-  - 解析：這項說法在描述「列表渲染與識別鍵」：可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。題目問的是「條件式渲染」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「列表渲染與識別鍵」：可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。本題問「條件式渲染」，因此這項規則不能回答本題。
 - B（正確答案）｜用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。
-  - 解析：正確。用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。這是「條件式渲染」要掌握的核心做法。
+  - 解析：正確。用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。
 - C｜使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。
-  - 解析：這項說法在描述「React 事件處理」：使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。題目問的是「條件式渲染」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 事件處理」：使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。本題問「條件式渲染」，因此這項規則不能回答本題。
 - D｜useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。
-  - 解析：這項說法在描述「狀態與渲染」：useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。題目問的是「條件式渲染」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「狀態與渲染」：useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。本題問「條件式渲染」，因此這項規則不能回答本題。
 
-**題目解析** 用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。判斷時要看敘述是否直接說明「條件式渲染」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 用 JavaScript 條件或三元運算子，依目前狀態選擇要呈現的介面。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「條件式渲染」？
+**題目** 要 isReady 為 true 時顯示測驗內容，否則顯示尚未開放提示，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -10907,15 +10907,15 @@ function QuizEntry({ isReady }) {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「條件式渲染」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「條件式渲染」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C（正確答案）｜if (isReady) return <Quiz />;
-  - 解析：正確。此段會 isReady 為 true 時顯示測驗內容，否則顯示尚未開放提示，正是題目範例中對應「條件式渲染」的操作。
+  - 解析：正確。這段 React 程式碼會 isReady 為 true 時顯示測驗內容，否則顯示尚未開放提示。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「條件式渲染」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** if (isReady) return <Quiz />; 會 isReady 為 true 時顯示測驗內容，否則顯示尚未開放提示，因此符合題目指定的操作。
+**題目解析** if (isReady) return <Quiz />; 會 isReady 為 true 時顯示測驗內容，否則顯示尚未開放提示。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -11022,19 +11022,19 @@ function QuizEntry({ isReady }) {
 **選項與逐項解析**
 
 - A｜使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。
-  - 解析：這項說法在描述「React 事件處理」：使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。題目問的是「列表渲染與識別鍵」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 事件處理」：使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。本題問「列表渲染與識別鍵」，因此這項規則不能回答本題。
 - B｜useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。
-  - 解析：這項說法在描述「狀態與渲染」：useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。題目問的是「列表渲染與識別鍵」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「狀態與渲染」：useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。本題問「列表渲染與識別鍵」，因此這項規則不能回答本題。
 - C（正確答案）｜可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。
-  - 解析：正確。可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。這是「列表渲染與識別鍵」要掌握的核心做法。
+  - 解析：正確。可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。
 - D｜計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。
-  - 解析：這項說法在描述「互動狀態」：計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。題目問的是「列表渲染與識別鍵」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「互動狀態」：計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。本題問「列表渲染與識別鍵」，因此這項規則不能回答本題。
 
-**題目解析** 可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。判斷時要看敘述是否直接說明「列表渲染與識別鍵」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 可用 map 將陣列項目轉成 JSX，每個同層項目需提供穩定且唯一的 key，讓 React 在項目新增、刪除或排序時正確比對。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「列表渲染與識別鍵」的具體例子？
+**題目** 要把 item.name 放進清單項目，並以 item.id 提供穩定的 React key，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -11054,15 +11054,15 @@ function SkillList() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「列表渲染與識別鍵」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「列表渲染與識別鍵」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「列表渲染與識別鍵」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - D（正確答案）｜<li key={item.id}>{item.name}</li>
-  - 解析：正確。此段會把 item.name 放進清單項目，並以 item.id 提供穩定的 React key，正是題目範例中對應「列表渲染與識別鍵」的操作。
+  - 解析：正確。這段 React 程式碼會把 item.name 放進清單項目，並以 item.id 提供穩定的 React key。
 
-**題目解析** <li key={item.id}>{item.name}</li> 會把 item.name 放進清單項目，並以 item.id 提供穩定的 React key，因此符合題目指定的操作。
+**題目解析** <li key={item.id}>{item.name}</li> 會把 item.name 放進清單項目，並以 item.id 提供穩定的 React key。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -11169,19 +11169,19 @@ function SkillList() {
 **選項與逐項解析**
 
 - A｜useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。
-  - 解析：這項說法在描述「狀態與渲染」：useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。題目問的是「React 事件處理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「狀態與渲染」：useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。本題問「React 事件處理」，因此這項規則不能回答本題。
 - B｜計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。
-  - 解析：這項說法在描述「互動狀態」：計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。題目問的是「React 事件處理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「互動狀態」：計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。本題問「React 事件處理」，因此這項規則不能回答本題。
 - C｜state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。
-  - 解析：這項說法在描述「狀態更新函式」：state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。題目問的是「React 事件處理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「狀態更新函式」：state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。本題問「React 事件處理」，因此這項規則不能回答本題。
 - D（正確答案）｜使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。
-  - 解析：正確。使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。這是「React 事件處理」要掌握的核心做法。
+  - 解析：正確。使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。
 
-**題目解析** 使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。判斷時要看敘述是否直接說明「React 事件處理」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 使用 onClick 等 camelCase 事件屬性，傳入處理函式讓 React 在事件發生時呼叫。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「React 事件處理」時，使用了哪段程式碼？
+**題目** 要把函式指定為按鈕的點擊處理程序，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -11195,15 +11195,15 @@ function SaveButton() {
 **選項與逐項解析**
 
 - A（正確答案）｜return <button onClick={handleClick}>儲存</button>;
-  - 解析：正確。此段會把函式指定為按鈕的點擊處理程序，正是題目範例中對應「React 事件處理」的操作。
+  - 解析：正確。這段 React 程式碼會把函式指定為按鈕的點擊處理程序。
 - B｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 事件處理」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 事件處理」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 事件處理」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** return <button onClick={handleClick}>儲存</button>; 會把函式指定為按鈕的點擊處理程序，因此符合題目指定的操作。
+**題目解析** return <button onClick={handleClick}>儲存</button>; 會把函式指定為按鈕的點擊處理程序。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -11292,19 +11292,19 @@ function SaveButton() {
 **選項與逐項解析**
 
 - A（正確答案）｜useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。
-  - 解析：正確。useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。這是「狀態與渲染」要掌握的核心做法。
+  - 解析：正確。useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。
 - B｜計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。
-  - 解析：這項說法在描述「互動狀態」：計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。題目問的是「狀態與渲染」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「互動狀態」：計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。本題問「狀態與渲染」，因此這項規則不能回答本題。
 - C｜state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。
-  - 解析：這項說法在描述「狀態更新函式」：state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。題目問的是「狀態與渲染」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「狀態更新函式」：state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。本題問「狀態與渲染」，因此這項規則不能回答本題。
 - D｜更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。
-  - 解析：這項說法在描述「不可變方式更新狀態」：更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。題目問的是「狀態與渲染」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「不可變方式更新狀態」：更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。本題問「狀態與渲染」，因此這項規則不能回答本題。
 
-**題目解析** useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。判斷時要看敘述是否直接說明「狀態與渲染」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** useState 回傳目前這次 render 的 state 快照和 setter，呼叫 setter 會排程以新狀態重新 render，不會改寫目前已執行程式中的快照。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「狀態與渲染」的核心操作？
+**題目** 要建立元件狀態，並取得讀取狀態與更新狀態的函式，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -11320,15 +11320,15 @@ function Counter() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「狀態與渲染」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B（正確答案）｜const [count, setCount] = useState(0);
-  - 解析：正確。此段會建立元件狀態，並取得讀取狀態與更新狀態的函式，正是題目範例中對應「狀態與渲染」的操作。
+  - 解析：正確。這段 React 程式碼會建立元件狀態，並取得讀取狀態與更新狀態的函式。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「狀態與渲染」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「狀態與渲染」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** const [count, setCount] = useState(0); 會建立元件狀態，並取得讀取狀態與更新狀態的函式，因此符合題目指定的操作。
+**題目解析** const [count, setCount] = useState(0); 會建立元件狀態，並取得讀取狀態與更新狀態的函式。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -11423,19 +11423,19 @@ function Counter() {
 **選項與逐項解析**
 
 - A｜state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。
-  - 解析：這項說法在描述「狀態更新函式」：state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。題目問的是「互動狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「狀態更新函式」：state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。本題問「互動狀態」，因此這項規則不能回答本題。
 - B（正確答案）｜計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。
-  - 解析：正確。計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。這是「互動狀態」要掌握的核心做法。
+  - 解析：正確。計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。
 - C｜更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。
-  - 解析：這項說法在描述「不可變方式更新狀態」：更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。題目問的是「互動狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「不可變方式更新狀態」：更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。本題問「互動狀態」，因此這項規則不能回答本題。
 - D｜受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。
-  - 解析：這項說法在描述「受控表單元件」：受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。題目問的是「互動狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「受控表單元件」：受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。本題問「互動狀態」，因此這項規則不能回答本題。
 
-**題目解析** 計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。判斷時要看敘述是否直接說明「互動狀態」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 計數器或收藏控制項將變動值放入 state，並在事件發生時透過 setter 更新。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「互動狀態」？
+**題目** 要建立元件狀態，並取得讀取狀態與更新狀態的函式，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -11455,15 +11455,15 @@ function FavoriteButton() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「互動狀態」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「互動狀態」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C（正確答案）｜const [saved, setSaved] = useState(false);
-  - 解析：正確。此段會建立元件狀態，並取得讀取狀態與更新狀態的函式，正是題目範例中對應「互動狀態」的操作。
+  - 解析：正確。這段 React 程式碼會建立元件狀態，並取得讀取狀態與更新狀態的函式。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「互動狀態」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** const [saved, setSaved] = useState(false); 會建立元件狀態，並取得讀取狀態與更新狀態的函式，因此符合題目指定的操作。
+**題目解析** const [saved, setSaved] = useState(false); 會建立元件狀態，並取得讀取狀態與更新狀態的函式。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -11570,19 +11570,19 @@ function FavoriteButton() {
 **選項與逐項解析**
 
 - A｜更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。
-  - 解析：這項說法在描述「不可變方式更新狀態」：更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。題目問的是「狀態更新函式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「不可變方式更新狀態」：更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。本題問「狀態更新函式」，因此這項規則不能回答本題。
 - B｜受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。
-  - 解析：這項說法在描述「受控表單元件」：受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。題目問的是「狀態更新函式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「受控表單元件」：受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。本題問「狀態更新函式」，因此這項規則不能回答本題。
 - C（正確答案）｜state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。
-  - 解析：正確。state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。這是「狀態更新函式」要掌握的核心做法。
+  - 解析：正確。state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。
 - D｜將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。
-  - 解析：這項說法在描述「向上提升狀態」：將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。題目問的是「狀態更新函式」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「向上提升狀態」：將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。本題問「狀態更新函式」，因此這項規則不能回答本題。
 
-**題目解析** state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。判斷時要看敘述是否直接說明「狀態更新函式」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** state 是目前 render 的快照，新值依賴先前值時使用函式型 updater。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「狀態更新函式」？
+**題目** 要依目前狀態計算下一個狀態，避免使用過期的值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -11603,15 +11603,15 @@ function Counter() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「狀態更新函式」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「狀態更新函式」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「狀態更新函式」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - D（正確答案）｜setCount((previousCount) => previousCount + 1);
-  - 解析：正確。此段會依目前狀態計算下一個狀態，避免使用過期的值，正是題目範例中對應「狀態更新函式」的操作。
+  - 解析：正確。這段 React 程式碼會依目前狀態計算下一個狀態，避免使用過期的值。
 
-**題目解析** setCount((previousCount) => previousCount + 1); 會依目前狀態計算下一個狀態，避免使用過期的值，因此符合題目指定的操作。
+**題目解析** setCount((previousCount) => previousCount + 1); 會依目前狀態計算下一個狀態，避免使用過期的值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -11721,19 +11721,19 @@ function Counter() {
 **選項與逐項解析**
 
 - A｜受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。
-  - 解析：這項說法在描述「受控表單元件」：受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。題目問的是「不可變方式更新狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「受控表單元件」：受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。本題問「不可變方式更新狀態」，因此這項規則不能回答本題。
 - B｜將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。
-  - 解析：這項說法在描述「向上提升狀態」：將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。題目問的是「不可變方式更新狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「向上提升狀態」：將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。本題問「不可變方式更新狀態」，因此這項規則不能回答本題。
 - C｜待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。
-  - 解析：這項說法在描述「衍生介面狀態」：待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。題目問的是「不可變方式更新狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「衍生介面狀態」：待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。本題問「不可變方式更新狀態」，因此這項規則不能回答本題。
 - D（正確答案）｜更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。
-  - 解析：正確。更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。這是「不可變方式更新狀態」要掌握的核心做法。
+  - 解析：正確。更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。
 
-**題目解析** 更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。判斷時要看敘述是否直接說明「不可變方式更新狀態」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 更新 state 時建立新的陣列或物件，以 map 取代項目、filter 刪除項目，不直接修改原狀態。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「不可變方式更新狀態」的具體例子？
+**題目** 要依目前狀態計算下一個狀態，避免使用過期的值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -11752,15 +11752,15 @@ function TaskList() {
 **選項與逐項解析**
 
 - A（正確答案）｜setItems((currentItems) => currentItems.map((item) => item.id === id ? { ...item, done: true } : item));
-  - 解析：正確。此段會依目前狀態計算下一個狀態，避免使用過期的值，正是題目範例中對應「不可變方式更新狀態」的操作。
+  - 解析：正確。這段 React 程式碼會依目前狀態計算下一個狀態，避免使用過期的值。
 - B｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「不可變方式更新狀態」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「不可變方式更新狀態」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「不可變方式更新狀態」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** setItems((currentItems) => currentItems.map((item) => item.id === id ? { ...item, done: true } : item)); 會依目前狀態計算下一個狀態，避免使用過期的值，因此符合題目指定的操作。
+**題目解析** setItems((currentItems) => currentItems.map((item) => item.id === id ? { ...item, done: true } : item)); 會依目前狀態計算下一個狀態，避免使用過期的值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -11864,19 +11864,19 @@ function TaskList() {
 **選項與逐項解析**
 
 - A（正確答案）｜受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。
-  - 解析：正確。受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。這是「受控表單元件」要掌握的核心做法。
+  - 解析：正確。受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。
 - B｜將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。
-  - 解析：這項說法在描述「向上提升狀態」：將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。題目問的是「受控表單元件」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「向上提升狀態」：將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。本題問「受控表單元件」，因此這項規則不能回答本題。
 - C｜待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。
-  - 解析：這項說法在描述「衍生介面狀態」：待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。題目問的是「受控表單元件」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「衍生介面狀態」：待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。本題問「受控表單元件」，因此這項規則不能回答本題。
 - D｜useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。
-  - 解析：這項說法在描述「Effect 與外部系統同步」：useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。題目問的是「受控表單元件」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Effect 與外部系統同步」：useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。本題問「受控表單元件」，因此這項規則不能回答本題。
 
-**題目解析** 受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。判斷時要看敘述是否直接說明「受控表單元件」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 受控輸入欄位由 state 提供 value，並在 onChange 更新 state，onSubmit 處理表單送出。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「受控表單元件」時，使用了哪段程式碼？
+**題目** 要在欄位值改變時執行指定函式，通常用來更新 React 狀態，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -11896,15 +11896,15 @@ function EmailField() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「受控表單元件」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B（正確答案）｜<input value={email} onChange={(event) => setEmail(event.target.value)} />
-  - 解析：正確。此段會在欄位值改變時執行指定函式，通常用來更新 React 狀態，正是題目範例中對應「受控表單元件」的操作。
+  - 解析：正確。這段 React 程式碼會在欄位值改變時執行指定函式，通常用來更新 React 狀態。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「受控表單元件」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「受控表單元件」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** <input value={email} onChange={(event) => setEmail(event.target.value)} /> 會在欄位值改變時執行指定函式，通常用來更新 React 狀態，因此符合題目指定的操作。
+**題目解析** <input value={email} onChange={(event) => setEmail(event.target.value)} /> 會在欄位值改變時執行指定函式，通常用來更新 React 狀態。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -12011,19 +12011,19 @@ function EmailField() {
 **選項與逐項解析**
 
 - A｜待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。
-  - 解析：這項說法在描述「衍生介面狀態」：待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。題目問的是「向上提升狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「衍生介面狀態」：待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。本題問「向上提升狀態」，因此這項規則不能回答本題。
 - B（正確答案）｜將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。
-  - 解析：正確。將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。這是「向上提升狀態」要掌握的核心做法。
+  - 解析：正確。將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。
 - C｜useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。
-  - 解析：這項說法在描述「Effect 與外部系統同步」：useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。題目問的是「向上提升狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Effect 與外部系統同步」：useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。本題問「向上提升狀態」，因此這項規則不能回答本題。
 - D｜Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。
-  - 解析：這項說法在描述「Effect 依賴與清理」：Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。題目問的是「向上提升狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Effect 依賴與清理」：Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。本題問「向上提升狀態」，因此這項規則不能回答本題。
 
-**題目解析** 將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。判斷時要看敘述是否直接說明「向上提升狀態」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 將共用狀態提升到最近的共同父元件，再以值和 callback props 傳給需要的子元件。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「向上提升狀態」的核心操作？
+**題目** 要把父元件傳入的狀態更新函式交給子元件，讓欄位變更時更新父層資料，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -12043,15 +12043,15 @@ function CourseSearch() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「向上提升狀態」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「向上提升狀態」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C（正確答案）｜return <SearchBox value={query} onChange={setQuery} />;
-  - 解析：正確。此段會把父元件傳入的狀態更新函式交給子元件，讓欄位變更時更新父層資料，正是題目範例中對應「向上提升狀態」的操作。
+  - 解析：正確。這段 React 程式碼會把父元件傳入的狀態更新函式交給子元件，讓欄位變更時更新父層資料。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「向上提升狀態」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** return <SearchBox value={query} onChange={setQuery} />; 會把父元件傳入的狀態更新函式交給子元件，讓欄位變更時更新父層資料，因此符合題目指定的操作。
+**題目解析** return <SearchBox value={query} onChange={setQuery} />; 會把父元件傳入的狀態更新函式交給子元件，讓欄位變更時更新父層資料。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -12158,19 +12158,19 @@ function CourseSearch() {
 **選項與逐項解析**
 
 - A｜useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。
-  - 解析：這項說法在描述「Effect 與外部系統同步」：useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。題目問的是「衍生介面狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Effect 與外部系統同步」：useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。本題問「衍生介面狀態」，因此這項規則不能回答本題。
 - B｜Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。
-  - 解析：這項說法在描述「Effect 依賴與清理」：Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。題目問的是「衍生介面狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Effect 依賴與清理」：Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。本題問「衍生介面狀態」，因此這項規則不能回答本題。
 - C（正確答案）｜待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。
-  - 解析：正確。待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。這是「衍生介面狀態」要掌握的核心做法。
+  - 解析：正確。待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。
 - D｜在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。
-  - 解析：這項說法在描述「API 資料取得」：在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。題目問的是「衍生介面狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「API 資料取得」：在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。本題問「衍生介面狀態」，因此這項規則不能回答本題。
 
-**題目解析** 待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。判斷時要看敘述是否直接說明「衍生介面狀態」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 待辦清單以 state 保存原始項目和搜尋字詞，再依搜尋與篩選條件推導可見清單。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「衍生介面狀態」？
+**題目** 要依條件從陣列挑出符合的項目，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -12200,15 +12200,15 @@ function TaskSearch() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「衍生介面狀態」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「衍生介面狀態」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「衍生介面狀態」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - D（正確答案）｜const visibleTasks = tasks.filter((task) => task.title.toLocaleLowerCase().includes(normalizedQuery));
-  - 解析：正確。此段會依條件從陣列挑出符合的項目，正是題目範例中對應「衍生介面狀態」的操作。
+  - 解析：正確。這段 React 程式碼會依條件從陣列挑出符合的項目。
 
-**題目解析** const visibleTasks = tasks.filter((task) => task.title.toLocaleLowerCase().includes(normalizedQuery)); 會依條件從陣列挑出符合的項目，因此符合題目指定的操作。
+**題目解析** const visibleTasks = tasks.filter((task) => task.title.toLocaleLowerCase().includes(normalizedQuery)); 會依條件從陣列挑出符合的項目。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -12345,19 +12345,19 @@ function TaskSearch() {
 **選項與逐項解析**
 
 - A｜Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。
-  - 解析：這項說法在描述「Effect 依賴與清理」：Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。題目問的是「Effect 與外部系統同步」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「Effect 依賴與清理」：Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。本題問「Effect 與外部系統同步」，因此這項規則不能回答本題。
 - B｜在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。
-  - 解析：這項說法在描述「API 資料取得」：在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。題目問的是「Effect 與外部系統同步」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「API 資料取得」：在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。本題問「Effect 與外部系統同步」，因此這項規則不能回答本題。
 - C｜非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。
-  - 解析：這項說法在描述「非同步請求狀態」：非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。題目問的是「Effect 與外部系統同步」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步請求狀態」：非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。本題問「Effect 與外部系統同步」，因此這項規則不能回答本題。
 - D（正確答案）｜useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。
-  - 解析：正確。useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。這是「Effect 與外部系統同步」要掌握的核心做法。
+  - 解析：正確。useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。
 
-**題目解析** useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。判斷時要看敘述是否直接說明「Effect 與外部系統同步」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** useEffect 在元件提交 render 後用來與非 React 外部系統同步，單純由既有 props 或 state 推導的值通常直接計算，不必另存 state 或增加 Effect。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「Effect 與外部系統同步」？
+**題目** 要回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -12379,15 +12379,15 @@ function ConnectionStatus({ serverUrl }) {
 **選項與逐項解析**
 
 - A（正確答案）｜return () => socket.close();
-  - 解析：正確。此段會回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器，正是題目範例中對應「Effect 與外部系統同步」的操作。
+  - 解析：正確。這段 React 程式碼會回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器。
 - B｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Effect 與外部系統同步」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Effect 與外部系統同步」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Effect 與外部系統同步」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** return () => socket.close(); 會回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器，因此符合題目指定的操作。
+**題目解析** return () => socket.close(); 會回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -12500,19 +12500,19 @@ function ConnectionStatus({ serverUrl }) {
 **選項與逐項解析**
 
 - A（正確答案）｜Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。
-  - 解析：正確。Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。這是「Effect 依賴與清理」要掌握的核心做法。
+  - 解析：正確。Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。
 - B｜在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。
-  - 解析：這項說法在描述「API 資料取得」：在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。題目問的是「Effect 依賴與清理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「API 資料取得」：在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。本題問「Effect 依賴與清理」，因此這項規則不能回答本題。
 - C｜非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。
-  - 解析：這項說法在描述「非同步請求狀態」：非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。題目問的是「Effect 依賴與清理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步請求狀態」：非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。本題問「Effect 依賴與清理」，因此這項規則不能回答本題。
 - D｜搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。
-  - 解析：這項說法在描述「API 搜尋介面」：搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。題目問的是「Effect 依賴與清理」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「API 搜尋介面」：搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。本題問「Effect 依賴與清理」，因此這項規則不能回答本題。
 
-**題目解析** Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。判斷時要看敘述是否直接說明「Effect 依賴與清理」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** Effect 的依賴需包含其使用到的 reactive 值，React 以 Object.is 比較依賴，重新執行前會先呼叫上一輪 cleanup，卸載時也會清理。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「Effect 依賴與清理」的具體例子？
+**題目** 要回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -12532,15 +12532,15 @@ function SearchBox({ query }) {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Effect 依賴與清理」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B（正確答案）｜return () => clearTimeout(timerId);
-  - 解析：正確。此段會回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器，正是題目範例中對應「Effect 依賴與清理」的操作。
+  - 解析：正確。這段 React 程式碼會回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Effect 依賴與清理」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Effect 依賴與清理」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** return () => clearTimeout(timerId); 會回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器，因此符合題目指定的操作。
+**題目解析** return () => clearTimeout(timerId); 會回傳清理函式，Effect 重跑或元件卸載時執行，用來關閉連線或取消計時器。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -12647,19 +12647,19 @@ function SearchBox({ query }) {
 **選項與逐項解析**
 
 - A｜非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。
-  - 解析：這項說法在描述「非同步請求狀態」：非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。題目問的是「API 資料取得」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「非同步請求狀態」：非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。本題問「API 資料取得」，因此這項規則不能回答本題。
 - B（正確答案）｜在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。
-  - 解析：正確。在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。這是「API 資料取得」要掌握的核心做法。
+  - 解析：正確。在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。
 - C｜搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。
-  - 解析：這項說法在描述「API 搜尋介面」：搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。題目問的是「API 資料取得」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「API 搜尋介面」：搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。本題問「API 資料取得」，因此這項規則不能回答本題。
 - D｜BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。
-  - 解析：這項說法在描述「宣告式路由」：BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。題目問的是「API 資料取得」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「宣告式路由」：BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。本題問「API 資料取得」，因此這項規則不能回答本題。
 
-**題目解析** 在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。判斷時要看敘述是否直接說明「API 資料取得」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 在適當的 Effect 或使用者事件中載入 API：等待 fetch 回應、檢查 response.ok、解析資料，再更新 state，Effect 請求需能取消或忽略過期回應。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「API 資料取得」時，使用了哪段程式碼？
+**題目** 要畫面呈現載入、錯誤或課程清單，卸載時取消請求以免舊回應更新畫面，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -12697,15 +12697,15 @@ function CourseList() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「API 資料取得」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「API 資料取得」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C（正確答案）｜const response = await fetch("/api/courses", { signal: controller.signal });
-  - 解析：正確。此段會畫面呈現載入、錯誤或課程清單，卸載時取消請求以免舊回應更新畫面，正是題目範例中對應「API 資料取得」的操作。
+  - 解析：正確。這段 React 程式碼會畫面呈現載入、錯誤或課程清單，卸載時取消請求以免舊回應更新畫面。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「API 資料取得」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** const response = await fetch("/api/courses", { signal: controller.signal }); 會畫面呈現載入、錯誤或課程清單，卸載時取消請求以免舊回應更新畫面，因此符合題目指定的操作。
+**題目解析** const response = await fetch("/api/courses", { signal: controller.signal }); 會畫面呈現載入、錯誤或課程清單，卸載時取消請求以免舊回應更新畫面。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -12866,19 +12866,19 @@ function CourseList() {
 **選項與逐項解析**
 
 - A｜搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。
-  - 解析：這項說法在描述「API 搜尋介面」：搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。題目問的是「非同步請求狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「API 搜尋介面」：搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。本題問「非同步請求狀態」，因此這項規則不能回答本題。
 - B｜BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。
-  - 解析：這項說法在描述「宣告式路由」：BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。題目問的是「非同步請求狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「宣告式路由」：BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。本題問「非同步請求狀態」，因此這項規則不能回答本題。
 - C（正確答案）｜非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。
-  - 解析：正確。非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。這是「非同步請求狀態」要掌握的核心做法。
+  - 解析：正確。非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。
 - D｜Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。
-  - 解析：這項說法在描述「導覽與路由參數」：Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。題目問的是「非同步請求狀態」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「導覽與路由參數」：Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。本題問「非同步請求狀態」，因此這項規則不能回答本題。
 
-**題目解析** 非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。判斷時要看敘述是否直接說明「非同步請求狀態」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 非同步介面應區分 loading、error、empty 和 success 狀態，並取消或忽略已失效請求，避免較舊回應覆蓋新結果。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「非同步請求狀態」的核心操作？
+**題目** 要依序處理 loading、error、空清單和有資料四種互斥畫面狀態，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -12894,15 +12894,15 @@ function ResultPanel({ loading, error, items }) {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步請求狀態」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步請求狀態」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「非同步請求狀態」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - D（正確答案）｜if (!items.length) return <p>目前沒有資料</p>;
-  - 解析：正確。此段會依序處理 loading、error、空清單和有資料四種互斥畫面狀態，正是題目範例中對應「非同步請求狀態」的操作。
+  - 解析：正確。這段 React 程式碼會依序處理 loading、error、空清單和有資料四種互斥畫面狀態。
 
-**題目解析** if (!items.length) return <p>目前沒有資料</p>; 會依序處理 loading、error、空清單和有資料四種互斥畫面狀態，因此符合題目指定的操作。
+**題目解析** if (!items.length) return <p>目前沒有資料</p>; 會依序處理 loading、error、空清單和有資料四種互斥畫面狀態。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -12997,19 +12997,19 @@ function ResultPanel({ loading, error, items }) {
 **選項與逐項解析**
 
 - A｜BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。
-  - 解析：這項說法在描述「宣告式路由」：BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。題目問的是「API 搜尋介面」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「宣告式路由」：BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。本題問「API 搜尋介面」，因此這項規則不能回答本題。
 - B｜Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。
-  - 解析：這項說法在描述「導覽與路由參數」：Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。題目問的是「API 搜尋介面」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「導覽與路由參數」：Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。本題問「API 搜尋介面」，因此這項規則不能回答本題。
 - C｜建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。
-  - 解析：這項說法在描述「React Context API」：建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。題目問的是「API 搜尋介面」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React Context API」：建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。本題問「API 搜尋介面」，因此這項規則不能回答本題。
 - D（正確答案）｜搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。
-  - 解析：正確。搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。這是「API 搜尋介面」要掌握的核心做法。
+  - 解析：正確。搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。
 
-**題目解析** 搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。判斷時要看敘述是否直接說明「API 搜尋介面」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 搜尋介面追蹤查詢字詞和請求狀態，取得匹配資料並呈現載入、錯誤、空結果或清單。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「API 搜尋介面」？
+**題目** 要輸入查詢字詞後，元件會向 /api/courses?q=... 取得清單。依回應顯示結果、空資料或錯誤狀態，查詢改變時取消前一筆請求，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -13061,15 +13061,15 @@ function CourseSearch() {
 **選項與逐項解析**
 
 - A（正確答案）｜const response = await fetch(`/api/courses?q=${encodeURIComponent(term)}`, { signal: controller.signal });
-  - 解析：正確。此段會輸入查詢字詞後，元件會向 /api/courses?q=... 取得清單。依回應顯示結果、空資料或錯誤狀態，查詢改變時取消前一筆請求，正是題目範例中對應「API 搜尋介面」的操作。
+  - 解析：正確。這段 React 程式碼會輸入查詢字詞後，元件會向 /api/courses?q=... 取得清單。依回應顯示結果、空資料或錯誤狀態，查詢改變時取消前一筆請求。
 - B｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「API 搜尋介面」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「API 搜尋介面」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「API 搜尋介面」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** const response = await fetch(`/api/courses?q=${encodeURIComponent(term)}`, { signal: controller.signal }); 會輸入查詢字詞後，元件會向 /api/courses?q=... 取得清單。依回應顯示結果、空資料或錯誤狀態，查詢改變時取消前一筆請求，因此符合題目指定的操作。
+**題目解析** const response = await fetch(`/api/courses?q=${encodeURIComponent(term)}`, { signal: controller.signal }); 會輸入查詢字詞後，元件會向 /api/courses?q=... 取得清單。依回應顯示結果、空資料或錯誤狀態，查詢改變時取消前一筆請求。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -13272,19 +13272,19 @@ function CourseSearch() {
 **選項與逐項解析**
 
 - A（正確答案）｜BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。
-  - 解析：正確。BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。這是「宣告式路由」要掌握的核心做法。
+  - 解析：正確。BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。
 - B｜Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。
-  - 解析：這項說法在描述「導覽與路由參數」：Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。題目問的是「宣告式路由」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「導覽與路由參數」：Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。本題問「宣告式路由」，因此這項規則不能回答本題。
 - C｜建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。
-  - 解析：這項說法在描述「React Context API」：建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。題目問的是「宣告式路由」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React Context API」：建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。本題問「宣告式路由」，因此這項規則不能回答本題。
 - D｜用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。
-  - 解析：這項說法在描述「動態路由」：用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。題目問的是「宣告式路由」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「動態路由」：用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。本題問「宣告式路由」，因此這項規則不能回答本題。
 
-**題目解析** BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。判斷時要看敘述是否直接說明「宣告式路由」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** BrowserRouter 使用瀏覽器 History API 提供路由脈絡，Routes 選擇匹配的 Route，Route 將路徑與要呈現的元素對應。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「宣告式路由」？
+**題目** 要設定 / 路徑 對應 Home 元件，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -13308,15 +13308,15 @@ function App() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「宣告式路由」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B（正確答案）｜<Route path="/" element={<Home />} />
-  - 解析：正確。此段會設定 / 路徑 對應 Home 元件，正是題目範例中對應「宣告式路由」的操作。
+  - 解析：正確。這段 React 程式碼會設定 / 路徑 對應 Home 元件。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「宣告式路由」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「宣告式路由」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** <Route path="/" element={<Home />} /> 會設定 / 路徑 對應 Home 元件，因此符合題目指定的操作。
+**題目解析** <Route path="/" element={<Home />} /> 會設定 / 路徑 對應 Home 元件。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -13435,19 +13435,19 @@ function App() {
 **選項與逐項解析**
 
 - A｜建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。
-  - 解析：這項說法在描述「React Context API」：建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。題目問的是「導覽與路由參數」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React Context API」：建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。本題問「導覽與路由參數」，因此這項規則不能回答本題。
 - B（正確答案）｜Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。
-  - 解析：正確。Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。這是「導覽與路由參數」要掌握的核心做法。
+  - 解析：正確。Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。
 - C｜用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。
-  - 解析：這項說法在描述「動態路由」：用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。題目問的是「導覽與路由參數」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「動態路由」：用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。本題問「導覽與路由參數」，因此這項規則不能回答本題。
 - D｜useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。
-  - 解析：這項說法在描述「React 參照（ref）」：useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。題目問的是「導覽與路由參數」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 參照（ref）」：useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。本題問「導覽與路由參數」，因此這項規則不能回答本題。
 
-**題目解析** Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。判斷時要看敘述是否直接說明「導覽與路由參數」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** Link 宣告式導覽，useNavigate 在程式中導覽，useParams 讀取動態路徑參數。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「導覽與路由參數」的具體例子？
+**題目** 要從目前網址所匹配的路由讀取動態參數，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -13469,15 +13469,15 @@ function CourseActions() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「導覽與路由參數」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「導覽與路由參數」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C（正確答案）｜const { courseId } = useParams();
-  - 解析：正確。此段會從目前網址所匹配的路由讀取動態參數，正是題目範例中對應「導覽與路由參數」的操作。
+  - 解析：正確。這段 React 程式碼會從目前網址所匹配的路由讀取動態參數。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「導覽與路由參數」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** const { courseId } = useParams(); 會從目前網址所匹配的路由讀取動態參數，因此符合題目指定的操作。
+**題目解析** const { courseId } = useParams(); 會從目前網址所匹配的路由讀取動態參數。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -13590,19 +13590,19 @@ function CourseActions() {
 **選項與逐項解析**
 
 - A｜用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。
-  - 解析：這項說法在描述「動態路由」：用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。題目問的是「React Context API」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「動態路由」：用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。本題問「React Context API」，因此這項規則不能回答本題。
 - B｜useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。
-  - 解析：這項說法在描述「React 參照（ref）」：useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。題目問的是「React Context API」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 參照（ref）」：useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。本題問「React Context API」，因此這項規則不能回答本題。
 - C（正確答案）｜建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。
-  - 解析：正確。建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。這是「React Context API」要掌握的核心做法。
+  - 解析：正確。建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。
 - D｜自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。
-  - 解析：這項說法在描述「自訂 Hook」：自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。題目問的是「React Context API」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「自訂 Hook」：自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。本題問「React Context API」，因此這項規則不能回答本題。
 
-**題目解析** 建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。判斷時要看敘述是否直接說明「React Context API」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 建立 context，在消費者上層放 Provider，再用 useContext 讀取最近的提供值。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「React Context API」時，使用了哪段程式碼？
+**題目** 要讀取最近上層 Provider 提供的共享值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -13622,15 +13622,15 @@ function App() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React Context API」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React Context API」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React Context API」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - D（正確答案）｜const theme = useContext(ThemeContext);
-  - 解析：正確。此段會讀取最近上層 Provider 提供的共享值，正是題目範例中對應「React Context API」的操作。
+  - 解析：正確。這段 React 程式碼會讀取最近上層 Provider 提供的共享值。
 
-**題目解析** const theme = useContext(ThemeContext); 會讀取最近上層 Provider 提供的共享值，因此符合題目指定的操作。
+**題目解析** const theme = useContext(ThemeContext); 會讀取最近上層 Provider 提供的共享值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -13737,19 +13737,19 @@ function App() {
 **選項與逐項解析**
 
 - A｜useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。
-  - 解析：這項說法在描述「React 參照（ref）」：useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。題目問的是「動態路由」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 參照（ref）」：useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。本題問「動態路由」，因此這項規則不能回答本題。
 - B｜自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。
-  - 解析：這項說法在描述「自訂 Hook」：自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。題目問的是「動態路由」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「自訂 Hook」：自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。本題問「動態路由」，因此這項規則不能回答本題。
 - C｜依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。
-  - 解析：這項說法在描述「React 除錯與正式建置」：依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。題目問的是「動態路由」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 除錯與正式建置」：依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。本題問「動態路由」，因此這項規則不能回答本題。
 - D（正確答案）｜用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。
-  - 解析：正確。用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。這是「動態路由」要掌握的核心做法。
+  - 解析：正確。用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。
 
-**題目解析** 用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。判斷時要看敘述是否直接說明「動態路由」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 用不同路由呈現商品清單和詳情頁，再以動態商品 ID 連結詳情與對應項目。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「動態路由」的核心操作？
+**題目** 要設定 /products/:id 路徑 對應 ProductDetail 元件，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -13772,15 +13772,15 @@ function ProductRoutes() {
 **選項與逐項解析**
 
 - A（正確答案）｜<Route path="/products/:id" element={<ProductDetail />} />
-  - 解析：正確。此段會設定 /products/:id 路徑 對應 ProductDetail 元件，正是題目範例中對應「動態路由」的操作。
+  - 解析：正確。這段 React 程式碼會設定 /products/:id 路徑 對應 ProductDetail 元件。
 - B｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「動態路由」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「動態路由」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「動態路由」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** <Route path="/products/:id" element={<ProductDetail />} /> 會設定 /products/:id 路徑 對應 ProductDetail 元件，因此符合題目指定的操作。
+**題目解析** <Route path="/products/:id" element={<ProductDetail />} /> 會設定 /products/:id 路徑 對應 ProductDetail 元件。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -13896,19 +13896,19 @@ function ProductRoutes() {
 **選項與逐項解析**
 
 - A（正確答案）｜useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。
-  - 解析：正確。useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。這是「React 參照（ref）」要掌握的核心做法。
+  - 解析：正確。useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。
 - B｜自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。
-  - 解析：這項說法在描述「自訂 Hook」：自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。題目問的是「React 參照（ref）」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「自訂 Hook」：自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。本題問「React 參照（ref）」，因此這項規則不能回答本題。
 - C｜依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。
-  - 解析：這項說法在描述「React 除錯與正式建置」：依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。題目問的是「React 參照（ref）」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 除錯與正式建置」：依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。本題問「React 參照（ref）」，因此這項規則不能回答本題。
 - D｜商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。
-  - 解析：這項說法在描述「前端應用程式架構」：商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。題目問的是「React 參照（ref）」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「前端應用程式架構」：商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。本題問「React 參照（ref）」，因此這項規則不能回答本題。
 
-**題目解析** useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。判斷時要看敘述是否直接說明「React 參照（ref）」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** useRef 在 render 間保存可變的 current 值，但更新它不會觸發重新 render，DOM ref 可用來聚焦輸入欄位等命令式操作。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「React 參照（ref）」？
+**題目** 要建立可保存參照的物件，常用來取得 DOM 節點或保存不觸發重新渲染的值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -13929,15 +13929,15 @@ function SearchForm() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 參照（ref）」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B（正確答案）｜const inputRef = useRef(null);
-  - 解析：正確。此段會建立可保存參照的物件，常用來取得 DOM 節點或保存不觸發重新渲染的值，正是題目範例中對應「React 參照（ref）」的操作。
+  - 解析：正確。這段 React 程式碼會建立可保存參照的物件，常用來取得 DOM 節點或保存不觸發重新渲染的值。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 參照（ref）」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 參照（ref）」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** const inputRef = useRef(null); 會建立可保存參照的物件，常用來取得 DOM 節點或保存不觸發重新渲染的值，因此符合題目指定的操作。
+**題目解析** const inputRef = useRef(null); 會建立可保存參照的物件，常用來取得 DOM 節點或保存不觸發重新渲染的值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -14047,19 +14047,19 @@ function SearchForm() {
 **選項與逐項解析**
 
 - A｜依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。
-  - 解析：這項說法在描述「React 除錯與正式建置」：依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。題目問的是「自訂 Hook」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「React 除錯與正式建置」：依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。本題問「自訂 Hook」，因此這項規則不能回答本題。
 - B（正確答案）｜自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。
-  - 解析：正確。自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。這是「自訂 Hook」要掌握的核心做法。
+  - 解析：正確。自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。
 - C｜商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。
-  - 解析：這項說法在描述「前端應用程式架構」：商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。題目問的是「自訂 Hook」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「前端應用程式架構」：商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。本題問「自訂 Hook」，因此這項規則不能回答本題。
 - D｜React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。
-  - 解析：這項說法在描述「元件化使用者介面」：React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。題目問的是「自訂 Hook」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「元件化使用者介面」：React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。本題問「自訂 Hook」，因此這項規則不能回答本題。
 
-**題目解析** 自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。判斷時要看敘述是否直接說明「自訂 Hook」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 自訂 Hook 以 use 開頭，可組合內建 Hooks，且遵循元件和 Hook 頂層呼叫規則。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「自訂 Hook」？
+**題目** 要依目前狀態計算下一個狀態，避免使用過期的值，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -14081,15 +14081,15 @@ function FavoriteButton() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「自訂 Hook」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「自訂 Hook」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C（正確答案）｜const toggle = () => setValue((current) => !current);
-  - 解析：正確。此段會依目前狀態計算下一個狀態，避免使用過期的值，正是題目範例中對應「自訂 Hook」的操作。
+  - 解析：正確。這段 React 程式碼會依目前狀態計算下一個狀態，避免使用過期的值。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「自訂 Hook」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** const toggle = () => setValue((current) => !current); 會依目前狀態計算下一個狀態，避免使用過期的值，因此符合題目指定的操作。
+**題目解析** const toggle = () => setValue((current) => !current); 會依目前狀態計算下一個狀態，避免使用過期的值。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -14202,19 +14202,19 @@ function FavoriteButton() {
 **選項與逐項解析**
 
 - A｜商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。
-  - 解析：這項說法在描述「前端應用程式架構」：商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。題目問的是「React 除錯與正式建置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「前端應用程式架構」：商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。本題問「React 除錯與正式建置」，因此這項規則不能回答本題。
 - B｜React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。
-  - 解析：這項說法在描述「元件化使用者介面」：React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。題目問的是「React 除錯與正式建置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「元件化使用者介面」：React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。本題問「React 除錯與正式建置」，因此這項規則不能回答本題。
 - C（正確答案）｜依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。
-  - 解析：正確。依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。這是「React 除錯與正式建置」要掌握的核心做法。
+  - 解析：正確。依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。
 - D｜JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。
-  - 解析：這項說法在描述「JSX 語法」：JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。題目問的是「React 除錯與正式建置」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JSX 語法」：JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。本題問「React 除錯與正式建置」，因此這項規則不能回答本題。
 
-**題目解析** 依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。判斷時要看敘述是否直接說明「React 除錯與正式建置」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 依職責拆分介面元件，以 React DevTools 檢查元件樹和狀態，並執行正式建置檢查整合錯誤。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「React 除錯與正式建置」的具體例子？
+**題目** 要從 ./components/Layout.jsx 匯入預設元件或值，並命名為 Layout，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -14240,15 +14240,15 @@ function App() {
 **選項與逐項解析**
 
 - A｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 除錯與正式建置」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - B｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 除錯與正式建置」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - C｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「React 除錯與正式建置」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 - D（正確答案）｜import Layout from "./components/Layout.jsx";
-  - 解析：正確。此段會從 ./components/Layout.jsx 匯入預設元件或值，並命名為 Layout，正是題目範例中對應「React 除錯與正式建置」的操作。
+  - 解析：正確。這段 React 程式碼會從 ./components/Layout.jsx 匯入預設元件或值，並命名為 Layout。
 
-**題目解析** import Layout from "./components/Layout.jsx"; 會從 ./components/Layout.jsx 匯入預設元件或值，並命名為 Layout，因此符合題目指定的操作。
+**題目解析** import Layout from "./components/Layout.jsx"; 會從 ./components/Layout.jsx 匯入預設元件或值，並命名為 Layout。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -14373,19 +14373,19 @@ function App() {
 **選項與逐項解析**
 
 - A｜React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。
-  - 解析：這項說法在描述「元件化使用者介面」：React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。題目問的是「前端應用程式架構」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「元件化使用者介面」：React 以元件組成使用者介面，npm 管理套件和指令，Vite 提供開發與建置等專案工具。本題問「前端應用程式架構」，因此這項規則不能回答本題。
 - B｜JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。
-  - 解析：這項說法在描述「JSX 語法」：JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。題目問的是「前端應用程式架構」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「JSX 語法」：JSX 是由工具轉譯的 JavaScript 語法擴充，以大括號放入 JavaScript 表達式、用 className 指定 CSS 類別，Fragment 可群組同層元素而不增加 DOM 容器。本題問「前端應用程式架構」，因此這項規則不能回答本題。
 - C｜函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。
-  - 解析：這項說法在描述「函式元件」：函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。題目問的是「前端應用程式架構」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「函式元件」：函式元件使用大寫開頭名稱，回傳可呈現的介面，也能組合到其他元件中。本題問「前端應用程式架構」，因此這項規則不能回答本題。
 - D（正確答案）｜商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。
-  - 解析：正確。商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。這是「前端應用程式架構」要掌握的核心做法。
+  - 解析：正確。商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。
 
-**題目解析** 商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。判斷時要看敘述是否直接說明「前端應用程式架構」的核心規則，而不是只看它是否也屬於 React。
+**題目解析** 商品搜尋與收藏系統分開管理可重用元件、查詢與收藏狀態，以及路由或資料處理責任。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「前端應用程式架構」時，使用了哪段程式碼？
+**題目** 要設定 / 路徑 對應 SearchPage 元件，應選哪段程式碼？
 
 **題目程式碼**
 
@@ -14411,15 +14411,15 @@ function App() {
 **選項與逐項解析**
 
 - A（正確答案）｜<Route path="/" element={<SearchPage />} />
-  - 解析：正確。此段會設定 / 路徑 對應 SearchPage 元件，正是題目範例中對應「前端應用程式架構」的操作。
+  - 解析：正確。這段 React 程式碼會設定 / 路徑 對應 SearchPage 元件。
 - B｜function App() { return <h1>課程首頁</h1>; }
-  - 解析：此段會宣告一個大寫開頭的 React 函式元件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「前端應用程式架構」的題目目標。
+  - 解析：這段 React 程式碼會宣告一個大寫開頭的 React 函式元件。
 - C｜export default App;
-  - 解析：此段會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「前端應用程式架構」的題目目標。
+  - 解析：這段 React 程式碼會把 App 設為此檔案的預設匯出，其他檔案可用 import 載入它。
 - D｜return <><h1 className="title">{name}</h1><p>歡迎</p></>;
-  - 解析：此段會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「前端應用程式架構」的題目目標。
+  - 解析：這段 React 程式碼會回傳 JSX 標題，讓 React 將標題內容呈現在畫面上。
 
-**題目解析** <Route path="/" element={<SearchPage />} /> 會設定 / 路徑 對應 SearchPage 元件，因此符合題目指定的操作。
+**題目解析** <Route path="/" element={<SearchPage />} /> 會設定 / 路徑 對應 SearchPage 元件。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -14666,15 +14666,15 @@ git status
 **選項與逐項解析**
 
 - A｜git status 顯示工作目錄和暫存區狀態，git add 將指定變更放入下一次提交的暫存區。
-  - 解析：這些命令的作用是 git status 會查看檔案是否未追蹤、已修改或已暫存，git add 會將指定檔案的變更放入索引，供下一次提交使用。這是在說「Git 索引與暫存區」，題目要判斷的是「儲存庫初始化與設定」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git status 會查看檔案是否未追蹤、已修改或已暫存，git add 會將指定檔案的變更放入索引，供下一次提交使用。這是在說「Git 索引與暫存區」，本題問「儲存庫初始化與設定」，因此不是本題要找的操作。
 - B（正確答案）｜git init 在目前資料夾建立儲存庫，git config 設定 user.name、user.email 等身分資訊。
-  - 解析：正確。git init 在目前資料夾建立儲存庫，git config 設定 user.name、user.email 等身分資訊。這是「儲存庫初始化與設定」要掌握的核心做法。
+  - 解析：正確。git init 在目前資料夾建立儲存庫，git config 設定 user.name、user.email 等身分資訊。
 - C｜git commit 記錄暫存區快照，git log 顯示提交歷史、訊息和識別碼。
-  - 解析：這些命令的作用是 git commit 會把索引中的暫存內容記錄成新的版本快照，git log 會查看儲存庫中已建立的提交歷史。這是在說「提交與儲存庫歷史」，題目要判斷的是「儲存庫初始化與設定」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git commit 會把索引中的暫存內容記錄成新的版本快照，git log 會查看儲存庫中已建立的提交歷史。這是在說「提交與儲存庫歷史」，本題問「儲存庫初始化與設定」，因此不是本題要找的操作。
 - D｜首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。
-  - 解析：這項說法在描述「首次提交流程」：首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。題目問的是「儲存庫初始化與設定」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「首次提交流程」：首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。本題問「儲存庫初始化與設定」，因此這項規則不能回答本題。
 
-**題目解析** git init 在目前資料夾建立儲存庫，git config 設定 user.name、user.email 等身分資訊。判斷時要看敘述是否直接說明「儲存庫初始化與設定」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git init 在目前資料夾建立儲存庫，git config 設定 user.name、user.email 等身分資訊。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
@@ -14692,15 +14692,15 @@ git config --show-origin --list
 **選項與逐項解析**
 
 - A｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「儲存庫初始化與設定」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - B｜git status
-  - 解析：此段會查看檔案是否未追蹤、已修改或已暫存。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「儲存庫初始化與設定」的題目目標。
+  - 解析：這個命令會查看檔案是否未追蹤、已修改或已暫存。
 - C（正確答案）｜git init
-  - 解析：正確。此段會建立目前資料夾的本機 Git 儲存庫，正是題目範例中對應「儲存庫初始化與設定」的操作。
+  - 解析：正確。這個命令會建立目前資料夾的本機 Git 儲存庫。
 - D｜git add src/App.jsx
-  - 解析：此段會將指定檔案的變更放入索引，供下一次提交使用。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「儲存庫初始化與設定」的題目目標。
+  - 解析：這個命令會將指定檔案的變更放入索引，供下一次提交使用。
 
-**題目解析** git init 會建立目前資料夾的本機 Git 儲存庫，因此符合題目指定的操作。
+**題目解析** git init 會建立目前資料夾的本機 Git 儲存庫。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -14789,19 +14789,19 @@ git config --show-origin --list
 **選項與逐項解析**
 
 - A｜git commit 記錄暫存區快照，git log 顯示提交歷史、訊息和識別碼。
-  - 解析：這些命令的作用是 git commit 會把索引中的暫存內容記錄成新的版本快照，git log 會查看儲存庫中已建立的提交歷史。這是在說「提交與儲存庫歷史」，題目要判斷的是「Git 索引與暫存區」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git commit 會把索引中的暫存內容記錄成新的版本快照，git log 會查看儲存庫中已建立的提交歷史。這是在說「提交與儲存庫歷史」，本題問「Git 索引與暫存區」，因此不是本題要找的操作。
 - B｜首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。
-  - 解析：這項說法在描述「首次提交流程」：首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。題目問的是「Git 索引與暫存區」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「首次提交流程」：首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。本題問「Git 索引與暫存區」，因此這項規則不能回答本題。
 - C（正確答案）｜git status 顯示工作目錄和暫存區狀態，git add 將指定變更放入下一次提交的暫存區。
-  - 解析：正確。git status 顯示工作目錄和暫存區狀態，git add 將指定變更放入下一次提交的暫存區。這是「Git 索引與暫存區」要掌握的核心做法。
+  - 解析：正確。git status 顯示工作目錄和暫存區狀態，git add 將指定變更放入下一次提交的暫存區。
 - D｜git diff 顯示尚未暫存的變更，git diff --staged 顯示已暫存差異，git show 檢視提交或物件。
-  - 解析：這些命令的作用是 git diff 會查看工作目錄中尚未暫存的差異，git diff --staged 會查看索引中已暫存、將進入下一次提交的差異，git show 會查看指定提交或物件的內容與差異。這是在說「差異檢視」，題目要判斷的是「Git 索引與暫存區」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git diff 會查看工作目錄中尚未暫存的差異，git diff --staged 會查看索引中已暫存、將進入下一次提交的差異，git show 會查看指定提交或物件的內容與差異。這是在說「差異檢視」，本題問「Git 索引與暫存區」，因此不是本題要找的操作。
 
-**題目解析** git status 顯示工作目錄和暫存區狀態，git add 將指定變更放入下一次提交的暫存區。判斷時要看敘述是否直接說明「Git 索引與暫存區」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git status 顯示工作目錄和暫存區狀態，git add 將指定變更放入下一次提交的暫存區。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「Git 索引與暫存區」的具體例子？
+**題目** 要查看檔案是否未追蹤、已修改或已暫存，應執行哪個命令？
 
 **題目程式碼**
 
@@ -14814,15 +14814,15 @@ git status
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Git 索引與暫存區」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Git 索引與暫存區」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「Git 索引與暫存區」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 - D（正確答案）｜git status
-  - 解析：正確。此段會查看檔案是否未追蹤、已修改或已暫存，正是題目範例中對應「Git 索引與暫存區」的操作。
+  - 解析：正確。這個命令會查看檔案是否未追蹤、已修改或已暫存。
 
-**題目解析** git status 會查看檔案是否未追蹤、已修改或已暫存，因此符合題目指定的操作。
+**題目解析** git status 會查看檔案是否未追蹤、已修改或已暫存。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -14908,19 +14908,19 @@ git status
 **選項與逐項解析**
 
 - A｜首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。
-  - 解析：這項說法在描述「首次提交流程」：首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。題目問的是「提交與儲存庫歷史」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「首次提交流程」：首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。本題問「提交與儲存庫歷史」，因此這項規則不能回答本題。
 - B｜git diff 顯示尚未暫存的變更，git diff --staged 顯示已暫存差異，git show 檢視提交或物件。
-  - 解析：這些命令的作用是 git diff 會查看工作目錄中尚未暫存的差異，git diff --staged 會查看索引中已暫存、將進入下一次提交的差異，git show 會查看指定提交或物件的內容與差異。這是在說「差異檢視」，題目要判斷的是「提交與儲存庫歷史」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git diff 會查看工作目錄中尚未暫存的差異，git diff --staged 會查看索引中已暫存、將進入下一次提交的差異，git show 會查看指定提交或物件的內容與差異。這是在說「差異檢視」，本題問「提交與儲存庫歷史」，因此不是本題要找的操作。
 - C｜git restore <file> 預設以 index（暫存區）內容覆蓋工作目錄版本，git restore --staged <file> 預設以 HEAD 內容更新 index，讓變更取消暫存。使用前應先確認來源與是否會覆蓋工作。
-  - 解析：這些命令的作用是 git restore 會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，git restore --staged 會從索引取消指定檔案的暫存，保留工作目錄內容。這是在說「還原與取消暫存操作」，題目要判斷的是「提交與儲存庫歷史」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git restore 會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，git restore --staged 會從索引取消指定檔案的暫存，保留工作目錄內容。這是在說「還原與取消暫存操作」，本題問「提交與儲存庫歷史」，因此不是本題要找的操作。
 - D（正確答案）｜git commit 記錄暫存區快照，git log 顯示提交歷史、訊息和識別碼。
-  - 解析：正確。git commit 記錄暫存區快照，git log 顯示提交歷史、訊息和識別碼。這是「提交與儲存庫歷史」要掌握的核心做法。
+  - 解析：正確。git commit 記錄暫存區快照，git log 顯示提交歷史、訊息和識別碼。
 
-**題目解析** git commit 記錄暫存區快照，git log 顯示提交歷史、訊息和識別碼。判斷時要看敘述是否直接說明「提交與儲存庫歷史」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git commit 記錄暫存區快照，git log 顯示提交歷史、訊息和識別碼。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「提交與儲存庫歷史」時，使用了哪段程式碼？
+**題目** 要把索引中的暫存內容記錄成新的版本快照，應執行哪個命令？
 
 **題目程式碼**
 
@@ -14932,15 +14932,15 @@ git log --oneline
 **選項與逐項解析**
 
 - A（正確答案）｜git commit -m "feat: 新增課程卡片"
-  - 解析：正確。此段會把索引中的暫存內容記錄成新的版本快照，正是題目範例中對應「提交與儲存庫歷史」的操作。
+  - 解析：正確。這個命令會把索引中的暫存內容記錄成新的版本快照。
 - B｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「提交與儲存庫歷史」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - C｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「提交與儲存庫歷史」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「提交與儲存庫歷史」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git commit -m "feat: 新增課程卡片" 會把索引中的暫存內容記錄成新的版本快照，因此符合題目指定的操作。
+**題目解析** git commit -m "feat: 新增課程卡片" 會把索引中的暫存內容記錄成新的版本快照。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15023,19 +15023,19 @@ git log --oneline
 **選項與逐項解析**
 
 - A（正確答案）｜首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。
-  - 解析：正確。首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。這是「首次提交流程」要掌握的核心做法。
+  - 解析：正確。首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。
 - B｜git diff 顯示尚未暫存的變更，git diff --staged 顯示已暫存差異，git show 檢視提交或物件。
-  - 解析：這些命令的作用是 git diff 會查看工作目錄中尚未暫存的差異，git diff --staged 會查看索引中已暫存、將進入下一次提交的差異，git show 會查看指定提交或物件的內容與差異。這是在說「差異檢視」，題目要判斷的是「首次提交流程」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git diff 會查看工作目錄中尚未暫存的差異，git diff --staged 會查看索引中已暫存、將進入下一次提交的差異，git show 會查看指定提交或物件的內容與差異。這是在說「差異檢視」，本題問「首次提交流程」，因此不是本題要找的操作。
 - C｜git restore <file> 預設以 index（暫存區）內容覆蓋工作目錄版本，git restore --staged <file> 預設以 HEAD 內容更新 index，讓變更取消暫存。使用前應先確認來源與是否會覆蓋工作。
-  - 解析：這些命令的作用是 git restore 會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，git restore --staged 會從索引取消指定檔案的暫存，保留工作目錄內容。這是在說「還原與取消暫存操作」，題目要判斷的是「首次提交流程」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git restore 會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，git restore --staged 會從索引取消指定檔案的暫存，保留工作目錄內容。這是在說「還原與取消暫存操作」，本題問「首次提交流程」，因此不是本題要找的操作。
 - D｜git revert 建立一筆反向提交以保留共享歷史，git reset 依選項移動目前分支及更新 index／工作目錄，若重設已推送的提交可能影響協作者。
-  - 解析：這些命令的作用是 git revert 會建立一筆反向提交來撤銷指定提交的變更，git reset 會移動目前分支參照，並可能依選項改變索引或工作目錄。這是在說「反轉提交與重設參照」，題目要判斷的是「首次提交流程」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git revert 會建立一筆反向提交來撤銷指定提交的變更，git reset 會移動目前分支參照，並可能依選項改變索引或工作目錄。這是在說「反轉提交與重設參照」，本題問「首次提交流程」，因此不是本題要找的操作。
 
-**題目解析** 首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。判斷時要看敘述是否直接說明「首次提交流程」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** 首次本機提交依序初始化儲存庫、暫存預期檔案，再提交暫存變更。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「首次提交流程」的核心操作？
+**題目** 要建立目前資料夾的本機 Git 儲存庫，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15048,15 +15048,15 @@ git commit -m "chore: 建立專案"
 **選項與逐項解析**
 
 - A｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「首次提交流程」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - B（正確答案）｜git init
-  - 解析：正確。此段會建立目前資料夾的本機 Git 儲存庫，正是題目範例中對應「首次提交流程」的操作。
+  - 解析：正確。這個命令會建立目前資料夾的本機 Git 儲存庫。
 - C｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「首次提交流程」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 - D｜git config --local user.email "you@example.com"
-  - 解析：此段會設定目前儲存庫層級的提交者電子郵件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「首次提交流程」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者電子郵件。
 
-**題目解析** git init 會建立目前資料夾的本機 Git 儲存庫，因此符合題目指定的操作。
+**題目解析** git init 會建立目前資料夾的本機 Git 儲存庫。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15142,19 +15142,19 @@ git commit -m "chore: 建立專案"
 **選項與逐項解析**
 
 - A｜git restore <file> 預設以 index（暫存區）內容覆蓋工作目錄版本，git restore --staged <file> 預設以 HEAD 內容更新 index，讓變更取消暫存。使用前應先確認來源與是否會覆蓋工作。
-  - 解析：這些命令的作用是 git restore 會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，git restore --staged 會從索引取消指定檔案的暫存，保留工作目錄內容。這是在說「還原與取消暫存操作」，題目要判斷的是「差異檢視」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git restore 會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，git restore --staged 會從索引取消指定檔案的暫存，保留工作目錄內容。這是在說「還原與取消暫存操作」，本題問「差異檢視」，因此不是本題要找的操作。
 - B（正確答案）｜git diff 顯示尚未暫存的變更，git diff --staged 顯示已暫存差異，git show 檢視提交或物件。
-  - 解析：正確。git diff 顯示尚未暫存的變更，git diff --staged 顯示已暫存差異，git show 檢視提交或物件。這是「差異檢視」要掌握的核心做法。
+  - 解析：正確。git diff 顯示尚未暫存的變更，git diff --staged 顯示已暫存差異，git show 檢視提交或物件。
 - C｜git revert 建立一筆反向提交以保留共享歷史，git reset 依選項移動目前分支及更新 index／工作目錄，若重設已推送的提交可能影響協作者。
-  - 解析：這些命令的作用是 git revert 會建立一筆反向提交來撤銷指定提交的變更，git reset 會移動目前分支參照，並可能依選項改變索引或工作目錄。這是在說「反轉提交與重設參照」，題目要判斷的是「差異檢視」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git revert 會建立一筆反向提交來撤銷指定提交的變更，git reset 會移動目前分支參照，並可能依選項改變索引或工作目錄。這是在說「反轉提交與重設參照」，本題問「差異檢視」，因此不是本題要找的操作。
 - D｜.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。
-  - 解析：這項說法在描述「忽略規則」：.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。題目問的是「差異檢視」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「忽略規則」：.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。本題問「差異檢視」，因此這項規則不能回答本題。
 
-**題目解析** git diff 顯示尚未暫存的變更，git diff --staged 顯示已暫存差異，git show 檢視提交或物件。判斷時要看敘述是否直接說明「差異檢視」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git diff 顯示尚未暫存的變更，git diff --staged 顯示已暫存差異，git show 檢視提交或物件。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「差異檢視」？
+**題目** 要查看工作目錄中尚未暫存的差異，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15167,15 +15167,15 @@ git show --stat HEAD
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「差異檢視」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「差異檢視」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C（正確答案）｜git diff
-  - 解析：正確。此段會查看工作目錄中尚未暫存的差異，正是題目範例中對應「差異檢視」的操作。
+  - 解析：正確。這個命令會查看工作目錄中尚未暫存的差異。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「差異檢視」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git diff 會查看工作目錄中尚未暫存的差異，因此符合題目指定的操作。
+**題目解析** git diff 會查看工作目錄中尚未暫存的差異。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15261,19 +15261,19 @@ git show --stat HEAD
 **選項與逐項解析**
 
 - A｜git revert 建立一筆反向提交以保留共享歷史，git reset 依選項移動目前分支及更新 index／工作目錄，若重設已推送的提交可能影響協作者。
-  - 解析：這些命令的作用是 git revert 會建立一筆反向提交來撤銷指定提交的變更，git reset 會移動目前分支參照，並可能依選項改變索引或工作目錄。這是在說「反轉提交與重設參照」，題目要判斷的是「還原與取消暫存操作」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git revert 會建立一筆反向提交來撤銷指定提交的變更，git reset 會移動目前分支參照，並可能依選項改變索引或工作目錄。這是在說「反轉提交與重設參照」，本題問「還原與取消暫存操作」，因此不是本題要找的操作。
 - B｜.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。
-  - 解析：這項說法在描述「忽略規則」：.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。題目問的是「還原與取消暫存操作」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「忽略規則」：.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。本題問「還原與取消暫存操作」，因此這項規則不能回答本題。
 - C（正確答案）｜git restore <file> 預設以 index（暫存區）內容覆蓋工作目錄版本，git restore --staged <file> 預設以 HEAD 內容更新 index，讓變更取消暫存。使用前應先確認來源與是否會覆蓋工作。
-  - 解析：正確。git restore <file> 預設以 index（暫存區）內容覆蓋工作目錄版本，git restore --staged <file> 預設以 HEAD 內容更新 index，讓變更取消暫存。使用前應先確認來源與是否會覆蓋工作。這是「還原與取消暫存操作」要掌握的核心做法。
+  - 解析：正確。git restore <file> 預設以 index（暫存區）內容覆蓋工作目錄版本，git restore --staged <file> 預設以 HEAD 內容更新 index，讓變更取消暫存。使用前應先確認來源與是否會覆蓋工作。
 - D｜依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。
-  - 解析：這項說法在描述「安全修正版本紀錄」：依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。題目問的是「還原與取消暫存操作」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「安全修正版本紀錄」：依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。本題問「還原與取消暫存操作」，因此這項規則不能回答本題。
 
-**題目解析** git restore <file> 預設以 index（暫存區）內容覆蓋工作目錄版本，git restore --staged <file> 預設以 HEAD 內容更新 index，讓變更取消暫存。使用前應先確認來源與是否會覆蓋工作。判斷時要看敘述是否直接說明「還原與取消暫存操作」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git restore <file> 預設以 index（暫存區）內容覆蓋工作目錄版本，git restore --staged <file> 預設以 HEAD 內容更新 index，讓變更取消暫存。使用前應先確認來源與是否會覆蓋工作。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「還原與取消暫存操作」？
+**題目** 要以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15285,15 +15285,15 @@ git restore --staged src/App.jsx  # 取消暫存
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「還原與取消暫存操作」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「還原與取消暫存操作」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「還原與取消暫存操作」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 - D（正確答案）｜git restore src/App.jsx
-  - 解析：正確。此段會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，正是題目範例中對應「還原與取消暫存操作」的操作。
+  - 解析：正確。這個命令會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改。
 
-**題目解析** git restore src/App.jsx 會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改，因此符合題目指定的操作。
+**題目解析** git restore src/App.jsx 會以索引中的內容還原工作目錄檔案，可能捨棄未暫存修改。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15376,19 +15376,19 @@ git restore --staged src/App.jsx  # 取消暫存
 **選項與逐項解析**
 
 - A｜.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。
-  - 解析：這項說法在描述「忽略規則」：.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。題目問的是「反轉提交與重設參照」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「忽略規則」：.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。本題問「反轉提交與重設參照」，因此這項規則不能回答本題。
 - B｜依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。
-  - 解析：這項說法在描述「安全修正版本紀錄」：依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。題目問的是「反轉提交與重設參照」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「安全修正版本紀錄」：依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。本題問「反轉提交與重設參照」，因此這項規則不能回答本題。
 - C｜分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。
-  - 解析：這項說法在描述「分支與 HEAD 參照」：分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。題目問的是「反轉提交與重設參照」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「分支與 HEAD 參照」：分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。本題問「反轉提交與重設參照」，因此這項規則不能回答本題。
 - D（正確答案）｜git revert 建立一筆反向提交以保留共享歷史，git reset 依選項移動目前分支及更新 index／工作目錄，若重設已推送的提交可能影響協作者。
-  - 解析：正確。git revert 建立一筆反向提交以保留共享歷史，git reset 依選項移動目前分支及更新 index／工作目錄，若重設已推送的提交可能影響協作者。這是「反轉提交與重設參照」要掌握的核心做法。
+  - 解析：正確。git revert 建立一筆反向提交以保留共享歷史，git reset 依選項移動目前分支及更新 index／工作目錄，若重設已推送的提交可能影響協作者。
 
-**題目解析** git revert 建立一筆反向提交以保留共享歷史，git reset 依選項移動目前分支及更新 index／工作目錄，若重設已推送的提交可能影響協作者。判斷時要看敘述是否直接說明「反轉提交與重設參照」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git revert 建立一筆反向提交以保留共享歷史，git reset 依選項移動目前分支及更新 index／工作目錄，若重設已推送的提交可能影響協作者。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「反轉提交與重設參照」的具體例子？
+**題目** 要查看儲存庫中已建立的提交歷史，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15403,15 +15403,15 @@ git revert HEAD~1  # 選項一：新增提交來反轉上一個提交
 **選項與逐項解析**
 
 - A（正確答案）｜git log --oneline -3
-  - 解析：正確。此段會查看儲存庫中已建立的提交歷史，正是題目範例中對應「反轉提交與重設參照」的操作。
+  - 解析：正確。這個命令會查看儲存庫中已建立的提交歷史。
 - B｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「反轉提交與重設參照」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - C｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「反轉提交與重設參照」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「反轉提交與重設參照」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git log --oneline -3 會查看儲存庫中已建立的提交歷史，因此符合題目指定的操作。
+**題目解析** git log --oneline -3 會查看儲存庫中已建立的提交歷史。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15503,19 +15503,19 @@ git revert HEAD~1  # 選項一：新增提交來反轉上一個提交
 **選項與逐項解析**
 
 - A（正確答案）｜.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。
-  - 解析：正確。.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。這是「忽略規則」要掌握的核心做法。
+  - 解析：正確。.gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。
 - B｜依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。
-  - 解析：這項說法在描述「安全修正版本紀錄」：依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。題目問的是「忽略規則」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「安全修正版本紀錄」：依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。本題問「忽略規則」，因此這項規則不能回答本題。
 - C｜分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。
-  - 解析：這項說法在描述「分支與 HEAD 參照」：分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。題目問的是「忽略規則」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「分支與 HEAD 參照」：分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。本題問「忽略規則」，因此這項規則不能回答本題。
 - D｜git switch -c <name> 建立並切換到新分支，git switch <name> 切換到既有分支。
-  - 解析：這些命令的作用是 git switch 會切換到已存在的分支。這是在說「分支建立與切換」，題目要判斷的是「忽略規則」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git switch 會切換到已存在的分支。這是在說「分支建立與切換」，本題問「忽略規則」，因此不是本題要找的操作。
 
-**題目解析** .gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。判斷時要看敘述是否直接說明「忽略規則」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** .gitignore 預設忽略符合規則的未追蹤檔案，但不會停止追蹤已提交檔案。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「忽略規則」時，使用了哪段程式碼？
+**題目** 要新增規則可忽略 node_modules 和 .env，已追蹤檔案仍會出現在版本差異，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15527,15 +15527,15 @@ printf "node_modules/\n.env\n" >> .gitignore
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「忽略規則」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B（正確答案）｜printf "node_modules/\n.env\n" >> .gitignore
-  - 解析：正確。此段會新增規則可忽略 node_modules 和 .env，已追蹤檔案仍會出現在版本差異，正是題目範例中對應「忽略規則」的操作。
+  - 解析：正確。這個命令會新增規則可忽略 node_modules 和 .env，已追蹤檔案仍會出現在版本差異。
 - C｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「忽略規則」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「忽略規則」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** printf "node_modules/\n.env\n" >> .gitignore 會新增規則可忽略 node_modules 和 .env，已追蹤檔案仍會出現在版本差異，因此符合題目指定的操作。
+**題目解析** printf "node_modules/\n.env\n" >> .gitignore 會新增規則可忽略 node_modules 和 .env，已追蹤檔案仍會出現在版本差異。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15618,19 +15618,19 @@ printf "node_modules/\n.env\n" >> .gitignore
 **選項與逐項解析**
 
 - A｜分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。
-  - 解析：這項說法在描述「分支與 HEAD 參照」：分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。題目問的是「安全修正版本紀錄」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「分支與 HEAD 參照」：分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。本題問「安全修正版本紀錄」，因此這項規則不能回答本題。
 - B（正確答案）｜依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。
-  - 解析：正確。依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。這是「安全修正版本紀錄」要掌握的核心做法。
+  - 解析：正確。依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。
 - C｜git switch -c <name> 建立並切換到新分支，git switch <name> 切換到既有分支。
-  - 解析：這些命令的作用是 git switch 會切換到已存在的分支。這是在說「分支建立與切換」，題目要判斷的是「安全修正版本紀錄」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git switch 會切換到已存在的分支。這是在說「分支建立與切換」，本題問「安全修正版本紀錄」，因此不是本題要找的操作。
 - D｜git merge 將另一分支整合進目前分支，歷史允許時 fast-forward 會直接移動分支指標。
-  - 解析：這些命令的作用是 git merge 會把指定分支的提交整合到目前分支。這是在說「合併與快轉」，題目要判斷的是「安全修正版本紀錄」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git merge 會把指定分支的提交整合到目前分支。這是在說「合併與快轉」，本題問「安全修正版本紀錄」，因此不是本題要找的操作。
 
-**題目解析** 依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。判斷時要看敘述是否直接說明「安全修正版本紀錄」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** 依錯誤類型選擇修正方式：取消暫存可用 restore --staged，還原工作目錄需謹慎，共享歷史可用 revert。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「安全修正版本紀錄」的核心操作？
+**題目** 要查看檔案是否未追蹤、已修改或已暫存，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15643,15 +15643,15 @@ git diff  # 先確認工作目錄差異
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「安全修正版本紀錄」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「安全修正版本紀錄」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C（正確答案）｜git status
-  - 解析：正確。此段會查看檔案是否未追蹤、已修改或已暫存，正是題目範例中對應「安全修正版本紀錄」的操作。
+  - 解析：正確。這個命令會查看檔案是否未追蹤、已修改或已暫存。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「安全修正版本紀錄」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git status 會查看檔案是否未追蹤、已修改或已暫存，因此符合題目指定的操作。
+**題目解析** git status 會查看檔案是否未追蹤、已修改或已暫存。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15737,19 +15737,19 @@ git diff  # 先確認工作目錄差異
 **選項與逐項解析**
 
 - A｜git switch -c <name> 建立並切換到新分支，git switch <name> 切換到既有分支。
-  - 解析：這些命令的作用是 git switch 會切換到已存在的分支。這是在說「分支建立與切換」，題目要判斷的是「分支與 HEAD 參照」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git switch 會切換到已存在的分支。這是在說「分支建立與切換」，本題問「分支與 HEAD 參照」，因此不是本題要找的操作。
 - B｜git merge 將另一分支整合進目前分支，歷史允許時 fast-forward 會直接移動分支指標。
-  - 解析：這些命令的作用是 git merge 會把指定分支的提交整合到目前分支。這是在說「合併與快轉」，題目要判斷的是「分支與 HEAD 參照」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git merge 會把指定分支的提交整合到目前分支。這是在說「合併與快轉」，本題問「分支與 HEAD 參照」，因此不是本題要找的操作。
 - C（正確答案）｜分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。
-  - 解析：正確。分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。這是「分支與 HEAD 參照」要掌握的核心做法。
+  - 解析：正確。分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。
 - D｜解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。
-  - 解析：這項說法在描述「合併衝突解決」：解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。題目問的是「分支與 HEAD 參照」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「合併衝突解決」：解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。本題問「分支與 HEAD 參照」，因此這項規則不能回答本題。
 
-**題目解析** 分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。判斷時要看敘述是否直接說明「分支與 HEAD 參照」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** 分支是指向提交序列的可移動名稱，HEAD 指出目前檢出的提交或分支。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「分支與 HEAD 參照」？
+**題目** 要列出或管理本機分支，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15762,15 +15762,15 @@ git status
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「分支與 HEAD 參照」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「分支與 HEAD 參照」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「分支與 HEAD 參照」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 - D（正確答案）｜git branch
-  - 解析：正確。此段會列出或管理本機分支，正是題目範例中對應「分支與 HEAD 參照」的操作。
+  - 解析：正確。這個命令會列出或管理本機分支。
 
-**題目解析** git branch 會列出或管理本機分支，因此符合題目指定的操作。
+**題目解析** git branch 會列出或管理本機分支。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15856,19 +15856,19 @@ git status
 **選項與逐項解析**
 
 - A｜git merge 將另一分支整合進目前分支，歷史允許時 fast-forward 會直接移動分支指標。
-  - 解析：這些命令的作用是 git merge 會把指定分支的提交整合到目前分支。這是在說「合併與快轉」，題目要判斷的是「分支建立與切換」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git merge 會把指定分支的提交整合到目前分支。這是在說「合併與快轉」，本題問「分支建立與切換」，因此不是本題要找的操作。
 - B｜解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。
-  - 解析：這項說法在描述「合併衝突解決」：解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。題目問的是「分支建立與切換」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「合併衝突解決」：解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。本題問「分支建立與切換」，因此這項規則不能回答本題。
 - C｜功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。
-  - 解析：這項說法在描述「功能分支工作流程」：功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。題目問的是「分支建立與切換」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「功能分支工作流程」：功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。本題問「分支建立與切換」，因此這項規則不能回答本題。
 - D（正確答案）｜git switch -c <name> 建立並切換到新分支，git switch <name> 切換到既有分支。
-  - 解析：正確。git switch -c <name> 建立並切換到新分支，git switch <name> 切換到既有分支。這是「分支建立與切換」要掌握的核心做法。
+  - 解析：正確。git switch -c <name> 建立並切換到新分支，git switch <name> 切換到既有分支。
 
-**題目解析** git switch -c <name> 建立並切換到新分支，git switch <name> 切換到既有分支。判斷時要看敘述是否直接說明「分支建立與切換」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git switch -c <name> 建立並切換到新分支，git switch <name> 切換到既有分支。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「分支建立與切換」？
+**題目** 要切換到已存在的分支，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15880,15 +15880,15 @@ git switch main
 **選項與逐項解析**
 
 - A（正確答案）｜git switch main
-  - 解析：正確。此段會切換到已存在的分支，正是題目範例中對應「分支建立與切換」的操作。
+  - 解析：正確。這個命令會切換到已存在的分支。
 - B｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「分支建立與切換」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - C｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「分支建立與切換」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「分支建立與切換」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git switch main 會切換到已存在的分支，因此符合題目指定的操作。
+**題目解析** git switch main 會切換到已存在的分支。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -15971,19 +15971,19 @@ git switch main
 **選項與逐項解析**
 
 - A（正確答案）｜git merge 將另一分支整合進目前分支，歷史允許時 fast-forward 會直接移動分支指標。
-  - 解析：正確。git merge 將另一分支整合進目前分支，歷史允許時 fast-forward 會直接移動分支指標。這是「合併與快轉」要掌握的核心做法。
+  - 解析：正確。git merge 將另一分支整合進目前分支，歷史允許時 fast-forward 會直接移動分支指標。
 - B｜解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。
-  - 解析：這項說法在描述「合併衝突解決」：解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。題目問的是「合併與快轉」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「合併衝突解決」：解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。本題問「合併與快轉」，因此這項規則不能回答本題。
 - C｜功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。
-  - 解析：這項說法在描述「功能分支工作流程」：功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。題目問的是「合併與快轉」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「功能分支工作流程」：功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。本題問「合併與快轉」，因此這項規則不能回答本題。
 - D｜remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。
-  - 解析：這項說法在描述「遠端儲存庫與複製」：remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。題目問的是「合併與快轉」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「遠端儲存庫與複製」：remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。本題問「合併與快轉」，因此這項規則不能回答本題。
 
-**題目解析** git merge 將另一分支整合進目前分支，歷史允許時 fast-forward 會直接移動分支指標。判斷時要看敘述是否直接說明「合併與快轉」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git merge 將另一分支整合進目前分支，歷史允許時 fast-forward 會直接移動分支指標。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「合併與快轉」的具體例子？
+**題目** 要切換到已存在的分支，應執行哪個命令？
 
 **題目程式碼**
 
@@ -15995,15 +15995,15 @@ git merge feature/search
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「合併與快轉」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B（正確答案）｜git switch main
-  - 解析：正確。此段會切換到已存在的分支，正是題目範例中對應「合併與快轉」的操作。
+  - 解析：正確。這個命令會切換到已存在的分支。
 - C｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「合併與快轉」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「合併與快轉」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git switch main 會切換到已存在的分支，因此符合題目指定的操作。
+**題目解析** git switch main 會切換到已存在的分支。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -16086,19 +16086,19 @@ git merge feature/search
 **選項與逐項解析**
 
 - A｜功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。
-  - 解析：這項說法在描述「功能分支工作流程」：功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。題目問的是「合併衝突解決」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「功能分支工作流程」：功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。本題問「合併衝突解決」，因此這項規則不能回答本題。
 - B（正確答案）｜解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。
-  - 解析：正確。解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。這是「合併衝突解決」要掌握的核心做法。
+  - 解析：正確。解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。
 - C｜remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。
-  - 解析：這項說法在描述「遠端儲存庫與複製」：remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。題目問的是「合併衝突解決」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「遠端儲存庫與複製」：remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。本題問「合併衝突解決」，因此這項規則不能回答本題。
 - D｜git push 將本機提交送到遠端，git push -u 可在首次推送新分支時設定 upstream。
-  - 解析：這些命令的作用是 git push 會把本機提交傳送到指定遠端分支。這是在說「推送與上游追蹤」，題目要判斷的是「合併衝突解決」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git push 會把本機提交傳送到指定遠端分支。這是在說「推送與上游追蹤」，本題問「合併衝突解決」，因此不是本題要找的操作。
 
-**題目解析** 解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。判斷時要看敘述是否直接說明「合併衝突解決」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** 解決合併衝突時，編輯檔案保留正確結果、移除衝突標記，再將修正加入暫存區。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「合併衝突解決」時，使用了哪段程式碼？
+**題目** 要查看檔案是否未追蹤、已修改或已暫存，應執行哪個命令？
 
 **題目程式碼**
 
@@ -16111,15 +16111,15 @@ git add src/App.jsx
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「合併衝突解決」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「合併衝突解決」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C（正確答案）｜git status
-  - 解析：正確。此段會查看檔案是否未追蹤、已修改或已暫存，正是題目範例中對應「合併衝突解決」的操作。
+  - 解析：正確。這個命令會查看檔案是否未追蹤、已修改或已暫存。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「合併衝突解決」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git status 會查看檔案是否未追蹤、已修改或已暫存，因此符合題目指定的操作。
+**題目解析** git status 會查看檔案是否未追蹤、已修改或已暫存。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -16205,19 +16205,19 @@ git add src/App.jsx
 **選項與逐項解析**
 
 - A｜remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。
-  - 解析：這項說法在描述「遠端儲存庫與複製」：remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。題目問的是「功能分支工作流程」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「遠端儲存庫與複製」：remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。本題問「功能分支工作流程」，因此這項規則不能回答本題。
 - B｜git push 將本機提交送到遠端，git push -u 可在首次推送新分支時設定 upstream。
-  - 解析：這些命令的作用是 git push 會把本機提交傳送到指定遠端分支。這是在說「推送與上游追蹤」，題目要判斷的是「功能分支工作流程」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git push 會把本機提交傳送到指定遠端分支。這是在說「推送與上游追蹤」，本題問「功能分支工作流程」，因此不是本題要找的操作。
 - C（正確答案）｜功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。
-  - 解析：正確。功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。這是「功能分支工作流程」要掌握的核心做法。
+  - 解析：正確。功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。
 - D｜git fetch 下載遠端參照與物件但不整合到目前分支，git pull 會先 fetch，再依設定以 merge 或 rebase 等方式整合。
-  - 解析：這些命令的作用是 git fetch 會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，git pull 會取得遠端更新並依設定整合到目前分支。這是在說「取得與整合遠端更新」，題目要判斷的是「功能分支工作流程」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git fetch 會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，git pull 會取得遠端更新並依設定整合到目前分支。這是在說「取得與整合遠端更新」，本題問「功能分支工作流程」，因此不是本題要找的操作。
 
-**題目解析** 功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。判斷時要看敘述是否直接說明「功能分支工作流程」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** 功能分支隔離開發，在該分支提交變更並完成驗證後，再合併到目標分支。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 哪個程式片段對應「功能分支工作流程」的核心操作？
+**題目** 要建立新分支並立即切換到該分支，應執行哪個命令？
 
 **題目程式碼**
 
@@ -16229,15 +16229,15 @@ git switch -c feature/profile
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「功能分支工作流程」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「功能分支工作流程」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「功能分支工作流程」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 - D（正確答案）｜git switch -c feature/profile
-  - 解析：正確。此段會建立新分支並立即切換到該分支，正是題目範例中對應「功能分支工作流程」的操作。
+  - 解析：正確。這個命令會建立新分支並立即切換到該分支。
 
-**題目解析** git switch -c feature/profile 會建立新分支並立即切換到該分支，因此符合題目指定的操作。
+**題目解析** git switch -c feature/profile 會建立新分支並立即切換到該分支。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -16320,19 +16320,19 @@ git switch -c feature/profile
 **選項與逐項解析**
 
 - A｜git push 將本機提交送到遠端，git push -u 可在首次推送新分支時設定 upstream。
-  - 解析：這些命令的作用是 git push 會把本機提交傳送到指定遠端分支。這是在說「推送與上游追蹤」，題目要判斷的是「遠端儲存庫與複製」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git push 會把本機提交傳送到指定遠端分支。這是在說「推送與上游追蹤」，本題問「遠端儲存庫與複製」，因此不是本題要找的操作。
 - B｜git fetch 下載遠端參照與物件但不整合到目前分支，git pull 會先 fetch，再依設定以 merge 或 rebase 等方式整合。
-  - 解析：這些命令的作用是 git fetch 會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，git pull 會取得遠端更新並依設定整合到目前分支。這是在說「取得與整合遠端更新」，題目要判斷的是「遠端儲存庫與複製」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git fetch 會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，git pull 會取得遠端更新並依設定整合到目前分支。這是在說「取得與整合遠端更新」，本題問「遠端儲存庫與複製」，因此不是本題要找的操作。
 - C｜Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。
-  - 解析：這項說法在描述「拉取請求與程式碼審查」：Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。題目問的是「遠端儲存庫與複製」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「拉取請求與程式碼審查」：Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。本題問「遠端儲存庫與複製」，因此這項規則不能回答本題。
 - D（正確答案）｜remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。
-  - 解析：正確。remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。這是「遠端儲存庫與複製」要掌握的核心做法。
+  - 解析：正確。remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。
 
-**題目解析** remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。判斷時要看敘述是否直接說明「遠端儲存庫與複製」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** remote 以本機名稱保存遠端儲存庫 URL，clone 建立本機副本，origin 是慣用預設名稱。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下方範例中，用哪段程式碼完成「遠端儲存庫與複製」？
+**題目** 要複製遠端儲存庫及其版本歷史到本機，應執行哪個命令？
 
 **題目程式碼**
 
@@ -16344,15 +16344,15 @@ git remote -v
 **選項與逐項解析**
 
 - A（正確答案）｜git clone https://github.com/example/app.git
-  - 解析：正確。此段會複製遠端儲存庫及其版本歷史到本機，正是題目範例中對應「遠端儲存庫與複製」的操作。
+  - 解析：正確。這個命令會複製遠端儲存庫及其版本歷史到本機。
 - B｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「遠端儲存庫與複製」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - C｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「遠端儲存庫與複製」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 - D｜git config --local user.email "you@example.com"
-  - 解析：此段會設定目前儲存庫層級的提交者電子郵件。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「遠端儲存庫與複製」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者電子郵件。
 
-**題目解析** git clone https://github.com/example/app.git 會複製遠端儲存庫及其版本歷史到本機，因此符合題目指定的操作。
+**題目解析** git clone https://github.com/example/app.git 會複製遠端儲存庫及其版本歷史到本機。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -16435,19 +16435,19 @@ git remote -v
 **選項與逐項解析**
 
 - A（正確答案）｜git push 將本機提交送到遠端，git push -u 可在首次推送新分支時設定 upstream。
-  - 解析：正確。git push 將本機提交送到遠端，git push -u 可在首次推送新分支時設定 upstream。這是「推送與上游追蹤」要掌握的核心做法。
+  - 解析：正確。git push 將本機提交送到遠端，git push -u 可在首次推送新分支時設定 upstream。
 - B｜git fetch 下載遠端參照與物件但不整合到目前分支，git pull 會先 fetch，再依設定以 merge 或 rebase 等方式整合。
-  - 解析：這些命令的作用是 git fetch 會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，git pull 會取得遠端更新並依設定整合到目前分支。這是在說「取得與整合遠端更新」，題目要判斷的是「推送與上游追蹤」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git fetch 會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，git pull 會取得遠端更新並依設定整合到目前分支。這是在說「取得與整合遠端更新」，本題問「推送與上游追蹤」，因此不是本題要找的操作。
 - C｜Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。
-  - 解析：這項說法在描述「拉取請求與程式碼審查」：Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。題目問的是「推送與上游追蹤」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「拉取請求與程式碼審查」：Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。本題問「推送與上游追蹤」，因此這項規則不能回答本題。
 - D｜團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。
-  - 解析：這項說法在描述「GitHub Pages 部署」：團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。題目問的是「推送與上游追蹤」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「GitHub Pages 部署」：團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。本題問「推送與上游追蹤」，因此這項規則不能回答本題。
 
-**題目解析** git push 將本機提交送到遠端，git push -u 可在首次推送新分支時設定 upstream。判斷時要看敘述是否直接說明「推送與上游追蹤」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git push 將本機提交送到遠端，git push -u 可在首次推送新分支時設定 upstream。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本題範例中，哪段程式碼最直接呈現「推送與上游追蹤」？
+**題目** 要把本機提交傳送到指定遠端分支，應執行哪個命令？
 
 **題目程式碼**
 
@@ -16458,15 +16458,15 @@ git push -u origin feature/search
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「推送與上游追蹤」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B（正確答案）｜git push -u origin feature/search
-  - 解析：正確。此段會把本機提交傳送到指定遠端分支，正是題目範例中對應「推送與上游追蹤」的操作。
+  - 解析：正確。這個命令會把本機提交傳送到指定遠端分支。
 - C｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「推送與上游追蹤」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「推送與上游追蹤」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git push -u origin feature/search 會把本機提交傳送到指定遠端分支，因此符合題目指定的操作。
+**題目解析** git push -u origin feature/search 會把本機提交傳送到指定遠端分支。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -16546,19 +16546,19 @@ git push -u origin feature/search
 **選項與逐項解析**
 
 - A｜Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。
-  - 解析：這項說法在描述「拉取請求與程式碼審查」：Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。題目問的是「取得與整合遠端更新」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「拉取請求與程式碼審查」：Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。本題問「取得與整合遠端更新」，因此這項規則不能回答本題。
 - B（正確答案）｜git fetch 下載遠端參照與物件但不整合到目前分支，git pull 會先 fetch，再依設定以 merge 或 rebase 等方式整合。
-  - 解析：正確。git fetch 下載遠端參照與物件但不整合到目前分支，git pull 會先 fetch，再依設定以 merge 或 rebase 等方式整合。這是「取得與整合遠端更新」要掌握的核心做法。
+  - 解析：正確。git fetch 下載遠端參照與物件但不整合到目前分支，git pull 會先 fetch，再依設定以 merge 或 rebase 等方式整合。
 - C｜團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。
-  - 解析：這項說法在描述「GitHub Pages 部署」：團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。題目問的是「取得與整合遠端更新」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「GitHub Pages 部署」：團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。本題問「取得與整合遠端更新」，因此這項規則不能回答本題。
 - D｜Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。
-  - 解析：這項說法在描述「分散式版本控制」：Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。題目問的是「取得與整合遠端更新」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「分散式版本控制」：Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。本題問「取得與整合遠端更新」，因此這項規則不能回答本題。
 
-**題目解析** git fetch 下載遠端參照與物件但不整合到目前分支，git pull 會先 fetch，再依設定以 merge 或 rebase 等方式整合。判斷時要看敘述是否直接說明「取得與整合遠端更新」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** git fetch 下載遠端參照與物件但不整合到目前分支，git pull 會先 fetch，再依設定以 merge 或 rebase 等方式整合。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 下列哪段寫法是本節「取得與整合遠端更新」的具體例子？
+**題目** 要取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，應執行哪個命令？
 
 **題目程式碼**
 
@@ -16574,15 +16574,15 @@ git pull --rebase origin main
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「取得與整合遠端更新」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「取得與整合遠端更新」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C（正確答案）｜git fetch origin
-  - 解析：正確。此段會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，正是題目範例中對應「取得與整合遠端更新」的操作。
+  - 解析：正確。這個命令會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「取得與整合遠端更新」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** git fetch origin 會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支，因此符合題目指定的操作。
+**題目解析** git fetch origin 會取得遠端更新並更新遠端追蹤參照，不會直接合併到目前分支。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -16677,19 +16677,19 @@ git pull --rebase origin main
 **選項與逐項解析**
 
 - A｜團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。
-  - 解析：這項說法在描述「GitHub Pages 部署」：團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。題目問的是「拉取請求與程式碼審查」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「GitHub Pages 部署」：團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。本題問「拉取請求與程式碼審查」，因此這項規則不能回答本題。
 - B｜Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。
-  - 解析：這項說法在描述「分散式版本控制」：Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。題目問的是「拉取請求與程式碼審查」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「分散式版本控制」：Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。本題問「拉取請求與程式碼審查」，因此這項規則不能回答本題。
 - C（正確答案）｜Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。
-  - 解析：正確。Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。這是「拉取請求與程式碼審查」要掌握的核心做法。
+  - 解析：正確。Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。
 - D｜git init 在目前資料夾建立儲存庫，git config 設定 user.name、user.email 等身分資訊。
-  - 解析：這些命令的作用是 git init 會建立目前資料夾的本機 Git 儲存庫，git config 會讀取或修改目前適用層級的 Git 設定。這是在說「儲存庫初始化與設定」，題目要判斷的是「拉取請求與程式碼審查」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git init 會建立目前資料夾的本機 Git 儲存庫，git config 會讀取或修改目前適用層級的 Git 設定。這是在說「儲存庫初始化與設定」，本題問「拉取請求與程式碼審查」，因此不是本題要找的操作。
 
-**題目解析** Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。判斷時要看敘述是否直接說明「拉取請求與程式碼審查」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** Pull Request 提出分支變更供討論與審查，再決定是否整合，Code Review 檢查提案差異。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
-**題目** 本節示範「拉取請求與程式碼審查」時，使用了哪段程式碼？
+**題目** 要把本機提交傳送到指定遠端分支，應執行哪個命令？
 
 **題目程式碼**
 
@@ -16701,15 +16701,15 @@ git push -u origin feature/search
 **選項與逐項解析**
 
 - A｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「拉取請求與程式碼審查」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - B｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「拉取請求與程式碼審查」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - C｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「拉取請求與程式碼審查」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 - D（正確答案）｜git push -u origin feature/search
-  - 解析：正確。此段會把本機提交傳送到指定遠端分支，正是題目範例中對應「拉取請求與程式碼審查」的操作。
+  - 解析：正確。這個命令會把本機提交傳送到指定遠端分支。
 
-**題目解析** git push -u origin feature/search 會把本機提交傳送到指定遠端分支，因此符合題目指定的操作。
+**題目解析** git push -u origin feature/search 會把本機提交傳送到指定遠端分支。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
@@ -16792,15 +16792,15 @@ git push -u origin feature/search
 **選項與逐項解析**
 
 - A｜Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。
-  - 解析：這項說法在描述「分散式版本控制」：Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。題目問的是「GitHub Pages 部署」，這段內容沒有說明該節點的核心規則，因此不能作答。
+  - 解析：這項說法描述「分散式版本控制」：Git 在本機記錄儲存庫版本，GitHub 託管 Git 儲存庫，並提供協作服務。本題問「GitHub Pages 部署」，因此這項規則不能回答本題。
 - B｜git init 在目前資料夾建立儲存庫，git config 設定 user.name、user.email 等身分資訊。
-  - 解析：這些命令的作用是 git init 會建立目前資料夾的本機 Git 儲存庫，git config 會讀取或修改目前適用層級的 Git 設定。這是在說「儲存庫初始化與設定」，題目要判斷的是「GitHub Pages 部署」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git init 會建立目前資料夾的本機 Git 儲存庫，git config 會讀取或修改目前適用層級的 Git 設定。這是在說「儲存庫初始化與設定」，本題問「GitHub Pages 部署」，因此不是本題要找的操作。
 - C｜git status 顯示工作目錄和暫存區狀態，git add 將指定變更放入下一次提交的暫存區。
-  - 解析：這些命令的作用是 git status 會查看檔案是否未追蹤、已修改或已暫存，git add 會將指定檔案的變更放入索引，供下一次提交使用。這是在說「Git 索引與暫存區」，題目要判斷的是「GitHub Pages 部署」，兩者處理的工作不同。
+  - 解析：這些命令的作用是 git status 會查看檔案是否未追蹤、已修改或已暫存，git add 會將指定檔案的變更放入索引，供下一次提交使用。這是在說「Git 索引與暫存區」，本題問「GitHub Pages 部署」，因此不是本題要找的操作。
 - D（正確答案）｜團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。
-  - 解析：正確。團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。這是「GitHub Pages 部署」要掌握的核心做法。
+  - 解析：正確。團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。
 
-**題目解析** 團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。判斷時要看敘述是否直接說明「GitHub Pages 部署」的核心規則，而不是只看它是否也屬於 Git。
+**題目解析** 團隊發布流程先完成審查並整合分支，再依 GitHub Pages 專案設定選擇部署來源（例如 GitHub Actions 或分支／資料夾），確認建置目標後發布。
 
 #### 題目 02｜第 2 階｜程式碼線索辨認
 
@@ -16852,15 +16852,15 @@ jobs:
 **選項與逐項解析**
 
 - A（正確答案）｜npm run build -- --base="${{ steps.pages.outputs.base_path }}/"
-  - 解析：正確。此段會執行 package.json 中的 build 指令，檢查程式並產生可部署的建置檔案，正是題目範例中對應「GitHub Pages 部署」的操作。
+  - 解析：正確。這個命令會執行 package.json 中的 build 指令，檢查程式並產生可部署的建置檔案。
 - B｜git init
-  - 解析：此段會建立目前資料夾的本機 Git 儲存庫。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「GitHub Pages 部署」的題目目標。
+  - 解析：這個命令會建立目前資料夾的本機 Git 儲存庫。
 - C｜git remote -v
-  - 解析：此段會列出已設定遠端儲存庫的名稱和網址。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「GitHub Pages 部署」的題目目標。
+  - 解析：這個命令會列出已設定遠端儲存庫的名稱和網址。
 - D｜git config --local user.name "Example Learner"
-  - 解析：此段會設定目前儲存庫層級的提交者名稱。但題目程式碼沒有這段操作，且它對應「undefined」，所以不符合「GitHub Pages 部署」的題目目標。
+  - 解析：這個命令會設定目前儲存庫層級的提交者名稱。
 
-**題目解析** npm run build -- --base="${{ steps.pages.outputs.base_path }}/" 會執行 package.json 中的 build 指令，檢查程式並產生可部署的建置檔案，因此符合題目指定的操作。
+**題目解析** npm run build -- --base="${{ steps.pages.outputs.base_path }}/" 會執行 package.json 中的 build 指令，檢查程式並產生可部署的建置檔案。
 
 #### 題目 03｜第 3 階｜範例結果推演
 
