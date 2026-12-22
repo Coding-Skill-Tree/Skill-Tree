@@ -4,6 +4,11 @@ import { getMemberProgress } from "../../../../services/progress.js";
 import { useMember } from "../../../shared-components/memberContext.js";
 import { CATEGORY_ICONS } from "../../lib/catalogMap.js";
 import { groupSkillNodesByUnit } from "../../lib/skillNodes.js";
+import {
+  clearSkillMapReturn,
+  rememberSkillMapReturn,
+  resolveSkillMapSelection,
+} from "../../lib/skillMapReturn.js";
 import CatalogNodeDetails from "./CatalogNodeDetails.jsx";
 import CatalogRouteGroup from "./CatalogRouteGroup.jsx";
 import Icon from "../Icon.jsx";
@@ -33,20 +38,22 @@ function getCatalogCardSummary({ total, completed, percent }) {
 export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCatalog }) {
   const navigate = useNavigate();
   const { search } = useLocation();
-  const { memberDataRevision } = useMember();
+  const { memberDataRevision, user } = useMember();
+  const memberId = user?.userId;
   const { catalogVersion } = catalog;
-  const [selectedId, setSelectedId] = useState(() => {
-    const requestedCategory = new URLSearchParams(search).get("category");
-    return (
-      nodes.find((node) => node.categoryId === requestedCategory)?.skillId ??
-      null
-    );
-  });
+  const [selectedId, setSelectedId] = useState(() =>
+    resolveSkillMapSelection(nodes, search, memberId),
+  );
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
   const [progress, setProgress] = useState({ completedSkillIds: null });
   const [progressRequest, setProgressRequest] = useState(0);
   const [historyNode, setHistoryNode] = useState(null);
+
+  useEffect(() => {
+    // Consume after mounting so React's repeated initializer reads are safe.
+    clearSkillMapReturn(memberId);
+  }, [memberId]);
 
   function retryProgress() {
     setProgressRequest((request) => request + 1);
@@ -310,9 +317,10 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
           node={selectedNode}
           nodesById={nodesById}
           completedSkillIds={completedSkillIds}
-          onStartLearning={() =>
-            navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`)
-          }
+          onStartLearning={() => {
+            rememberSkillMapReturn(memberId, selectedNode.skillId);
+            navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`);
+          }}
           onShowHistory={() => setHistoryNode(selectedNode)}
         />
       </div>

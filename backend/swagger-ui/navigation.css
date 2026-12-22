@@ -1,0 +1,55 @@
+.swagger-doc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+
+.swagger-doc-links .swagger-doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid #c9d2db;
+  border-radius: 8px;
+  background: #fff;
+  color: #354253;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.swagger-doc-links .swagger-doc-link:hover {
+  border-color: #18815e;
+  background: #eef8f3;
+  color: #126448;
+}
+
+.swagger-doc-links .swagger-doc-link-primary {
+  border-color: #176d50;
+  background: #176d50;
+  color: #fff;
+}
+
+.swagger-doc-links .swagger-doc-link-primary:hover {
+  border-color: #10543e;
+  background: #10543e;
+  color: #fff;
+}
+
+.swagger-doc-links .swagger-doc-link:focus-visible {
+  outline: 2px solid #18815e;
+  outline-offset: 3px;
+}
+
+.swagger-doc-link-icon {
+  font-size: 18px;
+}
+
+.swagger-doc-link-code {
+  font-family: ui-monospace, monospace;
+  font-size: 15px;
+  color: #176d50;
+}
