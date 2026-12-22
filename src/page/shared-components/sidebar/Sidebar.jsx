@@ -97,26 +97,9 @@ export default function Sidebar({
             <div className="user-profile-name">
               <h2>{nickname}</h2>
               {stats && <p className="user-profile-level">LV {formatLevel(stats.level)}</p>}
+              {stats && <p className="user-profile-xp">EXP {stats.xp.toLocaleString()}</p>}
             </div>
           </div>
-          {stats && (
-            <div className="user-profile-exp">
-              <p className="user-profile-exp-row">
-                <span>EXP</span>
-                <span className="user-profile-xp">累積經驗值：{stats.xp.toLocaleString()} EXP</span>
-              </p>
-              <div
-                className="user-profile-exp-bar"
-                role="progressbar"
-                aria-label="目前等級進度"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={stats.percent}
-              >
-                <span style={{ width: `${stats.percent}%` }} />
-              </div>
-            </div>
-          )}
         </section>
         <div className="sidebar-logout">
           <LogoutButton className="btn btn-ghost btn-block">

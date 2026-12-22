@@ -160,34 +160,9 @@
 .user-profile-level {
   color: var(--accent);
 }
-.user-profile-exp {
-  display: grid;
-  gap: 4px;
-  padding-top: 4px;
-}
-.user-profile-exp-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
-}
 .user-profile-xp {
   color: var(--gold);
   white-space: nowrap;
-}
-.user-profile-exp-bar {
-  height: 8px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-.user-profile-exp-bar span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
 }
 .daily-quote {
   position: relative;

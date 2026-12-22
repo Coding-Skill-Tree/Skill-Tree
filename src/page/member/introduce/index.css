@@ -818,17 +818,51 @@ body:where(:has(.welcome-page)) {
   font-size: 13px;
 }
 
-:where(.welcome-page) .reward-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+:where(.welcome-page) .reward-achievements {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
 }
 
-:where(.welcome-page) .reward-badges li {
-  padding: 2px 12px;
-  border: 1px solid currentColor;
-  border-radius: 99px;
+/* 樣式比照儀錶板「我的成就」的未取得卡片 */
+:where(.welcome-page) .reward-achievement {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+:where(.welcome-page) .reward-achievement-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #ebcb7245;
+  border-radius: 12px;
+  background: #ebcb7212;
+  color: var(--color-accent);
+  font-size: 20px;
+}
+
+:where(.welcome-page) .reward-achievement > div {
+  min-width: 0;
+}
+
+:where(.welcome-page) .reward-achievement strong {
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+:where(.welcome-page) .reward-achievement p {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 

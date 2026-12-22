@@ -127,9 +127,10 @@ export const REWARDS = {
     note: { mobile: "累積 XP 自動升級與解鎖徽章", desktop: "距離 Lv.4 還差 50%" },
     percent: 50,
     title: "等級與成就徽章",
-    badges: [
-      { label: "Hello World", tone: "primary" },
-      { label: "HTML 勇者", tone: "accent" },
+    achievements: [
+      { name: "初次啟程", description: "累積獲得 100 XP", icon: "✦" },
+      { name: "探索起步", description: "累積獲得 300 XP，達到 Lv. 3", icon: "✦" },
+      { name: "穩定成長", description: "完成 5 個技能", icon: "⌁" },
     ],
   },
 };
