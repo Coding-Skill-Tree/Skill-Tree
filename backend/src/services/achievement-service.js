@@ -21,21 +21,10 @@ export async function grantEligibleAchievements(database, { userId, sourceType, 
   validateAwardSource(sourceType, sourceId);
 
   const result = await database.query(
-    `WITH member_totals AS (
-       SELECT
-         COALESCE((SELECT sum(amount) FROM xp_ledger WHERE user_id = $1), 0)::numeric AS total_xp,
-         (SELECT count(DISTINCT skill_id) FROM user_skill_completions WHERE user_id = $1)::bigint AS completed_skill_count
-     ), qualifying AS (
-       SELECT achievement.id, achievement.rule_version
-       FROM achievements AS achievement
-       CROSS JOIN member_totals AS totals
-       WHERE (achievement.criterion_type = 'total_xp' AND totals.total_xp >= achievement.threshold)
-          OR (achievement.criterion_type = 'completed_skills' AND totals.completed_skill_count >= achievement.threshold)
-     )
-     INSERT INTO member_achievements
+    `INSERT INTO member_achievements
        (user_id, achievement_id, source_type, source_id, rule_version)
-     SELECT $1, qualifying.id, $2, $3, qualifying.rule_version
-     FROM qualifying
+     SELECT $1, qualifying.achievement_id, $2, $3, qualifying.rule_version
+     FROM eligible_member_achievements($1) AS qualifying
      ON CONFLICT (user_id, achievement_id) DO NOTHING
      RETURNING achievement_id AS "achievementId", earned_at AS "earnedAt"`,
     [userId, sourceType, sourceId],
@@ -55,6 +44,7 @@ export async function listMemberAchievements(database, userId) {
      FROM achievements AS achievement
      LEFT JOIN member_achievements AS member_award
        ON member_award.achievement_id = achievement.id AND member_award.user_id = $1
+     WHERE achievement.active OR member_award.user_id IS NOT NULL
      ORDER BY achievement.display_order, achievement.id`,
     [userId],
   );

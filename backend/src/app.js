@@ -1,6 +1,7 @@
 import express from 'express';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { pool } from './db/pool.js';
 import { HttpError } from './lib/http-error.js';
 import { sendSuccess } from './lib/api-response.js';
@@ -20,6 +21,8 @@ import { devWorkbenchRouter } from './routes/dev-workbench.js';
 
 const openApiDocument = JSON.parse(readFileSync(new URL('../openapi.json', import.meta.url), 'utf8'));
 const apiDocsDirectory = fileURLToPath(new URL('../docs-ui', import.meta.url));
+const swaggerPageDirectory = fileURLToPath(new URL('../swagger-ui', import.meta.url));
+const require = createRequire(import.meta.url);
 
 export function createApp() {
   const app = express();
@@ -44,6 +47,12 @@ export function createApp() {
   if (process.env.NODE_ENV !== 'production') {
     app.get('/api/openapi.json', (_request, response) => response.json(openApiDocument));
     app.use('/api/docs', express.static(apiDocsDirectory, { index: 'index.html' }));
+    const swaggerAssetsDirectory = require('swagger-ui-dist').getAbsoluteFSPath();
+    app.get('/api/swagger', (_request, response) => response.sendFile('index.html', { root: swaggerPageDirectory }));
+    app.get('/api/swagger/initializer.js', (_request, response) => response.sendFile('initializer.js', { root: swaggerPageDirectory }));
+    app.get('/api/swagger/navigation.css', (_request, response) => response.sendFile('navigation.css', { root: swaggerPageDirectory }));
+    app.get('/api/swagger/swagger-ui.css', (_request, response) => response.sendFile('swagger-ui.css', { root: swaggerAssetsDirectory }));
+    app.get('/api/swagger/swagger-ui-bundle.js', (_request, response) => response.sendFile('swagger-ui-bundle.js', { root: swaggerAssetsDirectory }));
     app.use('/api/dev/workbench', devWorkbenchRouter);
   }
 

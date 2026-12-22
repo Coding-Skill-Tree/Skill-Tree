@@ -11,6 +11,21 @@
   min-width: 0;
 }
 
+.dashboard-layout.loading {
+  min-height: 100vh;
+  flex-direction: column;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-text-muted);
+}
+
+.dashboard-layout.loading img {
+  width: 50px;
+  height: 50px;
+}
+
 /* 共用 :卡片樣式、章節標題 */
 .profile-card,
 .summary-card,
@@ -151,37 +166,20 @@
   transition: all 0.3s ease;
 }
 
-.arrow-btn {
-  display: flex;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px 10px;
-  font-weight: bold;
-  align-items: center;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  border-radius: 8px;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
 .watch-all-activity:hover,
-.watch-all-progress:hover,
-.arrow-btn:hover {
+.watch-all-progress:hover {
   background-color: var(--color-surface-raised);
   color: var(--color-text);
 }
 
 .watch-all-activity:active,
-.watch-all-progress:active,
-.arrow-btn:active {
+.watch-all-progress:active {
   color: var(--color-primary);
   background: var(--color-surface-raised);
 }
 
 .watch-all-activity:disabled,
-.watch-all-progress:disabled,
-.arrow-btn:disabled {
+.watch-all-progress:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }

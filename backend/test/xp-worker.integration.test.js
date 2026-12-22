@@ -269,7 +269,7 @@ test('concurrent XP awards for one member serialize level updates against the fi
   const profile = await pool.query('SELECT level FROM member_profiles WHERE user_id = $1', [firstFixture.userId]);
   assert.equal(balance.rows[0].total_xp, '250');
   assert.equal(profile.rows[0].level, getMemberLevel(balance.rows[0].total_xp));
-  assert.equal(profile.rows[0].level, 4);
+  assert.equal(profile.rows[0].level, 2);
 });
 
 test('two independent PostgreSQL transactions cannot claim the same event', async () => {
@@ -404,13 +404,13 @@ test('D-05 awards all posted XP thresholds and preserves the first award under c
 
   assert.equal(await failXpOutboxEvent(pool, claimed, { code: '22000' }), true);
   const crossing = await createFixture({ userId: first.userId, skillId: lesson.skill_id });
-  await seedPostedXp(crossing, 401);
+  await seedPostedXp(crossing, 601);
   source.sourceId = crossing.eventId;
   const results = await Promise.all([
     grantEligibleAchievements(pool, source),
     grantEligibleAchievements(pool, source),
   ]);
-  assert.deepEqual(results.flat().map((row) => row.achievementId).sort(), ['first-steps', 'keep-improving']);
+  assert.deepEqual(results.flat().map((row) => row.achievementId).sort(), ['exploration-start', 'first-steps', 'keep-improving']);
   const original = await listMemberAchievements(pool, first.userId);
   const other = await createFixture({ skillId: lesson.skill_id });
   assert.deepEqual(await earnedIds(pool, other.userId), []);
@@ -424,26 +424,26 @@ test('D-05 awards all posted XP thresholds and preserves the first award under c
   assert.deepEqual(await grantEligibleAchievements(pool, { ...source, sourceId: more.eventId }), []);
   assert.deepEqual(await listMemberAchievements(pool, first.userId), original);
   const above = await createFixture();
-  await seedPostedXp(above, 501);
+  await seedPostedXp(above, 701);
   await grantEligibleAchievements(pool, { userId: above.userId, sourceType: 'xp_ledger', sourceId: above.eventId });
-  assert.deepEqual(await earnedIds(pool, above.userId), ['first-steps', 'keep-improving']);
+  assert.deepEqual(await earnedIds(pool, above.userId), ['first-steps', 'exploration-start', 'keep-improving']);
 });
 
-test('D05-E06 posted 499 XP leaves the 500 XP award locked', async () => {
+test('D05-E06 posted 699 XP leaves the 700 XP award locked', async () => {
   const fixture = await createFixture();
-  await seedPostedXp(fixture, 499);
+  await seedPostedXp(fixture, 699);
   const awards = await grantEligibleAchievements(pool, {
     userId: fixture.userId, sourceType: 'xp_ledger', sourceId: fixture.eventId,
   });
-  assert.deepEqual(awards.map(({ achievementId }) => achievementId), ['first-steps']);
+  assert.deepEqual(awards.map(({ achievementId }) => achievementId).sort(), ['exploration-start', 'first-steps']);
   const items = await listMemberAchievements(pool, fixture.userId);
   const next = items.find(({ id }) => id === 'keep-improving');
-  assert.equal(next.criterion.threshold, 500);
+  assert.equal(next.criterion.threshold, 700);
   assert.equal(next.status, 'locked');
   assert.equal(next.earnedAt, null);
 });
 
-test('D-05 skill awards count distinct passed skills at 1, 5 and 10', async () => {
+test('D-05 skill awards count distinct passed skills at 5', async () => {
   const client = await pool.connect();
   async function complete(userId, skillId, passed = true) {
     const attemptId = randomUUID();
@@ -466,14 +466,54 @@ test('D-05 skill awards count distinct passed skills at 1, 5 and 10', async () =
     assert.deepEqual(await earnedIds(client, userId), []);
 
     const expected = [];
-    const byCount = new Map([[1, 'learning-beginner'], [5, 'steady-growth'], [10, 'skill-explorer']]);
-    for (const [index, { skill_id: skillId }] of catalogSkills.slice(0, 11).entries()) {
+    const byCount = new Map([[5, 'steady-growth']]);
+    const lessons = catalogSkills.filter(({ node_type }) => node_type === 'lesson');
+    for (const [index, { skill_id: skillId }] of lessons.slice(0, 11).entries()) {
       assert.equal((await complete(userId, skillId)).newlyCompleted, true);
       const award = byCount.get(index + 1);
       if (award) expected.push(award);
       assert.equal((await complete(userId, skillId)).newlyCompleted, false);
       assert.deepEqual(await earnedIds(client, userId), expected);
     }
+    const final = catalogSkills.find(({ node_type }) => node_type === 'final-challenge');
+    await complete(userId, final.skill_id);
+    assert.deepEqual(await earnedIds(client, userId), ['steady-growth', 'skill-adventurer']);
+
+    const eventId = randomUUID();
+    await client.query(
+      `INSERT INTO xp_outbox (event_id, user_id, source_type, source_id, event_type, amount, status)
+       VALUES ($1, $2, 'quiz_attempt', $1::uuid::text, 'skill.first_pass', 14749, 'completed')`,
+      [eventId, userId],
+    );
+    await client.query(
+      `INSERT INTO xp_ledger (event_id, user_id, amount, reason)
+       VALUES ($1, $2, 14749, 'skill.first_pass')`, [eventId, userId],
+    );
+    const source = { userId, sourceType: 'xp_ledger', sourceId: eventId };
+    const { rows: remaining } = await client.query(
+      `SELECT skill.id FROM skills AS skill
+       JOIN skill_categories AS category ON category.id = skill.category_id AND category.active
+       WHERE skill.active AND NOT EXISTS (
+         SELECT 1 FROM user_skill_completions WHERE user_id = $1 AND skill_id = skill.id
+       )`, [userId],
+    );
+    assert.ok(remaining.length > 0);
+    for (const { id } of remaining) await complete(userId, id);
+    assert.ok(!(await earnedIds(client, userId)).includes('skill-tree-complete'));
+    await client.query('UPDATE xp_ledger SET amount = 14750 WHERE event_id = $1', [eventId]);
+    assert.deepEqual(await grantEligibleAchievements(client, source).then(
+      (awards) => awards.map(({ achievementId }) => achievementId),
+    ), ['skill-tree-complete']);
+    assert.deepEqual(await grantEligibleAchievements(client, source), []);
+
+    await client.query(
+      `INSERT INTO member_achievements (user_id, achievement_id, source_type, source_id, rule_version)
+       VALUES ($1, 'learning-beginner', 'xp_ledger', $2, 1)`, [userId, eventId],
+    );
+    const items = await listMemberAchievements(client, userId);
+    assert.equal(items.length, 11);
+    assert.equal(items.at(-1).id, 'learning-beginner');
+    assert.equal(items.at(-1).status, 'earned');
   } finally {
     await client.query('ROLLBACK');
     client.release();
@@ -499,7 +539,7 @@ test('D-05 achievement insert failure rolls back XP and a retry persists one awa
 test('D-05 concurrent XP events cannot leave a reached threshold locked', { timeout: 10000 }, async () => {
   const lesson = catalogSkills.find((skill) => skill.node_type === 'lesson');
   const initial = await createFixture({ skillId: lesson.skill_id });
-  await seedPostedXp(initial, 300);
+  await seedPostedXp(initial, 500);
   await grantEligibleAchievements(pool, { userId: initial.userId, sourceType: 'xp_ledger', sourceId: initial.eventId });
   const claimed = [];
   for (let index = 0; index < 2; index++) {
@@ -536,6 +576,6 @@ test('D-05 concurrent XP events cannot leave a reached threshold locked', { time
     clearTimeout(timer);
   }
   const total = await pool.query('SELECT sum(amount)::int AS total FROM xp_ledger WHERE user_id = $1', [initial.userId]);
-  assert.equal(total.rows[0].total, 500);
-  assert.deepEqual(await earnedIds(pool, initial.userId), ['first-steps', 'keep-improving']);
+  assert.equal(total.rows[0].total, 700);
+  assert.deepEqual(await earnedIds(pool, initial.userId), ['first-steps', 'exploration-start', 'keep-improving']);
 });

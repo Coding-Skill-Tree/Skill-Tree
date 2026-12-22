@@ -4,6 +4,11 @@ import { getMemberProgress } from "../../../../services/progress.js";
 import { useMember } from "../../../shared-components/memberContext.js";
 import { CATEGORY_ICONS } from "../../lib/catalogMap.js";
 import { groupSkillNodesByUnit } from "../../lib/skillNodes.js";
+import {
+  clearSkillMapReturn,
+  rememberSkillMapReturn,
+  resolveSkillMapSelection,
+} from "../../lib/skillMapReturn.js";
 import CatalogNodeDetails from "./CatalogNodeDetails.jsx";
 import CatalogRouteGroup from "./CatalogRouteGroup.jsx";
 import Icon from "../Icon.jsx";
@@ -36,23 +41,30 @@ function getCatalogCardSummary({ total, completed, percent }) {
   };
 }
 
-export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCatalog }) {
+export default function CatalogSkillMap({
+  catalog,
+  nodes,
+  memberStats,
+  onRetryCatalog,
+}) {
   const navigate = useNavigate();
   const { search } = useLocation();
-  const { memberDataRevision } = useMember();
+  const { memberDataRevision, user } = useMember();
+  const memberId = user?.userId;
   const { catalogVersion } = catalog;
-  const [selectedId, setSelectedId] = useState(() => {
-    const requestedCategory = new URLSearchParams(search).get("category");
-    return (
-      nodes.find((node) => node.categoryId === requestedCategory)?.skillId ??
-      null
-    );
-  });
+  const [selectedId, setSelectedId] = useState(() =>
+    resolveSkillMapSelection(nodes, search, memberId),
+  );
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
   const [progress, setProgress] = useState({ completedSkillIds: null });
   const [progressRequest, setProgressRequest] = useState(0);
   const [historyNode, setHistoryNode] = useState(null);
+
+  useEffect(() => {
+    // Consume after mounting so React's repeated initializer reads are safe.
+    clearSkillMapReturn(memberId);
+  }, [memberId]);
 
   function retryProgress() {
     setProgressRequest((request) => request + 1);
@@ -61,7 +73,13 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
   useEffect(() => {
     const controller = new AbortController();
     function settle(status, completedSkillIds = null) {
-      setProgress({ status, completedSkillIds, catalogVersion, memberDataRevision, progressRequest });
+      setProgress({
+        status,
+        completedSkillIds,
+        catalogVersion,
+        memberDataRevision,
+        progressRequest,
+      });
     }
     const timeoutId = window.setTimeout(() => {
       controller.abort();
@@ -71,7 +89,8 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
     getMemberProgress({ signal: controller.signal })
       .then((snapshot) => {
         if (controller.signal.aborted) return;
-        const { catalogVersion: snapshotVersion, completedSkillIds: ids } = snapshot ?? {};
+        const { catalogVersion: snapshotVersion, completedSkillIds: ids } =
+          snapshot ?? {};
         if (
           !["string", "number"].includes(typeof snapshotVersion) ||
           !Array.isArray(ids) ||
@@ -98,9 +117,12 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
   }, [catalogVersion, memberDataRevision, progressRequest]);
 
   const { completedSkillIds } = progress;
-  const progressStatus = progress.catalogVersion === catalogVersion &&
+  const progressStatus =
+    progress.catalogVersion === catalogVersion &&
     progress.memberDataRevision === memberDataRevision &&
-    progress.progressRequest === progressRequest ? progress.status : "loading";
+    progress.progressRequest === progressRequest
+      ? progress.status
+      : "loading";
   const versionMismatch = progressStatus === "version-mismatch";
   const nodesById = new Map(nodes.map((node) => [node.skillId, node]));
   const selectedNode = nodesById.get(selectedId) ?? nodes[0];
@@ -150,9 +172,10 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
   const mapIcon = showAllSkills
     ? "map"
     : (CATEGORY_ICONS[activeGroup.category.id] ?? "map");
-  const campfireQuote = CAMPFIRE_QUOTES[
-    showAllSkills ? 0 : groups.indexOf(activeGroup) % CAMPFIRE_QUOTES.length
-  ];
+  const campfireQuote =
+    CAMPFIRE_QUOTES[
+      showAllSkills ? 0 : groups.indexOf(activeGroup) % CAMPFIRE_QUOTES.length
+    ];
 
   function selectCategory(categoryId) {
     if (categoryId === null) {
@@ -173,7 +196,9 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
     <>
       <section className="catalog-hero" aria-labelledby="catalog-hero-title">
         <div className="catalog-hero-content">
-          <h2 id="catalog-hero-title">{showAllSkills ? mapTitle : categoryName}</h2>
+          <h2 id="catalog-hero-title">
+            {showAllSkills ? mapTitle : categoryName}
+          </h2>
           <p>{mapDescription}</p>
         </div>
       </section>
@@ -323,7 +348,8 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
               value={visibleProgress.percent ?? undefined}
             />
             <span>
-              {visibleProgress.completed ?? "—"} / {visibleProgress.total} 節點 ({visibleProgress.percent ?? "—"}%)
+              {visibleProgress.completed ?? "—"} / {visibleProgress.total} 節點
+              ({visibleProgress.percent ?? "—"}%)
             </span>
           </div>
         </section>
@@ -332,12 +358,16 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
             node={selectedNode}
             nodesById={nodesById}
             completedSkillIds={completedSkillIds}
-            onStartLearning={() =>
-              navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`)
-            }
+            onStartLearning={() => {
+              rememberSkillMapReturn(memberId, selectedNode.skillId);
+              navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`);
+            }}
             onShowHistory={() => setHistoryNode(selectedNode)}
           />
-          <section className="catalog-daily-tip" aria-labelledby="catalog-daily-tip-title">
+          <section
+            className="catalog-daily-tip"
+            aria-labelledby="catalog-daily-tip-title"
+          >
             <header>
               <h2 id="catalog-daily-tip-title">DAILY TIP</h2>
               <Icon name="fire" />
