@@ -14,6 +14,7 @@ import CatalogRouteGroup from "./CatalogRouteGroup.jsx";
 import Icon from "../Icon.jsx";
 import SkillHistoryModal from "../SkillHistoryModal.jsx";
 import SkillSelector from "../SkillSelector.jsx";
+import SkillUnlockNotification from "../SkillUnlockNotification.jsx";
 
 const PROGRESS_REQUEST_TIMEOUT_MS = 12000;
 const CAMPFIRE_QUOTES = [
@@ -48,7 +49,11 @@ export default function CatalogSkillMap({
   onRetryCatalog,
 }) {
   const navigate = useNavigate();
-  const { search } = useLocation();
+  const { pathname, search, hash, state } = useLocation();
+  const notification = state?.newlyUnlockedSkills;
+  const [unlockedSkills, setUnlockedSkills] = useState(() =>
+    Array.isArray(notification) ? notification : [],
+  );
   const { memberDataRevision, user } = useMember();
   const memberId = user?.userId;
   const { catalogVersion } = catalog;
@@ -123,6 +128,14 @@ export default function CatalogSkillMap({
     progress.progressRequest === progressRequest
       ? progress.status
       : "loading";
+
+  useEffect(() => {
+    if (notification && progressStatus === "ready") {
+      // Consume the navigation payload before refresh or browser history can replay it.
+      navigate({ pathname, search, hash }, { replace: true, state: null });
+    }
+  }, [notification, progressStatus, navigate, pathname, search, hash]);
+
   const versionMismatch = progressStatus === "version-mismatch";
   const nodesById = new Map(nodes.map((node) => [node.skillId, node]));
   const selectedNode = nodesById.get(selectedId) ?? nodes[0];
@@ -382,6 +395,12 @@ export default function CatalogSkillMap({
           skillId={historyNode.skillId}
           skillTitle={historyNode.title}
           onClose={() => setHistoryNode(null)}
+        />
+      )}
+      {completedSkillIds !== null && unlockedSkills.length > 0 && (
+        <SkillUnlockNotification
+          nodes={unlockedSkills}
+          onClose={() => setUnlockedSkills([])}
         />
       )}
     </>
