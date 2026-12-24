@@ -11,7 +11,7 @@ import RewardSection from "./components/RewardSection.jsx";
 import ComingSoon from "./components/ComingSoon.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 
-const PAGE_TITLE = "Skill Tree｜打怪升級，學會寫程式";
+const PAGE_TITLE = "Skill Tree｜技能解鎖，學會寫程式";
 const PAGE_DESCRIPTION = "Skill Tree：用遊戲化的技能樹，一關一關學會多種程式語言。";
 
 // 歡迎頁面：頁首、Banner、技能、網站介紹、關卡示意、獎勵機制、敬請期待、頁尾，依序由上到下。

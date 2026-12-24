@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  --sidebar-width: 224px;
+  --sidebar-width: 260px;
 }
 .ui-icon {
   width: 21px;
@@ -22,18 +22,29 @@
   --muted: #aeb8b8;
   --accent: #b3e77c;
   --accent-soft: #35472f;
+  --gold: #ebcb72;
+  --pixel-shadow: #111416;
 
   position: sticky;
   top: 0;
   align-self: start;
   height: 100dvh;
   overflow-y: auto;
-  background: var(--sidebar);
+  /* 像素森林背景：上面疊一層側邊欄底色的漸層，等同圖片約 65% 透明度，文字才看得清楚 */
+  background:
+    linear-gradient(
+      to bottom,
+      rgb(32 36 39 / 55%),
+      rgb(32 36 39 / 35%) 50%,
+      rgb(32 36 39 / 65%)
+    ),
+    url("../../../assets/sidebar-forest.jpg") center bottom / cover no-repeat,
+    var(--sidebar);
   border-right: 1px solid #2b3133;
-  padding: 26px 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 34px;
+  gap: 24px;
   color: var(--color-text);
   font-family: Inter, "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
   line-height: 1.55;
@@ -49,25 +60,34 @@
 }
 .sidebar-nav ul {
   display: grid;
-  gap: 8px;
+  gap: 4px;
 }
 .sidebar-nav li > * {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   width: 100%;
-  padding: 12px 15px;
+  padding: 10px 12px;
   text-align: left;
-  border-radius: 8px;
-  font-size: 15px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--muted);
   white-space: nowrap;
+  transition:
+    color 0.12s ease-out,
+    background-color 0.12s ease-out;
+}
+.sidebar-nav a:hover {
+  background: var(--surface);
+  color: var(--text);
 }
 .sidebar-nav a[aria-current] {
   background: var(--accent-soft);
-  box-shadow: inset 2px 0 var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 3px 0 var(--pixel-shadow);
   color: var(--text);
-  font-weight: 650;
 }
 .sidebar-nav a[aria-current] svg {
   color: var(--accent);
@@ -78,60 +98,88 @@
   display: none;
 }
 .user-profile {
+  margin-top: auto;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
-  padding: 25px 7px 0;
   display: grid;
-  grid-template-columns: 48px 1fr;
-  column-gap: 12px;
+  gap: 8px;
+}
+.user-profile-head {
+  display: flex;
   align-items: center;
+  gap: 16px;
+  min-width: 0;
 }
 .user-profile-avatar {
-  grid-row: span 3;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
+  flex: none;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: 16px;
+  /* 底色只給沒有頭像時的「ST」占位；有頭像時圖片填滿整個框 */
   background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  box-shadow: 0 3px 0 var(--pixel-shadow);
   color: var(--accent);
   font-size: 15px;
   font-weight: 750;
-  border: 1px solid #6d9350;
 }
 .user-profile-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  image-rendering: pixelated;
+}
+.user-profile-name {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
 }
 .user-profile h2 {
-  font-size: 14px;
+  overflow: hidden;
+  /* 像素字體只有單一字重，font-synthesis: none 避免瀏覽器自己加粗把像素糊掉 */
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.3;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.user-profile p {
+.user-profile-level,
+.user-profile-xp {
+  font-family: var(--font-pixel);
   font-size: 12px;
-  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  font-variant-numeric: tabular-nums;
 }
-.user-profile p:nth-of-type(1) {
+.user-profile-level {
   color: var(--accent);
+}
+.user-profile-xp {
+  color: var(--gold);
+  white-space: nowrap;
 }
 .daily-quote {
   position: relative;
   overflow: hidden;
-  margin-top: auto;
-  margin-bottom: 8px;
-  min-height: 165px;
-  padding: 22px 16px 60px;
+  flex: none;
+  padding: 18px 16px 52px;
   text-align: center;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
 }
 .daily-quote::before {
   content: "“";
   display: block;
   font-family: Georgia, "Times New Roman", serif;
   color: var(--accent);
-  font-size: 42px;
+  font-size: 40px;
   line-height: 0.8;
   font-weight: bold;
 }
@@ -139,29 +187,22 @@
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 48px;
-  background: #3b5536;
-  clip-path: polygon(
-    0 100%,
-    0 82%,
-    25% 38%,
-    44% 66%,
-    72% 8%,
-    100% 50%,
-    100% 100%
-  );
+  height: 36px;
+  /* 像素山圖（50×9 像素）拉滿卡片寬度；pixelated 讓放大後的邊緣保持方格 */
+  background: url("../../../assets/quote-mountain.png") center bottom / 100% 100% no-repeat;
+  image-rendering: pixelated;
 }
 .daily-quote p {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.75;
 }
 
 @media (max-width: 1350px) {
   :root {
-    --sidebar-width: 190px;
+    --sidebar-width: 220px;
   }
   .sidebar {
-    padding-inline: 12px;
+    padding-inline: 16px;
   }
   .brand {
     padding: 0 4px;
@@ -240,7 +281,6 @@
   .sidebar-logout {
     display: grid;
     gap: 6px;
-    margin-top: auto;
   }
   .sidebar-logout-icon {
     color: var(--color-danger);
