@@ -69,6 +69,7 @@
   color: var(--color-accent);
   font-size: 12px;
   white-space: nowrap;
+  margin-right: 15px;
 }
 .activity-status[data-status="failed"] {
   color: var(--color-text-muted);
@@ -91,4 +92,15 @@
   .activity-item strong {
     font-size: 13px;
   }
+}
+
+.activity-list .activity-empty {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  padding: 16px;
+  border: 1px dashed var(--dashboard-border);
+  border-radius: 6px;
+  background: var(--dashboard-header);
+  text-align: center;
 }

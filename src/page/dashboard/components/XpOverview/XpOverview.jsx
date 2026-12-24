@@ -46,7 +46,9 @@ const XpOverview = ({ onUnauthorized }) => {
     <article className="summary-card xp-card">
       <div className="card-topline">
         <span className="summary-icon xp-icon" aria-hidden="true">
-          ✦
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="m10 17 5-6h-3l.5-4.5L8 13h3l-1 4Zm-2 5 1-7H4l9-13h2l-1 7h6L9 22H8Z" />
+          </svg>
         </span>
         <span className="eyebrow">累積經驗值</span>
       </div>
