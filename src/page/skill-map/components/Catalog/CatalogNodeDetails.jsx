@@ -63,7 +63,9 @@ export default function CatalogNodeDetails({
         <ul className="task-tags">
           <li>{node.categoryName}</li>
           <li>{NODE_TYPE_LABELS[node.nodeType] ?? "學習節點"}</li>
-          <li>{CATALOG_STATUS_TEXT[status]}</li>
+          <li className={`task-status is-${status}`}>
+            {CATALOG_STATUS_TEXT[status]}
+          </li>
         </ul>
         <dl className="task-meta">
           <div>

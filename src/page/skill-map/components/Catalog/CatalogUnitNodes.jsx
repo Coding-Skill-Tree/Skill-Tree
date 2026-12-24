@@ -38,7 +38,7 @@ export default function CatalogUnitNodes({
           : "";
         return (
           <li
-            className={`skill-node catalog-route-node is-${status}${edgeClass}${connectsFromPreviousUnit ? " has-unit-entry" : ""}`}
+            className={`skill-node catalog-route-node node-${node.nodeType} is-${status}${edgeClass}${connectsFromPreviousUnit ? " has-unit-entry" : ""}`}
             data-position-x={node.position.x}
             data-position-y={node.position.y}
             data-connects-to={connectsToNext ? next.skillId : undefined}
