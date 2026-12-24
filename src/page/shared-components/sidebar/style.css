@@ -181,9 +181,7 @@
   .brand .st-brand {
     display: flex;
     justify-content: center;
-    gap: 0;
   }
-  .brand .st-brand-text,
   .user-profile,
   .daily-quote {
     display: none;
