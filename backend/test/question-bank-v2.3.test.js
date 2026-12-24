@@ -70,5 +70,5 @@ test('the rewritten question set no longer uses the original generic generated p
   assert.ok(generated.every((question) => !question.explanation.includes('辨認題目指定的節點')));
   assert.ok(generated.every((question) => question.difficulty === 'beginner'));
   assert.ok(generated.every((question) => !/[。；]{2}/u.test(question.explanation)));
-  assert.ok(generated.every((question) => question.choices.includes(learningConcepts.get(question.skillId))));
+  assert.ok(generated.every((question) => typeof question.learningObjective === 'string' && question.learningObjective.trim()));
 });
