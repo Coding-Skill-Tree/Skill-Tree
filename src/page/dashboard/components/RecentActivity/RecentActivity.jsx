@@ -133,9 +133,9 @@ const RecentActivity = () => {
               ),
             )
           ) : (
-            <div className="activity-message">
-              沒有任何紀錄，趕快去挑戰吧！👻
-            </div>
+            <li className="activity-message activity-empty">
+              沒有任何紀錄，趕快去挑戰吧！
+            </li>
           )}
         </ol>
       </div>

@@ -25,9 +25,9 @@ export const C_QUIZ_QUESTION_FILTER = `
   AND q.deleted_at IS NULL
   AND q.is_demo = false
   AND q.answer_mode = 'single'
-  AND jsonb_array_length(q.choices) = 3
+  AND jsonb_array_length(q.choices) BETWEEN 4 AND 5
   AND q.correct_choices IN ('[0]'::jsonb, '[1]'::jsonb, '[2]'::jsonb)
-  AND jsonb_array_length(q.choice_explanations) = 3
+  AND jsonb_array_length(q.choice_explanations) = jsonb_array_length(q.choices)
   AND btrim(q.prompt) <> ''
   AND btrim(q.explanation) <> ''
   AND NOT EXISTS (

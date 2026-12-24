@@ -6,7 +6,7 @@ function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-container site-header-inner">
-        <Brand href={ROUTES.home} hideTaglineOnMobile />
+        <Brand href={ROUTES.home} />
         <nav className="site-anchor-nav" aria-label="頁面區塊">
           {NAV_LINKS.map((link) => (
             <a key={link.id} href={`#${link.id}`}>

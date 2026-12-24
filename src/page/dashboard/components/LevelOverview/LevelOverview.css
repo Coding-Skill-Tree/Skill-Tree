@@ -2,12 +2,26 @@
 .level-number {
   margin: 10px 0 13px;
   color: var(--color-primary);
+  font-family: var(--dashboard-pixel-font);
   font-size: 30px;
   font-weight: 750;
   letter-spacing: -0.03em;
   line-height: 1;
   display: flex;
   gap: 15px;
+}
+.level-card .card-topline {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.level-name {
+  padding: 2px 12px;
+  border: 1px solid var(--dashboard-lime);
+  border-radius: 99px;
+  color: var(--dashboard-lime);
+  background: #2e3f29;
+  font-size: 12px;
+  font-weight: 650;
 }
 .level-progress-copy {
   display: flex;

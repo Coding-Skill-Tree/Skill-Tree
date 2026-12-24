@@ -27,6 +27,7 @@ function QuizAnswerList({ questions }) {
             key={question.ordinal}
             questionNumber={question.ordinal}
             questionText={question.prompt}
+            codeSnippet={question.codeSnippet}
             userAnswer={userAnswer}
             correctAnswer={correctAnswer}
             options={options}

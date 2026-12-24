@@ -1,14 +1,4 @@
 @font-face {
-  font-family: "Cubic 11";
-  src: url("../../assets/fonts/Cubic_11.ttf") format("truetype");
-  font-display: swap;
-}
-@font-face {
-  font-family: Silkscreen;
-  src: url("../../assets/fonts/Silkscreen-Regular.ttf") format("truetype");
-  font-display: swap;
-}
-@font-face {
   font-family: "Noto Sans TC";
   src: url("../../assets/fonts/NotoSansTC-VF.ttf") format("truetype");
   font-weight: 100 900;
@@ -96,6 +86,20 @@
   font-weight: 800;
   line-height: 1.4;
 }
+.quiz-code-snippet {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid #44533d;
+  border-radius: 8px;
+  background: #10150f;
+  color: #e3f3d6;
+  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .quiz-options { display: flex; flex-direction: column; gap: 10px; }
 .quiz-option {
   display: flex;
@@ -168,6 +172,9 @@
 .quiz-last-button:disabled,
 .quiz-next-button:disabled,
 .quiz-submit-button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 768px) {
+  .quiz-code-snippet { padding: 12px; font-size: 12px; }
+}
 @media (max-width: 600px) {
   .quiz-page { padding: 24px 16px; }
   .quiz-container { padding: 24px 20px; }

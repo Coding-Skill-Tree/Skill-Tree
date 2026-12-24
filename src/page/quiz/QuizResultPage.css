@@ -145,6 +145,21 @@
 .quiz-answer-correct-icon { color: var(--color-primary); }
 .quiz-answer-incorrect-icon { color: #e55256; }
 .quiz-answer-detail { padding: 8px 14px 14px; border-top: 1px solid #3b4540; }
+.quiz-answer-code-snippet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0;
+  padding: 14px;
+  overflow-x: auto;
+  border: 1px solid #44533d;
+  border-radius: 8px;
+  background: #10150f;
+  color: #e3f3d6;
+  font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .quiz-answer-question-explanation { margin: 0 0 8px; padding: 12px 14px; border: 1px solid #3b4540; border-radius: 6px; background: #26312d; color: var(--color-text-muted); font-size: 13px; line-height: 1.6; }
 .quiz-answer-option { position: relative; margin-top: 8px; padding: 12px 14px; border: 1px solid #3b4540; border-radius: 6px; background: #202925; }
 .quiz-answer-option.is-correct { border-color: #647e3c; background: #1e2d20; }
