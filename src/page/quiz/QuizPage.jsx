@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import "./QuizPage.css";
-import { Xmark } from "iconoir-react";
+import { OpenBook } from "iconoir-react";
 import { ArrowLeftTagSolid } from "iconoir-react";
 import { ArrowRightTagSolid } from "iconoir-react";
 import { useParams, useNavigate, Navigate } from "react-router";
@@ -27,8 +27,7 @@ function isValidAnswer(answer) {
   return (
     Number.isInteger(selectedChoice) &&
     selectedChoice >= 0 &&
-    selectedChoice <= 2 &&
-    typeof answer.isCorrect === "boolean"
+    selectedChoice <= 2
   );
 }
 
@@ -74,7 +73,8 @@ function QuizPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [draftAnswers, setDraftAnswers] = useState({});
+  const savingRef = useRef(false);
   const [requestAttemptId, setRequestAttemptId] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -91,7 +91,7 @@ function QuizPage() {
       setLoadError("");
       setAttempt(null);
       setCurrentQuestionIndex(0);
-      setSelectedAnswer(null);
+      setDraftAnswers({});
       setSubmitError("");
       setIsSubmitting(false);
       setNeedsReload(false);
@@ -123,10 +123,6 @@ function QuizPage() {
           result.answeredCount < 0 ||
           result.answeredCount > result.totalCount ||
           result.answeredCount !== actualAnsweredCount ||
-          !result.questions.every(
-            (question, index) =>
-              (question.answer !== null) === index < result.answeredCount,
-          ) ||
           (result.status === "completed" &&
             result.answeredCount !== result.totalCount)
         ) {
@@ -141,7 +137,31 @@ function QuizPage() {
             ? result.totalCount - 1
             : firstUnansweredIndex;
         setAttempt(result);
-        setCurrentQuestionIndex(resumeIndex);
+        let restoredIndex = resumeIndex;
+        const restoredDrafts = {};
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(`quiz-draft:${attemptId}`));
+          if (result.status === "in_progress" && saved) {
+            if (Number.isInteger(saved.index) && saved.index >= 0 && saved.index < result.totalCount) {
+              restoredIndex = saved.index;
+            }
+            for (const item of result.questions) {
+              const draft = saved.answers?.[item.ordinal];
+              const serverChoice = item.answer?.selectedChoices[0] ?? null;
+              // Restore only edits based on the current server answer, never stale saved answers.
+              if (draft && isValidAnswer(draft.answer) && draft.answer !== null &&
+                  draft.base === serverChoice && draft.answer.selectedChoices[0] !== serverChoice) {
+                restoredDrafts[item.ordinal] = draft;
+              }
+            }
+          }
+          if (result.status === "completed") sessionStorage.removeItem(`quiz-draft:${attemptId}`);
+          else sessionStorage.setItem(`quiz-draft:${attemptId}`, JSON.stringify({ index: restoredIndex, answers: restoredDrafts }));
+        } catch {
+          setSubmitError("瀏覽器無法恢復草稿，已載入伺服器保存的答案。");
+        }
+        setDraftAnswers(restoredDrafts);
+        setCurrentQuestionIndex(restoredIndex);
       } catch (error) {
         if (!ignore) {
           setLoadError(error?.message || "取得測驗失敗，請稍後再試。");
@@ -208,93 +228,70 @@ function QuizPage() {
     );
   }
   const optionLabels = ["A", "B", "C"];
-  const isSubmitted = Boolean(question.answer);
-  const isCorrect = question.answer?.isCorrect;
-  const displayedAnswer = isSubmitted
-    ? question.answer?.selectedChoices?.[0]
-    : selectedAnswer;
+  const displayedAnswer = (draftAnswers[question.ordinal]?.answer ?? question.answer)?.selectedChoices[0] ?? null;
+  const answeredCount = attempt.questions.filter((item) => (draftAnswers[item.ordinal]?.answer ?? item.answer) !== null).length;
   const progress = (question.ordinal / attempt.totalCount) * 100;
-
   const isLastQuestion = currentQuestionIndex === attempt.totalCount - 1;
 
-  const isSubmitDisabled =
-    isSubmitting ||
-    needsReload ||
-    (isLastQuestion
-      ? !isSubmitted && selectedAnswer === null
-      : isSubmitted || selectedAnswer === null);
-
-  // ============== 提交答案功能 ==============
-
-  async function handleSubmitAnswer() {
-    if (isSubmitDisabled) {
-      return;
+  function persistDrafts(answers, index) {
+    try {
+      sessionStorage.setItem(`quiz-draft:${attemptId}`, JSON.stringify({ index, answers }));
+    } catch {
+      setSubmitError("瀏覽器無法保存草稿，重新整理前請先切題儲存答案。");
     }
+  }
 
+  function handleSelectAnswer(index) {
+    const drafts = { ...draftAnswers };
+    const base = question.answer?.selectedChoices[0] ?? null;
+    if (index === base) delete drafts[question.ordinal];
+    else drafts[question.ordinal] = { base, answer: { selectedChoices: [index] } };
+    setDraftAnswers(drafts);
+    setSubmitError("");
+    persistDrafts(drafts, currentQuestionIndex);
+  }
+
+  // Save outstanding edits before navigation; only /complete locks the attempt.
+  async function handleSubmitAnswer(targetIndex) {
+    if (savingRef.current || isSubmitting || needsReload) return;
     const requestVersion = requestVersionRef.current;
-
-    let answerPending = !isSubmitted;
-
+    let answerPending = true;
+    savingRef.current = true;
     setIsSubmitting(true);
     setSubmitError("");
-
+    let updatedAttempt = attempt;
+    const remainingDrafts = { ...draftAnswers };
     try {
-      if (!isSubmitted) {
-        const result = await submitQuizAnswer(attemptId, question.ordinal, [
-          selectedAnswer,
-        ]);
-
-        if (requestVersion !== requestVersionRef.current) {
-          return;
-        }
-
-        if (
-          result?.ordinal !== question.ordinal ||
-          result.answer === null ||
-          !isValidAnswer(result.answer) ||
-          result.answer.selectedChoices[0] !== selectedAnswer
-        ) {
+      for (const [ordinal, draft] of Object.entries(draftAnswers)) {
+        const result = await submitQuizAnswer(attemptId, Number(ordinal), draft.answer.selectedChoices);
+        if (requestVersion !== requestVersionRef.current) return;
+        if (result?.ordinal !== Number(ordinal) || !result.answer ||
+            !isValidAnswer(result.answer) ||
+            result.answer.selectedChoices[0] !== draft.answer.selectedChoices[0]) {
           throw new Error("作答回應資料格式不正確");
         }
-
-        setAttempt((prev) => {
-          if (!prev || prev.attemptId !== attemptId) {
-            return prev;
-          }
-
-          const updatedQuestions = prev.questions.map((item) => {
-            if (item.ordinal === result.ordinal) {
-              return { ...item, answer: result.answer };
-            }
-
-            return item;
-          });
-
-          return {
-            ...prev,
-            questions: updatedQuestions,
-            answeredCount: updatedQuestions.filter(
-              (item) => item.answer !== null,
-            ).length,
-          };
-        });
-
-        answerPending = false;
+        const questions = updatedAttempt.questions.map((item) =>
+          item.ordinal === result.ordinal ? { ...item, answer: result.answer } : item);
+        updatedAttempt = { ...updatedAttempt, questions,
+          answeredCount: questions.filter((item) => item.answer !== null).length };
+        setAttempt(updatedAttempt);
+        delete remainingDrafts[ordinal];
+        setDraftAnswers({ ...remainingDrafts });
+        persistDrafts(remainingDrafts, currentQuestionIndex);
       }
-      if (!isLastQuestion) {
+      answerPending = false;
+      if (targetIndex !== null) {
+        setCurrentQuestionIndex(targetIndex);
+        persistDrafts(remainingDrafts, targetIndex);
         return;
       }
-
+      if (updatedAttempt.questions.some((item) => item.answer === null)) {
+        throw new Error("尚未完成全部題目作答，請返回未作答題目。");
+      }
       const result = await completeQuizAttempt(attemptId);
-
-      if (requestVersion !== requestVersionRef.current) {
-        return;
-      }
-
-      if (!isValidCompletion(result, attempt)) {
-        throw new Error("正式結算資料格式不正確");
-      }
-
+      if (requestVersion !== requestVersionRef.current) return;
+      if (!isValidCompletion(result, updatedAttempt)) throw new Error("正式結算資料格式不正確");
+      try { sessionStorage.removeItem(`quiz-draft:${attemptId}`); } catch { /* Server completion remains authoritative. */ }
       navigate(`/quiz/attempts/${attemptId}/result`, {
         replace: true,
         state: result.passed && result.newlyUnlockedSkills?.length
@@ -302,66 +299,41 @@ function QuizPage() {
           : null,
       });
     } catch (error) {
-      if (requestVersion !== requestVersionRef.current) {
-        return;
-      }
-
+      if (requestVersion !== requestVersionRef.current) return;
       if (answerPending) {
         setNeedsReload(true);
-
         setSubmitError("無法確認答案是否已保存，請重新載入測驗。");
       } else {
         setSubmitError(error?.message || "測驗結算失敗，請重新提交測驗。");
       }
     } finally {
-      if (requestVersion === requestVersionRef.current) {
-        setIsSubmitting(false);
-      }
+      savingRef.current = false;
+      if (requestVersion === requestVersionRef.current) setIsSubmitting(false);
     }
   }
 
-  // ============== 上一題切換函式 ==============
   function handlePrevQuestion() {
-    if (isSubmitting || needsReload || currentQuestionIndex === 0) {
-      return;
-    }
-    setCurrentQuestionIndex((prev) => prev - 1);
-    setSelectedAnswer(null);
-    setSubmitError("");
+    if (currentQuestionIndex > 0) handleSubmitAnswer(currentQuestionIndex - 1);
   }
 
-  // ============== 下一題切換函式 ==============
   function handleNextQuestion() {
-    if (
-      isSubmitting ||
-      needsReload ||
-      currentQuestionIndex === attempt.totalCount - 1 ||
-      !isSubmitted
-    ) {
-      return;
-    }
-
-    setCurrentQuestionIndex((prev) => prev + 1);
-    setSelectedAnswer(null);
-    setSubmitError("");
+    if (displayedAnswer !== null) handleSubmitAnswer(isLastQuestion ? null : currentQuestionIndex + 1);
   }
   return (
     <>
       <section className="quiz-page">
         <div className="quiz-container">
           <div className="quiz-header">
-            <p>
-              {attempt.skillId} / QUESTION {question.ordinal} OF{" "}
-              {attempt.totalCount}
-            </p>
+            <span className="quiz-skill">QUEST QUIZ · {attempt.skillId}</span>
+            <span>第 {question.ordinal} / {attempt.totalCount} 題</span>
+            <span className="quiz-answered-count">已作答 {answeredCount} 題</span>
             <button
-              className="quiz-close-button"
+              className="quiz-review-button"
               type="button"
-              aria-label="關閉測驗"
-              onClick={() => navigate("/skillmap")}
+              onClick={() => navigate(`/learn/${encodeURIComponent(attempt.skillId)}`, { state: { returnToAttemptId: attemptId } })}
               disabled={isSubmitting}
             >
-              <Xmark />
+              <OpenBook />回顧教學
             </button>
           </div>
           <div className="quiz-progress">
@@ -370,6 +342,7 @@ function QuizPage() {
               style={{ width: `${progress}%` }}
             ></div>
           </div>
+          <p className="quiz-question-category">{attempt.skillId} · 技能測驗</p>
           <h2 className="quiz-question-title">{question.prompt}</h2>
           {question.codeSnippet?.trim() && (
             <pre className="quiz-code-snippet" aria-label="題目程式碼範例">
@@ -380,9 +353,9 @@ function QuizPage() {
             {question.choices.map((choice, index) => (
               <button
                 key={index}
-                className={`quiz-option ${displayedAnswer === index ? "selected" : ""} ${isSubmitted && displayedAnswer === index && isCorrect === false ? "wrong" : ""}`}
-                onClick={() => setSelectedAnswer(index)}
-                disabled={isSubmitting || needsReload || isSubmitted}
+                className={`quiz-option ${displayedAnswer === index ? "selected" : ""}`}
+                onClick={() => handleSelectAnswer(index)}
+                disabled={isSubmitting || needsReload}
                 aria-pressed={displayedAnswer === index}
               >
                 <span>{optionLabels[index]}</span>
@@ -390,11 +363,6 @@ function QuizPage() {
               </button>
             ))}
           </div>
-          {isSubmitted && (
-            <p className={isCorrect ? "correct-text" : "wrong-text"}>
-              {isCorrect ? "回答正確" : "回答錯誤"}
-            </p>
-          )}
           {submitError && (
             <p className="wrong-text" role="alert">
               {submitError}
@@ -410,6 +378,7 @@ function QuizPage() {
             </button>
           )}
           <div className="quiz-navigation">
+            <p className="quiz-navigation-hint">選擇答案後，點擊下一題。</p>
             <button
               className="quiz-last-button"
               onClick={handlePrevQuestion}
@@ -426,26 +395,13 @@ function QuizPage() {
               disabled={
                 isSubmitting ||
                 needsReload ||
-                currentQuestionIndex === attempt.totalCount - 1 ||
-                !isSubmitted
+                displayedAnswer === null
               }
             >
-              下一題
+              {isSubmitting ? (isLastQuestion ? "結算中..." : "儲存中...") : (isLastQuestion ? "提交測驗" : "下一題")}
               <ArrowRightTagSolid />
             </button>
-            <button
-              className="quiz-submit-button"
-              onClick={handleSubmitAnswer}
-              disabled={isSubmitDisabled}
-            >
-              {isSubmitting
-                ? isLastQuestion
-                  ? "結算中..."
-                  : "提交中..."
-                : isLastQuestion
-                  ? "提交測驗"
-                  : "提交答案"}
-            </button>
+
           </div>
         </div>
       </section>

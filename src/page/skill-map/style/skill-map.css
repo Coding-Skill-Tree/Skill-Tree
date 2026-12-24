@@ -1243,7 +1243,7 @@
   background: transparent;
   color: var(--text);
 }
-.skill-map-page .skill-history-dialog::backdrop { background: #101416ba; }
+.skill-map-page .skill-history-dialog::backdrop { background: #111916; }
 .skill-map-page .skill-history-dialog .quiz-history-modal { position: static; background: transparent; }
 .skill-map-page .skill-history-dialog .quiz-history-content { width: 100%; }
 

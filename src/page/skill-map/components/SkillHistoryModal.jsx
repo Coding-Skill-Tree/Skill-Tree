@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import QuizHistoryModal from "../../quiz/components/QuizHistoryModal.jsx";
 
-export default function SkillHistoryModal({ skillId, skillTitle, onClose }) {
+export default function SkillHistoryModal({ skillId, skillTitle, categoryName, unit, onClose }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export default function SkillHistoryModal({ skillId, skillTitle, onClose }) {
         handleClose();
       }}
     >
-      <QuizHistoryModal skillId={skillId} skillTitle={skillTitle} onClose={handleClose} />
+      <QuizHistoryModal skillId={skillId} skillTitle={skillTitle} categoryName={categoryName} unit={unit} onClose={handleClose} />
     </dialog>
   );
 }

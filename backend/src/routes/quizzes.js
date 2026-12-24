@@ -341,8 +341,6 @@ quizzesRouter.get(
         answer_mode_snapshot AS "answerMode",
         selected_choices AS "selectedChoices",
         correct_choices_snapshot AS "correctChoices",
-        choice_explanations_snapshot AS "choiceExplanations",
-        explanation_snapshot AS "explanation",
         answered_at AS "answeredAt"
         FROM quiz_attempt_questions
         WHERE attempt_id = $1
@@ -379,12 +377,9 @@ quizzesRouter.get(
           if (!isSelectedValid || !isCorrectValid) {
             throw new HttpError(500, "INTERNAL_ERROR", "暫時無法取得測驗資料");
           }
-          const isCorrect =
-            question.selectedChoices[0] === question.correctChoices[0];
 
           answer = {
             selectedChoices: question.selectedChoices,
-            isCorrect: isCorrect,
           };
         }
         return {
@@ -537,31 +532,26 @@ quizzesRouter.post(
       ) {
         throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
       }
-      if (question.answeredAt !== null) {
-        throw new HttpError(409, "ALREADY_ANSWERED", "此題已提交答案");
-      }
       if (
         !Array.isArray(question.selectedChoices) ||
-        question.selectedChoices.length !== 0
+        (question.answeredAt === null
+          ? question.selectedChoices.length !== 0
+          : question.selectedChoices.length !== 1 || ![0, 1, 2].includes(question.selectedChoices[0]))
       ) {
         throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
       }
-
       const selectedChoice = selectedChoices[0];
-      const correctChoice = question.correctChoices[0];
-      const isCorrect = selectedChoice === correctChoice;
       const updateResult = await client.query(
         `UPDATE quiz_attempt_questions
         SET selected_choice = $1,
         selected_choices = $2::jsonb,
         answered_at = NOW()
         WHERE attempt_id = $3
-        AND ordinal = $4
-        AND answered_at IS NULL`,
+        AND ordinal = $4`,
         [selectedChoice, JSON.stringify(selectedChoices), attemptId, ordinal],
       );
       if (updateResult.rowCount !== 1) {
-        throw new HttpError(409, "ALREADY_ANSWERED", "此題已提交答案");
+        throw new HttpError(500, "INTERNAL_ERROR", "作答保存失敗");
       }
       await client.query("COMMIT");
       transactionStarted = false;
@@ -570,7 +560,6 @@ quizzesRouter.post(
         ordinal,
         answer: {
           selectedChoices,
-          isCorrect,
         },
       });
     } catch (error) {

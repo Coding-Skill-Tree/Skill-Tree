@@ -10426,7 +10426,7 @@
       "explanation": "先把實際結果與預期結果對照，再檢查相關條件。table 適合呈現有列與欄關係的資料，不適合拿來排版。標題儲存格要能對應其涵蓋的列或欄。範例預期結果是 caption 說明資料表目的，scope=col 將欄標題關聯到對應資料。",
       "difficulty": "intermediate",
       "status": "published",
-  
+
 ... 121439 bytes omitted ...
 hed",
       "sourceRefs": [

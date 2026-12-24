@@ -375,7 +375,10 @@ export default function CatalogSkillMap({
               rememberSkillMapReturn(memberId, selectedNode.skillId);
               navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`);
             }}
-            onShowHistory={() => setHistoryNode(selectedNode)}
+            onShowHistory={() => setHistoryNode({
+              ...selectedNode,
+              unit: activeGroup.category.units?.find((unit) => unit.id === selectedNode.unitId),
+            })}
           />
           <section
             className="catalog-daily-tip"
@@ -394,6 +397,8 @@ export default function CatalogSkillMap({
           key={historyNode.skillId}
           skillId={historyNode.skillId}
           skillTitle={historyNode.title}
+          categoryName={historyNode.categoryName}
+          unit={historyNode.unit}
           onClose={() => setHistoryNode(null)}
         />
       )}
