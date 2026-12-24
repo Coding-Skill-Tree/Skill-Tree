@@ -51,6 +51,20 @@
   font-weight: bolder;
   margin-bottom: 15px;
 }
+.quiz-code-snippet {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid #44533d;
+  border-radius: 8px;
+  background: #10150f;
+  color: #e3f3d6;
+  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .quiz-options {
   display: flex;
   flex-direction: column;
@@ -119,6 +133,10 @@
   transform: translateY(-4px);
 }
 @media (max-width: 768px) {
+  .quiz-code-snippet {
+    padding: 12px;
+    font-size: 12px;
+  }
   .quiz-navigation {
     display: flex;
     flex-wrap: wrap;

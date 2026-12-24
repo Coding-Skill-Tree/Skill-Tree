@@ -9,6 +9,13 @@ const ACHIEVEMENT_ICONS = Object.freeze({
   "steady-growth": "⌁",
   "keep-improving": "✦",
   "skill-explorer": "✦",
+  "exploration-start": "↗",
+  "skill-adventurer": "⚑",
+  "learning-milestone": "✦",
+  "steady-practice": "⌁",
+  "skilled-practitioner": "★",
+  "frontend-expert": "★",
+  "skill-tree-complete": "⚑",
 });
 
 function formatEarnedDate(value) {
@@ -21,15 +28,19 @@ function normalizeAchievements(response) {
   if (!Array.isArray(response?.items)) {
     throw new Error("成就 API 回應格式無效");
   }
-  if (response.items.some((item) => (
-    typeof item?.id !== "string"
-    || typeof item?.name !== "string"
-    || typeof item?.description !== "string"
-    || !["locked", "earned"].includes(item?.status)
-    || (item.status === "earned"
-      ? typeof item.earnedAt !== "string" || !Number.isFinite(Date.parse(item.earnedAt))
-      : item.earnedAt !== null)
-  ))) {
+  if (
+    response.items.some(
+      (item) =>
+        typeof item?.id !== "string" ||
+        typeof item?.name !== "string" ||
+        typeof item?.description !== "string" ||
+        !["locked", "earned"].includes(item?.status) ||
+        (item.status === "earned"
+          ? typeof item.earnedAt !== "string" ||
+            !Number.isFinite(Date.parse(item.earnedAt))
+          : item.earnedAt !== null),
+    )
+  ) {
     throw new Error("成就資料格式無效");
   }
   return response.items;
@@ -40,7 +51,6 @@ const AchievementList = ({ onUnauthorized }) => {
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [reloadCount, setReloadCount] = useState(0);
-  const [isAtBottom, setIsAtBottom] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -70,12 +80,8 @@ const AchievementList = ({ onUnauthorized }) => {
     };
   }, [reloadCount, onUnauthorized]);
 
-  function handleScroll(event) {
-    const element = event.currentTarget;
-    setIsAtBottom(element.scrollTop + element.clientHeight >= element.scrollHeight - 1);
-  }
-
-  const hasAchievements = !isLoading && !errorMessage && achievements?.length > 0;
+  const hasAchievements =
+    !isLoading && !errorMessage && achievements?.length > 0;
 
   return (
     <article className="panel-card achievement-panel">
@@ -85,31 +91,38 @@ const AchievementList = ({ onUnauthorized }) => {
         </div>
         {hasAchievements && (
           <span className="achievement-count" aria-live="polite">
-            已取得 {achievements.filter((item) => item.status === "earned").length} / {achievements.length} 項
+            已取得{" "}
+            {achievements.filter((item) => item.status === "earned").length} /{" "}
+            {achievements.length} 項
           </span>
         )}
       </header>
-      <div
-        className={`achievement-wrapper ${isAtBottom ? "at-bottom" : ""}`}
-        onScroll={handleScroll}
-        aria-busy={isLoading}
-      >
+      <div className="achievement-wrapper" aria-busy={isLoading}>
         <div className="achievement-grid">
           {isLoading ? (
-            <p className="achievement-message" role="status">載入成就中...</p>
+            <p className="achievement-message" role="status">
+              載入成就中...
+            </p>
           ) : errorMessage ? (
             <div className="achievement-message" role="alert">
               <p>{errorMessage}</p>
-              <button type="button" onClick={() => {
-                setIsLoading(true);
-                setReloadCount((count) => count + 1);
-              }}>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsLoading(true);
+                  setReloadCount((count) => count + 1);
+                }}
+              >
                 重新載入
               </button>
             </div>
           ) : hasAchievements ? (
             achievements.map((item) => (
-              <div className="achievement-card" data-status={item.status} key={item.id}>
+              <div
+                className={`achievement-card ${item.status === "earned" ? "" : "uneatned"}`}
+                data-status={item.status}
+                key={item.id}
+              >
                 <span className="achievement-icon" aria-hidden="true">
                   {ACHIEVEMENT_ICONS[item.id] ?? "✦"}
                 </span>
@@ -128,9 +141,6 @@ const AchievementList = ({ onUnauthorized }) => {
             <p className="achievement-message">目前沒有成就資料。</p>
           )}
         </div>
-      </div>
-      <div className="panel-bottom achievement-list">
-        <span className="watch-all-progress">依成就定義順序顯示</span>
       </div>
     </article>
   );

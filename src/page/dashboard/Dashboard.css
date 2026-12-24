@@ -1,5 +1,21 @@
-/* 儀錶板shell：頁面列和響應式內容網格 */
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&display=swap");
+
+/* Dashboard shell and card styles. */
 .dashboard {
+  --dashboard-pixel-font: "Silkscreen", "Noto Sans TC", system-ui, sans-serif;
+  --dashboard-pixel-font-v2: "DotGothic16";
+  --dashboard-lime: #b3e77c;
+  --dashboard-mint: #6ee7b7;
+  --dashboard-gold: #facc15;
+  --dashboard-header: #0f1312;
+  --dashboard-card: #1a201e;
+  --dashboard-inset: #222a27;
+  --dashboard-border: #394641;
+  --dashboard-shadow: #100d15;
+  --dashboard-content-width: 1100px;
+  --dashboard-gutter: clamp(24px, 3vw, 36px);
+
   display: grid;
   min-height: 100vh;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -11,195 +27,113 @@
   min-width: 0;
 }
 
-/* 共用 :卡片樣式、章節標題 */
-.profile-card,
-.summary-card,
-.panel-card {
+.dashboard-page-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--dashboard-border);
+  background: var(--dashboard-header);
+}
+
+.dashboard-page-header .st-page-header {
+  align-items: center;
+  width: min(100%, var(--dashboard-content-width));
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 8px var(--dashboard-gutter);
+}
+
+.dashboard-main {
+  display: grid;
+  width: min(100%, var(--dashboard-content-width));
+  margin: 0 auto;
+  padding: 24px var(--dashboard-gutter) 48px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.dashboard-main > section {
+  min-width: 0;
+}
+
+.dashboard-skill-progress,
+.dashboard-recent-activity,
+.dashboard-achievement-list {
+  grid-column: 1 / -1;
+}
+
+.dashboard .summary-card,
+.dashboard .panel-card {
   height: 100%;
   min-width: 0;
-  padding: 22px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 18px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-}
-
-.panel-card {
   padding: 24px;
+  border: 2px solid var(--dashboard-border);
+  border-radius: 10px;
+  background: var(--dashboard-card);
+  box-shadow: 0 4px 0 var(--dashboard-shadow);
 }
 
-/* Shared layout for the XP and level summary cards. */
-.summary-card {
+.dashboard .summary-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.card-topline {
+.dashboard .eyebrow {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.dashboard .card-topline {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.summary-icon {
+.dashboard .summary-icon {
   display: grid;
   width: 32px;
   height: 32px;
   place-items: center;
-  border-radius: 9px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 6px;
   font-size: 18px;
 }
 
-.panel-heading {
+.dashboard .panel-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 6px 14px;
 }
 
-.panel-heading h2 {
-  margin: 5px 0 0;
-  font-size: 25px;
-  letter-spacing: -0.025em;
-  font-weight: bold;
+.dashboard .panel-heading h2 {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.3;
 }
 
-/* Shared progress bar structure used by level and skill cards. */
-.progress-track {
-  height: 7px;
+.dashboard .progress-track {
+  height: 8px;
   overflow: hidden;
+  border: 1px solid var(--dashboard-border);
   border-radius: 99px;
-  background: var(--color-surface-raised);
+  background: var(--dashboard-header);
 }
 
-.progress-track > span {
+.dashboard .progress-track > span {
   display: block;
   height: 100%;
   border-radius: inherit;
   background: var(--color-primary);
 }
 
-/* 共用頁首：與下方內容區同寬、同左右留白 */
-.dashboard-page-header {
-  width: min(100%, 1440px);
-  margin: 0 auto;
-  padding: 24px 36px 0;
-}
-
-/* Dashboard section placement on wide screens. */
-.dashboard-main {
-  display: grid;
-  width: min(100%, 1440px);
-  margin: 0 auto;
-  padding: 0 36px 48px;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-areas:
-    "xp xp xp xp xp xp level level level level level level"
-    "skills skills skills skills skills skills skills skills recent recent recent recent"
-    "achievements achievements achievements achievements achievements achievements achievements achievements achievements achievements achievements achievements";
-  gap: 18px;
-}
-
-.dashboard-xp {
-  grid-area: xp;
-}
-.dashboard-level {
-  grid-area: level;
-}
-.dashboard-skill-progress {
-  grid-area: skills;
-  min-width: 0;
-}
-.dashboard-recent-activity {
-  grid-area: recent;
-  min-width: 0;
-}
-.dashboard-achievement-list {
-  grid-area: achievements;
-  min-width: 0;
-}
-
-.dashboard-xp,
-.dashboard-level {
-  min-width: 0;
-}
-
-.panel-bottom {
-  display: flex;
-  align-items: center;
-  margin-top: 15px;
-}
-
-/* Shared button */
-.watch-all-activity,
-.watch-all-progress {
-  min-height: 44px;
-  padding: 16px;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  border-radius: 8px;
-  color: var(--color-text-muted);
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.arrow-btn {
-  display: flex;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px 10px;
-  font-weight: bold;
-  align-items: center;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  border-radius: 8px;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-.watch-all-activity:hover,
-.watch-all-progress:hover,
-.arrow-btn:hover {
-  background-color: var(--color-surface-raised);
-  color: var(--color-text);
-}
-
-.watch-all-activity:active,
-.watch-all-progress:active,
-.arrow-btn:active {
-  color: var(--color-primary);
-  background: var(--color-surface-raised);
-}
-
-.watch-all-activity:disabled,
-.watch-all-progress:disabled,
-.arrow-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* Collapse the dashboard grid as the available content width narrows. */
-@media (max-width: 1279px) {
-  .dashboard-page-header {
-    padding-inline: 24px;
-  }
-  .dashboard-main {
-    padding-inline: 24px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "xp level"
-      "skills skills"
-      "recent recent"
-      "achievements achievements";
-  }
+.dashboard :is(.achievement-wrapper, .activity-list) {
+  scrollbar-color: var(--color-primary-strong) var(--dashboard-shadow);
 }
 
 @media (max-width: 940px) {
@@ -207,67 +141,38 @@
     display: block;
     padding-bottom: 68px;
   }
-  /* 手機寬度頁首列要固定在最上方，外框不能限制它的範圍 */
+
   .dashboard-page-header {
     display: contents;
   }
+
   .dashboard-page-header .st-header-bar,
   .dashboard-page-header .st-page-heading {
-    margin-inline: 22px;
-  }
-  .dashboard-page-header .st-header-bar {
-    margin-top: 24px;
-  }
-  .dashboard-main {
-    gap: 14px;
-    padding: 0 22px 34px;
-    grid-template-areas:
-      "xp xp"
-      "level level"
-      "skills skills"
-      "recent recent"
-      "achievements achievements";
+    margin-inline: var(--dashboard-gutter);
   }
 
-  .profile-card,
-  .summary-card,
-  .panel-card {
-    padding: 20px;
+  .dashboard-main {
+    padding-top: 0;
   }
 }
 
-@media (max-width: 639px) {
-  .dashboard-page-header .st-header-bar,
-  .dashboard-page-header .st-page-heading {
-    margin-inline: 16px;
-  }
-  .dashboard-page-header .st-header-bar {
-    margin-top: 20px;
-  }
-  .dashboard-main {
-    gap: 12px;
-    padding: 0 16px 28px;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "xp"
-      "level"
-      "skills"
-      "recent"
-      "achievements";
+@media (max-width: 767px) {
+  .dashboard {
+    --dashboard-gutter: 16px;
   }
 
-  .panel-card {
+  .dashboard-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-bottom: 28px;
+  }
+
+  .dashboard .summary-card,
+  .dashboard .panel-card {
     padding: 18px;
   }
-  .panel-heading h2 {
-    font-size: 19px;
-  }
-  .summary-card {
-    min-height: 160px;
-  }
 }
 
-/* Respect the system setting for reduced motion. */
 @media (max-width: 320px) {
   html:has(.dashboard),
   body:has(.dashboard) {
@@ -276,9 +181,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .dashboard *,
+  .dashboard *::before,
+  .dashboard *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

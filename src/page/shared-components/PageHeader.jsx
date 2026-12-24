@@ -18,7 +18,7 @@ export default function PageHeader({
       {/* 頁首列：手機寬度會固定在畫面最上方 */}
       <div className="st-header-bar">
         {/* 手機寬度才顯示的品牌區（桌機的品牌在側邊欄） */}
-        <Brand as={Link} to="/skillmap" className="st-header-brand" hideTaglineOnMobile />
+        <Brand as={Link} to="/skillmap" className="st-header-brand" />
 
         {/* 右側：頭像（桌機點擊展開登出選單；手機寬度點頭像開側邊欄） */}
         <div className="st-header-actions">

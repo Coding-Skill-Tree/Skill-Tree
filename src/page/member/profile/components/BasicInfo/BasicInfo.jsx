@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { EditPencil, UserBadgeCheck } from "iconoir-react";
 import { PROFILE_TEXT } from "../../data/profileContent.js";
 import { ROUTES } from "../../../../shared-components/memberShellContent.js";
 import { formatJoinDate } from "../../utils/formatJoinDate.js";
@@ -110,16 +111,18 @@ function BasicInfo({ user, onSaved, onNotice }) {
     <section className="profile-section" aria-labelledby="basic-info-title">
       <div className="basic-info-heading">
         <h2 id="basic-info-title" className="profile-section-title">
+          <UserBadgeCheck className="basic-info-title-icon" aria-hidden="true" />
           {PROFILE_TEXT.basicInfoTitle}
         </h2>
         {!editing && (
           <button
             ref={editButtonRef}
             type="button"
-            className="btn btn-secondary btn-small"
+            className="btn btn-secondary btn-small basic-info-edit"
             onClick={startEditing}
             aria-label={PROFILE_TEXT.editLabel}
           >
+            <EditPencil className="basic-info-edit-icon" aria-hidden="true" />
             {PROFILE_TEXT.edit}
           </button>
         )}
@@ -143,12 +146,7 @@ function BasicInfo({ user, onSaved, onNotice }) {
         <dl className="basic-info">
           <div className="basic-info-item">
             <dt className="basic-info-label">{labels.avatar}</dt>
-            <dd className="basic-info-value basic-info-avatar">
-              {avatar && (
-                <img className="basic-info-avatar-image" src={avatar.image} alt="" width="48" height="48" />
-              )}
-              <span>{avatar ? avatar.name : user.avatarId}</span>
-            </dd>
+            <dd className="basic-info-value">{avatar ? avatar.name : user.avatarId}</dd>
           </div>
           <div className="basic-info-item">
             <dt className="basic-info-label">{labels.username}</dt>

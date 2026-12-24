@@ -1,12 +1,10 @@
 import { BANNER, ROUTES } from "../data/welcomeContent.js";
 import Adaptive from "./Adaptive.jsx";
 import Icon from "./Icons.jsx";
-import { HeroMountain } from "./Illustrations.jsx";
 
 function HeroBanner() {
   return (
     <section className="hero-banner" aria-labelledby="hero-title">
-      <HeroMountain />
       <div className="site-container">
         <div className="hero-content">
           <p className="hero-eyebrow">{BANNER.eyebrow}</p>

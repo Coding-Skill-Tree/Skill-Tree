@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import AuthLayout from "../../auth/components/AuthLayout.jsx";
+import AuthCard from "../../auth/components/AuthCard/AuthCard.jsx";
 import TextField from "../../auth/components/fields/TextField.jsx";
 import PasswordField from "../../auth/components/fields/PasswordField.jsx";
 import FloatingNotice from "../../auth/components/FloatingNotice/FloatingNotice.jsx";
@@ -10,7 +11,6 @@ import { registerMember } from "../../../services/memberAuth.js";
 import { useGoogleSignIn } from "../../auth/hooks/useGoogleSignIn.js";
 import { normalizeEmail, validateConfirm, validateEmail, validatePassword } from "../../auth/utils/validators.js";
 import { ROUTES } from "../../auth/data/authRoutes.js";
-import "./RegisterPage.css";
 
 const TEXT = {
   passwordHint: "8 ~ 25 個英文字母與數字，兩者至少各包含一個",
@@ -67,56 +67,53 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout page="register">
-      <div className="st-register-page">
-        <FloatingNotice notice={notice} onDone={() => setNotice(null)} />
-        <main className="st-register-main">
-          <form className="st-register-form" onSubmit={handleSubmit} noValidate>
-            <fieldset className="st-register-card">
-              <legend>註冊</legend>
-              <GoogleButton mode="signup" onCredential={handleGoogle} disabled={submitting} fallbackClassName="st-register-button st-register-google" />
-              <div className="st-register-divider">或</div>
-              <TextField
-                id="register-email"
-                label="Email"
-                type="email"
-                value={email}
-                placeholder="you@example.com"
-                autoComplete="email"
-                className="st-register-email"
-                onChange={(value) => { setEmail(value); setServerErrors((current) => ({ ...current, email: "" })); }}
-                onBlur={() => setTouched((current) => ({ ...current, email: true }))}
-                error={emailError}
-                disabled={submitting}
-              />
-              <PasswordField
-                id="register-password"
-                label="密碼"
-                value={password}
-                hint={TEXT.passwordHint}
-                showError={false}
-                className="st-register-password"
-                onChange={(value) => { setPassword(value); setServerErrors((current) => ({ ...current, password: "" })); }}
-                onBlur={() => setTouched((current) => ({ ...current, password: true }))}
-                error={passwordError}
-                disabled={submitting}
-              />
-              <PasswordField
-                id="register-confirm-password"
-                label="確認密碼"
-                value={confirmPassword}
-                onChange={setConfirmPassword}
-                onBlur={() => setTouched((current) => ({ ...current, confirm: true }))}
-                error={confirmError}
-                disabled={submitting}
-              />
-              <button type="submit" className="st-register-button st-register-submit" disabled={submitting}>
-                {submitting ? TEXT.submitting : TEXT.submit}
-              </button>
-              <p className="st-register-login"><Link to={ROUTES.login}>已有帳號？登入</Link></p>
-            </fieldset>
-          </form>
-        </main>
-      </div>
+      <FloatingNotice notice={notice} onDone={() => setNotice(null)} />
+      <AuthCard title="冒險者註冊">
+        <form className="auth-form" onSubmit={handleSubmit} noValidate aria-labelledby="auth-card-title">
+          <GoogleButton mode="signup" onCredential={handleGoogle} disabled={submitting} fallbackClassName="auth-google-fallback" />
+          <div className="auth-divider">或</div>
+          <TextField
+            id="register-email"
+            label="Email"
+            type="email"
+            value={email}
+            placeholder="you@example.com"
+            autoComplete="email"
+            onChange={(value) => { setEmail(value); setServerErrors((current) => ({ ...current, email: "" })); }}
+            onBlur={() => setTouched((current) => ({ ...current, email: true }))}
+            error={emailError}
+            disabled={submitting}
+          />
+          <PasswordField
+            id="register-password"
+            label="密碼"
+            value={password}
+            hint={TEXT.passwordHint}
+            showError={false}
+            onChange={(value) => { setPassword(value); setServerErrors((current) => ({ ...current, password: "" })); }}
+            onBlur={() => setTouched((current) => ({ ...current, password: true }))}
+            error={passwordError}
+            disabled={submitting}
+          />
+          <PasswordField
+            id="register-confirm-password"
+            label="確認密碼"
+            value={confirmPassword}
+            onChange={setConfirmPassword}
+            onBlur={() => setTouched((current) => ({ ...current, confirm: true }))}
+            error={confirmError}
+            disabled={submitting}
+          />
+          <div className="auth-form-actions">
+            <button type="submit" className="btn btn-primary btn-large btn-block" disabled={submitting}>
+              {submitting ? TEXT.submitting : TEXT.submit}
+            </button>
+          </div>
+          <div className="auth-card-footer">
+            <Link to={ROUTES.login}>已有帳號？登入</Link>
+          </div>
+        </form>
+      </AuthCard>
     </AuthLayout>
   );
 }

@@ -5,7 +5,10 @@ const MAX_SAFE_XP = BigInt(Number.MAX_SAFE_INTEGER);
 
 export async function getMemberXp({ request = apiRequest } = {}) {
   const response = await request("/me/xp");
-  if (typeof response?.totalXp !== "string" || !DECIMAL_INTEGER.test(response.totalXp)) {
+  if (
+    typeof response?.totalXp !== "string" ||
+    !DECIMAL_INTEGER.test(response.totalXp)
+  ) {
     throw new Error("XP 資料格式不正確，請稍後重試。");
   }
 

@@ -101,10 +101,10 @@ const LevelOverview = ({ onUnauthorized }) => {
     <article className="summary-card level-card">
       <div className="card-topline">
         <span className="eyebrow">目前等級</span>
+        <span className="level-name">{currentLevel.name}</span>
       </div>
       <p className="level-number">
         <span>Lv. {currentLevel.level}</span>
-        <span>{currentLevel.name}</span>
       </p>
       <div className="level-progress-copy">
         <span>升級進度</span>

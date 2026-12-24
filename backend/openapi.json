@@ -3716,7 +3716,9 @@
             "type": "string",
             "enum": [
               "total_xp",
-              "completed_skills"
+              "completed_skills",
+              "final_challenges",
+              "catalog_completion"
             ]
           },
           "threshold": {

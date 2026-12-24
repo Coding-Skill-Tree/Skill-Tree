@@ -126,13 +126,13 @@ test("Dashboard cards report standalone 401s only while mounted", async (t) => {
       cleanup = load();
       response.resolve(success([locked, earned]));
       await setImmediate();
-      assert.deepEqual(count().props.children, ["已取得 ", 1, " / ", 2, " 項"]);
+      assert.equal(count().props.children.join(""), "已取得 1 / 2 項");
 
       cleanup();
       cleanup = load();
       response.resolve(success([locked]));
       await setImmediate();
-      assert.deepEqual(count().props.children, ["已取得 ", 0, " / ", 1, " 項"]);
+      assert.equal(count().props.children.join(""), "已取得 0 / 1 項");
 
       cleanup();
       cleanup = load();

@@ -77,21 +77,20 @@ const RecentActivity = () => {
   return (
     <article className="panel-card activity-panel">
       <div>
-        <header className="panel-heading">
+        <header className="panel-heading recent-activity">
           <div>
             <h2>近期學習紀錄</h2>
           </div>
-          <span className="text-link">本週</span>
         </header>
         <ol className="activity-list" aria-busy={loading}>
           {loading ? (
-            <li className="activity-message" role="status">
+            <div className="activity-message" role="status">
               載入中...
-            </li>
+            </div>
           ) : errorMsg ? (
-            <li className="activity-message" role="alert">
+            <div className="activity-message" role="alert">
               {errorMsg}
-            </li>
+            </div>
           ) : data.length > 0 ? (
             data.map(
               ({
@@ -134,15 +133,12 @@ const RecentActivity = () => {
               ),
             )
           ) : (
-            <div className="activity-message">
-              沒有任何紀錄，趕快去挑戰吧！👻
-            </div>
+            <li className="activity-message activity-empty">
+              沒有任何紀錄，趕快去挑戰吧！
+            </li>
           )}
         </ol>
       </div>
-      <a href="#" className="watch-all-activity">
-        → 查看全部
-      </a>
     </article>
   );
 };

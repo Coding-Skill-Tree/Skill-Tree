@@ -137,6 +137,8 @@ C 的測驗路由應在伺服器內呼叫 E 提供的題庫資料服務及 `reco
 
 確認 PostgreSQL、API 和前端 Vite 都已啟動後，開啟 http://localhost:5173/api/docs。此頁使用 Skill Tree 自訂的 API Explorer；端點清單、參數及範例直接讀取 OpenAPI，不使用 Swagger UI 預設畫面。同一份機器可讀規格可從 http://localhost:5173/api/openapi.json 取得；規格原始檔為 [backend/openapi.json](../backend/openapi.json)。
 
+也可以開啟 [Swagger UI](http://localhost:5173/api/swagger) 測試相同的 API 規格。先用 `POST /api/auth/login` 或 `POST /api/admin/auth/login` 登入，後續 Try it out 請求會由同源瀏覽器自動附帶 Session Cookie。Authorize 不需要輸入 Cookie。兩個文件頁面都只在非正式環境提供。
+
 1. 點右上角「檢查 API」，確認 HTTP 200 且資料庫為 connected。
 2. 從左側搜尋或分類選端點；右側可填路徑／查詢參數與 JSON 本文，按「送出請求」後查看實際狀態、耗時、headers 和 response body。
 3. 試會員流程時先選 POST /api/auth/login；試後台流程時先選 POST /api/admin/auth/login。成功後瀏覽器會自動保存 HttpOnly cookie，後續呼叫會自動附上，不要手動複製或輸入 cookie。

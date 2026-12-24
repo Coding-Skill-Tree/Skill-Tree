@@ -371,6 +371,11 @@ function QuizPage() {
             ></div>
           </div>
           <h2 className="quiz-question-title">{question.prompt}</h2>
+          {question.codeSnippet?.trim() && (
+            <pre className="quiz-code-snippet" aria-label="題目程式碼範例">
+              <code>{question.codeSnippet}</code>
+            </pre>
+          )}
           <div className="quiz-options">
             {question.choices.map((choice, index) => (
               <button

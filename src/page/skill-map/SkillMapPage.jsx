@@ -41,34 +41,36 @@ function OfficialSkillMapPage() {
           onOpenMobileNav={() => setIsMobileNavOpen(true)}
           mobileNavToggleRef={mobileNavToggleRef}
         />
-        {catalogStatus === "loading" && (
-          <p className="catalog-notice" role="status">
-            技能樹地圖載入中…
-          </p>
-        )}
-        {catalogStatus === "error" && (
-          <div className="catalog-notice catalog-notice-error" role="alert">
-            <span>{errorMessage}</span>
-            <button type="button" onClick={retryCatalog}>
-              重新載入技能樹
-            </button>
-          </div>
-        )}
-        {catalogStatus === "empty" && (
-          <SkillMapEmptyState
-            categoryCount={catalog.categories.length}
-            onRetry={retryCatalog}
-          />
-        )}
-        {catalogStatus === "ready" && (
-          <CatalogSkillMap
-            key={member.user.userId}
-            catalog={catalog}
-            nodes={skillNodes}
-            memberStats={member.stats}
-            onRetryCatalog={retryCatalog}
-          />
-        )}
+        <div className="skill-map-content">
+          {catalogStatus === "loading" && (
+            <p className="catalog-notice" role="status">
+              技能樹地圖載入中…
+            </p>
+          )}
+          {catalogStatus === "error" && (
+            <div className="catalog-notice catalog-notice-error" role="alert">
+              <span>{errorMessage}</span>
+              <button type="button" onClick={retryCatalog}>
+                重新載入技能樹
+              </button>
+            </div>
+          )}
+          {catalogStatus === "empty" && (
+            <SkillMapEmptyState
+              categoryCount={catalog.categories.length}
+              onRetry={retryCatalog}
+            />
+          )}
+          {catalogStatus === "ready" && (
+            <CatalogSkillMap
+              key={member.user.userId}
+              catalog={catalog}
+              nodes={skillNodes}
+              memberStats={member.stats}
+              onRetryCatalog={retryCatalog}
+            />
+          )}
+        </div>
       </main>
     </div>
   );

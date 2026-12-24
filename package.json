@@ -14,7 +14,9 @@
     "db:question-coverage": "npm --prefix backend run db:question-coverage",
     "test:api": "npm --prefix backend run test:api",
     "admin:create": "npm --prefix backend run admin:create --",
-    "admin:transfer-owner": "npm --prefix backend run admin:transfer-owner --"
+    "admin:transfer-owner": "npm --prefix backend run admin:transfer-owner --",
+    "dev:worker": "npm --prefix backend run worker:xp",
+    "dev:all": "concurrently -k -n FRONTEND,API,WORKER \"npm run dev\" \"npm run dev:api\" \"npm run dev:worker\""
   },
   "dependencies": {
     "iconoir-react": "^7.12.2",
@@ -25,6 +27,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.1.0",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
