@@ -35,9 +35,8 @@ function OfficialSkillMapPage() {
       <main className="main-content" id="main-content">
         <PageHeader
           avatarSrc={member.avatar?.image ?? null}
-          title="選擇前端學習技能"
-          description="從技能分類查看學習節點、位置與先修關係。"
-          eyebrow="CHOOSE YOUR SKILL"
+          title="技能地圖"
+          eyebrow="SKILL MAP"
           onOpenMobileNav={() => setIsMobileNavOpen(true)}
           mobileNavToggleRef={mobileNavToggleRef}
         />
