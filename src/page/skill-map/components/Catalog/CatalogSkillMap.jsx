@@ -194,7 +194,7 @@ export default function CatalogSkillMap({
     if (categoryId === null) {
       if (!showAllSkills) {
         setShowAllSkills(true);
-        setView("list");
+        setView("route");
       }
       return;
     }
