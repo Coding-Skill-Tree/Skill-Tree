@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { getMemberProgress } from "../../../../services/progress.js";
 import { useMember } from "../../../shared-components/memberContext.js";
@@ -11,6 +11,8 @@ import {
 } from "../../lib/skillMapReturn.js";
 import CatalogNodeDetails from "./CatalogNodeDetails.jsx";
 import CatalogRouteGroup from "./CatalogRouteGroup.jsx";
+import CatalogSkillTree from "./CatalogSkillTree.jsx";
+import CatalogMobileSkillTree from "./CatalogMobileSkillTree.jsx";
 import Icon from "../Icon.jsx";
 import SkillHistoryModal from "../SkillHistoryModal.jsx";
 import SkillSelector from "../SkillSelector.jsx";
@@ -36,9 +38,9 @@ function getCatalogProgress(nodes, completedSkillIds) {
 
 function getCatalogCardSummary({ total, completed, percent }) {
   return {
-    summary: `${completed ?? "—"} / ${total} 節點 · ${percent ?? "—"}%`,
+    summary: `${completed ?? "—"} / ${total} 關卡 · ${percent ?? "—"}%`,
     summaryLabel:
-      completed === null ? `共 ${total} 個節點，學習進度尚未取得` : undefined,
+      completed === null ? `共 ${total} 個關卡，學習進度尚未取得` : undefined,
   };
 }
 
@@ -62,6 +64,8 @@ export default function CatalogSkillMap({
   );
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
+  const mapRef = useRef(null);
+  const taskPanelRef = useRef(null);
   const [progress, setProgress] = useState({ completedSkillIds: null });
   const [progressRequest, setProgressRequest] = useState(0);
   const [historyNode, setHistoryNode] = useState(null);
@@ -175,10 +179,11 @@ export default function CatalogSkillMap({
   );
   const visibleGroups = showAllSkills ? populatedGroups : [activeGroup];
   const visibleProgress = showAllSkills ? totalProgress : activeGroup.progress;
+  const showSkillTree = showAllSkills && view === "route";
   const categoryName = activeGroup.category.name;
   const mapTitle = showAllSkills ? "全部技能" : `${categoryName} 學習地圖`;
   const mapDescription = showAllSkills
-    ? `${visibleGroups.length} 個分類 · ${visibleProgress.total} 個節點`
+    ? `${visibleGroups.length} 個分類 · ${visibleProgress.total} 個關卡`
     : activeGroup.category.goal?.trim() ||
       activeGroup.category.description?.trim() ||
       `探索${categoryName}的學習內容。`;
@@ -194,7 +199,7 @@ export default function CatalogSkillMap({
     if (categoryId === null) {
       if (!showAllSkills) {
         setShowAllSkills(true);
-        setView("list");
+        setView("route");
       }
       return;
     }
@@ -203,6 +208,16 @@ export default function CatalogSkillMap({
     setShowAllSkills(false);
     setSelectedId(group.nodes[0].skillId);
     setView("route");
+  }
+
+  function selectTreeNode(skillId) {
+    setSelectedId(skillId);
+    const map = mapRef.current;
+    const details = taskPanelRef.current;
+    if (map && details && details.getBoundingClientRect().top >= map.getBoundingClientRect().bottom) {
+      details.focus({ preventScroll: true });
+      details.scrollIntoView({ block: "start" });
+    }
   }
 
   return (
@@ -243,23 +258,30 @@ export default function CatalogSkillMap({
         label="選擇學習技能分類"
         controls="catalog-map"
       />
-      <div className="learning-layout catalog-learning-layout">
+      <div className={`learning-layout catalog-learning-layout${showSkillTree ? " has-catalog-tree" : ""}`}>
         <section
           id="catalog-map"
           className="learning-map catalog-learning-map"
           aria-labelledby="catalog-map-title"
+          ref={mapRef}
         >
           <header className="map-header">
             <div className="map-intro">
               {!showAllSkills && (
                 <p>{categoryName.toUpperCase()} LEARNING MAP</p>
               )}
-              <h2 id="catalog-map-title">
+              <h2 id="catalog-map-title" tabIndex={-1}>
                 <Icon name={mapIcon} className="map-icon" />
                 {mapTitle}
               </h2>
               <p>{mapDescription}</p>
+              {showSkillTree && <p className="catalog-tree-mobile-help">點選技能，查看關卡。</p>}
             </div>
+            {showSkillTree && (
+              <p className="catalog-tree-mobile-count">
+                {visibleProgress.completed ?? "—"} / {visibleProgress.total} 關卡
+              </p>
+            )}
             <dl className="map-stats">
               <div>
                 <dt>目前等級</dt>
@@ -270,7 +292,7 @@ export default function CatalogSkillMap({
                 </dd>
               </div>
               <div>
-                <dt>已完成節點</dt>
+                <dt>已完成關卡</dt>
                 <dd>
                   {visibleProgress.completed ?? "—"} / {visibleProgress.total}
                 </dd>
@@ -330,28 +352,59 @@ export default function CatalogSkillMap({
               </div>
             </div>
           </div>
+          {showSkillTree && (
+            <div className="catalog-tree-legend" aria-label="路線圖例">
+              <span className="is-suggested">建議學習順序</span>
+              <span>路徑已解鎖</span>
+              <span className="is-locked">尚未解鎖</span>
+            </div>
+          )}
           <div
             key={showAllSkills ? "all" : `category:${activeGroup.category.id}`}
-            className={`map-viewport catalog-route-viewport${view === "list" ? " map-list" : ""}`}
+            className={`map-viewport catalog-route-viewport${view === "list" ? " map-list" : ""}${showSkillTree ? " catalog-tree-viewport" : ""}`}
             role="region"
-            aria-label={`${mapTitle}節點`}
+            aria-label={`${mapTitle}關卡`}
+            aria-describedby={showSkillTree ? "catalog-route-note" : undefined}
             tabIndex={0}
           >
-            <div className="skill-path catalog-route">
-              {visibleGroups.map((group) => (
-                <CatalogRouteGroup
-                  key={group.category.id}
-                  group={group}
-                  number={groups.indexOf(group) + 1}
+            {showSkillTree ? (
+              <>
+                <p className="catalog-tree-scroll-hint">左右捲動可查看完整分支。</p>
+                <CatalogSkillTree
+                  groups={visibleGroups}
                   selectedId={selectedNode.skillId}
-                  onSelectNode={setSelectedId}
+                  onSelectNode={selectTreeNode}
                   completedSkillIds={completedSkillIds}
                 />
-              ))}
-            </div>
+                <CatalogMobileSkillTree
+                  groups={visibleGroups}
+                  activeCategoryId={activeGroup.category.id}
+                  onSelectCategory={(categoryId) => {
+                    selectCategory(categoryId);
+                    window.requestAnimationFrame(() => mapRef.current?.querySelector("h2")?.focus());
+                  }}
+                />
+              </>
+            ) : (
+              <div className="skill-path catalog-route">
+                {visibleGroups.map((group) => (
+                  <CatalogRouteGroup
+                    key={group.category.id}
+                    group={group}
+                    number={groups.indexOf(group) + 1}
+                    showCategoryLabel={!showAllSkills}
+                    selectedId={selectedNode.skillId}
+                    onSelectNode={setSelectedId}
+                    completedSkillIds={completedSkillIds}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-          <p className="catalog-map-footer">
-            節點位置與先修連線來自正式技能目錄。
+          <p id="catalog-route-note" className="catalog-map-footer">
+            {showSkillTree
+              ? "箭頭表示建議學習順序。各分類都可從第一關獨立開始。"
+              : "關卡位置與先修連線來自正式技能目錄。"}
           </p>
           <div className="catalog-map-progress">
             <label htmlFor="catalog-map-progress">學習進度</label>
@@ -361,12 +414,12 @@ export default function CatalogSkillMap({
               value={visibleProgress.percent ?? undefined}
             />
             <span>
-              {visibleProgress.completed ?? "—"} / {visibleProgress.total} 節點
+              {visibleProgress.completed ?? "—"} / {visibleProgress.total} 關卡
               ({visibleProgress.percent ?? "—"}%)
             </span>
           </div>
         </section>
-        <div className="catalog-task-column">
+        <div className="catalog-task-column" ref={taskPanelRef} tabIndex={showSkillTree ? -1 : undefined}>
           <CatalogNodeDetails
             node={selectedNode}
             nodesById={nodesById}

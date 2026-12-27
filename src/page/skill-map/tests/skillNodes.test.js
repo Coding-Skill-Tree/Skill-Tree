@@ -38,7 +38,7 @@ test("uses catalog unit order and keeps nodes with no matching unit visible", ()
   const units = [
     { id: "02", title: "豐富網頁內容", sortOrder: 2 },
     { id: "01", title: "認識 HTML", sortOrder: 1 },
-    { id: "03", title: "尚無節點的單元", sortOrder: 3 },
+    { id: "03", title: "尚無關卡的單元", sortOrder: 3 },
   ];
   const nodes = [
     { skillId: "H01", unitId: "01" },
@@ -52,7 +52,7 @@ test("uses catalog unit order and keeps nodes with no matching unit visible", ()
   ]), [
     ["01", "認識 HTML", ["H01", "H05"]],
     ["02", "豐富網頁內容", ["H06"]],
-    [null, "其他節點", ["H07", "H08"]],
+    [null, "其他關卡", ["H07", "H08"]],
   ]);
   assert.deepEqual(groupSkillNodesByUnit(undefined, nodes)[0].nodes, nodes);
 });
@@ -66,6 +66,6 @@ test("rejects missing or invalid XP and question-readiness fields", () => {
     { requiredQuestionCount: undefined },
     { requiredQuestionCount: 0 },
   ]) {
-    assert.throws(() => toSkillNodes(makeCatalog(overrides)), /技能節點資料格式錯誤/u);
+    assert.throws(() => toSkillNodes(makeCatalog(overrides)), /技能關卡資料格式錯誤/u);
   }
 });

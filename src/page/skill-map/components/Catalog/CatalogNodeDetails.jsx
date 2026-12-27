@@ -6,7 +6,7 @@ import {
 import Icon from "../Icon.jsx";
 
 const NODE_TYPE_LABELS = {
-  lesson: "一般節點",
+  lesson: "一般關卡",
   "unit-challenge": "單元挑戰",
   "final-challenge": "最終挑戰",
 };
@@ -31,10 +31,10 @@ export default function CatalogNodeDetails({
   const cannotStart = status === "locked" || !hasEnoughQuestions;
   const description = node.description.trim();
   const displayDescription = !description
-    ? "目前尚無節點說明。"
+    ? "目前尚無關卡說明。"
     : /[。！？.!?]$/.test(description)
       ? description
-      : `本節點的學習範圍：${description}。`;
+      : `本關卡的學習範圍：${description}。`;
   const progressPercent = completedSkillIds
     ? status === "completed"
       ? 100
@@ -62,7 +62,7 @@ export default function CatalogNodeDetails({
         <p className="task-description">{displayDescription}</p>
         <ul className="task-tags">
           <li>{node.categoryName}</li>
-          <li>{NODE_TYPE_LABELS[node.nodeType] ?? "學習節點"}</li>
+          <li>{NODE_TYPE_LABELS[node.nodeType] ?? "學習關卡"}</li>
           <li className={`task-status is-${status}`}>
             {CATALOG_STATUS_TEXT[status]}
           </li>
@@ -107,7 +107,7 @@ export default function CatalogNodeDetails({
         )}
       </section>
       <footer className="task-footer catalog-task-footer">
-        <label htmlFor="catalog-task-progress">節點完成度</label>
+        <label htmlFor="catalog-task-progress">關卡完成度</label>
         <progress
           id="catalog-task-progress"
           max={100}
