@@ -1,4 +1,3 @@
-// 歡迎頁面的靜態展示內容（第一階段不串接 API）。
 // 手機和桌機文字不同的地方寫成 { mobile, desktop }，由 <Adaptive /> 依螢幕寬度切換。
 
 export const SITE_NAME = "Skill Tree";
@@ -45,7 +44,6 @@ export const SKILLS = [
   { id: "git", name: "Git", icon: "git", description: { mobile: "版本控制與協作", desktop: "版本控制與團隊協作" } },
 ];
 
-// 示意圖二選一：art 用縮圖元件（skillMap、task、growth），image 用圖檔
 export const FEATURES = [
   {
     id: "skill-map",
@@ -85,12 +83,10 @@ export const FEATURES = [
   },
 ];
 
-// 關卡示意：固定的示範資料，不讀取也不寫入任何學習進度
 export const LEVEL_PREVIEW = {
   eyebrow: "HTML LEARNING MAP",
   title: "HTML 學習地圖",
   goal: "能夠獨立撰寫具有正確結構、語意及表單功能的網頁。",
-  // desktopOnly：手機版只顯示等級和經驗值
   stats: [
     { value: "Lv. 3", label: "目前等級" },
     { value: "2 / 20", label: "已完成節點", desktopOnly: true },
@@ -113,7 +109,6 @@ export const LEVEL_PREVIEW = {
   statusText: { done: "已完成", current: "可查看", locked: "尚未解鎖" },
 };
 
-// 展示文案（每日挑戰、徽章名稱等，之後依實際功能調整）
 export const REWARDS = {
   xp: {
     value: "+100 XP",
@@ -129,7 +124,7 @@ export const REWARDS = {
     title: "等級與成就徽章",
     achievements: [
       { name: "初次啟程", description: "累積獲得 100 XP", icon: "✦" },
-      { name: "探索起步", description: "累積獲得 300 XP，達到 Lv. 3", icon: "✦" },
+      { name: "探索起步", description: "累積獲得 300 XP，達到 Lv. 3", icon: "↗" },
       { name: "穩定成長", description: "完成 5 個技能", icon: "⌁" },
     ],
   },

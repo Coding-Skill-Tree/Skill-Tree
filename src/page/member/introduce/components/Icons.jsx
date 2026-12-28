@@ -39,18 +39,3 @@ export default function Icon({ name, className = "" }) {
     </svg>
   );
 }
-
-// 品牌標誌：亮綠方塊裡的技能節點
-export function BrandLogo() {
-  return (
-    <svg className="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="8" fill="var(--color-primary)" />
-      <path d="M12 16h5M17 10.5v11M17 10.5h4M17 21.5h4" fill="none" stroke="var(--color-bg)" strokeWidth="1.8" />
-      <g fill="var(--color-bg)">
-        <rect x="6" y="12.5" width="7" height="7" rx="1.5" />
-        <rect x="20" y="7" width="7" height="7" rx="1.5" />
-        <rect x="20" y="18" width="7" height="7" rx="1.5" />
-      </g>
-    </svg>
-  );
-}
