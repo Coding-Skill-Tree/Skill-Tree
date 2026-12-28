@@ -525,7 +525,7 @@ quizzesRouter.post(
       if (
         question.answerMode !== "single" ||
         !Array.isArray(question.choices) ||
-        (question.choices.length < 4 || question.choices.length > 5) ||
+        question.choices.length !== 3 ||
         !Array.isArray(question.correctChoices) ||
         question.correctChoices.length !== 1 ||
         !Number.isInteger(question.correctChoices[0]) || question.correctChoices[0] < 0 || question.correctChoices[0] >= question.choices.length
@@ -701,7 +701,7 @@ quizzesRouter.post(
           question.ordinal !== expectedOrdinal ||
           question.answerMode !== "single" ||
           !Array.isArray(question.choices) ||
-          (question.choices.length < 4 || question.choices.length > 5) ||
+          question.choices.length !== 3 ||
           !Array.isArray(question.correctChoices) ||
           question.correctChoices.length !== 1 ||
           !Number.isInteger(question.correctChoices[0]) || question.correctChoices[0] < 0 || question.correctChoices[0] >= question.choices.length
@@ -914,7 +914,7 @@ quizzesRouter.get(
           question.prompt.trim() === "" ||
           question.answerMode !== "single" ||
           !Array.isArray(question.choices) ||
-          (question.choices.length < 4 || question.choices.length > 5) ||
+          question.choices.length !== 3 ||
           !question.choices.every(
             (choice) => typeof choice === "string" && choice.trim() !== "",
           )

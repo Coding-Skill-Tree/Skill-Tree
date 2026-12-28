@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getQuizAvailability, listPublishedQuestionsForSkill } from '../src/services/question-bank.js';
+import { C_QUIZ_QUESTION_FILTER, getQuizAvailability, listPublishedQuestionsForSkill } from '../src/services/question-bank.js';
 
 function availabilityDatabase({ skill = true, missingPrerequisites = [], questionCount = 5 } = {}) {
   const calls = [];
@@ -38,6 +38,8 @@ test('quiz availability opens only when the member has prerequisites and enough 
   assert.ok(database.calls[2].sql.includes("q.status = 'published'"));
   assert.ok(database.calls[2].sql.includes('q.is_demo = false'));
   assert.ok(database.calls[2].sql.includes("q.answer_mode = 'single'"));
+  assert.match(C_QUIZ_QUESTION_FILTER, /jsonb_array_length\(q\.choices\) = 3/u);
+  assert.doesNotMatch(C_QUIZ_QUESTION_FILTER, /BETWEEN 4 AND 5/u);
 });
 
 test('quiz availability reports missing prerequisites before question shortage', async () => {
