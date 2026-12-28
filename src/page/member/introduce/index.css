@@ -128,12 +128,6 @@ body:where(:has(.welcome-page)) {
   min-height: calc(var(--header-height) - 1px);
 }
 
-:where(.welcome-page) .brand-logo {
-  flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
-}
-
 :where(.welcome-page) .site-anchor-nav {
   display: none;
 }
@@ -900,18 +894,9 @@ body:where(:has(.welcome-page)) {
   gap: 16px;
 }
 
-:where(.welcome-page) .site-footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--color-text);
-  font-size: 14px;
-  font-weight: 800;
-}
-
-:where(.welcome-page) .site-footer-brand .brand-logo {
-  width: 24px;
-  height: 24px;
+/* 頁尾的 Logo 比頁首小一點 */
+:where(.welcome-page) .site-footer .st-brand-image {
+  width: 110px;
 }
 
 @media (max-width: 767.98px) {

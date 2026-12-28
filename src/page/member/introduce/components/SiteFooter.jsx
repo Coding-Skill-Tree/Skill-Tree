@@ -1,14 +1,11 @@
-import { COPYRIGHT, SITE_NAME } from "../data/welcomeContent.js";
-import { BrandLogo } from "./Icons.jsx";
+import Brand from "../../../shared-components/Brand.jsx";
+import { COPYRIGHT, ROUTES } from "../data/welcomeContent.js";
 
 function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-container site-footer-inner">
-        <span className="site-footer-brand only-desktop">
-          <BrandLogo />
-          {SITE_NAME}
-        </span>
+        <Brand href={ROUTES.home} className="only-desktop" />
         <p>{COPYRIGHT}</p>
       </div>
     </footer>
