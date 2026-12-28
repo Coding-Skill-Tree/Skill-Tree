@@ -81,14 +81,6 @@
 .progress-track > .skill-progress-fill {
   width: 0;
 }
-.panel-bottom.skill-progress {
-  justify-content: space-between;
-}
-.watch-all-progress {
-  width: fit-content;
-  color: var(--color-text-muted);
-}
-/* .arrow-btn-container { display: flex; gap: 10px; color: var(--color-text-muted); } */
 .skill-progress-message {
   padding: 16px 0;
   color: var(--color-text-muted);
