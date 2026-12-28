@@ -63,6 +63,11 @@
   color: var(--dashboard-gold);
 }
 
+.achievement-icon img {
+  width: 30px;
+  height: 30px;
+}
+
 .achievement-card > div {
   min-width: 0;
 }

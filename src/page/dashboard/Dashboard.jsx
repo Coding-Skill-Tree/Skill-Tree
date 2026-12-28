@@ -53,17 +53,19 @@ export default function Dashboard() {
 
   if (session.status === "error") {
     return (
-      <div role="alert">
-        <p>無法確認會員登入狀態，請稍後重試。</p>
-        <button
-          type="button"
-          onClick={() => {
-            setSession({ status: "checking" });
-            setAttempt((previous) => previous + 1);
-          }}
-        >
-          重新載入
-        </button>
+      <div role="alert" className="dashboard-alert">
+        <div>
+          <p>無法確認會員登入狀態，請稍後重試。</p>
+          <button
+            type="button"
+            onClick={() => {
+              setSession({ status: "checking" });
+              setAttempt((previous) => previous + 1);
+            }}
+          >
+            重新載入
+          </button>
+        </div>
       </div>
     );
   }
@@ -111,14 +113,14 @@ function MemberDashboard({ onUnauthorized }) {
           mobileNavToggleRef={mobileNavToggleRef}
         />
         <main className="dashboard-main">
-          <section className="dashboard-xp" aria-label="經驗值">
+          <section aria-label="經驗值">
             <XpOverview
               key={memberStateRevision}
               onUnauthorized={onUnauthorized}
             />
           </section>
 
-          <section className="dashboard-level" aria-label="等級進度">
+          <section aria-label="等級進度">
             <LevelOverview
               key={memberStateRevision}
               onUnauthorized={onUnauthorized}

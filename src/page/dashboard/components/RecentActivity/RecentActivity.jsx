@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./RecentActivity.css";
 import { getMemberLearningHistory } from "../../../../services/progress.js";
+import emptyIcon from "../../../../assets/empty-icon.png";
 
 function normalizeHistoryItems(response) {
   if (!Array.isArray(response?.items)) {
@@ -134,6 +135,7 @@ const RecentActivity = () => {
             )
           ) : (
             <li className="activity-message activity-empty">
+              <img src={emptyIcon} alt="seed" />
               沒有任何紀錄，趕快去挑戰吧！
             </li>
           )}

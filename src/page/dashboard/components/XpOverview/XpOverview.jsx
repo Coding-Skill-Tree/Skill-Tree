@@ -43,7 +43,7 @@ const XpOverview = ({ onUnauthorized }) => {
   }, [reloadCount, onUnauthorized]);
 
   return (
-    <article className="summary-card xp-card">
+    <article className="summary-card">
       <div className="card-topline">
         <span className="summary-icon xp-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

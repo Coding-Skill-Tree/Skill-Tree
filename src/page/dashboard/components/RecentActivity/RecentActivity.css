@@ -15,11 +15,6 @@
   flex-shrink: 0;
 }
 
-.text-link {
-  color: var(--color-text-muted);
-  font-size: 12px;
-  white-space: nowrap;
-}
 .activity-list {
   display: grid;
   gap: 0;
@@ -78,9 +73,13 @@
   padding: 15px 0;
   color: var(--color-text-muted);
 }
+.activity-list .activity-empty {
+  grid-template-columns: 1fr;
+}
 
-.watch-all-activity {
-  align-self: flex-end;
+.activity-empty img {
+  width: 80px;
+  height: 80px;
 }
 
 /* Keep the activity status readable on narrow screens. */
