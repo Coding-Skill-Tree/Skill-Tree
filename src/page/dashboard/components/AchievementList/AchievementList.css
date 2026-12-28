@@ -79,6 +79,11 @@
   font-size: 12px;
 }
 
+.panel-bottom.achievement-list {
+  justify-content: flex-end;
+  gap: 20px;
+}
+
 .achievement-card[data-status="locked"] > div {
   opacity: 0.72;
 }
