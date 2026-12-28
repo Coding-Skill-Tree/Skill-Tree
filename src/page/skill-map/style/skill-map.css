@@ -556,10 +556,6 @@
   border-color: var(--accent);
   border-left-style: solid;
 }
-.skill-map-page .node-unit-challenge .node-icon,
-.skill-map-page .node-final-challenge .node-icon {
-  border-radius: 12px;
-}
 /* 06. Progress and task details */
 .skill-map-page .map-footer {
   display: flex;
@@ -999,13 +995,6 @@
 .skill-map-page .node-button:hover .node-title {
   color: var(--accent);
 }
-.skill-map-page .node-unit-challenge.is-completed .node-icon,
-.skill-map-page .node-final-challenge.is-completed .node-icon,
-.skill-map-page .node-unit-challenge.is-available .node-icon,
-.skill-map-page .node-final-challenge.is-available .node-icon {
-  color: var(--accent-ink);
-  border-color: var(--accent);
-}
 .skill-map-page .map-list .node-list {
   padding: 10px 0;
   display: grid;
@@ -1056,6 +1045,57 @@
 }
 .skill-map-page .map-list .node-button[aria-pressed="true"] .node-icon {
   outline: none;
+}
+.skill-map-page .node-icon.is-challenge {
+  --challenge-fill: var(--surface);
+  --challenge-stroke: var(--border);
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.skill-map-page :is(.is-completed, .is-available) .node-icon.is-challenge {
+  --challenge-fill: var(--accent);
+  --challenge-stroke: var(--accent);
+}
+.skill-map-page .is-in-progress .node-icon.is-challenge {
+  --challenge-stroke: var(--accent);
+}
+.skill-map-page .node-button[aria-pressed="true"] .node-icon.is-challenge,
+.skill-map-page .is-available .node-button:hover .node-icon.is-challenge {
+  outline: none;
+}
+.skill-map-page .node-icon .node-challenge-shape {
+  position: absolute;
+  z-index: -1;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  overflow: visible;
+  pointer-events: none;
+}
+.skill-map-page :is(.node-challenge-face, .node-challenge-ring) {
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.skill-map-page .node-challenge-face {
+  fill: var(--challenge-fill);
+  stroke: var(--challenge-stroke);
+  filter: drop-shadow(0 3px 0 #0f1312);
+}
+.skill-map-page .node-challenge-ring {
+  display: none;
+  fill: none;
+  stroke: var(--accent);
+}
+.skill-map-page .node-button[aria-pressed="true"] .node-challenge-ring,
+.skill-map-page .is-available .node-button:hover .node-challenge-ring {
+  display: block;
+}
+.skill-map-page .map-list .node-button[aria-pressed="true"] .node-challenge-ring {
+  display: none;
 }
 .skill-map-page .task-note {
   line-height: 1.6;
