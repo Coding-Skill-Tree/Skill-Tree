@@ -8,7 +8,7 @@
     "dev:api": "npm --prefix backend run dev",
     "build": "vite build",
     "deploy:production:api": "wrangler deploy --config backend/wrangler.production.jsonc",
-    "deploy:production:pages": "wrangler pages deploy dist --project-name=skill-tree-production --branch=main",
+    "deploy:production:pages": "wrangler pages deploy dist --project-name=skill-tree-production --branch=codex/production-cloudflare",
     "lint": "eslint .",
     "preview": "vite preview",
     "db:migrate": "npm --prefix backend run db:migrate",
