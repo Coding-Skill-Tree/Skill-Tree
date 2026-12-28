@@ -1,0 +1,413 @@
+{
+  "category": "Git",
+  "batch": "G04-G06",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "G04-Q006",
+      "skillId": "G04",
+      "difficulty": "beginner",
+      "questionType": "commit 的快照範圍",
+      "prompt": "`git add src/form.js` 後，工程師又改了 `src/form.js`，但沒有再執行 add。接著執行下列 commit，提交會記錄哪個版本？",
+      "codeSnippet": "git add src/form.js\n# 此後又在工作目錄修改同一檔案\ngit commit -m \"fix: validate email\"",
+      "choices": [
+        "index 中上一次 git add 時的版本；後續修改仍留在工作目錄。",
+        "git add 之後檔案的最新內容，因 commit 會自動重新暫存。",
+        "將最新內容直接推送到 origin/main。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。一般 commit 記錄 index 的快照；add 之後的修改尚未進入 index。",
+        "commit 不會自動把所有工作目錄內容重新 add。要收錄後續修改，需再次 add。",
+        "commit 建立本機提交；push 才把提交送到遠端。"
+      ],
+      "explanation": "`git add` 將當下檔案內容寫進 index。後續修改不會自動更新 index，所以這筆 commit 只含上次 add 的版本。先再次 add 並查看 `git diff --staged`，才會把新內容納入提交。",
+      "sourceRefs": [
+        "GIT-ADD",
+        "GIT-COMMIT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G04-Q007",
+      "skillId": "G04",
+      "difficulty": "beginner",
+      "questionType": "閱讀提交歷史",
+      "prompt": "線上部署後要確認最近三筆提交的短 hash、提交訊息與先後順序。哪個命令最直接？",
+      "codeSnippet": "# 只查看最近三筆，不修改 repository\n",
+      "choices": [
+        "git log -3 --oneline",
+        "git status --short",
+        "git diff --staged"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`git log -3 --oneline` 依歷史順序顯示最近三筆提交的短識別碼和訊息。",
+        "status 報告目前工作目錄與 index 狀態，不列出最近提交歷史。",
+        "diff --staged 顯示 index 與 HEAD 的差異，不是提交列表。"
+      ],
+      "explanation": "`git log` 讀取提交歷史，`-3` 限制筆數，`--oneline` 把每筆提交濃縮成短 hash 和訊息，適合快速確認部署基準。",
+      "sourceRefs": [
+        "GIT-LOG"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G04-Q008",
+      "skillId": "G04",
+      "difficulty": "intermediate",
+      "questionType": "空提交診斷",
+      "prompt": "修改已寫在 `src/SignupForm.jsx`，但執行 `git commit` 顯示 `nothing to commit, working tree clean`。檔案仍在編輯器中。先檢查哪個情況最合理？",
+      "codeSnippet": "git commit -m \"fix: validate signup form\"\n# nothing to commit, working tree clean",
+      "choices": [
+        "確認編輯器內容是否已存檔，並用 git status 查看 Git 實際看見的檔案狀態。",
+        "立刻使用 git commit --allow-empty，這會把編輯器裡未儲存的內容加進去。",
+        "執行 git push，遠端會把未提交的內容下載回本機。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Git 只讀取磁碟上的檔案；若編輯器尚未存檔，status 看不到新內容。存檔後再確認是否需 add。",
+        "allow-empty 會建立沒有檔案變更的提交，不會讀取編輯器緩衝區。",
+        "push 傳送本機提交，不會下載或提交未存檔的內容。"
+      ],
+      "explanation": "Git 判斷是否有修改時讀取磁碟檔案，不會讀取編輯器尚未儲存的緩衝內容。先存檔，再執行 `git status`；若檔案出現修改，add 後再 commit。",
+      "sourceRefs": [
+        "GIT-STATUS",
+        "GIT-COMMIT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G04-Q009",
+      "skillId": "G04",
+      "difficulty": "intermediate",
+      "questionType": "核對提交實際內容",
+      "prompt": "部署後發現最近提交可能只收錄 CSS，沒有預期的 JSX。要查看最近一筆提交的訊息、檔案和完整程式差異，應用哪個命令？",
+      "codeSnippet": "git log -1 --oneline\n# 例如輸出：a1b2c3d fix: update signup form",
+      "choices": [
+        "git show --format=fuller HEAD",
+        "git status --short",
+        "git diff --staged"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`git show` 可檢視指定提交的 metadata 與 patch；HEAD 指向目前分支最新提交。",
+        "status 顯示目前工作目錄和 index 狀態，不會展開最近提交的 patch。",
+        "diff --staged 顯示目前 index 相對 HEAD 的差異，不能確認已提交內容。"
+      ],
+      "explanation": "`git show --format=fuller HEAD` 會顯示最新提交 metadata 與檔案 patch。可直接核對 JSX 是否在該次提交中；`git status` 或 `git diff --staged` 檢查的是目前尚未提交的狀態。",
+      "sourceRefs": [
+        "GIT-SHOW",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G04-Q010",
+      "skillId": "G04",
+      "difficulty": "intermediate",
+      "questionType": "可追溯提交訊息",
+      "prompt": "PR reviewer 要從 Git 歷史快速辨認每次改動的目的。以下哪個提交訊息最能指出具體修正行為？",
+      "codeSnippet": "git commit -m \"...\"",
+      "choices": [
+        "update",
+        "fix: keep email value after validation error",
+        "work on form"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "訊息過於籠統，之後無法從 log 快速判斷改了什麼。",
+        "正確。這句指出修正類型和使用者可觀察到的行為，方便 reviewer 從歷史定位目的。",
+        "只描述在做表單，沒有說明改動結果。"
+      ],
+      "explanation": "提交訊息應用短句交代改動目的或行為。`fix: keep email value after validation error` 能讓團隊在 `git log` 中辨認這筆提交解決了哪個表單問題。",
+      "sourceRefs": [
+        "GIT-COMMIT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G05-Q006",
+      "skillId": "G05",
+      "difficulty": "beginner",
+      "questionType": "首次提交順序",
+      "prompt": "在已初始化的新 repository 中，`README.md` 是未追蹤檔案。要建立第一筆只包含 README 的本機提交，哪組命令順序正確？",
+      "codeSnippet": "git status --short\n# ?? README.md",
+      "choices": [
+        "git add README.md，再執行 git commit -m \"docs: add README\"。",
+        "先執行 git commit，再用 git add README.md 補進剛建立的提交。",
+        "只執行 git status，Git 會自動建立首次提交。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先將 README 放進 index，再由 commit 記錄該暫存快照。",
+        "commit 不會先記錄未追蹤檔案；後續 add 也不會追溯修改已建立提交。",
+        "status 只回報狀態，不會暫存或建立提交。"
+      ],
+      "explanation": "首次本機提交仍遵循相同流程：先確認檔案狀態、用 `git add README.md` 放進 index，再用 `git commit` 建立本機快照。add 之後可先看 `git diff --staged`。",
+      "sourceRefs": [
+        "GIT-ADD",
+        "GIT-COMMIT",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G05-Q007",
+      "skillId": "G05",
+      "difficulty": "intermediate",
+      "questionType": "首提交排除機密",
+      "prompt": "第一次提交前，`README.md` 和含本機 API key 的 `.env` 都已被誤加進暫存區。你要提交 README、保留本機 `.env`，並避免把它納入版本控制。哪組處理正確？",
+      "codeSnippet": "git status --short\nA  README.md\nA  .env",
+      "choices": [
+        "執行 `git restore --staged .env`，把 `.env` 加入 `.gitignore`，再檢查 staged diff。",
+        "執行 `git restore .env`，它會只取消暫存並完整保留 `.env` 內容。",
+        "執行 `git commit -a`，Git 會自動辨認 API key 並排除 `.env`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`restore --staged` 讓 `.env` 離開 index 但保留工作目錄檔案；ignore 規則可避免它之後再次成為未追蹤候選。",
+        "不指定 `--staged` 時 restore 會用 index 內容覆寫工作目錄，不是取消暫存的安全選擇。",
+        "Git 不會掃描秘密並自動排除；`commit -a` 也不是機密過濾器。"
+      ],
+      "explanation": "`git restore --staged .env` 只把 `.env` 從 index 取消暫存，檔案仍留在本機。接著加入 `.gitignore`，並用 `git diff --staged` 確認提交內容只有 README。若 key 曾經公開，還需立即撤銷或輪替。",
+      "sourceRefs": [
+        "GIT-RESTORE",
+        "GITIGNORE",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G05-Q008",
+      "skillId": "G05",
+      "difficulty": "beginner",
+      "questionType": "首提交後發現漏檔",
+      "prompt": "第一次提交已成功，但 `git show --stat HEAD` 顯示只有 README。`src/main.jsx` 仍是未追蹤檔案，還沒對外分享這筆提交。要把 main.jsx 納入歷史，下一步應怎麼做？",
+      "codeSnippet": "git show --stat HEAD\n# README.md | 12 ++++++++++++\n\ngit status --short\n# ?? src/main.jsx",
+      "choices": [
+        "執行 `git add src/main.jsx` 後再建立一筆 commit。",
+        "修改上一筆 commit 的檔案列表，但不建立新提交也不暫存檔案。",
+        "執行 `git diff --staged`，它會自動將未追蹤檔案加入上一筆提交。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。已建立的提交是歷史快照；將漏掉的檔案 add 後，再用新 commit 記錄它。",
+        "Git 不會直接編輯既有快照；修正歷史需使用不同操作，而且題目未要求改寫提交。",
+        "diff 只檢視差異，且未追蹤檔案尚未進入 index。"
+      ],
+      "explanation": "第一筆 commit 已成為一個歷史快照，之後發現漏檔時，通常將檔案 add 並建立下一筆修正提交。先檢查檔案內容和狀態，避免把不該追蹤的輸出檔一起加入。",
+      "sourceRefs": [
+        "GIT-COMMIT",
+        "GIT-ADD",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G05-Q009",
+      "skillId": "G05",
+      "difficulty": "intermediate",
+      "questionType": "首次提交空暫存診斷",
+      "prompt": "新專案的 `README.md` 存在於資料夾中，但第一次執行 `git commit` 回報沒有可提交內容。`git status --short` 顯示 `?? README.md`。正確判斷是什麼？",
+      "codeSnippet": "git commit -m \"docs: add README\"\n# nothing to commit\n\ngit status --short\n# ?? README.md",
+      "choices": [
+        "README 尚未追蹤也尚未 staged；先 `git add README.md`，確認暫存差異，再 commit。",
+        "README 已經被 commit，只是 git log 尚未刷新。",
+        "執行 `git pull` 會把 README 加進本機暫存區。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`??` 代表未追蹤；commit 預設只記錄 index 裡的暫存內容。",
+        "若已提交，status 不會把同一檔案列為未追蹤。",
+        "pull 用來取得並整合遠端提交，不會替本機未追蹤檔案暫存。"
+      ],
+      "explanation": "`?? README.md` 表示 Git 尚未追蹤該檔案。先執行 `git add README.md`，再用 `git diff --staged` 核對內容，最後 commit。",
+      "sourceRefs": [
+        "GIT-STATUS",
+        "GIT-ADD",
+        "GIT-COMMIT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G05-Q010",
+      "skillId": "G05",
+      "difficulty": "advanced",
+      "questionType": "首次提交驗收",
+      "prompt": "準備把新專案交給組員。第一筆 commit 應包含 `README.md` 與 `src/main.jsx`，不應包含 `.env` 或 `dist/`。哪個驗收流程能在提交前發現錯誤？",
+      "codeSnippet": "# 專案根目錄\nREADME.md\nsrc/main.jsx\n.env\ndist/",
+      "choices": [
+        "設定適當 ignore 規則，明確 add README 與 main.jsx，再用 status 和 staged diff 核對檔案及內容。",
+        "執行 `git add .` 和 commit，因為 Git 會自動排除機密與建置輸出。",
+        "執行 `git commit -a`，它會包含所有新檔並自動套用 `.gitignore`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。明確選擇預期檔案並檢查 index，能在第一筆歷史快照建立前排除本機設定與建置輸出。",
+        "Git 不會自動辨識機密或所有產物；`git add .` 可能把未忽略檔案加入 index。",
+        "`commit -a` 不會納入未追蹤的新檔，也不會替專案建立 ignore 規則。"
+      ],
+      "explanation": "首次提交的檔案清單應由團隊明確決定。先設定 `.gitignore`，再 add 預期來源檔，最後檢查 `git status --short` 和 `git diff --staged`，確認 index 只有 README 與 main.jsx。",
+      "sourceRefs": [
+        "GIT-ADD",
+        "GIT-STATUS",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G06-Q006",
+      "skillId": "G06",
+      "difficulty": "beginner",
+      "questionType": "工作目錄與 index 差異",
+      "prompt": "`src/app.css` 已修改，但尚未執行 `git add`。要查看工作目錄相對於 index 的逐行 CSS 差異，應執行什麼？",
+      "codeSnippet": "git status --short\n#  M src/app.css",
+      "choices": [
+        "git diff -- src/app.css",
+        "git diff --staged -- src/app.css",
+        "git show HEAD -- src/app.css"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。預設 `git diff` 顯示工作目錄相對 index 的未暫存差異。",
+        "`--staged` 顯示 index 相對 HEAD 的差異；題目中的修改尚未暫存。",
+        "`show HEAD` 檢視 HEAD 提交內容，不是目前未暫存變更。"
+      ],
+      "explanation": "`git status` 顯示 ` M`，表示工作目錄有修改但 index 尚未更新。使用 `git diff -- src/app.css` 可查看逐行未暫存差異。",
+      "sourceRefs": [
+        "GIT-STATUS",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G06-Q007",
+      "skillId": "G06",
+      "difficulty": "beginner",
+      "questionType": "暫存差異檢視",
+      "prompt": "你已將 `src/app.css` 的 RWD 修正放進 index，準備 commit 前想逐行檢查實際暫存內容。哪個命令會顯示這份差異？",
+      "codeSnippet": "git add src/app.css\n# 尚未建立 commit",
+      "choices": [
+        "git diff --staged -- src/app.css",
+        "git diff -- src/app.css",
+        "git status --short -- src/app.css"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`--staged` 比較 index 和 HEAD，顯示下一筆 commit 將記錄的差異。",
+        "預設 diff 比較工作目錄與 index；若沒有後續修改，可能沒有輸出。",
+        "status 可顯示檔案已 staged 的狀態，但不會列出逐行 patch。"
+      ],
+      "explanation": "add 後的 RWD 修正存在 index。`git diff --staged -- src/app.css` 比較 index 與 HEAD，可逐行確認將提交的內容。",
+      "sourceRefs": [
+        "GIT-ADD",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G06-Q008",
+      "skillId": "G06",
+      "difficulty": "beginner",
+      "questionType": "指定提交內容檢視",
+      "prompt": "PR reviewer 提供短 hash `abc1234`，要查看該提交的訊息、作者和程式差異。哪個命令適合？",
+      "codeSnippet": "# abc1234 是 repository 中可解析的 commit ID",
+      "choices": [
+        "git show abc1234",
+        "git status abc1234",
+        "git diff --staged abc1234"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`git show <commit>` 顯示指定提交的 metadata 和 patch。",
+        "status 不接受 commit hash 作為提交內容檢視目標。",
+        "diff --staged 比較 index 與指定 commit，不會像 show 一樣直接列出該提交 metadata；此處要檢視提交本身。"
+      ],
+      "explanation": "`git show abc1234` 會讀取指定 commit，列出提交資訊及該筆提交引入的差異。檢查 PR 歷史時先確認 hash 指向預期提交。",
+      "sourceRefs": [
+        "GIT-SHOW"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G06-Q009",
+      "skillId": "G06",
+      "difficulty": "intermediate",
+      "questionType": "分別檢查 staged 與 unstaged",
+      "prompt": "同事先把 `src/Cart.jsx` 的空狀態修正暫存，之後又在工作目錄加入尚未完成的 loading 樣式。要分別檢查已暫存修正與後續未暫存修改，哪組命令正確？",
+      "codeSnippet": "git status --short\nMM src/Cart.jsx",
+      "choices": [
+        "`git diff --staged -- src/Cart.jsx` 看暫存修正；`git diff -- src/Cart.jsx` 看後續未暫存修改。",
+        "兩次都執行 `git diff --staged`，第一次看 staged，第二次會自動切到 unstaged。",
+        "執行 `git show HEAD` 查看兩組尚未提交的變更。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。staged diff 比較 index 與 HEAD；預設 diff 比較工作目錄與 index，因此能分開檢查兩個邊界。",
+        "同一命令比較同一組邊界，不會因第二次執行而改變比較對象。",
+        "HEAD 是最近提交，不含尚未提交的 index 或工作目錄修改。"
+      ],
+      "explanation": "`MM` 表示該路徑同時有 staged 與 unstaged 變更。用 `git diff --staged` 核對已暫存的空狀態修正，再用預設 `git diff` 查看後續 loading 樣式，避免把未完成內容一起提交。",
+      "sourceRefs": [
+        "GIT-STATUS",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G06-Q010",
+      "skillId": "G06",
+      "difficulty": "intermediate",
+      "questionType": "差異中的空白錯誤檢查",
+      "prompt": "準備提交前，`src/Cart.jsx` 已在 index 中。你要檢查這份已暫存 patch 是否含 trailing whitespace，哪個命令可直接檢查？",
+      "codeSnippet": "git add src/Cart.jsx\n# 檢查已暫存差異中的空白錯誤",
+      "choices": [
+        "git diff --cached --check",
+        "git diff --stat",
+        "git status --short"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`--cached --check` 檢查 index 相較 HEAD 的 staged patch，指出 trailing whitespace 等問題。",
+        "`--stat` 只摘要檔案和變更行數，不檢查 whitespace errors。",
+        "status 報告檔案狀態，不檢查 patch 行內空白。"
+      ],
+      "explanation": "`git diff --cached --check` 檢查 index 中下一筆提交準備收錄的差異，尋找 trailing whitespace 等問題。它只回報，不會自動改寫檔案。",
+      "sourceRefs": [
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

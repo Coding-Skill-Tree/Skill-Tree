@@ -1,0 +1,397 @@
+{
+  "category": "HTML",
+  "batch": "H11-H13",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "H11-Q006",
+      "skillId": "H11",
+      "difficulty": "beginner",
+      "questionType": "行內容器用途",
+      "prompt": "句子中的課程代碼需套用不同顏色，但它仍是同一段文字的一部分。哪種容器較合適？",
+      "codeSnippet": null,
+      "choices": [
+        "用 span 包住代碼，再由 CSS class 設定外觀。",
+        "用 div 包住代碼，因為所有文字都必須另起一行。",
+        "用 main 包住代碼，表示它是頁面主要內容。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。span 是一般行內容器，適合在文字中加上樣式鉤子。",
+        "div 是一般區塊容器，可能打斷原有行內內容流。",
+        "main 用來標示頁面主要內容，不是句中標記。"
+      ],
+      "explanation": "課程代碼是句子內的一段文字，span 可包住該部分，CSS 再控制顏色；若有更具體語意元素，應優先使用它。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H11-Q007",
+      "skillId": "H11",
+      "difficulty": "beginner",
+      "questionType": "區塊容器用途",
+      "prompt": "四個功能卡片要先分組，卡片本身沒有更合適的語意元素，也不代表獨立文章。哪個一般容器可用來包住一張卡片？",
+      "codeSnippet": null,
+      "choices": [
+        "div，並以 class 提供 CSS 或程式需要的識別。",
+        "span，因為所有容器都應維持在行內。",
+        "title，讓卡片顯示在瀏覽器分頁。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。沒有更合適語意元素時，div 可作一般區塊容器。",
+        "span 是行內容器，不是整張區塊卡片的容器。",
+        "title 提供文件標題，不承載頁面卡片。"
+      ],
+      "explanation": "若卡片只是版面分組，沒有 article、section 等更合適的內容角色，div 可用來包住卡片並提供樣式掛點。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H11-Q008",
+      "skillId": "H11",
+      "difficulty": "beginner",
+      "questionType": "語意元素優先",
+      "prompt": "PR 用 `<div class=\"navigation\">` 包住網站主要導覽連結。哪項修改能讓結構本身說明用途？",
+      "codeSnippet": null,
+      "choices": [
+        "改用 nav 包住主要導覽連結。",
+        "保留 div，只把 class 改名為 nav。",
+        "將 div 改成 span，讓連結排在同一行。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。nav 元素直接表達主要導覽區域的語意。",
+        "class 名稱可供樣式和程式使用，不會改變 div 的元素語意。",
+        "span 是一般行內容器，不能表達導覽區域。"
+      ],
+      "explanation": "主要導覽連結應用 nav 表達用途。class 名稱和樣式可以協助開發，但不會讓 div 具有 nav 元素的語意。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H11-Q009",
+      "skillId": "H11",
+      "difficulty": "intermediate",
+      "questionType": "容器與互動責任",
+      "prompt": "工程師把 div 加上 `class=\"button\"`，再用 CSS 做出按鈕外觀。使用者需要用鍵盤提交表單。只靠這個 div 有什麼問題？",
+      "codeSnippet": "<div class=\"button\">送出</div>",
+      "choices": [
+        "div 只提供一般容器結構，不會自帶按鈕語意、焦點和提交行為。",
+        "class 名稱 button 會自動增加表單提交功能。",
+        "CSS 顏色會讓 div 成為原生 submit 控制項。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。外觀和 class 不會讓一般 div 自動變成可提交的 button。",
+        "class 只是元素識別名稱，不建立原生操作行為。",
+        "CSS 只控制呈現，不會新增表單提交行為。"
+      ],
+      "explanation": "需要提交表單時應使用 button 等原生控制項。div 加上 class 和樣式仍只是一般容器，沒有按鈕的原生鍵盤與提交行為。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H11-Q010",
+      "skillId": "H11",
+      "difficulty": "intermediate",
+      "questionType": "資訊與樣式分離",
+      "prompt": "文章正文內要標記產品型號，供 CSS 上色。型號本身沒有特殊語意，也不應被切成新段落。哪種寫法合適？",
+      "codeSnippet": null,
+      "choices": [
+        "用 span 加上產品代碼專用 class。",
+        "用 div 包住型號，強制另起一個區塊。",
+        "用 h1 標記型號，讓搜尋系統優先索引。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。span 可在行內提供 class，供 CSS 針對型號設定外觀。",
+        "div 是區塊容器，會改變內容流且沒有必要的語意。",
+        "型號不是文章主標題，h1 會錯誤表示內容層級。"
+      ],
+      "explanation": "型號只是正文中的行內文字，且沒有更具體語意時，可用 span 與 class 作樣式掛點。不要為外觀目的改變內容層級。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H12-Q006",
+      "skillId": "H12",
+      "difficulty": "beginner",
+      "questionType": "頁面地標選擇",
+      "prompt": "課程網站的頁首有一組主要連結，讓使用者前往課程、資源和帳號頁。應使用哪個地標包住這組導覽？",
+      "codeSnippet": null,
+      "choices": [
+        "nav。",
+        "main。",
+        "article。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。nav 表示主要導覽區域。",
+        "main 表示頁面主要內容，不是導覽連結群。",
+        "article 表示可獨立閱讀的內容單位。"
+      ],
+      "explanation": "一組主要頁面導覽連結適合放在 nav 地標中，讓使用者能辨認並快速前往導覽區域。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H12-Q007",
+      "skillId": "H12",
+      "difficulty": "beginner",
+      "questionType": "主要內容地標",
+      "prompt": "網站共用版型有頁首、導覽、側欄和主要文章。哪個元素應標示頁面主要內容區？",
+      "codeSnippet": null,
+      "choices": [
+        "main。",
+        "header。",
+        "nav。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。main 包住頁面主要內容，通常每個頁面只有一個可見 main。",
+        "header 表示頁面或區段的介紹性內容。",
+        "nav 表示導覽連結區。"
+      ],
+      "explanation": "文章所在的主要內容區使用 main 表示。共用頁首和導覽可放在 main 外，讓主內容地標清楚。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H12-Q008",
+      "skillId": "H12",
+      "difficulty": "beginner",
+      "questionType": "主題區段結構",
+      "prompt": "產品說明頁分成「功能特色」和「系統需求」兩個有各自標題的主題區段。哪種結構較合適？",
+      "codeSnippet": null,
+      "choices": [
+        "每個主題用 section 分組，並提供對應標題。",
+        "把整頁都放進 nav，因為讀者需要切換章節。",
+        "用 footer 包住兩個主題，因為它們排在頁面下半部。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。section 表示有主題的內容區段，通常搭配標題。",
+        "章節內容不是導覽連結區域。",
+        "footer 是頁面或區段結尾資訊，不按垂直位置選用。"
+      ],
+      "explanation": "功能特色和系統需求是各自有標題的主題區段，可用 section 分組。元素應依內容用途選擇，不能只看它出現在畫面哪個位置。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H12-Q009",
+      "skillId": "H12",
+      "difficulty": "intermediate",
+      "questionType": "重複導覽地標",
+      "prompt": "頁首和頁尾各有一組 nav，分別連到站內頁面和法律文件。如何讓使用者區分兩組導覽？",
+      "codeSnippet": null,
+      "choices": [
+        "提供不同且清楚的可存取名稱，例如「主要導覽」和「法律文件」。",
+        "把其中一個 nav 改成 div，避免地標名稱重複。",
+        "只用不同背景色，讓螢幕閱讀器推斷用途。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。多個 nav 可透過不同名稱區分其導覽目的。",
+        "元素類型應依用途選擇，改成 div 會失去導覽地標語意。",
+        "顏色不能提供可存取名稱，也不適用於非視覺瀏覽。"
+      ],
+      "explanation": "頁面可有多個 nav。為它們提供能區分目的的可存取名稱，讓螢幕閱讀器使用者知道要進入哪一組導覽。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H12-Q010",
+      "skillId": "H12",
+      "difficulty": "intermediate",
+      "questionType": "區段與文章辨別",
+      "prompt": "某頁包含一篇完整教學文章，文章內又分為「準備」和「操作」兩章。哪個結構最能表達內外層內容角色？",
+      "codeSnippet": null,
+      "choices": [
+        "article 包住完整教學，內部以有標題的 section 分組章節。",
+        "兩個 section 各自包住整個網站 header 和 footer。",
+        "用 nav 包住教學正文，再用 article 包住每個句子。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。article 表示獨立教學內容，section 表示其中的主題章節。",
+        "header/footer 是文件區域，不應為此包住整站版型。",
+        "nav 是導覽區而非正文，article 也不是逐句使用。"
+      ],
+      "explanation": "整篇教學可獨立閱讀，因此用 article；其內的準備和操作是有標題的主題章節，可用 section 表示。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H13-Q006",
+      "skillId": "H13",
+      "difficulty": "beginner",
+      "questionType": "資料表基本元素",
+      "prompt": "報名報表有欄位「姓名、課程、狀態」。哪個標記組合正確表示表格、列、欄標題和資料儲存格？",
+      "codeSnippet": null,
+      "choices": [
+        "table、tr、th、td。",
+        "div、p、h1、span。",
+        "ul、li、nav、a。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。table 建立表格，tr 建立列，th 表示標題儲存格，td 放資料。",
+        "這些一般內容元素不會建立表格的行列關係。",
+        "這組元素用於清單和連結導覽，不表示表格資料關係。"
+      ],
+      "explanation": "表格資料用 table 建立，列用 tr，欄標題用 th，對應資料用 td。這些關係能讓讀者理解每筆資料所屬欄位。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H13-Q007",
+      "skillId": "H13",
+      "difficulty": "beginner",
+      "questionType": "欄標題關聯",
+      "prompt": "讀屏器讀取課程成績表時，欄位「課程名稱」和「分數」應被辨識為欄標題。哪項標記較合適？",
+      "codeSnippet": null,
+      "choices": [
+        "將標題儲存格標成 `<th scope=\"col\">`。",
+        "使用 `<td class=\"bold\">`，只把字體加粗。",
+        "把欄名放在 table 的 title 屬性。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。th 表示標題儲存格，scope=col 指出它關聯到該欄。",
+        "粗體樣式不會建立資料與欄標題的關係。",
+        "title 不是表格欄標題結構。"
+      ],
+      "explanation": "以 th 標示欄標題，scope=\"col\" 指出標題適用於該欄，協助輔助科技將儲存格資料與欄名關聯。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H13-Q008",
+      "skillId": "H13",
+      "difficulty": "beginner",
+      "questionType": "表格用途與caption",
+      "prompt": "每月服務指標以列和欄比較數據。哪項做法能讓使用者先知道表格用途？",
+      "codeSnippet": null,
+      "choices": [
+        "在 table 內加入 caption，例如「2026 年每月服務指標」。",
+        "把表格外框畫得更粗，代表它是服務指標。",
+        "把用途寫在每個 td 的 class 名稱中。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。caption 提供表格標題或用途說明。",
+        "外框樣式不提供表格的文字名稱。",
+        "class 名稱供程式和樣式使用，不是讀者可取得的表格標題。"
+      ],
+      "explanation": "caption 可為表格提供可辨識的標題或用途，讓讀者在閱讀列欄數值前先了解資料範圍。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H13-Q009",
+      "skillId": "H13",
+      "difficulty": "intermediate",
+      "questionType": "列標題關聯",
+      "prompt": "每列第一格是員工姓名，後面各格是該員工的工時。第一格應如何標記？",
+      "codeSnippet": null,
+      "choices": [
+        "使用 `<th scope=\"row\">` 作為列標題。",
+        "使用 `<td scope=\"col\">`，因為每列都從第一欄開始。",
+        "使用 `<caption>`，每位員工都放一個 caption。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。th 搭配 scope=row 表示此標題關聯到同一列的資料。",
+        "td 不是標題儲存格，scope=col 表示欄方向也不符合。",
+        "caption 用來說明整張表格，不是逐列標題。"
+      ],
+      "explanation": "員工姓名是該列其他工時資料的標題，使用 th 並設定 scope=\"row\" 表達列方向關聯。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H13-Q010",
+      "skillId": "H13",
+      "difficulty": "intermediate",
+      "questionType": "資料表與版面區分",
+      "prompt": "PR 用 table 排版網站頁首、側欄和主要內容，因為桌面畫面對齊方便。改版時哪種做法較合適？",
+      "codeSnippet": null,
+      "choices": [
+        "用 CSS Grid 或 Flexbox 排版，保留 table 給真正的列欄資料。",
+        "保留 table，並把每個版面區域改成 th。",
+        "改用 caption 代表頁首、td 代表主要內容。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Grid/Flexbox 負責版面配置，table 表示具有列欄關係的資料。",
+        "th 仍表示表格標題，不能將版面元素變成資料表。",
+        "caption 和 td 不提供網站版面區域地標語意。"
+      ],
+      "explanation": "網站版面應用 CSS Grid 或 Flexbox 排列。table 保留給需要透過列與欄理解的資料，避免輔助科技把頁面布局誤認為資料表。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

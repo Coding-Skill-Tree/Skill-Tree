@@ -1,0 +1,413 @@
+{
+  "category": "CSS",
+  "batch": "C04-C06",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C04-Q006",
+      "skillId": "C04",
+      "difficulty": "beginner",
+      "questionType": "特異性比較",
+      "prompt": "同一來源和 cascade layer 中，兩條規則都匹配按鈕且沒有 !important。哪條的 color 勝出？",
+      "codeSnippet": "button.primary { color: navy; }\n#checkout button { color: white; }",
+      "choices": [
+        "`#checkout button`，因為 selector 含有 ID 選擇器。",
+        "`button.primary`，因為 class 比 ID 優先。",
+        "後面的 color 永遠勝出，selector 權重不重要。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。比較特異性時，ID 權重高於 class 和元素選擇器。",
+        "在同一級聯條件下，class 特異性低於 ID。",
+        "只有特異性相同時，來源順序才用來決定勝出宣告。"
+      ],
+      "explanation": "在同一來源、重要性和 layer 條件下，`#checkout button` 的 ID 特異性高於 `button.primary`，因此文字顏色為 white。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "CSS-CASCADE-5"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C04-Q007",
+      "skillId": "C04",
+      "difficulty": "beginner",
+      "questionType": "來源順序",
+      "prompt": "兩條規則使用完全相同的 selector 和重要性，且都匹配同一段文字。最後套用哪個 color？",
+      "codeSnippet": ".notice { color: #333; }\n.notice { color: #8a1c1c; }",
+      "choices": [
+        "後面規則的 #8a1c1c。",
+        "前面規則的 #333，因為先載入的 CSS 優先。",
+        "瀏覽器會隨機挑選其中一個顏色。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。來源、重要性和特異性相同時，後面的宣告勝出。",
+        "在相同條件下不是先載入者優先。",
+        "CSS Cascade 有明確優先順序，不會隨機選擇。"
+      ],
+      "explanation": "兩個 selector 相同，因此特異性相同。其他級聯條件也相同時，後出現的 color 宣告勝出。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "CSS-CASCADE-5"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C04-Q008",
+      "skillId": "C04",
+      "difficulty": "beginner",
+      "questionType": "繼承判讀",
+      "prompt": "容器設定 color 後，裡面的段落文字跟著改色，但段落邊框沒有跟著出現。哪個解釋正確？",
+      "codeSnippet": ".panel { color: #344; border: 2px solid; }",
+      "choices": [
+        "color 通常會繼承，border 不會自動繼承。",
+        "所有 CSS 屬性都應繼承，瀏覽器漏掉了 border。",
+        "color 只套用到 panel，子元素顏色變化與繼承無關。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。文字色通常可繼承，border 預設不繼承。",
+        "CSS 屬性各自有繼承規則，不是全部繼承。",
+        "子元素在沒有覆寫時可從祖先取得繼承的 color。"
+      ],
+      "explanation": "color 通常由子元素繼承，因此段落文字會使用容器顏色。border 預設不繼承，容器的邊框不會自動套到段落。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "CSS-CASCADE-5"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C04-Q009",
+      "skillId": "C04",
+      "difficulty": "intermediate",
+      "questionType": "Cascade layer 順序",
+      "prompt": "專案使用 cascade layers 管理第三方和應用程式樣式。對一般未標 !important 的宣告，後一層的同類宣告通常如何參與比較？",
+      "codeSnippet": "@layer vendor, app;\n@layer vendor { .button { color: gray; } }\n@layer app { .button { color: green; } }",
+      "choices": [
+        "在相同 origin 的一般宣告中，app layer 排在 vendor 後面，因此其宣告優先。",
+        "vendor 永遠優先，因為套件樣式先載入。",
+        "layer 名稱會自動提高 selector 的 ID 特異性。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。一般宣告依 layer 順序比較，後列的 app layer 優先於 vendor。",
+        "先載入不會讓較早 layer 的一般宣告優先。",
+        "layer 順序是 Cascade 條件，不會改變 selector specificity。"
+      ],
+      "explanation": "在相同 origin 的一般宣告中，作者宣告依 layer 順序參與 Cascade。此處 app 在 vendor 之後，因此相同 selector 的綠色宣告勝出。",
+      "sourceRefs": [
+        "CSS-CASCADE-5"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C04-Q010",
+      "skillId": "C04",
+      "difficulty": "intermediate",
+      "questionType": "級聯取值分析",
+      "prompt": "只有以下兩條宣告匹配，且來自同一來源、同一 layer，也都沒有 !important。最後按鈕背景會是什麼？",
+      "codeSnippet": "#app .button { background: navy; }\nbutton.button { background: white; }",
+      "choices": [
+        "navy，因為第一條 selector 的 ID 特異性較高。",
+        "white，因為第二條 selector 位於後面。",
+        "取決於瀏覽器是否使用 dark mode。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ID selector specificity 高於 class 和元素組成的第二條規則。",
+        "來源順序只在特異性等條件相同時決勝。",
+        "題目未提供 media query 或其他規則，dark mode 不影響此比較。"
+      ],
+      "explanation": "兩條宣告條件相同，但第一條包含 ID 選擇器，特異性較高，所以 background 為 navy。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "CSS-CASCADE-5"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C05-Q006",
+      "skillId": "C05",
+      "difficulty": "beginner",
+      "questionType": "Computed style 除錯",
+      "prompt": "按鈕顏色與預期不同。要確認最後生效的 color 值以及哪條宣告被覆蓋，開發者工具應先查看哪裡？",
+      "codeSnippet": null,
+      "choices": [
+        "Elements 的 Styles 與 Computed 面板。",
+        "Network 面板的圖片傳輸大小。",
+        "Application 面板的 localStorage。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Styles 可檢查匹配宣告與覆蓋狀態，Computed 顯示最後計算值。",
+        "圖片下載大小不會指出按鈕的 CSS 宣告。",
+        "localStorage 資料與 Cascade 規則無直接關係。"
+      ],
+      "explanation": "先在 Elements 選取按鈕，檢查 Styles 中匹配或被劃掉的宣告，再看 Computed 的最終計算值。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C05-Q007",
+      "skillId": "C05",
+      "difficulty": "beginner",
+      "questionType": "選擇器匹配檢查",
+      "prompt": "`.error-message` 的規則沒有套用到提示文字。DOM 中元素 class 是 `errorText`。應先檢查什麼？",
+      "codeSnippet": ".error-message { color: red; }\n<p class=\"errorText\">請填寫 Email</p>",
+      "choices": [
+        "selector 與元素 class 名稱不一致，改成一致的 class 或 selector。",
+        "提高 color 的飽和度。",
+        "為 p 加上更大的 padding。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。元素不含 error-message class，規則不會匹配它。",
+        "顏色值不影響 selector 是否匹配。",
+        "padding 不會讓錯誤的 class 名稱匹配。"
+      ],
+      "explanation": "先核對實際 DOM class 和 CSS selector。此元素只有 errorText，因此 `.error-message` 不會匹配它。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C05-Q008",
+      "skillId": "C05",
+      "difficulty": "beginner",
+      "questionType": "媒體查詢診斷",
+      "prompt": "桌機寬度下側欄為藍色，縮窄到手機寬度後改成灰色。哪項檢查最能確認原因？",
+      "codeSnippet": null,
+      "choices": [
+        "查看匹配的 @media 規則和目前 viewport 寬度。",
+        "只檢查 DOM 是否有側欄文字。",
+        "把所有 CSS 規則刪除後再判斷哪個顏色正確。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。viewport 寬度可能觸發不同 media query 規則。",
+        "文字存在與否不能說明顏色切換來源。",
+        "刪除所有規則會破壞頁面且無法定位原本條件。"
+      ],
+      "explanation": "在 DevTools 檢查目前 viewport 寬度和匹配的 media query，可確認手機斷點是否覆寫側欄背景。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C05-Q009",
+      "skillId": "C05",
+      "difficulty": "intermediate",
+      "questionType": "覆寫原因追查",
+      "prompt": "團隊加上更多 selector 和 !important 後，按鈕樣式更難調整。進行除錯時哪個步驟較有助於找出根因？",
+      "codeSnippet": null,
+      "choices": [
+        "先找出實際匹配的宣告，再依 Cascade 條件和 Computed 值追蹤勝出規則。",
+        "再增加一條更長的 selector，確保一定覆蓋。",
+        "只刪除所有 !important，不查看任何頁面狀態。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先確認匹配規則和勝出條件，再做最小必要修正。",
+        "持續提高特異性會堆積覆寫，無法解釋根本原因。",
+        "部分 !important 可能是問題，但應先查清楚哪些宣告生效。"
+      ],
+      "explanation": "在 DevTools 找出匹配宣告、layer、重要性、特異性和來源順序，再調整造成衝突的規則。盲目增加 selector 會使後續維護更困難。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "CSS-CASCADE-5",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C05-Q010",
+      "skillId": "C05",
+      "difficulty": "intermediate",
+      "questionType": "佈景差異診斷",
+      "prompt": "使用者回報深色模式下卡片文字看不清楚，淺色模式正常。哪個診斷資料最重要？",
+      "codeSnippet": null,
+      "choices": [
+        "確認深色模式媒體查詢或主題 class 中哪些 color/background 宣告匹配。",
+        "確認使用者是否清除了 localStorage，然後直接重設所有資料。",
+        "將所有顏色改成相同值，排除主題差異。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。主題條件可能切換文字和背景宣告，需核對實際匹配結果。",
+        "localStorage 可能保存主題偏好，但不應先清除資料而不追查實際樣式。",
+        "相同文字與背景色會降低可讀性，不是修正方式。"
+      ],
+      "explanation": "檢查深色模式下匹配的 color 和 background 宣告，以及 computed values，才能判斷是否有主題規則覆寫造成低對比。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C06-Q006",
+      "skillId": "C06",
+      "difficulty": "beginner",
+      "questionType": "前景與背景色",
+      "prompt": "卡片文字要設為深灰，卡片背景要設為白色。哪組宣告分工正確？",
+      "codeSnippet": null,
+      "choices": [
+        "`color: #222; background-color: white;`。",
+        "`background-color: #222; color: white;`。",
+        "`font-color: #222; background: text;`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。color 設文字色，background-color 設背景色。",
+        "這會得到白字深色背景，與需求相反。",
+        "font-color 不是標準屬性，background 值也無效。"
+      ],
+      "explanation": "color 控制文字前景色，background-color 控制元素背景。兩個屬性分別對應需求中的文字和卡片底色。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C06-Q007",
+      "skillId": "C06",
+      "difficulty": "beginner",
+      "questionType": "Opacity 影響範圍",
+      "prompt": "導覽列設 `opacity: 0.5` 後，背景和其中的文字、圖示都變淡。哪個說明正確？",
+      "codeSnippet": null,
+      "choices": [
+        "opacity 會影響整個元素及其後代的合成呈現。",
+        "opacity 只影響背景，文字透明度一定不變。",
+        "opacity 是用來指定 RGB 紅色通道。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。元素整體以指定透明度合成，後代內容也會一起變淡。",
+        "opacity 不是只控制背景的 alpha。",
+        "opacity 是透明度數值，不是顏色通道。"
+      ],
+      "explanation": "opacity 設定元素整體合成透明度，所以導覽列文字和圖示也變淡。若只想讓背景半透明，可改用具有 alpha 的背景色。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C06-Q008",
+      "skillId": "C06",
+      "difficulty": "beginner",
+      "questionType": "背景透明度",
+      "prompt": "卡片底色要半透明，但文字維持完全不透明。哪個實作較能達成需求？",
+      "codeSnippet": null,
+      "choices": [
+        "用帶 alpha 的 background-color，例如 `rgb(20 30 40 / 50%)`，不要降低整個卡片 opacity。",
+        "在卡片設 `opacity: 0.5`，這只影響背景不影響文字。",
+        "把文字 color 設成 transparent，讓背景更明顯。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。背景顏色本身帶 alpha，文字仍可保持不透明。",
+        "opacity 會一起影響卡片內容和後代。",
+        "透明文字會降低可讀性，與背景需求相反。"
+      ],
+      "explanation": "使用帶 alpha 通道的背景色只調整背景透明度。整個元素設 opacity 會讓文字及其他後代也一起變透明。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C06-Q009",
+      "skillId": "C06",
+      "difficulty": "intermediate",
+      "questionType": "色彩對比驗收",
+      "prompt": "錯誤訊息使用淡紅字放在白底，低視力使用者難以辨識。PR 驗收時應優先確認什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "文字與背景的對比是否足夠，並以文字內容表達錯誤。",
+        "紅色是否符合設計師偏好，無需比較背景色。",
+        "是否為訊息加上更多陰影，便可取代對比檢查。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。需檢查前景和背景的對比，且錯誤資訊不應只靠顏色傳達。",
+        "色相偏好不能證明文字清晰可讀。",
+        "陰影不會替代文字與背景的可讀對比。"
+      ],
+      "explanation": "驗收文字色時需與實際背景一起檢查對比，也要用文字說明錯誤內容。顏色可以輔助辨識，但不能是唯一訊息。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS",
+        "WCAG-22"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C06-Q010",
+      "skillId": "C06",
+      "difficulty": "intermediate",
+      "questionType": "色彩格式判讀",
+      "prompt": "下方 CSS 使用 alpha 表示半透明藍色。哪個敘述正確？",
+      "codeSnippet": ".overlay { background-color: rgb(0 0 255 / 40%); }",
+      "choices": [
+        "藍色背景以 40% alpha 呈現，底下內容可能透出。",
+        "文字顏色一定是 40% 透明，無論文字在哪個元素。",
+        "40% 是背景寬度，顏色值沒有藍色通道。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。斜線後的百分比是顏色 alpha，該背景會半透明。",
+        "宣告設定的是 background-color，不會設定所有文字顏色。",
+        "40% 是 alpha，不是寬度或定位。"
+      ],
+      "explanation": "rgb 的斜線後百分比指定 alpha。這裡只有背景色帶 40% alpha，因此背景呈半透明，底下內容可能透出。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

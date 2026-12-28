@@ -1,0 +1,397 @@
+{
+  "category": "React",
+  "batch": "R22-R24",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R22-Q006",
+      "skillId": "R22",
+      "difficulty": "beginner",
+      "questionType": "Link 導覽",
+      "prompt": "導覽列要前往 /courses，保留瀏覽器開新分頁和連結操作體驗。哪個 React Router 元件適合？",
+      "codeSnippet": "",
+      "choices": [
+        "<Link to=\"/courses\">課程</Link>",
+        "<button onClick={() => location.href = \"/courses\"}>課程</button>",
+        "<span onClick={() => navigate(\"/courses\")}>課程</span>"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Link 呈現連結並使用 client-side navigation，也保留連結操作語意。",
+        "直接 location.href 會觸發整頁載入，且 button 是操作按鈕，不是連結語意。",
+        "span 不是原生可聚焦連結，且 navigate 未在此處宣告。"
+      ],
+      "explanation": "使用 Link 表示一般頁面導覽，提供鍵盤與瀏覽器連結操作體驗。只有需要程式控制導覽時才使用 navigate。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R22-Q007",
+      "skillId": "R22",
+      "difficulty": "beginner",
+      "questionType": "程式導覽時機",
+      "prompt": "登入表單成功回應後要導向 dashboard。哪個作法符合程式中導覽用途？",
+      "codeSnippet": "function LoginForm() {\n  const navigate = useNavigate();\n  async function handleSubmit() {\n    const loginSucceeded = await submitCredentials();\n    // navigate after a successful response\n  }\n}",
+      "choices": [
+        "在 submit handler 成功後呼叫 navigate(\"/dashboard\")。",
+        "在每次 render 時呼叫 navigate(\"/dashboard\")。",
+        "用 <a onClick={navigate(\"/dashboard\")}>登入</a>。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。完成登入等程式事件後，可用 navigate 進行程式導覽。",
+        "每次 render 都導覽會讓元件無法停留或造成導覽循環。",
+        "這會在 render 時立刻呼叫 navigate，且 a 缺少 href。"
+      ],
+      "explanation": "useNavigate 適合登入成功等程式流程導覽。一般使用者主動點擊的導覽仍優先用 Link。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R22-Q008",
+      "skillId": "R22",
+      "difficulty": "beginner",
+      "questionType": "useParams",
+      "prompt": "路由設為 /products/:productId，網址是 /products/42。useParams 回傳的 productId 通常是什麼型別和值？",
+      "codeSnippet": "<Route path=\"/products/:productId\" element={<ProductDetail />} />",
+      "choices": [
+        "number 42",
+        "string \"42\"",
+        "undefined，冒號只是路由裝飾"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "路由參數由 URL 擷取，通常以字串提供，需自行轉成數字再做數值運算。",
+        "正確。productId 是字串 \"42\"。",
+        "冒號表示動態路徑區段，匹配後可由 useParams 取得。"
+      ],
+      "explanation": "useParams 取得匹配路由的動態參數，值通常是字串。若 API 需要數字 id，需先驗證並轉型。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R22-Q009",
+      "skillId": "R22",
+      "difficulty": "intermediate",
+      "questionType": "Link 與按鈕選擇",
+      "prompt": "卡片標題點擊後前往該商品詳情頁。哪種元素語意最合適？",
+      "codeSnippet": "const path = \"/products/\" + product.id;",
+      "choices": [
+        "<Link to={path}>{product.name}</Link>",
+        "<button onClick={() => navigate(path)}>{product.name}</button>",
+        "<div onClick={() => navigate(path)}>{product.name}</div>"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。這是前往另一個 URL 的連結，使用 Link 保留原生連結行為。",
+        "button 可用於執行操作，但導覽連結更適合用 Link。",
+        "一般 div 不具原生連結鍵盤與語意行為。"
+      ],
+      "explanation": "將使用者帶到另一個位置是連結用途，Link 可維持語意和瀏覽器連結操作。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R22-Q010",
+      "skillId": "R22",
+      "difficulty": "intermediate",
+      "questionType": "參數缺席處理",
+      "prompt": "ProductDetail 從 URL 取得 productId 後要送出 API 請求。送出前應先確認什麼？",
+      "codeSnippet": "const { productId } = useParams();",
+      "choices": [
+        "確認 productId 存在且格式有效，再發送請求或呈現 NotFound。",
+        "直接使用 productId.toUpperCase()，沒有值也會自動變成空字串。",
+        "把 productId 當成已驗證數字，不做任何檢查。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。路由參數是外部 URL 輸入，需檢查缺值和格式。",
+        "undefined 沒有 toUpperCase 方法，會發生錯誤。",
+        "URL parameter 通常是字串，且需驗證是否符合資料識別值。"
+      ],
+      "explanation": "路由參數由 URL 擷取，不能假設存在或符合格式。先驗證再送請求，錯誤時呈現可理解的 fallback。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R23-Q006",
+      "skillId": "R23",
+      "difficulty": "beginner",
+      "questionType": "Context Provider",
+      "prompt": "多層子元件都需要目前語系 locale。Context 的基本使用順序是什麼？",
+      "codeSnippet": "const LocaleContext = createContext(\"zh-TW\");\nfunction App() {\n  return <LocaleContext.Provider value=\"en\"><Toolbar /></LocaleContext.Provider>;\n}",
+      "choices": [
+        "建立 context，在消費元件上層提供 Provider，再由子元件 useContext 讀取。",
+        "在每個子元件建立不同 context，期待彼此共享。",
+        "呼叫 useContext(locale) 後 React 自動建立 Provider。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。消費者需位於提供該 context value 的 Provider 子樹內。",
+        "不同 context 是不同資料通道，不會自動共享。",
+        "useContext 讀取已建立的 context，不會建立 Provider。"
+      ],
+      "explanation": "Context 需先建立，再由上層 Provider 提供值，子孫元件用 useContext 讀取最近的提供值。",
+      "sourceRefs": [
+        "REACT-CONTEXT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R23-Q007",
+      "skillId": "R23",
+      "difficulty": "beginner",
+      "questionType": "Provider 範圍",
+      "prompt": "某個元件呼叫 useContext(ThemeContext)，但它位於 ThemeContext Provider 之外。它會讀到什麼？",
+      "codeSnippet": "const ThemeContext = createContext(\"light\");",
+      "choices": [
+        "createContext 設定的 default value light。",
+        "Provider 內最新的值，React 會跨越任意子樹搜尋。",
+        "一定拋出錯誤。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Provider 外的消費者會讀取 context default value。",
+        "Provider value 只影響其子樹，不會跨到外部。",
+        "若 context default value 存在，通常讀到該值而非必然錯誤。"
+      ],
+      "explanation": "useContext 讀取元件樹中最近的上層 Provider；沒有 Provider 時使用 createContext 的 default value。",
+      "sourceRefs": [
+        "REACT-CONTEXT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R23-Q008",
+      "skillId": "R23",
+      "difficulty": "beginner",
+      "questionType": "Context value 更新",
+      "prompt": "ThemeProvider 將 value 從 light 改為 dark。使用該 context 的後代通常會怎樣？",
+      "codeSnippet": "<ThemeContext.Provider value={theme}>",
+      "choices": [
+        "使用者元件收到新值並重新 render 以呈現深色主題。",
+        "context 只在應用啟動時讀一次，之後不會更新。",
+        "React 會把 theme 寫到 localStorage。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Provider value 改變時，使用該 context 的消費者會取得更新值。",
+        "context 可隨 Provider state/props 更新，不只在啟動時讀取。",
+        "Context 不會自動持久化到 localStorage。"
+      ],
+      "explanation": "Provider 傳入的 value 改變時，使用該 context 的消費者會重新 render 並讀取新值。",
+      "sourceRefs": [
+        "REACT-CONTEXT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R23-Q009",
+      "skillId": "R23",
+      "difficulty": "intermediate",
+      "questionType": "Context 適用範圍",
+      "prompt": "theme 在多層元件共用，但搜尋 query 只由搜尋欄和列表使用。哪種狀態設計較合適？",
+      "codeSnippet": "function SearchPage() {\n  return (\n    <ThemeProvider>\n      <SearchPanel />\n      <ResultsList />\n    </ThemeProvider>\n  );\n}",
+      "choices": [
+        "theme 可由共用 Provider 提供；query 放在最近共同父元件即可，不必全部塞進 Context。",
+        "所有 state 都放進單一全域 Context。",
+        "每個元件都自行讀 window.location 取得 theme 和 query。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Context 可提供跨層共用值，局部協調狀態仍適合提升到最近共同父元件。",
+        "把所有狀態放進大 Context 會擴大耦合和更新範圍。",
+        "網址不一定代表主題或搜尋狀態，也會造成隱含依賴。"
+      ],
+      "explanation": "Context 適合跨多層共享的值；僅由鄰近元件協調的 query 可留在最近共同父層，避免不必要的全域狀態。",
+      "sourceRefs": [
+        "REACT-CONTEXT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R23-Q010",
+      "skillId": "R23",
+      "difficulty": "intermediate",
+      "questionType": "Context 更新函式",
+      "prompt": "子元件透過 context 按鈕要切換 theme。Provider 應如何提供能力？",
+      "codeSnippet": "const [theme, setTheme] = useState(\"light\");",
+      "choices": [
+        "將 theme 和明確的 toggleTheme callback 一起放入 context value。",
+        "只提供 theme 字串，子元件自行改寫 ThemeContext。",
+        "直接讓子元件修改 document.body class，忽略 React state。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Context 可提供目前值和由擁有者定義的更新 callback。",
+        "Context value 是資料，不是可被消費者直接改寫的來源物件。",
+        "直接改 DOM 會繞過 React state，容易與 Provider 值不一致。"
+      ],
+      "explanation": "Provider 持有 theme state，並透過 context value 提供 theme 與更新函式，子元件呼叫 callback 通知 Provider 改變狀態。",
+      "sourceRefs": [
+        "REACT-CONTEXT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R24-Q006",
+      "skillId": "R24",
+      "difficulty": "beginner",
+      "questionType": "清單詳情路由",
+      "prompt": "產品列表要讓每張卡片前往對應詳情頁。假設 product.id 是 15，Link 的 path 應如何建立？",
+      "codeSnippet": "<Route path=\"/products/:id\" element={<ProductDetail />} />",
+      "choices": [
+        "to={\"/products/\" + product.id}",
+        "to=\"/products/product.id\"",
+        "to={product.name}"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。把實際 id 拼入動態路徑。",
+        "引號使 product.id 成為網址中的字面字串。",
+        "名稱不是此路由要求的識別 id。"
+      ],
+      "explanation": "將產品 id 放入動態路徑，例如 /products/15，詳情路由再從 useParams 讀取。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R24-Q007",
+      "skillId": "R24",
+      "difficulty": "beginner",
+      "questionType": "清單和詳情匹配",
+      "prompt": "列表路由是 /products，詳情 Route path 是 /products/:id。使用者前往 /products/15 時應呈現哪個 route？",
+      "codeSnippet": "<Routes>\n  <Route path=\"/products\" element={<ProductList />} />\n  <Route path=\"/products/:id\" element={<ProductDetail />} />\n</Routes>",
+      "choices": [
+        "/products 的列表頁，因為路徑前綴符合。",
+        "/products/:id 的詳情頁，id 參數為 \"15\"。",
+        "兩個 route 永遠同時呈現。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "只匹配完整路徑結構的 route，不會因為路徑前綴相同而只選列表 route。",
+        "正確。動態區段 :id 匹配 15，詳情 route 可取得參數。",
+        "Routes 會依匹配結果呈現 route element，不是所有 route 同時顯示。"
+      ],
+      "explanation": "/products/15 匹配 /products/:id，id 參數值是字串 15。列表 Route 則匹配列表路徑。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R24-Q008",
+      "skillId": "R24",
+      "difficulty": "beginner",
+      "questionType": "詳情查找",
+      "prompt": "ProductDetail 從 useParams 取得 id 後，要在已載入的 products 中找該商品。哪種陣列操作適合？",
+      "codeSnippet": "const products = [{ id: 15, name: \"Keyboard\" }];\nconst { id } = useParams(); // URL is /products/15",
+      "choices": [
+        "products.find((product) => String(product.id) === id)",
+        "products.map((product) => String(product.id) === id)",
+        "products.some((product) => String(product.id) === id)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。find 回傳符合 id 的單筆商品物件。",
+        "map 會回傳逐項布林值的新陣列。",
+        "some 回傳是否存在的布林值，沒有回傳商品內容。"
+      ],
+      "explanation": "useParams 的 id 是字串。用 find 轉換或正規化 id 後取得單筆商品，再處理未找到情況。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R24-Q009",
+      "skillId": "R24",
+      "difficulty": "intermediate",
+      "questionType": "不存在的產品",
+      "prompt": "使用者打開 /products/999，但目前 catalog 找不到 id 999。詳情頁較適當的處理是什麼？",
+      "codeSnippet": "const product = products.find((item) => String(item.id) === id);",
+      "choices": [
+        "呈現 NotFound 或找不到商品狀態，並提供返回列表的連結。",
+        "直接讀 product.name，等錯誤畫面告訴使用者。",
+        "把第一個商品顯示出來，避免空白頁。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。找不到資料是明確狀態，應提供可操作的回饋。",
+        "product 是 undefined 時讀 name 會拋出錯誤，使用者也沒有說明。",
+        "顯示錯誤商品會讓 URL 與資料不一致。"
+      ],
+      "explanation": "路由可匹配但資料不存在，應呈現找不到商品狀態和返回入口，不可假裝匹配另一項資料。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R24-Q010",
+      "skillId": "R24",
+      "difficulty": "intermediate",
+      "questionType": "頁面直接載入和導覽",
+      "prompt": "產品清單的 Link 導到詳情頁正常，但貼上詳情 URL 重新整理失敗。除了 client route，需檢查什麼？",
+      "codeSnippet": "",
+      "choices": [
+        "hosting 對深層路徑的 fallback，並確認詳情頁能在初始載入時解析 id 和載入資料。",
+        "刪除 product id，改由列表頁按鈕傳入。",
+        "只把 Link 改成 button，伺服器就會認得此路徑。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。直接載入需 hosting 回傳 SPA entry，頁面也要能從 URL 參數自我初始化。",
+        "直接 URL 載入時沒有先前列表按鈕提供的記憶狀態。",
+        "button 不會改變伺服器對 path 的處理。"
+      ],
+      "explanation": "詳情頁要可由 URL 本身還原所需 id，並驗證 hosting 對深層路徑的 fallback。不可依賴使用者必須先從列表點入。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

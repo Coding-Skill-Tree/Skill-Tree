@@ -1,0 +1,408 @@
+{
+  "category": "Git",
+  "batch": "G07-G09",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "G07-Q006",
+      "skillId": "G07",
+      "difficulty": "beginner",
+      "questionType": "丟棄未暫存修改",
+      "prompt": "`src/style.css` 已有一份 staged 版本，之後又在工作目錄做了另一份調整。你確認第二份調整不需要，要讓工作檔回到 index 裡的 staged 版本。執行哪個命令？",
+      "codeSnippet": "git status --short\nMM src/style.css\n# 第一個 M：index 有變更；第二個 M：工作目錄還有變更",
+      "choices": [
+        "git restore -- src/style.css",
+        "git restore --staged src/style.css",
+        "git revert HEAD"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。預設 restore 將工作目錄檔案還原成 index 版本，會丟棄尚未暫存的第二份調整。",
+        "這會把 index 還原到 HEAD，取消 staged 變更，但不會達成本題要保留 staged 版本的目的。",
+        "revert 會建立一筆反向提交，不是用 index 版本覆蓋目前工作檔。"
+      ],
+      "explanation": "`MM` 表示 index 和工作目錄都相對 HEAD 有變更。`git restore -- src/style.css` 以 index 內容覆蓋工作目錄，所以會保留 staged 版本、丟棄後續未暫存修改。執行前先確認這些修改確實可以捨棄。",
+      "sourceRefs": [
+        "GIT-RESTORE",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G07-Q007",
+      "skillId": "G07",
+      "difficulty": "beginner",
+      "questionType": "取消暫存但保留修改",
+      "prompt": "`src/App.jsx` 已暫存，但檢查後發現這次不該提交。你要把它移出 index，同時保留工作目錄裡的程式修改，應用哪個命令？",
+      "codeSnippet": "git status --short\nM  src/App.jsx",
+      "choices": [
+        "git restore --staged src/App.jsx",
+        "git restore src/App.jsx",
+        "git reset --hard HEAD"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。它將 index 中此路徑還原為 HEAD 內容，工作目錄修改仍保留，成為 unstaged。",
+        "不加 `--staged` 會用 index 內容覆蓋工作檔，可能丟掉要保留的修改。",
+        "`reset --hard` 會重設 index 和工作目錄，會丟掉本題要保留的變更。"
+      ],
+      "explanation": "`git restore --staged src/App.jsx` 只調整 index，取消這個路徑的暫存狀態。工作目錄修改仍留著，可繼續編輯或之後重新暫存。",
+      "sourceRefs": [
+        "GIT-RESTORE",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G07-Q008",
+      "skillId": "G07",
+      "difficulty": "intermediate",
+      "questionType": "restore 的來源版本",
+      "prompt": "執行 `git restore --staged config.js`，沒有提供 `--source`。index 會被還原成哪個版本？",
+      "codeSnippet": "# config.js 目前有 staged 修改\n# 未指定 --source",
+      "choices": [
+        "HEAD 中 config.js 的內容。",
+        "工作目錄目前未暫存的 config.js 內容。",
+        "origin/main 最新提交中的 config.js 內容。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。使用 `--staged` 時，未指定 `--source` 的預設來源是 HEAD。",
+        "工作目錄是 restore 的另一個目標，不是此命令預設的 source。",
+        "restore 不會自動連線讀取 origin/main；需明確指定 source 並確認本機已有該提交。"
+      ],
+      "explanation": "`git restore --staged` 用於更新 index。未指定 `--source` 時，預設採用 HEAD，因此會取消該路徑相對 HEAD 的暫存差異。",
+      "sourceRefs": [
+        "GIT-RESTORE"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G07-Q009",
+      "skillId": "G07",
+      "difficulty": "advanced",
+      "questionType": "還原前檢查與保存",
+      "prompt": "`src/editor.js` 有未提交修改，你不確定裡面是否包含仍要保留的修正。準備執行 `git restore src/editor.js` 前，哪個做法較安全？",
+      "codeSnippet": "git status --short\n#  M src/editor.js\n# restore 前尚未保存這份工作",
+      "choices": [
+        "先檢查 `git diff -- src/editor.js`，再把要保留的內容 commit、stash 或備份，確認後才 restore。",
+        "直接 restore，因為 Git 會把被覆蓋的內容自動保存在 log。",
+        "先 push，這會把尚未 commit 的工作目錄修改送上遠端。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先確認差異並保存需要的工作，再執行會覆蓋工作目錄的命令。",
+        "未提交修改不會自動出現在 commit log；restore 後不應假設可由 Git 歷史找回。",
+        "push 傳送已建立的 commit，不會直接傳送未提交工作目錄差異。"
+      ],
+      "explanation": "`git restore` 會用來源版本覆蓋工作目錄檔案。先以 `git diff` 檢查，再 commit、stash 或備份要保留的內容，避免因一次還原而失去尚未提交的修改。",
+      "sourceRefs": [
+        "GIT-RESTORE",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G07-Q010",
+      "skillId": "G07",
+      "difficulty": "intermediate",
+      "questionType": "指定路徑取消暫存",
+      "prompt": "`git status` 顯示多個檔案已暫存，但只有 `src/form.js` 不應放進下一次 commit。你要保留其他檔案的 staged 狀態，該用哪個命令？",
+      "codeSnippet": "git status --short\nM  src/form.js\nM  src/theme.css\nA  src/validation.js",
+      "choices": [
+        "git restore --staged src/form.js",
+        "git restore --staged .",
+        "git diff --staged -- src/form.js"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。指定路徑只取消 `src/form.js` 的暫存狀態，其他 index 內容不變。",
+        "`.` 會對目前目錄範圍內的多個 staged 路徑操作，會連其他要保留的檔案也一起取消暫存。",
+        "這只檢視 form.js 的 staged 差異，不會把它移出 index。"
+      ],
+      "explanation": "以 pathspec 指定 `src/form.js`，可以只調整該檔案的 index 狀態。不要用 `.`，否則可能一併取消其他檔案的暫存。",
+      "sourceRefs": [
+        "GIT-RESTORE",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G08-Q006",
+      "skillId": "G08",
+      "difficulty": "beginner",
+      "questionType": "已分享提交的安全撤銷",
+      "prompt": "錯誤提交已推到 `main`，CI 與其他組員都可能已取得。團隊要求保留可追蹤的共享歷史並撤銷該提交引入的功能，通常應採取什麼做法？",
+      "codeSnippet": "git log --oneline -3\n# 錯誤提交已位於共享 main",
+      "choices": [
+        "執行 `git revert <commit>`，檢查新產生的反向變更提交，再推送。",
+        "把 main reset 到錯誤提交之前並無通知 force push。",
+        "刪除 GitHub 上的提交頁面，其他 clone 就會同步消失。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。revert 以新提交反向套用目標提交的變更，保留共享歷史脈絡。",
+        "這會改寫共享分支歷史，可能使其他人的本機分支分歧，不能未協調就做。",
+        "刪除網頁不會移除其他 clone 或自動修正本機歷史。"
+      ],
+      "explanation": "已分享的提交通常用 `git revert` 產生反向提交，再 review 和 push。若要改寫共享歷史，須先與團隊協調並處理所有分支與 clone 的影響。",
+      "sourceRefs": [
+        "GIT-REVERT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G08-Q007",
+      "skillId": "G08",
+      "difficulty": "beginner",
+      "questionType": "reset hard 的影響範圍",
+      "prompt": "在目前分支執行 `git reset --hard HEAD~1`，且沒有其他保護措施，Git 會怎麼處理目前狀態？",
+      "codeSnippet": "# HEAD~1 指目前提交的第一個父提交\n",
+      "choices": [
+        "移動目前分支到前一個提交，並把 index 和工作目錄也重設到該提交。",
+        "建立一筆反向提交，讓 HEAD 保持在目前提交之後。",
+        "只取消最後一筆提交的暫存狀態，工作目錄檔案完全不動。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`--hard` 會更新分支、index 與工作目錄；未提交內容可能被覆蓋。",
+        "建立反向提交是 revert 的作用，不是 reset --hard。",
+        "這比較接近只移動 index 的 reset 模式，不是 `--hard`。"
+      ],
+      "explanation": "`git reset --hard HEAD~1` 將目前分支、index 和工作目錄重設到前一個提交。未提交內容可能因此遺失；若提交已分享，還會改變共享分支歷史。",
+      "sourceRefs": [
+        "GIT-RESET"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G08-Q008",
+      "skillId": "G08",
+      "difficulty": "intermediate",
+      "questionType": "未推送提交回退",
+      "prompt": "一筆功能提交尚未 push，也沒有人以它為基礎工作。團隊決定放棄這筆提交並讓本機分支回到上一筆；目前工作目錄沒有其他要保留的修改。哪個做法符合需求？",
+      "codeSnippet": "git log --oneline -2\n# HEAD 是尚未推送的功能提交",
+      "choices": [
+        "確認目標後執行 `git reset --hard HEAD~1`，讓分支、index 與工作目錄回到上一筆。",
+        "執行 `git revert HEAD`，它會刪除原 commit 並把 HEAD 指標移回去。",
+        "執行 `git status`，Git 會自動移除尚未推送的提交。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。已確認提交未分享且工作目錄沒有要保留的變更時，reset --hard 可移動本機分支並重設內容。",
+        "revert 會建立新的反向提交並保留原提交，不會刪除原 commit。",
+        "status 只讀取並顯示狀態，不會改變分支或提交歷史。"
+      ],
+      "explanation": "題目已限定提交未分享，且沒有其他工作目錄修改要保留。確認目標後，`reset --hard HEAD~1` 可把本機分支與檔案狀態回到上一筆。`--hard` 具有破壞性，條件不符時應改用更保守的處理方式。",
+      "sourceRefs": [
+        "GIT-RESET",
+        "GIT-REVERT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G08-Q009",
+      "skillId": "G08",
+      "difficulty": "advanced",
+      "questionType": "共享歷史修正方案",
+      "prompt": "`main` 上錯誤提交已被 CI 和組員使用。希望撤銷功能並讓後續提交仍可追溯，哪個處理方案風險較低？",
+      "codeSnippet": "git log --oneline --decorate -4\n# main 已包含錯誤提交和後續提交",
+      "choices": [
+        "針對錯誤提交建立 revert commit，review 反向差異後推送給團隊。",
+        "reset --hard 回到舊提交並未經協調 force push，要求大家自行處理分歧。",
+        "刪除 main 後重建相同名稱，讓舊分支歷史消失。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。新 revert commit 保留原提交和撤銷事件的歷史，團隊能追蹤修正。",
+        "改寫共享歷史會讓既有 clone 和後續提交產生分歧，未協調強推風險高。",
+        "刪除再建分支不會自動清理組員 clone，還會失去清楚的修正脈絡。"
+      ],
+      "explanation": "共享提交已被 CI 和組員取得，建立 revert commit 會在歷史中保留原提交與反向修正。確認新 patch 後再推送，讓其他 clone 透過正常同步取得修正。",
+      "sourceRefs": [
+        "GIT-REVERT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G08-Q010",
+      "skillId": "G08",
+      "difficulty": "intermediate",
+      "questionType": "reset 前保存未提交工作",
+      "prompt": "你準備執行 `git reset --hard HEAD~1`，但 `src/filter.js` 還有尚未提交的修改。執行 reset 前怎麼降低遺失工作風險？",
+      "codeSnippet": "git status --short\n#  M src/filter.js",
+      "choices": [
+        "先檢查 status 和 diff，把需要保留的修改 commit、stash 或備份，再重新確認 reset 目標。",
+        "直接 reset；未提交修改會由 git log 自動保存。",
+        "先 push；push 會直接上傳工作目錄裡尚未 commit 的內容。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。reset --hard 會重設工作目錄；先保存需要的修改並確認目標，才能降低資料遺失風險。",
+        "git log 只列已建立提交，不會保存尚未提交的工作目錄修改。",
+        "push 傳送 commit，不會直接上傳未提交工作目錄差異。"
+      ],
+      "explanation": "先檢查 `git diff` 和 `git status`，確認哪些修改要保留。需要的內容可先 commit、stash 或備份；再確認 reset 的目標提交，才執行會重設工作目錄的 `--hard`。",
+      "sourceRefs": [
+        "GIT-RESET",
+        "GIT-STATUS",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G09-Q006",
+      "skillId": "G09",
+      "difficulty": "beginner",
+      "questionType": "忽略未追蹤設定檔",
+      "prompt": "本機 `.env` 尚未被追蹤，已在 `.gitignore` 加入 `.env`。之後執行 `git status --short`，在沒有其他規則衝突的情況下通常會看到什麼？",
+      "codeSnippet": "# .env 存在於本機，尚未 git add\nprintf '\\n.env\\n' >> .gitignore",
+      "choices": [
+        "`.env` 不再列為未追蹤檔，但本機檔案仍存在。",
+        "`.env` 會從磁碟刪除，因為 ignore 會清理本機設定。",
+        "GitHub 上已提交的 `.env` 會自動從歷史刪除。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ignore 會讓匹配的未追蹤檔案不再列入一般 status，但不刪除檔案。",
+        "ignore 規則只影響 Git 是否顯示／追蹤未追蹤路徑，不會刪除本機檔案。",
+        "新增 ignore 規則不會移除已追蹤檔案或改寫遠端歷史。"
+      ],
+      "explanation": "`.gitignore` 規則會忽略匹配的未追蹤檔案，避免它被誤加到 index。它不刪除本機檔案，也不會自動移除已提交到遠端的內容。",
+      "sourceRefs": [
+        "GITIGNORE"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G09-Q007",
+      "skillId": "G09",
+      "difficulty": "beginner",
+      "questionType": "ignore 不取消既有追蹤",
+      "prompt": "`debug.log` 先前已提交到 repository，現在把 `debug.log` 加進 `.gitignore`，但後續修改仍出現在 `git status`。原因是什麼？",
+      "codeSnippet": "git ls-files --error-unmatch debug.log\n# debug.log 仍由 index 追蹤",
+      "choices": [
+        "ignore 規則不會讓已追蹤檔案停止追蹤。",
+        "`.gitignore` 只有在 repository 初始化之前建立才有效。",
+        "Git status 無法讀取 `.gitignore`，所以會忽略所有規則。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ignore 主要防止未追蹤檔案被列入；已追蹤路徑仍受版本控制。",
+        "`.gitignore` 可在 repository 建立後加入，規則會套用至符合的未追蹤路徑。",
+        "status 會考慮 ignore 規則，但不會因此取消已追蹤檔案。"
+      ],
+      "explanation": "檔案已在 index 中追蹤時，新增 `.gitignore` 不會把它移出版本控制。若確定要停止追蹤，需用 `git rm --cached debug.log` 更新 index，再提交這項變更；本機檔案會保留。",
+      "sourceRefs": [
+        "GITIGNORE",
+        "GIT-RM"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G09-Q008",
+      "skillId": "G09",
+      "difficulty": "intermediate",
+      "questionType": "停止追蹤並保留本機檔案",
+      "prompt": "已追蹤的 `local-config.json` 不應再提交，但開發者仍要保留本機檔案。完成 ignore 規則後，哪個命令可從 index 移除追蹤並保留工作目錄檔案？",
+      "codeSnippet": "# local-config.json 目前已在 index 中\n# .gitignore 已加入 local-config.json",
+      "choices": [
+        "git rm --cached local-config.json",
+        "git rm local-config.json",
+        "git restore --staged local-config.json"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`--cached` 將檔案從 index 移除，但保留工作目錄中的本機副本；之後需提交移除追蹤的變更。",
+        "不加 `--cached` 會連工作目錄檔案也刪除，與保留本機檔案的要求不符。",
+        "restore --staged 會把 index 還原為 HEAD 的追蹤狀態，不能停止追蹤已提交檔案。"
+      ],
+      "explanation": "先加入 ignore 規則，再用 `git rm --cached local-config.json` 將路徑從 index 移除。本機檔案仍留在磁碟，commit 這項 index 變更後，其他 clone 才會停止追蹤它。",
+      "sourceRefs": [
+        "GIT-RM",
+        "GITIGNORE"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G09-Q009",
+      "skillId": "G09",
+      "difficulty": "advanced",
+      "questionType": "已提交憑證事故處理",
+      "prompt": "API key 已出現在已推送提交的 `.env` 中。只把 `.env` 加進 `.gitignore` 是否已經安全？接下來最重要的處理是什麼？",
+      "codeSnippet": "git log --oneline -- .env\n# 歷史中仍有曾包含 API key 的提交",
+      "choices": [
+        "不安全。先立即撤銷或輪替 key，再依事故流程評估歷史清理、遠端副本與協作者 clone。",
+        "安全了。新增 ignore 會立即抹除所有遠端和 clone 中的歷史內容。",
+        "只改 `.env` 檔名即可，已曝光的 key 會自動失效。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ignore 不會移除歷史中的 key；撤銷或輪替可先阻止已曝光憑證繼續使用，再協調清理其他副本。",
+        "ignore 只影響符合規則的未追蹤檔案，不會抹除既有提交或其他人的 clone。",
+        "檔名不會改變憑證效力；已曝光 key 需在提供者端撤銷或輪替。"
+      ],
+      "explanation": "已推送的提交可能仍存在於 Git 歷史、fork、快取和協作者 clone。先在 API 提供者端撤銷或輪替 key，再依組織流程協調是否改寫歷史和清理其他副本，並以 ignore 規則降低再次提交風險。",
+      "sourceRefs": [
+        "GITHUB-REMOVE-SECRETS",
+        "GITIGNORE",
+        "GIT-LOG"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G09-Q010",
+      "skillId": "G09",
+      "difficulty": "intermediate",
+      "questionType": "查明 ignore 規則來源",
+      "prompt": "新增 `*.log` 後，想確認未追蹤的 `build.log` 是被哪個 ignore 檔案中的哪一行規則匹配。哪個命令能回報規則來源？",
+      "codeSnippet": "# build.log 是未追蹤檔案\n",
+      "choices": [
+        "git check-ignore -v build.log",
+        "git log -- build.log",
+        "git restore build.log"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`check-ignore -v` 可顯示匹配規則的來源檔、行號和 pattern。",
+        "log 列出已提交的路徑歷史，不會解釋目前套用的 ignore 規則。",
+        "restore 用於還原檔案內容或 index 狀態，不會查詢忽略規則。"
+      ],
+      "explanation": "`git check-ignore -v build.log` 會指出是哪個 ignore 檔案的哪一行 pattern 匹配該路徑，方便定位規則過寬或放錯位置。",
+      "sourceRefs": [
+        "GIT-CHECK-IGNORE"
+      ],
+      "progressionLevel": 4
+    }
+  ]
+}

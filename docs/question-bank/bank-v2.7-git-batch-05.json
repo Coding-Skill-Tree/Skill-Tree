@@ -1,0 +1,408 @@
+{
+  "category": "Git",
+  "batch": "G13-G15",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "G13-Q006",
+      "skillId": "G13",
+      "difficulty": "beginner",
+      "questionType": "指定 merge 接收分支",
+      "prompt": "你已切到 `main`，CI 綠燈的 `feature/search` 有新功能提交。要把功能整合進 main，下一步應執行什麼？",
+      "codeSnippet": "git branch --show-current\n# main",
+      "choices": [
+        "執行 `git merge feature/search`，將功能分支整合到目前的 main。",
+        "切到 feature/search 後執行 `git merge main`，這會把 feature/search 反向合併進 main。",
+        "執行 `git add feature/search`，把分支提交加入 main 的 index。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。merge 把參數分支整合到目前分支；目前是 main，因此接收 feature/search 的提交。",
+        "此操作會把 main 整合進目前的 feature/search，方向與目標相反。",
+        "add 處理工作目錄檔案，不會合併分支提交。"
+      ],
+      "explanation": "`git merge <branch>` 的接收端是目前 checkout 的分支。確認目前在 main 後執行 `git merge feature/search`，再檢查結果與測試。",
+      "sourceRefs": [
+        "GIT-MERGE",
+        "GIT-BRANCH"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G13-Q007",
+      "skillId": "G13",
+      "difficulty": "beginner",
+      "questionType": "判讀 fast-forward 條件",
+      "prompt": "`main` 仍停在共同祖先 `a1`，`feature/search` 前進到 `c3`，兩者之間沒有分歧。Git 直接把 main 的分支參照移到 c3，這種整合結果稱為什麼？",
+      "codeSnippet": "a1---b2---c3  feature/search\n ^\n main",
+      "choices": [
+        "fast-forward merge",
+        "detached HEAD",
+        "squash merge"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。main 沒有額外分歧提交時，Git 可直接把 main 參照快轉到 feature/search。",
+        "detached HEAD 描述 HEAD 不附著在分支的狀態，與此次整合方式不同。",
+        "squash merge 將變更整理成一組 staged 差異，但不會以這種方式保留分支提交鏈。"
+      ],
+      "explanation": "因為 main 是 feature/search 的祖先，沒有需要整合的分歧線路，Git 可將 main 指標直接前進到 c3。這稱為 fast-forward。",
+      "sourceRefs": [
+        "GIT-MERGE"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G13-Q008",
+      "skillId": "G13",
+      "difficulty": "intermediate",
+      "questionType": "保留 merge commit",
+      "prompt": "目前在 main，功能分支可 fast-forward。團隊仍要求歷史中留下明確的 merge commit，方便辨認 PR 整合點。應使用哪個選項？",
+      "codeSnippet": "git merge <feature-branch>",
+      "choices": [
+        "`git merge --no-ff <feature-branch>`",
+        "`git merge --abort <feature-branch>`",
+        "`git merge --squash <feature-branch>`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`--no-ff` 即使能快轉，也要求建立 merge commit。",
+        "`--abort` 用來中止進行中的 merge，不是建立整合點的模式。",
+        "squash 將變更合成待提交內容，不會保留一般 merge commit。"
+      ],
+      "explanation": "一般 fast-forward 只移動 main 參照，不會新增 merge commit。`--no-ff` 會強制建立一筆合併提交，讓整合點保留在歷史圖中。",
+      "sourceRefs": [
+        "GIT-MERGE"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G13-Q009",
+      "skillId": "G13",
+      "difficulty": "intermediate",
+      "questionType": "拒絕非快轉整合",
+      "prompt": "團隊只接受可快轉的合併。如果 main 和 feature/search 已分歧，這次整合應停止並交由團隊處理，不能自動新增 merge commit。哪個命令符合規則？",
+      "codeSnippet": "git switch main",
+      "choices": [
+        "git merge --ff-only feature/search",
+        "git merge --no-ff feature/search",
+        "git reset --hard feature/search"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`--ff-only` 只在可快轉時成功；若有分歧會拒絕合併。",
+        "`--no-ff` 會在可行時建立 merge commit，違反只接受 fast-forward 的規則。",
+        "reset --hard 會移動分支並重設工作目錄，不是安全的合併政策。"
+      ],
+      "explanation": "`git merge --ff-only feature/search` 將快轉作為必要條件。若分支已分歧，命令會停止，讓團隊先檢查和選擇整合方式，而不會悄悄建立 merge commit。",
+      "sourceRefs": [
+        "GIT-MERGE",
+        "GIT-RESET"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G13-Q010",
+      "skillId": "G13",
+      "difficulty": "intermediate",
+      "questionType": "辨認 merge 方向",
+      "prompt": "你目前在 `feature/search`，執行 `git merge main` 後，功能分支帶入了 main 的新提交。這個結果為何符合 Git 的 merge 方向？",
+      "codeSnippet": "git branch --show-current\n# feature/search\n\ngit merge main",
+      "choices": [
+        "merge 把參數分支 main 整合到目前分支 feature/search。",
+        "merge 會忽略目前分支，把 feature/search 整合回參數 main。",
+        "merge 只更新遠端 main，不會改動本機分支。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。命令參數是來源分支，接收端是目前 checkout 的 feature/search。",
+        "接收端不是參數分支；若要把 feature/search 合進 main，先切到 main 再 merge feature/search。",
+        "一般 git merge 修改本機目前分支，不會自動更新遠端。"
+      ],
+      "explanation": "merge 以目前分支為接收端、以命令參數指定來源。現在 checkout 在 feature/search，所以 `git merge main` 把 main 整合進功能分支。",
+      "sourceRefs": [
+        "GIT-MERGE",
+        "GIT-BRANCH"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G14-Q006",
+      "skillId": "G14",
+      "difficulty": "beginner",
+      "questionType": "理解衝突標記並整合需求",
+      "prompt": "同一個搜尋表單的 `onSubmit` 被兩個分支修改。合併後看到以下內容。正確處理原則是什麼？",
+      "codeSnippet": "<<<<<<< HEAD\n<form onSubmit={submitSearch}>\n=======\n<form onSubmit={handleSearch}>\n>>>>>>> feature/search",
+      "choices": [
+        "比較兩邊函式的實際行為，選擇或整合符合需求的一個版本，移除所有衝突標記。",
+        "保留 `<<<<<<<` 到 `>>>>>>>`，讓瀏覽器執行時自行挑一邊。",
+        "永遠保留 HEAD 版本，因為目前分支的程式一定比較新。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。標記只界定衝突兩側的文字；工程師需按功能需求判斷最終程式，並刪除標記。",
+        "這些是 Git 衝突標記，不是有效 JSX；留在檔案會造成語法錯誤。",
+        "HEAD 指目前分支版本，不代表它一定符合整合後的完整需求。"
+      ],
+      "explanation": "Git 無法判斷兩個 submit handler 哪個符合需求。先閱讀兩個函式及呼叫效果，保留或整合正確行為，再刪除 `<<<<<<<`、`=======` 和 `>>>>>>>` 標記並測試表單。",
+      "sourceRefs": [
+        "GIT-MERGE"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G14-Q007",
+      "skillId": "G14",
+      "difficulty": "intermediate",
+      "questionType": "解決 package lock 衝突",
+      "prompt": "合併時 `package.json` 和 `package-lock.json` 都有衝突。你已按需求整合 dependencies 與 scripts，清掉 `package.json` 標記。要避免 manifest 和 lockfile 不一致，下一步怎麼處理？",
+      "codeSnippet": "# 已編輯 package.json\n# package-lock.json 尚待更新與檢查",
+      "choices": [
+        "依專案 Node/npm 版本執行 `npm install --package-lock-only` 更新 lockfile，檢查兩檔後再 git add 標記 resolved。",
+        "只 git add package.json，lockfile 衝突會由 Git 在執行時自動修好。",
+        "直接刪除 package-lock.json 並提交，不必確認團隊是否要求 lockfile。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。這會根據已整合的 manifest 更新 lockfile，之後須檢查 diff、執行測試並把兩個已解決檔案加入 index。",
+        "Git 不理解 npm 依賴關係，不會自動重建 lockfile。",
+        "刪除 lockfile 可能破壞可重現安裝和專案政策，不能省略核對。"
+      ],
+      "explanation": "Git 只處理文字衝突，不會理解 `package.json` 與 lockfile 的依賴關係。按專案指定版本更新 lockfile，檢查兩份檔案並執行安裝／測試，再 `git add` 將它們標記為已解決。",
+      "sourceRefs": [
+        "GIT-MERGE",
+        "GIT-ADD",
+        "NPM-PACKAGE-LOCK"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G14-Q008",
+      "skillId": "G14",
+      "difficulty": "intermediate",
+      "questionType": "完成 merge 流程",
+      "prompt": "所有衝突檔已修正、移除標記並 `git add`。`git status` 顯示仍處於 merging。完成 merge 前應做什麼？",
+      "codeSnippet": "git status\n# All conflicts fixed but you are still merging",
+      "choices": [
+        "查看 `git diff --staged` 並執行相關測試，確認結果後建立 merge commit。",
+        "再對同一分支執行 git merge，直到 status 不再顯示 merging。",
+        "刪除 `.git/MERGE_HEAD`，讓 Git 認為合併已完成。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先驗證已暫存的解決結果，再建立 merge commit 完成本次整合。",
+        "重跑 merge 不會完成目前暫停的流程，且可能造成混亂。",
+        "手動刪除內部 metadata 可能破壞 repository 狀態，應用 Git 提供的流程完成或中止。"
+      ],
+      "explanation": "衝突解決後仍需驗證最終 diff 和應用測試。確認後建立 merge commit，Git 才會結束本次 merging 狀態；若不想保留合併，則使用 `git merge --abort`。",
+      "sourceRefs": [
+        "GIT-MERGE",
+        "GIT-DIFF",
+        "GIT-COMMIT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G14-Q009",
+      "skillId": "G14",
+      "difficulty": "advanced",
+      "questionType": "依產品需求整合衝突",
+      "prompt": "登入錯誤提示發生衝突。一側保留安全要求，不揭露帳號是否存在；另一側加入繁體中文翻譯。產品要求同時符合兩項需求，怎麼解決？",
+      "codeSnippet": "<<<<<<< HEAD\nreturn \"Invalid credentials\";\n=======\nreturn `找不到帳號 ${email}`;\n>>>>>>> feature/i18n",
+      "choices": [
+        "改成繁體中文通用訊息，例如「帳號或密碼不正確」，保留不洩漏帳號存在狀態的安全行為。",
+        "直接選 HEAD 的英文訊息，放棄翻譯需求。",
+        "選 feature/i18n 的訊息並顯示 email，因為翻譯版本優先。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。整合後的訊息提供繁體中文，也不揭露帳號是否存在。",
+        "只保留 HEAD 會忽略已確認的在地化需求。",
+        "該版本暴露帳號資訊，違反安全要求。"
+      ],
+      "explanation": "衝突解決應保留產品需求而非機械地選一側。將回應改為繁體中文的通用錯誤訊息，可同時滿足在地化和帳號隱私要求；再執行登入錯誤測試。",
+      "sourceRefs": [
+        "GIT-MERGE"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G14-Q010",
+      "skillId": "G14",
+      "difficulty": "intermediate",
+      "questionType": "中止尚未修改的 merge",
+      "prompt": "你開始合併 `feature/checkout` 後發現來源分支不對。目前衝突檔還沒手動修改，想取消這次 merge，回到 merge 開始前的狀態。應使用哪個命令？",
+      "codeSnippet": "git status\n# merge in progress",
+      "choices": [
+        "git merge --abort",
+        "git restore --staged .",
+        "git revert HEAD"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。它中止目前進行中的 merge，並嘗試還原到開始前的狀態。",
+        "這只調整 index 的 staged 狀態，不會完整取消 merge。",
+        "revert 會建立反向提交，不是取消尚未完成的 merge。"
+      ],
+      "explanation": "目前仍在 merge 流程中，而且衝突檔未被手動改動。`git merge --abort` 會取消本次合併並嘗試恢復原狀。若已有未提交工作，執行前仍要確認是否會被覆蓋。",
+      "sourceRefs": [
+        "GIT-MERGE"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G15-Q006",
+      "skillId": "G15",
+      "difficulty": "beginner",
+      "questionType": "功能分支隔離與整合",
+      "prompt": "付款表單需要數天開發和多次 review，`main` 同時要接受其他修正。建立 `feature/checkout` 分支的主要好處是什麼？",
+      "codeSnippet": "git switch -c feature/checkout",
+      "choices": [
+        "把未完成的付款工作隔離在獨立分支，讓 main 可繼續維護，完成後再審查整合。",
+        "建立分支會自動替付款流程執行測試並阻止錯誤程式。",
+        "分支會加密功能程式，使其他組員無法查看。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。分支提供獨立提交線，方便並行開發、review 和選擇整合時機。",
+        "分支本身不執行測試；需另外設定本機測試或 CI。",
+        "一般分支不是權限或加密邊界，有 repository 權限的人仍可查看。"
+      ],
+      "explanation": "功能分支把尚未完成的付款工作和 main 的穩定線分開。工程師可在 feature/checkout 持續提交和驗證，之後透過 PR review 再整合。",
+      "sourceRefs": [
+        "GIT-BRANCH",
+        "GIT-SWITCH"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G15-Q007",
+      "skillId": "G15",
+      "difficulty": "intermediate",
+      "questionType": "功能 PR 驗證狀態",
+      "prompt": "`feature/checkout` 的付款表單已完成，準備請 reviewer 檢查。以下哪種狀態最能讓 PR 審查有依據？",
+      "codeSnippet": "git status --short --branch\n## feature/checkout",
+      "choices": [
+        "變更已 commit 到功能分支，相關測試和 production build 已執行，PR 描述包含行為與驗證結果。",
+        "程式只留在工作目錄且尚未 commit，請 reviewer 直接從你的電腦測試。",
+        "只在 PR 文字貼上「已完成」，不提供程式差異或測試狀態。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。遠端分支上的提交、可重現的驗證和清楚說明，能讓 reviewer 針對實際差異審查。",
+        "reviewer 無法從你的本機工作目錄取得未提交內容。",
+        "沒有可檢視的差異和驗證資訊，reviewer 無法確認交付內容。"
+      ],
+      "explanation": "先提交並 push 功能分支，執行相關測試與 production build，再在 PR 說明使用者可觀察到的改變和檢查結果。這讓團隊能在相同提交上 review 和重跑 CI。",
+      "sourceRefs": [
+        "GITHUB-PULL-REQUESTS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G15-Q008",
+      "skillId": "G15",
+      "difficulty": "intermediate",
+      "questionType": "控制長期分支分歧",
+      "prompt": "`feature/checkout` 已開發數日，`origin/main` 持續有變更。團隊規定以 merge 同步主線，不使用 rebase。降低最後整合衝突的合適流程是什麼？",
+      "codeSnippet": "git fetch origin\n# 更新 origin/main 的遠端追蹤資訊",
+      "choices": [
+        "定期把 `origin/main` merge 進功能分支，解決衝突並跑測試，再繼續開發。",
+        "把 main 設為唯讀，等功能完成後才允許其他人提交。",
+        "等到 PR 合併當下才首次取得 main 的更新。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。依團隊 merge 政策提早整合，可及早發現衝突並驗證相容性。",
+        "阻止團隊其他工作不是同步功能分支的必要方式。",
+        "延到最後才整合會累積更多差異，衝突範圍可能更大。"
+      ],
+      "explanation": "先 `git fetch origin` 更新遠端追蹤分支，再在 feature/checkout 將 origin/main merge 進來。解決後跑測試，能在開發期間提早處理主線變動，並遵守團隊不 rebase 的規則。",
+      "sourceRefs": [
+        "GIT-FETCH",
+        "GIT-MERGE"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G15-Q009",
+      "skillId": "G15",
+      "difficulty": "advanced",
+      "questionType": "控制 PR 差異範圍",
+      "prompt": "付款 PR 除了 checkout 功能，還混入無關圖片改名和 `console.log`。CI 測試通過，但 reviewer 難以聚焦功能差異。提交前怎麼整理？",
+      "codeSnippet": "git diff origin/main...HEAD --stat\n# checkout code, image rename, debug log",
+      "choices": [
+        "移除或拆分無關圖片改名，刪除 debug log，重新檢查 PR diff 和測試結果。",
+        "保留所有變更，因為 CI 通過就代表每個檔案都屬於付款功能。",
+        "把圖片改名和 debug log 加進 commit message，reviewer 就不必檢查 diff。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。PR 應聚焦一個可審查目的，清掉除錯輸出並重新檢查差異。",
+        "CI 通過只能表示配置的檢查通過，不代表變更範圍合理或沒有除錯輸出。",
+        "commit message 不能替代程式差異審查，也不會讓無關修改變得必要。"
+      ],
+      "explanation": "以 PR diff 對照付款需求，移除或拆出無關圖片改名，刪除 debug log，再重跑相應檢查。乾淨且聚焦的差異可降低 review 漏看和日後維護成本。",
+      "sourceRefs": [
+        "GIT-DIFF",
+        "GITHUB-PULL-REQUESTS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G15-Q010",
+      "skillId": "G15",
+      "difficulty": "intermediate",
+      "questionType": "依 review 與 CI gate 修正",
+      "prompt": "reviewer 對 `feature/checkout` 留下必修意見，CI production build 也失敗。依一般團隊的 PR gate，下一步應怎麼做？",
+      "codeSnippet": "PR checks\n- unit tests: passed\n- production build: failed",
+      "choices": [
+        "在功能分支修正 review 意見和 build 問題，重新跑檢查並更新 PR，通過後再依核准流程整合。",
+        "忽略 reviewer 意見直接 merge，讓 main 的部署再暴露錯誤。",
+        "刪除失敗的 CI log，CI 就會把 build 判定為通過。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。修正提交會更新 PR，CI 對新提交重新檢查，reviewer 可核對修正後結果。",
+        "忽略必要 review 和失敗 build 會把已知風險帶入 main。",
+        "刪除日誌不會改變 CI 執行結果或修復 build。"
+      ],
+      "explanation": "PR 尚未通過 review 和 production build gate。將修正提交到功能分支，確認測試與 build 在新提交上通過，再等待必要核准後整合。",
+      "sourceRefs": [
+        "GITHUB-PULL-REQUESTS",
+        "GITHUB-ACTIONS-JS"
+      ],
+      "progressionLevel": 4
+    }
+  ]
+}

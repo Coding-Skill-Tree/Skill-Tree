@@ -1,0 +1,527 @@
+{
+  "category": "HTML",
+  "batch": "H17-H20",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "H17-Q006",
+      "skillId": "H17",
+      "difficulty": "beginner",
+      "questionType": "輸入型別選擇",
+      "prompt": "註冊表單需要收集電子郵件，並希望行動裝置提供合適鍵盤且瀏覽器執行基本格式檢查。應選哪種 input？",
+      "codeSnippet": null,
+      "choices": [
+        "`<input type=\"email\">`。",
+        "`<input type=\"text\">`，再把文字改成 email。",
+        "`<input type=\"password\">`，因為地址需要保護。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。email 型別提供適合輸入電子郵件的控制項和基本瀏覽器驗證。",
+        "text 不提供 email 型別的原生格式驗證。",
+        "password 用於遮蔽輸入內容，不表示電子郵件欄位。"
+      ],
+      "explanation": "type=\"email\" 讓瀏覽器依欄位用途提供輸入方式和基本格式驗證，但不會確認地址真的存在。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H17-Q007",
+      "skillId": "H17",
+      "difficulty": "beginner",
+      "questionType": "數值範圍設定",
+      "prompt": "年齡欄需接受 18 到 65 的整數。哪段設定提供相符的原生限制？",
+      "codeSnippet": null,
+      "choices": [
+        "`<input type=\"number\" min=\"18\" max=\"65\" step=\"1\">`",
+        "`<input type=\"text\" min=\"18\" max=\"65\">`",
+        "`<input type=\"number\" placeholder=\"18-65\">`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。number 搭配 min、max 和 step 表達數值範圍及整數間隔。",
+        "文字欄位不會以這些屬性執行數值範圍限制。",
+        "placeholder 只是提示，不會限制輸入值。"
+      ],
+      "explanation": "number 使用 min=18、max=65 限定範圍，step=1 表示以整數為有效間隔。這是瀏覽器端驗證，伺服器仍需檢查提交資料。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H17-Q008",
+      "skillId": "H17",
+      "difficulty": "beginner",
+      "questionType": "密碼欄用途",
+      "prompt": "登入表單要讓輸入字元預設不直接顯示在畫面上。哪種 input 型別符合需求？",
+      "codeSnippet": null,
+      "choices": [
+        "password。",
+        "email。",
+        "search。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。password 型別會以遮蔽方式呈現輸入字元。",
+        "email 提供電子郵件輸入語意，不遮蔽內容。",
+        "search 是搜尋欄用途，也不遮蔽文字。"
+      ],
+      "explanation": "password 型別讓瀏覽器以遮蔽方式顯示輸入字元。遮蔽畫面不等於加密或安全保存密碼。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H17-Q009",
+      "skillId": "H17",
+      "difficulty": "intermediate",
+      "questionType": "原生驗證範圍",
+      "prompt": "前端表單使用 `type=\"email\"` 並成功通過瀏覽器檢查。團隊能據此確認什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "輸入符合瀏覽器採用的基本 email 語法檢查，但不能證明信箱存在或屬於使用者。",
+        "信箱一定可收信，而且已完成使用者身分驗證。",
+        "伺服器可以略過所有資料驗證。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。原生 email 約束檢查格式，不會驗證信箱存在或所有權。",
+        "需要寄送驗證信等流程才能確認可收信或帳號所有權。",
+        "用戶端驗證可被繞過，伺服器仍須驗證資料。"
+      ],
+      "explanation": "type=email 只提供瀏覽器端的基本格式約束。伺服器仍需驗證資料，若要確認地址可用或使用者擁有它，還需要額外驗證流程。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H17-Q010",
+      "skillId": "H17",
+      "difficulty": "intermediate",
+      "questionType": "日期欄位選擇",
+      "prompt": "活動報名表要收集一個日期，應讓使用者從瀏覽器日期控制項選擇。哪種欄位最直接？",
+      "codeSnippet": null,
+      "choices": [
+        "`<input type=\"date\" name=\"eventDate\">`",
+        "`<input type=\"number\" name=\"eventDate\">`",
+        "`<textarea name=\"eventDate\">`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。date 型別表示日期輸入，瀏覽器可提供相應控制介面。",
+        "number 只表示數值，不提供日期型別語意。",
+        "textarea 適合多行文字，不會成為日期控制項。"
+      ],
+      "explanation": "type=date 表示欄位收集日期，讓瀏覽器提供對應控制介面。伺服器收到值後仍應按應用程式規則驗證。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H18-Q006",
+      "skillId": "H18",
+      "difficulty": "beginner",
+      "questionType": "標籤關聯",
+      "prompt": "使用者點擊「電子郵件」文字時，應將焦點移到相應輸入欄。哪組標記建立關聯？",
+      "codeSnippet": null,
+      "choices": [
+        "`<label for=\"email\">電子郵件</label><input id=\"email\" type=\"email\">`",
+        "`<label>電子郵件</label><input id=\"email\" type=\"email\">`",
+        "`<label id=\"email\">電子郵件</label><input for=\"email\">`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。label 的 for 值對應控制項的 id，建立名稱與控制項關聯。",
+        "label 沒有包住控制項，也沒有 for，因此關聯不明確。",
+        "for 應放在 label，並對應 input 的 id。"
+      ],
+      "explanation": "label 的 for=\"email\" 對應 input 的 id=\"email\"。點擊標籤時，瀏覽器會將焦點移至相應欄位，也提供欄位可存取名稱。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H18-Q007",
+      "skillId": "H18",
+      "difficulty": "beginner",
+      "questionType": "單選控制項",
+      "prompt": "問卷中「初級、中級、進階」只能選一個等級。哪種控制項組合合適？",
+      "codeSnippet": null,
+      "choices": [
+        "三個 radio，並設定相同 name。",
+        "三個 checkbox，並設定相同 name。",
+        "三個互不關聯的 text input。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。同一組 radio 以相同 name 組成單選群組。",
+        "checkbox 可獨立多選，不符合只能選一項。",
+        "文字欄不會提供限定選項的單選行為。"
+      ],
+      "explanation": "同一題的 radio 使用相同 name，瀏覽器便會以單選群組處理。若允許選多個，才使用 checkbox。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H18-Q008",
+      "skillId": "H18",
+      "difficulty": "beginner",
+      "questionType": "多選控制項",
+      "prompt": "設定頁允許同時勾選 HTML、CSS 和 JavaScript 通知。應使用哪種控制項？",
+      "codeSnippet": null,
+      "choices": [
+        "每個主題一個 checkbox。",
+        "所有主題共用一組 radio。",
+        "每個主題使用 submit button。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。checkbox 各自獨立，可同時勾選多個主題。",
+        "同一組 radio 只能選一項。",
+        "submit button 用於提交表單，不代表一個可勾選偏好。"
+      ],
+      "explanation": "通知主題允許多選，每個主題應有獨立 checkbox 和對應標籤。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H18-Q009",
+      "skillId": "H18",
+      "difficulty": "intermediate",
+      "questionType": "相關控制項分組",
+      "prompt": "支付方式有信用卡、轉帳和行動支付三個 radio。哪個元素能將這組相關選項在語意和畫面上分組並提供群組名稱？",
+      "codeSnippet": null,
+      "choices": [
+        "fieldset 搭配 legend，例如「選擇付款方式」。",
+        "div 搭配 class=\"payment\"，class 會自動成為群組標籤。",
+        "三個 input 各自使用不同 name，避免群組關係。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fieldset 分組相關控制項，legend 提供群組標題。",
+        "class 不會建立可存取的群組名稱關聯。",
+        "radio 使用不同 name 會變成不同群組，可能允許多個同時選取。"
+      ],
+      "explanation": "fieldset 將相關控制項分組，legend 提供「選擇付款方式」這個群組名稱。radio 還要使用相同 name 才能互斥。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H18-Q010",
+      "skillId": "H18",
+      "difficulty": "intermediate",
+      "questionType": "欄位標籤可靠性",
+      "prompt": "搜尋欄只有 placeholder「搜尋課程」，輸入文字後提示消失，螢幕閱讀器也難以辨認欄位名稱。哪個修正較完整？",
+      "codeSnippet": null,
+      "choices": [
+        "加入與 input 關聯的可見 label，placeholder 留作輸入範例。",
+        "把 placeholder 設成更淺的顏色，讓它一直可見。",
+        "把提示改成 input 的 name，便能自動當作可見標籤。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。label 提供持續可見且可存取的欄位名稱，placeholder 可補充提示。",
+        "對比調整不會讓輸入文字後仍保留欄位名稱。",
+        "name 用於提交資料鍵，不會自動顯示為標籤。"
+      ],
+      "explanation": "用 label 對應欄位的 id，提供穩定的可見名稱。placeholder 只作補充提示，不能取代 label。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H19-Q006",
+      "skillId": "H19",
+      "difficulty": "beginner",
+      "questionType": "必填限制",
+      "prompt": "聯絡表單的姓名欄不能留空。哪個屬性能啟用瀏覽器原生必填檢查？",
+      "codeSnippet": null,
+      "choices": [
+        "required。",
+        "placeholder。",
+        "autocomplete。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。required 表示欄位必須有值才能通過原生驗證。",
+        "placeholder 提示輸入內容，不會要求必填。",
+        "autocomplete 提供瀏覽器填寫建議，不會要求欄位必填。"
+      ],
+      "explanation": "required 是表單控制項的布林限制屬性。它能讓瀏覽器在提交前檢查必填欄位，但伺服器仍須重新驗證資料。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H19-Q007",
+      "skillId": "H19",
+      "difficulty": "beginner",
+      "questionType": "字串長度限制",
+      "prompt": "使用者名稱至少需要 4 個字元，欄位已是文字輸入。哪個屬性最直接表達最短長度？",
+      "codeSnippet": null,
+      "choices": [
+        "`minlength=\"4\"`。",
+        "`min=\"4\"`。",
+        "`step=\"4\"`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。minlength 對文字值設定最短字元長度。",
+        "min 用於數值或日期等可比較型別，不是文字長度。",
+        "step 用於數值間隔，不設定文字字數。"
+      ],
+      "explanation": "minlength=\"4\" 要求文字至少包含 4 個字元。若欄位也不能留空，還需另外使用 required。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H19-Q008",
+      "skillId": "H19",
+      "difficulty": "beginner",
+      "questionType": "格式限制",
+      "prompt": "員工代碼必須由兩個大寫英文字母和四個數字組成，例如 AB1234。哪個屬性適合描述這種文字格式？",
+      "codeSnippet": null,
+      "choices": [
+        "pattern。",
+        "step。",
+        "scope。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。pattern 可用正規表示式設定文字格式限制。",
+        "step 設定數值間隔，不描述英數文字格式。",
+        "scope 用於表格標題關聯。"
+      ],
+      "explanation": "pattern 可設定文字格式，例如兩個大寫字母加四個數字。欄位仍需提供清楚提示，伺服器也需驗證格式。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H19-Q009",
+      "skillId": "H19",
+      "difficulty": "intermediate",
+      "questionType": "用戶端與伺服器驗證",
+      "prompt": "工程師以 required 和 pattern 完成表單驗證，打算移除 API 的輸入檢查。哪項審查結論正確？",
+      "codeSnippet": null,
+      "choices": [
+        "保留伺服器端驗證，因為用戶端限制可被關閉或繞過。",
+        "移除伺服器檢查，因為瀏覽器會保證所有請求都經過表單。",
+        "把 pattern 複製到 CSS，樣式就能保護 API。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。伺服器必須驗證收到的資料，不能信任用戶端限制。",
+        "API 可直接收到非瀏覽器表單發出的請求，用戶端檢查可以被繞過。",
+        "CSS 只控制呈現，不會驗證或保護 API 資料。"
+      ],
+      "explanation": "required 和 pattern 改善一般瀏覽器表單操作，但攻擊者可停用或繞過它們。伺服器端必須獨立檢查資料。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H19-Q010",
+      "skillId": "H19",
+      "difficulty": "intermediate",
+      "questionType": "驗證錯誤處理",
+      "prompt": "使用者未填必填欄位就送出，瀏覽器阻止提交並提示錯誤。前端應如何處理以利使用者修正？",
+      "codeSnippet": null,
+      "choices": [
+        "保留欄位標籤與清楚錯誤資訊，讓使用者知道哪個值需要補正。",
+        "移除欄位標籤，只保留紅色外框。",
+        "忽略錯誤並將空資料送到 API。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。清楚指出欄位和修正方式，讓使用者能完成驗證。",
+        "只用顏色無法說明哪欄出錯或如何修正。",
+        "用戶端阻止提交時不應忽略限制並送出空值。"
+      ],
+      "explanation": "驗證錯誤應指出相關欄位並提供可理解的修正資訊。不要只用顏色提示，也要避免清除使用者已輸入的有效資料。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H20-Q006",
+      "skillId": "H20",
+      "difficulty": "beginner",
+      "questionType": "完整欄位標記",
+      "prompt": "聯絡表單的電子郵件欄需有可見名稱、原生格式檢查，提交時欄位名稱為 email。哪段標記符合需求？",
+      "codeSnippet": null,
+      "choices": [
+        "`<label for=\"email\">電子郵件</label><input id=\"email\" name=\"email\" type=\"email\" required>`",
+        "`<label id=\"email\">電子郵件</label><input type=\"text\">`",
+        "`<input type=\"email\" class=\"email\" placeholder=\"電子郵件\">`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。label 關聯 id，type 提供 email 語意和基本檢查，name 定義提交欄位名，required 要求必填。",
+        "label 沒有 for 或包住欄位，input 也沒有 email 型別或提交名稱。",
+        "placeholder 和 class 不能取代可見 label 與提交 name。"
+      ],
+      "explanation": "這個欄位透過 label-for/id 建立可存取名稱，email 和 required 提供原生限制，name=\"email\" 提供提交資料鍵。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H20-Q007",
+      "skillId": "H20",
+      "difficulty": "beginner",
+      "questionType": "相關欄位分組",
+      "prompt": "活動報名需選擇一個時段，並收集姓名和電子郵件。哪種組合能兼顧單選、欄位標籤和群組名稱？",
+      "codeSnippet": null,
+      "choices": [
+        "時段 radio 使用相同 name 並放在 fieldset/legend 中；姓名與 email 各配對 label。",
+        "時段用獨立 checkbox；所有欄位只依 placeholder 判斷用途。",
+        "時段用 button，姓名和 email 使用沒有標籤的 input。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。radio 群組限制單選，fieldset/legend 提供群組名稱，各欄位 label 說明用途。",
+        "checkbox 可多選，placeholder 也不能取代穩定標籤。",
+        "button 不會建立互斥選項，無標籤欄位難以辨識。"
+      ],
+      "explanation": "同一題的時段選擇使用相同 name 的 radio，再以 fieldset 和 legend 提供群組名稱。姓名和電子郵件則分別關聯 label。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H20-Q008",
+      "skillId": "H20",
+      "difficulty": "beginner",
+      "questionType": "錯誤文字關聯",
+      "prompt": "電子郵件欄格式錯誤時，頁面會顯示 `email-error`。哪項做法可讓錯誤資訊與欄位建立程式化關聯？",
+      "codeSnippet": null,
+      "choices": [
+        "讓 input 以 `aria-describedby=\"email-error\"` 指向錯誤文字元素的 id。",
+        "只把錯誤訊息設成紅色，不提供文字或關聯。",
+        "把錯誤訊息 id 寫到 input 的 placeholder。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。aria-describedby 可將欄位和補充說明或錯誤文字關聯。",
+        "只有顏色無法提供具體錯誤，也無法讓欄位讀到說明。",
+        "placeholder 是欄位提示文字，不用來引用其他元素。"
+      ],
+      "explanation": "input 的 aria-describedby 指向錯誤文字 id，輔助科技便能在欄位脈絡中取得相關說明。錯誤訊息本身仍需清楚可讀。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H20-Q009",
+      "skillId": "H20",
+      "difficulty": "intermediate",
+      "questionType": "表單完成流程",
+      "prompt": "聯絡表單要支援鍵盤操作、阻止空白必填值，並在錯誤時指出需修正的欄位。哪種實作最完整？",
+      "codeSnippet": null,
+      "choices": [
+        "使用原生 form/input/button，為欄位配對 label、required，並顯示具體錯誤文字。",
+        "用 div 模擬所有欄位，只以紅色邊框標示錯誤。",
+        "移除 required 和 label，讓伺服器收到資料後自行猜測欄位。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。原生控制項支援鍵盤操作，label 說明欄位，required 提供限制，文字錯誤提供修正線索。",
+        "div 不會自動有控制項鍵盤行為，紅框也不說明欄位和錯誤。",
+        "缺少名稱與用戶端回饋會增加錯誤並讓使用者難以修正。"
+      ],
+      "explanation": "完整表單需使用適當原生控制項、穩定欄位標籤和合適限制。錯誤時要用文字指出問題，不能只依賴顏色或圖示。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H20-Q010",
+      "skillId": "H20",
+      "difficulty": "intermediate",
+      "questionType": "真實表單審查",
+      "prompt": "使用者測試指出聯絡表單的錯誤訊息只在欄位旁變紅，鍵盤使用者也不知道提交後焦點在哪。哪項修正最能改善完整流程？",
+      "codeSnippet": null,
+      "choices": [
+        "提供文字錯誤並與欄位關聯，提交失敗後將焦點移到第一個有錯欄位。",
+        "只把紅色改得更深，焦點維持在提交按鈕。",
+        "清除整份表單內容，避免使用者看到錯誤欄位。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。文字說明、欄位關聯和合理焦點移動可讓使用者找到並修正錯誤。",
+        "色彩變化不會提供錯誤原因，也沒有把焦點帶到問題位置。",
+        "清除內容會丟失已輸入資料並增加修正成本。"
+      ],
+      "explanation": "驗證失敗後應顯示可讀錯誤、將錯誤與控制項關聯，並把鍵盤焦點帶到需修正的位置，讓使用者能接續完成表單。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

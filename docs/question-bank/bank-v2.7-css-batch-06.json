@@ -1,0 +1,412 @@
+{
+  "category": "CSS",
+  "batch": "C16-C18",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C16-Q006",
+      "skillId": "C16",
+      "difficulty": "beginner",
+      "questionType": "Flex 容器判讀",
+      "prompt": "工具列內的按鈕要在同一個 Flex 格式中排列。應把哪個元素設為 flex container？",
+      "codeSnippet": "<div class=\"toolbar\">\n  <button>新增</button>\n  <button>匯出</button>\n</div>",
+      "choices": [
+        "`.toolbar`，設定 `display: flex` 讓直接子元素成為 flex items。",
+        "兩個 button 各自設定 `display: flex`，就會互相排列。",
+        "把 toolbar 設 `display: block`，會自動建立 Flex 格式。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Flex container 是設定 display:flex 的元素，其直接子元素會成為 flex items。",
+        "單獨把每個按鈕設為 flex，只影響按鈕自己的子內容，不會建立父層排列。",
+        "block 不會建立 Flex 格式。"
+      ],
+      "explanation": "將 `display: flex` 設在 `.toolbar`，兩個 button 就是它的直接 flex items，會在同一個 Flex 格式中排列。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C16-Q007",
+      "skillId": "C16",
+      "difficulty": "beginner",
+      "questionType": "主軸方向判讀",
+      "prompt": "以下 Flex 容器預設為橫向排列。要讓導覽項目改成由上往下排列，應調整什麼？",
+      "codeSnippet": ".nav-list { display: flex; flex-direction: column; }",
+      "choices": [
+        "flex-direction: column，將主軸改為垂直方向。",
+        "align-items: column，將主軸改為垂直方向。",
+        "justify-content: column，將主軸改為垂直方向。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。flex-direction 決定主軸，column 使項目沿垂直主軸排列。",
+        "align-items 接受對齊方式，不用 column 指定主軸方向。",
+        "justify-content 控制主軸上的分布，不決定主軸方向。"
+      ],
+      "explanation": "Flex 預設主軸為 row。`flex-direction: column` 把主軸改成垂直方向，項目就依序由上往下排列。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C16-Q008",
+      "skillId": "C16",
+      "difficulty": "intermediate",
+      "questionType": "flex-basis 判讀",
+      "prompt": "卡片列使用 Flex，設計希望每張卡先以 18rem 作為主軸基準尺寸，再依可用空間伸縮。以下哪個屬性直接設定這個基準？",
+      "codeSnippet": ".card { flex-basis: 18rem; flex-grow: 1; }",
+      "choices": [
+        "flex-basis，指定項目在主軸上的初始尺寸基準。",
+        "align-items，指定每張卡的主軸初始寬度。",
+        "gap，指定單張卡片的內容寬度。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。flex-basis 設定 flex item 在主軸方向的基準尺寸，之後還可能依伸縮規則調整。",
+        "align-items 控制交叉軸對齊，不設定主軸尺寸。",
+        "gap 設定項目之間的間距，不設定卡片寬度。"
+      ],
+      "explanation": "`flex-basis: 18rem` 是 Flex 項目主軸尺寸的起始基準。`flex-grow: 1` 允許卡片再依容器剩餘空間伸展。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C16-Q009",
+      "skillId": "C16",
+      "difficulty": "intermediate",
+      "questionType": "主軸依方向判斷",
+      "prompt": "導覽容器改成 column 後，`justify-content: center` 將項目沿哪個方向置中？",
+      "codeSnippet": ".nav { display: flex; flex-direction: column; justify-content: center; }",
+      "choices": [
+        "沿垂直主軸置中，因為 column 的主軸是垂直方向。",
+        "沿水平交叉軸置中，因為 justify-content 永遠控制水平軸。",
+        "讓容器本身在頁面水平置中。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。justify-content 對齊主軸；column 將主軸設為垂直方向。",
+        "主軸不固定為水平，會隨 flex-direction 改變。",
+        "justify-content 分配容器內 flex items，不是移動容器本身。"
+      ],
+      "explanation": "Flex 的主軸由 flex-direction 決定。此處為 column，因此 `justify-content: center` 會沿垂直主軸排列項目至中央。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C16-Q010",
+      "skillId": "C16",
+      "difficulty": "advanced",
+      "questionType": "Flex 壓縮除錯",
+      "prompt": "卡片列縮窄時，操作按鈕被壓得太小，但卡片內容可改為捲動查看。要讓按鈕維持自身基準寬度，應先調整哪個 flex 行為？",
+      "codeSnippet": ".actions { display: flex; }\n.actions button { flex: 0 1 10rem; }",
+      "choices": [
+        "將按鈕的 flex-shrink 設為 0，例如 `flex: 0 0 10rem`，再處理容器溢出方式。",
+        "將 flex-grow 設為 1，這會禁止按鈕縮小。",
+        "將 align-items 設為 nowrap，這會保留主軸尺寸。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。flex-shrink:0 可阻止項目因空間不足而縮小，但仍需規劃狹窄容器的溢出或換行。",
+        "flex-grow 控制剩餘空間時的伸展，不會禁止 shrink。",
+        "nowrap 是 flex-wrap 的值，不是 align-items 的值，也不會單獨鎖定尺寸。"
+      ],
+      "explanation": "簡寫 `flex: 0 1 10rem` 的第二個值表示允許縮小。改成 `flex: 0 0 10rem` 讓按鈕保留 10rem 基準寬度，再依設計決定容器如何換行或捲動。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C17-Q006",
+      "skillId": "C17",
+      "difficulty": "beginner",
+      "questionType": "flex-wrap 判讀",
+      "prompt": "卡片在窄容器中不能被壓到太窄，空間不足時應移到下一行。哪個 Flex 設定允許換行？",
+      "codeSnippet": ".cards { display: flex; flex-wrap: wrap; }",
+      "choices": [
+        "flex-wrap: wrap，讓 flex items 在需要時排到下一行。",
+        "flex-direction: wrap，讓主軸自動改成多行。",
+        "align-items: wrap，讓卡片換到下一行。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。flex-wrap 控制 flex items 是否能換到多條 flex lines。",
+        "flex-direction 指定 row 或 column 等方向，沒有 wrap 這個值。",
+        "align-items 控制交叉軸對齊，不負責換行。"
+      ],
+      "explanation": "預設 flex-wrap 是 nowrap。改為 `wrap` 後，主軸空間不足時，卡片可以排到下一條 flex line，而不必一直擠在同一行。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C17-Q007",
+      "skillId": "C17",
+      "difficulty": "beginner",
+      "questionType": "nowrap 行為",
+      "prompt": "工具列要求所有操作按鈕保持在同一行，窄視窗時由外層提供水平捲動。工具列應使用哪個 flex-wrap 值？",
+      "codeSnippet": ".toolbar { display: flex; overflow-x: auto; }",
+      "choices": [
+        "nowrap，避免 flex items 自動換到下一行。",
+        "wrap，保證所有按鈕留在同一行。",
+        "column，因為它是 flex-wrap 的單行值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。nowrap 讓 flex items 留在同一條 flex line，容器可用 overflow-x 提供水平捲動。",
+        "wrap 允許空間不足時移至下一行。",
+        "column 是 flex-direction 的方向值，不是 flex-wrap 值。"
+      ],
+      "explanation": "`flex-wrap: nowrap` 使按鈕維持一行；當總寬超出工具列時，`overflow-x: auto` 可讓使用者水平捲動查看。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C17-Q008",
+      "skillId": "C17",
+      "difficulty": "intermediate",
+      "questionType": "換行後尺寸分析",
+      "prompt": "卡片列啟用 wrap 後，卡片還是縮得很窄才換行。設定每張卡最小寬度 16rem，讓它達到最小值後再換行，哪個方向合理？",
+      "codeSnippet": ".cards { display: flex; flex-wrap: wrap; }\n.card { flex: 1 1 12rem; }",
+      "choices": [
+        "設定 `.card { min-width: 16rem; }`，讓卡片不可縮到此寬度以下。",
+        "把 flex-wrap 改成 nowrap，卡片就會在最小值換行。",
+        "將 gap 設為 16rem，讓每張卡最小寬度自動變大。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。min-width 設定實際下限；當容器無法容納下一張至少 16rem 的卡片時，flex-wrap 會將它排到下一行。",
+        "nowrap 不會換行，可能讓項目溢出或繼續縮小。",
+        "gap 是項目間距，不是卡片最小寬度。"
+      ],
+      "explanation": "目前 flex-basis 是 12rem，允許卡片縮小。設定 `min-width: 16rem` 才能保證卡片不窄於 16rem；空間不足時，`flex-wrap: wrap` 會將卡片排到下一行。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C17-Q009",
+      "skillId": "C17",
+      "difficulty": "intermediate",
+      "questionType": "多行交叉軸空間",
+      "prompt": "Flex 容器有多條換行後的 flex lines，團隊希望調整這些行在容器交叉軸上的整體分布。應檢查哪個屬性？",
+      "codeSnippet": ".cards { display: flex; flex-wrap: wrap; height: 24rem; }",
+      "choices": [
+        "align-content，控制多條 flex lines 在交叉軸上的分布。",
+        "align-items，只控制每條 line 內每個項目的主軸位置。",
+        "justify-self，控制所有 flex lines 在主軸的換行順序。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。當有多條 flex lines 且容器交叉軸有可分配空間時，align-content 控制 lines 的整體分布。",
+        "align-items 對齊 flex items，不是多條 flex lines 的整體分布屬性。",
+        "justify-self 不負責 Flex 多行的換行順序。"
+      ],
+      "explanation": "`flex-wrap: wrap` 產生多條 flex lines，固定高度也可能留下交叉軸空間。此時 `align-content` 可控制各行在交叉軸上的整體分布。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C17-Q010",
+      "skillId": "C17",
+      "difficulty": "advanced",
+      "questionType": "Flex 響應式驗收",
+      "prompt": "桌面版三張卡片同列，手機版每張卡至少 17rem 並可換行。QA 發現手機仍出現水平溢出。哪個檢查最能先定位問題？",
+      "codeSnippet": ".cards { display: flex; flex-wrap: wrap; }\n.card { flex: 1 1 17rem; }",
+      "choices": [
+        "量測父容器可用寬度、卡片 min-width／padding／border 和 gap，確認它們是否使單行最小總寬超出容器。",
+        "只將 flex-wrap 改為 wrap，因為該宣告會自動消除所有子元素溢出。",
+        "把卡片 flex-grow 設為 10，確保窄螢幕內容不超出。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。換行取決於 flex items 的外部尺寸及容器可用主軸空間，需把基準寬度、內距、邊框與 gap 一起量測。",
+        "wrap 只允許項目形成新行，無法處理子內容或固定最小寬度造成的內部溢出。",
+        "grow 分配剩餘空間，不會修正內容超出卡片或容器的原因。"
+      ],
+      "explanation": "wrap 已啟用，但每張卡的基準尺寸還會加上其盒模型尺寸和 gap。先用開發者工具檢查父層可用寬度與卡片實際外寬，才能判斷溢出來自最小尺寸、內距、邊框還是子內容。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C18-Q006",
+      "skillId": "C18",
+      "difficulty": "beginner",
+      "questionType": "justify-content 判讀",
+      "prompt": "水平排列的 Flex 導覽項目需要沿主軸平均分散，兩端項目貼近容器邊緣。哪個值符合？",
+      "codeSnippet": ".nav { display: flex; justify-content: space-between; }",
+      "choices": [
+        "space-between，首尾項目在主軸兩端，中間空間分配在項目之間。",
+        "align-items: space-between，沿主軸分散項目。",
+        "flex-wrap: space-between，讓每個項目固定在兩端。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。justify-content 控制主軸分布，space-between 將剩餘空間放在項目間，首尾靠兩端。",
+        "align-items 控制交叉軸對齊，且 space-between 不是其對齊值。",
+        "flex-wrap 控制是否換行，不負責空間分布。"
+      ],
+      "explanation": "容器預設 row 主軸為水平。`justify-content: space-between` 將首尾項目推到主軸兩端，再把剩餘空間分布於項目之間。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C18-Q007",
+      "skillId": "C18",
+      "difficulty": "beginner",
+      "questionType": "align-items 判讀",
+      "prompt": "水平 Flex 列中，圖示和文字高度不同，需沿垂直交叉軸置中。應使用哪個宣告？",
+      "codeSnippet": ".item { display: flex; align-items: center; }",
+      "choices": [
+        "align-items: center，將子項目沿交叉軸置中。",
+        "justify-content: center，永遠只會沿垂直軸置中。",
+        "align-self: space-between，平均分配父層高度。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。row 方向下交叉軸為垂直方向，align-items: center 對齊 flex items。",
+        "justify-content 對齊主軸，且其方向會隨 flex-direction 改變。",
+        "align-self 控制單一項目的交叉軸對齊，space-between 不是它的值。"
+      ],
+      "explanation": "row Flex 容器的主軸是水平、交叉軸是垂直。`align-items: center` 讓圖示和文字項目在交叉軸中央對齊。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C18-Q008",
+      "skillId": "C18",
+      "difficulty": "intermediate",
+      "questionType": "主軸交叉軸區分",
+      "prompt": "Flex 容器使用 `flex-direction: column`。要讓項目在水平方向置中，哪個屬性與值通常符合？",
+      "codeSnippet": ".stack { display: flex; flex-direction: column; }",
+      "choices": [
+        "align-items: center，因為 column 的交叉軸是水平。",
+        "justify-content: center，因為它永遠控制水平交叉軸。",
+        "flex-wrap: center，因為它設定交叉軸對齊。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。column 的主軸垂直，交叉軸水平；align-items 控制交叉軸對齊。",
+        "justify-content 控制主軸，column 下主軸是垂直方向。",
+        "flex-wrap 控制換行，不接受 center 作為對齊值。"
+      ],
+      "explanation": "改為 column 後，主軸垂直，交叉軸水平。`align-items: center` 因而將項目沿水平方向置中。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C18-Q009",
+      "skillId": "C18",
+      "difficulty": "intermediate",
+      "questionType": "gap 與外距比較",
+      "prompt": "卡片列中的相鄰項目需要一致間距，不應替容器邊緣額外加空白。哪種作法最直接？",
+      "codeSnippet": ".cards { display: flex; }",
+      "choices": [
+        "在容器設定 `gap`，只建立 flex items 之間的間距。",
+        "替每張卡片加相同 margin，包含最外側卡片與容器的空間。",
+        "用 text-indent 設定卡片之間的距離。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。gap 在 flex items 之間建立間距，不會額外加在容器外緣。",
+        "每個項目的 margin 也會出現在最外側卡片旁，除非另外處理邊緣。",
+        "text-indent 控制文字首行縮排，不控制 flex items 間距。"
+      ],
+      "explanation": "Flex 容器的 `gap` 專門設定項目間距，適合保持卡片之間一致距離，同時避免像每張卡片 margin 那樣在容器兩端留下額外外距。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C18-Q010",
+      "skillId": "C18",
+      "difficulty": "advanced",
+      "questionType": "單項對齊修正",
+      "prompt": "表單欄位列中的所有標籤都需靠頂對齊，只有送出按鈕要沿交叉軸靠底。哪種設定可只改按鈕？",
+      "codeSnippet": ".form-row { display: flex; align-items: flex-start; }\n.form-row button { /* 待補 */ }",
+      "choices": [
+        "在按鈕設定 `align-self: flex-end`，覆寫它自己的交叉軸對齊。",
+        "把容器 `justify-content` 設為 flex-end，單獨移動按鈕到底部。",
+        "在按鈕設 `gap: flex-end`，調整按鈕交叉軸位置。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。align-self 可為單一 flex item 覆寫容器的 align-items，將按鈕移到交叉軸末端。",
+        "justify-content 會影響整個容器所有項目的主軸分布，不是單項交叉軸覆寫。",
+        "gap 設定項目間距，不接受 flex-end 作為對齊值。"
+      ],
+      "explanation": "容器的 align-items 讓所有子項目靠交叉軸起點。只需讓按鈕靠底時，可用 `align-self: flex-end` 覆寫該按鈕的交叉軸對齊。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

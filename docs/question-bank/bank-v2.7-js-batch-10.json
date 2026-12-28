@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J28-J30",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J28-Q006",
+      "skillId": "J28",
+      "difficulty": "beginner",
+      "questionType": "click 事件",
+      "prompt": "頁面上已有 id=\"save\" 的按鈕。使用者點擊時才要執行 handleSave，應如何註冊事件？",
+      "codeSnippet": "const button = document.querySelector(\"#save\");\nfunction handleSave() { console.log(\"saved\"); }",
+      "choices": [
+        "button.addEventListener(\"click\", handleSave);",
+        "button.addEventListener(\"click\", handleSave());",
+        "button.click = handleSave;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。傳入函式參照，瀏覽器在 click 事件發生時呼叫它。",
+        "handleSave() 會在註冊時立即執行，傳入的是其回傳值。",
+        "這不是註冊事件監聽器的方式。"
+      ],
+      "explanation": "addEventListener 接收事件名稱與事件處理函式。不要加括號呼叫函式，否則註冊時就會執行。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J28-Q007",
+      "skillId": "J28",
+      "difficulty": "beginner",
+      "questionType": "多個監聽器",
+      "prompt": "同一個按鈕先後註冊兩個 click listener，使用者點一次通常會怎樣？",
+      "codeSnippet": "button.addEventListener(\"click\", saveDraft);\nbutton.addEventListener(\"click\", updateLabel);",
+      "choices": [
+        "只執行最後註冊的 updateLabel。",
+        "兩個監聽器都會依序處理該次 click。",
+        "第二次 addEventListener 會拋出錯誤。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "addEventListener 不會像設定 onclick 屬性一樣取代前一個 listener。",
+        "正確。兩個 listener 都會收到該事件，通常按註冊順序呼叫。",
+        "同一元素可註冊多個 listener。"
+      ],
+      "explanation": "addEventListener 可在同一元素和事件類型上註冊多個監聽器，不會自動移除先前的 listener。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J28-Q008",
+      "skillId": "J28",
+      "difficulty": "beginner",
+      "questionType": "input 與 change",
+      "prompt": "搜尋欄需要在使用者每次輸入時即更新結果，應監聽哪個事件？",
+      "codeSnippet": "const search = document.querySelector(\"#search\");",
+      "choices": [
+        "search.addEventListener(\"input\", updateResults);",
+        "search.addEventListener(\"submit\", updateResults);",
+        "search.addEventListener(\"load\", updateResults);"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。input 會在欄位值因使用者操作改變時觸發，適合即時搜尋。",
+        "submit 通常由表單提交時觸發，不會代表每次文字輸入。",
+        "load 不是文字輸入欄位每次輸入時的事件。"
+      ],
+      "explanation": "input 事件會隨欄位值變化觸發。搜尋更新若需等待使用者完成編輯，也可評估 change 或防抖處理。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J28-Q009",
+      "skillId": "J28",
+      "difficulty": "intermediate",
+      "questionType": "事件物件",
+      "prompt": "要取得使用者剛選取的下拉選項值，event 是 change listener 收到的參數。哪段正確？",
+      "codeSnippet": "select.addEventListener(\"change\", (event) => { /* ... */ });",
+      "choices": [
+        "const value = event.target.value;",
+        "const value = event.value.target;",
+        "const value = select.textContent;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。事件目標是觸發 change 的 select，可讀取其 value。",
+        "事件物件的 target 屬性在前，value 屬於目標表單欄位。",
+        "textContent 是元素文字，不一定是表單欄位目前選取值。"
+      ],
+      "explanation": "change 事件處理函式收到 event，event.target 指向觸發事件的 select，value 是目前選取值。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J28-Q010",
+      "skillId": "J28",
+      "difficulty": "intermediate",
+      "questionType": "移除 listener",
+      "prompt": "元件卸載時要移除先前註冊的 click listener。哪種寫法可成功移除？",
+      "codeSnippet": "function onClick() { save(); }\nbutton.addEventListener(\"click\", onClick);",
+      "choices": [
+        "button.removeEventListener(\"click\", () => save());",
+        "button.removeEventListener(\"click\", onClick);",
+        "button.removeEventListener(\"onClick\", onClick);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "新建立的箭頭函式是不同函式參照，無法移除先前的 onClick。",
+        "正確。移除時使用相同元素、事件名稱與函式參照。",
+        "事件名稱應為 click，不含 on 前綴。"
+      ],
+      "explanation": "removeEventListener 必須收到註冊時使用的同一個函式參照和事件名稱，因此要保留 onClick 參照。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J29-Q006",
+      "skillId": "J29",
+      "difficulty": "beginner",
+      "questionType": "submit 預設行為",
+      "prompt": "表單欄位已通過原生驗證，且 form 設有一般的 action 和 method。submit listener 沒有呼叫 preventDefault；按下送出後會怎樣？",
+      "codeSnippet": "form.addEventListener(\"submit\", (event) => {\n  console.log(\"checking\");\n});",
+      "choices": [
+        "只執行 log，永遠不會送出表單。",
+        "listener 執行後，瀏覽器仍會依 form 的 action 和 method 執行預設提交。",
+        "瀏覽器會自動呼叫 preventDefault。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "若要阻止預設提交，需明確呼叫 preventDefault。",
+        "正確。未取消預設行為時，表單通過驗證後瀏覽器仍依 action 和 method 提交資料。",
+        "瀏覽器不會因註冊 listener 而自動取消預設行為。"
+      ],
+      "explanation": "submit listener 執行不會自動取消預設行為。題目已說明欄位通過驗證且表單有 action 和 method，因此未呼叫 preventDefault 時，瀏覽器仍會依表單設定提交。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J29-Q007",
+      "skillId": "J29",
+      "difficulty": "beginner",
+      "questionType": "阻止頁面導覽",
+      "prompt": "表單由 JavaScript 驗證後透過 fetch 送出，驗證時要避免瀏覽器重新載入頁面。應做什麼？",
+      "codeSnippet": "form.addEventListener(\"submit\", (event) => { /* validation */ });",
+      "choices": [
+        "在 submit listener 中呼叫 event.preventDefault()。",
+        "在 submit listener 中呼叫 event.stopPropagation() 取代所有預設行為。",
+        "把表單改成沒有 name 屬性。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。preventDefault 取消表單預設提交，程式可接手後續流程。",
+        "stopPropagation 停止事件傳播，並不會取消瀏覽器預設提交。",
+        "name 不控制表單是否預設送出。"
+      ],
+      "explanation": "在 submit 事件處理函式中呼叫 preventDefault，才能取消預設導覽並由 JavaScript 驗證和送出。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J29-Q008",
+      "skillId": "J29",
+      "difficulty": "beginner",
+      "questionType": "驗證欄位值",
+      "prompt": "表單送出時，要讀取 name=\"email\" 欄位目前輸入值。哪段程式正確？",
+      "codeSnippet": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n});",
+      "choices": [
+        "const email = event.target.elements.email.value;",
+        "const email = event.value.target.elements;",
+        "const email = form.textContent;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。submit event 的 target 是表單，可透過 elements 取得具名欄位及其 value。",
+        "屬性存取順序錯誤，event 沒有這個 value.target 路徑。",
+        "表單文字內容不等於 input 的目前 value。"
+      ],
+      "explanation": "submit 事件的 target 指向表單。透過表單 elements 集合讀取 email 欄位，再取其 value。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J29-Q009",
+      "skillId": "J29",
+      "difficulty": "intermediate",
+      "questionType": "避免重複送出",
+      "prompt": "表單送出後要以 fetch 儲存資料。避免連點重複請求，且請求失敗時仍要恢復按鈕，較合適的流程是什麼？",
+      "codeSnippet": "form.addEventListener(\"submit\", async (event) => {\n  event.preventDefault();\n  // send request\n});",
+      "choices": [
+        "送出前停用按鈕，等待請求完成後在 finally 區塊恢復按鈕。",
+        "等待請求成功才停用按鈕，失敗時保持停用。",
+        "另加 click listener 發出第二個請求，確認第一個請求有送到。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。送出開始即阻止連續操作，finally 則在成功或失敗後都會執行，可恢復按鈕。",
+        "請求期間按鈕仍可連點，失敗後也無法再試。",
+        "第二個 listener 會再送出請求，反而增加重複寫入的風險。"
+      ],
+      "explanation": "在開始請求時進入送出中狀態並停用按鈕，完成後於 finally 恢復。這能降低同一頁面上的連點重送；若建立資料不可重複，伺服器也應提供冪等處理。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J29-Q010",
+      "skillId": "J29",
+      "difficulty": "intermediate",
+      "questionType": "驗證與回饋",
+      "prompt": "Email 欄位驗證失敗時，哪項介面處理最能讓使用者知道如何修正？",
+      "codeSnippet": "const email = form.elements.email;",
+      "choices": [
+        "只把欄位框線改紅色。",
+        "顯示明確錯誤文字、將訊息與欄位關聯，並保留輸入內容。",
+        "清空整張表單且不顯示原因。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "只改顏色沒有說明失敗原因，也可能讓部分使用者無法辨識。",
+        "正確。清楚文字指出問題，關聯欄位並保留輸入可協助修正。",
+        "清空資料增加使用者負擔，也沒有解釋錯誤。"
+      ],
+      "explanation": "驗證失敗應保留已輸入內容並提供文字說明，讓錯誤資訊可被看見和辨識；必要時以 aria-describedby 關聯欄位與提示。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "WCAG-COLOR"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J30-Q006",
+      "skillId": "J30",
+      "difficulty": "beginner",
+      "questionType": "更新單筆 UI",
+      "prompt": "任務清單中 changedId 對應的任務已存在。checkbox 變更後，如何只更新該筆資料的 done 狀態？",
+      "codeSnippet": "const task = tasks.find((item) => item.id === changedId);\nconst isDone = checkbox.checked;",
+      "choices": [
+        "task.done = isDone;",
+        "tasks.forEach((item) => { item.done = isDone; });",
+        "tasks = tasks.map((item) => ({ ...item, done: checkbox.checked }));"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。task 已由 changedId 找到，將 done 設成該 checkbox 的目前值，只改動目標任務。",
+        "這會把清單中每個任務都設成同一個勾選狀態。",
+        "這會建立新陣列，但把每個任務都改成同一狀態，沒有只更新 changedId 對應項目。"
+      ],
+      "explanation": "find 先用 changedId 找到對應任務；checkbox.checked 是這次操作後的布林值。將它指定給該 task.done，只更新目標資料。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J30-Q007",
+      "skillId": "J30",
+      "difficulty": "beginner",
+      "questionType": "新增後刪除",
+      "prompt": "使用者新增一筆任務後立刻按刪除。哪個識別方式最能避免刪錯項目？",
+      "codeSnippet": "const tasks = [{ id: \"t1\", title: \"Docs\" }, { id: \"t2\", title: \"Test\" }];",
+      "choices": [
+        "以任務 id 找到並移除對應資料與 DOM 節點。",
+        "刪除目前列表中的第一個 li，不管使用者按哪個按鈕。",
+        "以任務標題長度作為刪除依據。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。穩定 id 可將事件來源對應到正確資料列。",
+        "列表排序或點擊位置不同時，第一項可能不是目標任務。",
+        "標題長度不是唯一可靠識別值。"
+      ],
+      "explanation": "為每筆資料使用穩定 id，刪除時由按鈕取得該 id，再移除對應資料和 DOM。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J30-Q008",
+      "skillId": "J30",
+      "difficulty": "beginner",
+      "questionType": "事件目標與委派",
+      "prompt": "動態新增的每列任務都有刪除按鈕。清單容器使用 click delegation 時，應從事件中找出哪個按鈕？",
+      "codeSnippet": "list.addEventListener(\"click\", (event) => { /* ... */ });",
+      "choices": [
+        "event.currentTarget，因為它一定是被點擊的按鈕。",
+        "event.target.closest(\"[data-action=delete]\")，並檢查結果是否存在。",
+        "document.querySelector(\"button\")，取頁面第一個按鈕。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "currentTarget 是 listener 所在的 list 容器，不是按鈕本身。",
+        "正確。target 是實際點擊目標，closest 可找到祖先上的刪除按鈕，並需驗證是否找到。",
+        "全文件第一個 button 可能與這次點擊無關。"
+      ],
+      "explanation": "事件委派的 listener 掛在 list 上。由 event.target 往上找 data-action 按鈕，確認存在後再處理其資料 id。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J30-Q009",
+      "skillId": "J30",
+      "difficulty": "intermediate",
+      "questionType": "同步資料與畫面",
+      "prompt": "刪除任務後，畫面移除了 li，但下次重新 render 又出現該任務。最可能漏了什麼？",
+      "codeSnippet": "let tasks = [{ id: \"t1\", title: \"Review\" }];",
+      "choices": [
+        "只移除 DOM，沒有從 tasks 資料來源移除該項。",
+        "從 tasks 移除後仍 render，所以資料一定會恢復。",
+        "更新 CSS display 就能永久刪除資料。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。render 依 tasks 重新產生畫面，資料仍存在就會再次顯示。",
+        "若資料已移除且 render 依該資料來源，該項不應再出現。",
+        "CSS 只控制顯示，不能刪除資料。"
+      ],
+      "explanation": "若畫面由 tasks 狀態 render，刪除必須先更新資料，再更新 DOM。只移除節點會在下次 render 時被重建。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J30-Q010",
+      "skillId": "J30",
+      "difficulty": "intermediate",
+      "questionType": "防止重複綁定",
+      "prompt": "切換頁籤時 init 每次都執行，點一次儲存卻觸發多次。以下程式每次呼叫 init 都建立新的匿名函式；原因和修正方式是什麼？",
+      "codeSnippet": "function init() {\n  saveButton.addEventListener(\"click\", () => save());\n}",
+      "choices": [
+        "每次 init 都註冊新的函式物件；讓 init 只執行一次，或保存該函式參照以便清理。",
+        "只要每次建立的箭頭函式程式碼相同，瀏覽器就會視為同一 listener；重新命名 save 即可。",
+        "click 事件固定派送兩次；改用較小的按鈕即可。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。每次執行箭頭函式運算式都會建立新的函式參照，重複 init 會新增多個 listener。",
+        "即使函式內容相同，每次執行箭頭函式運算式仍會建立新的函式物件；重新命名 save 不會移除舊 listener。",
+        "一次使用者 click 不會因此固定派送兩次，按鈕大小也不影響監聽器數量。"
+      ],
+      "explanation": "init 每執行一次都產生新的箭頭函式，因此瀏覽器把它們視為不同 listener。應避免重複初始化，或把 handler 存在變數中，並以同一參照移除。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

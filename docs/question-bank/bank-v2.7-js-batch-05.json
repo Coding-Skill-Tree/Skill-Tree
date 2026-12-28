@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J13-J15",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J13-Q006",
+      "skillId": "J13",
+      "difficulty": "beginner",
+      "questionType": "函式呼叫時機",
+      "prompt": "下方程式會輸出什麼？",
+      "codeSnippet": "function showNotice() {\n  console.log('已儲存');\n}\nconsole.log('開始');",
+      "choices": [
+        "只輸出「開始」，因為尚未呼叫 showNotice。",
+        "先輸出「已儲存」，再輸出「開始」，函式宣告會立即執行。",
+        "依序輸出「開始」和「已儲存」。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。函式宣告定義可重複使用的行為，但需要呼叫函式才會執行內容。",
+        "宣告函式不會立即執行函式主體。",
+        "程式沒有呼叫 showNotice，因此只會執行外層的 console.log。"
+      ],
+      "explanation": "`function showNotice()` 只建立函式。由於程式沒有執行 `showNotice()`，函式內的「已儲存」不會輸出；外層只輸出「開始」。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J13-Q007",
+      "skillId": "J13",
+      "difficulty": "beginner",
+      "questionType": "重用函式",
+      "prompt": "需要在兩個不同事件處理器中顯示相同的成功通知。哪種做法可重用同一段行為？",
+      "codeSnippet": "function showSavedMessage() {\n  statusElement.textContent = '已儲存';\n}",
+      "choices": [
+        "在兩個事件處理器需要時呼叫 `showSavedMessage()`。",
+        "只寫函式宣告，瀏覽器會在每個事件後自動執行。",
+        "把函式名稱放進 CSS class，元素就會自行呼叫。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。呼叫同一函式可重用其通知更新行為。",
+        "函式宣告本身不會註冊事件，也不會自動執行。",
+        "CSS class 用於樣式或 DOM 選取，不會呼叫 JavaScript 函式。"
+      ],
+      "explanation": "在需要顯示成功訊息的兩個事件處理器中呼叫 `showSavedMessage()`，可共用一份更新狀態文字的邏輯。函式定義與事件註冊仍需由程式明確完成。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J13-Q008",
+      "skillId": "J13",
+      "difficulty": "intermediate",
+      "questionType": "宣告與執行區分",
+      "prompt": "函式宣告已載入，但頁面載入時沒有更新通知。使用者按下儲存後才需顯示通知，哪個處理方式符合？",
+      "codeSnippet": "function notifySaved() {\n  statusElement.textContent = '儲存完成';\n}\n// 儲存按鈕事件尚未連接",
+      "choices": [
+        "在儲存按鈕的成功事件處理器中呼叫 notifySaved。",
+        "把 notifySaved 的名稱改成大寫，函式就會自動在按鈕點擊時執行。",
+        "在函式宣告後加分號，便會立即註冊按鈕事件。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。函式需在儲存成功事件發生時由事件處理器呼叫。",
+        "大小寫命名不會建立事件綁定或呼叫時機。",
+        "分號結束宣告，不會註冊事件。"
+      ],
+      "explanation": "函式宣告只定義更新通知的行為。要在儲存成功後執行，需將 `notifySaved()` 放在成功事件處理器的適當位置。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J13-Q009",
+      "skillId": "J13",
+      "difficulty": "intermediate",
+      "questionType": "函式單一職責協作",
+      "prompt": "兩個表單都要用相同方式顯示錯誤訊息，但欄位和訊息不同。哪種函式設計最方便兩處共用？",
+      "codeSnippet": "function showFieldError(field, message) {\n  field.textContent = message;\n  field.hidden = false;\n}",
+      "choices": [
+        "兩個表單各自呼叫 showFieldError，傳入對應的錯誤元素和訊息。",
+        "把兩個表單的元素都寫死在函式中，不提供任何參數。",
+        "複製兩份函式並分別改寫呈現邏輯。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。參數讓呼叫端提供各自的錯誤元素與訊息，函式共用相同呈現行為。",
+        "寫死元素會讓函式綁定特定表單，降低重用性。",
+        "複製兩份邏輯會增加同步修正的成本。"
+      ],
+      "explanation": "`field` 和 `message` 是函式需要的輸入。兩個表單把自己的錯誤元素與文字傳入後，可以共用隱藏狀態切換和訊息顯示邏輯。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J13-Q010",
+      "skillId": "J13",
+      "difficulty": "advanced",
+      "questionType": "函式抽取審查",
+      "prompt": "PR 將重複的價格格式化邏輯抽成函式，但函式只在原本程式位置執行一次。reviewer 要確認它是否真正可重用，應優先檢查什麼？",
+      "codeSnippet": "function formatPrice(amount) {\n  return new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD' }).format(amount);\n}",
+      "choices": [
+        "確認呼叫端會在不同價格資料處呼叫 formatPrice，並處理回傳字串。",
+        "確認函式名稱在每個呼叫處都改成不同拼法。",
+        "移除 return，格式化結果便會自動寫入頁面。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。重用來自多處呼叫函式並提供不同輸入，呼叫端再使用回傳的格式化字串。",
+        "改名會使呼叫端找不到相同函式，降低重用而非提高重用。",
+        "沒有 return 就不會將格式化結果交回呼叫端，函式也不會自動更新 DOM。"
+      ],
+      "explanation": "函式接收 amount 並回傳格式化結果。要確認抽取有實際效益，需檢查不同金額的呼叫端是否使用同一函式，並把回傳字串放到需要顯示的位置。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J14-Q006",
+      "skillId": "J14",
+      "difficulty": "beginner",
+      "questionType": "parameter 與 argument",
+      "prompt": "在 `greet('Ava')` 中，哪個是 parameter，哪個是 argument？",
+      "codeSnippet": "function greet(name) {\n  return `你好，${name}`;\n}\ngreet('Ava');",
+      "choices": [
+        "name 是 parameter；呼叫時傳入的 'Ava' 是 argument。",
+        "'Ava' 是 parameter；name 是 argument。",
+        "greet 是 argument；return 是 parameter。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。parameter 是函式定義中的佔位名稱，argument 是呼叫時實際傳入的值。",
+        "兩者角色倒置，name 出現在定義中，'Ava' 出現在呼叫中。",
+        "greet 是函式名稱，return 是控制流程語法。"
+      ],
+      "explanation": "函式定義中的 `name` 是 parameter，呼叫 `greet('Ava')` 時提供的字串 `'Ava'` 是 argument，會在函式內對應給 name。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J14-Q007",
+      "skillId": "J14",
+      "difficulty": "beginner",
+      "questionType": "return 值",
+      "prompt": "呼叫 `calculateTotal(10, 2)` 後，result 的值是多少？",
+      "codeSnippet": "function calculateTotal(price, quantity) {\n  return price * quantity;\n}\nconst result = calculateTotal(10, 2);",
+      "choices": [
+        "20，函式將兩個 argument 指派給參數後回傳乘積。",
+        "12，函式內所有數值一律相加。",
+        "undefined，return 不能把結果交回呼叫端。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。price 為 10、quantity 為 2，函式回傳 10 × 2 = 20。",
+        "程式使用乘法運算子，不是加法。",
+        "return 會將後面的運算值交回呼叫端。"
+      ],
+      "explanation": "呼叫時 10 和 2 分別對應 price 和 quantity。函式計算乘積並 return 20，因此 result 取得數字 20。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J14-Q008",
+      "skillId": "J14",
+      "difficulty": "intermediate",
+      "questionType": "參數預設值",
+      "prompt": "未提供第二個參數時，函式會將多少數量加到購物車？",
+      "codeSnippet": "function addItems(currentCount, amount = 1) {\n  return currentCount + amount;\n}\nconst result = addItems(4);",
+      "choices": [
+        "5，未傳入 amount 時使用預設值 1。",
+        "4，第二個參數會自動複製第一個參數。",
+        "NaN，所有缺少的引數都會導致數值運算失敗。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。amount 未提供，使用預設值 1，4 + 1 得到 5。",
+        "預設參數不會複製另一個引數。",
+        "題目明確提供了預設值，因此 amount 不是 undefined。"
+      ],
+      "explanation": "呼叫只傳入 currentCount 的 4，amount 使用預設值 1。`4 + 1` 的結果為 5，並由函式回傳。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J14-Q009",
+      "skillId": "J14",
+      "difficulty": "intermediate",
+      "questionType": "return 與副作用",
+      "prompt": "呼叫端需要先取得字串是否含有 @ 的檢查結果，再自行顯示提示。哪個函式設計會把結果交回呼叫端？",
+      "codeSnippet": "function containsAtSign(value) {\n  return value.includes('@');\n}",
+      "choices": [
+        "return boolean 結果，呼叫端可用它決定後續提示或送出流程。",
+        "只在函式內 console.log，呼叫端就會自動取得 true 或 false。",
+        "不寫 return，JavaScript 會把最後一行原始碼自動回傳。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。return 將 includes 的 boolean 結果交回呼叫端。",
+        "主控台輸出不會成為函式回傳值。",
+        "沒有 return 的函式回傳 undefined，不會自動回傳最後一行結果。"
+      ],
+      "explanation": "`includes('@')` 回傳 boolean，return 將它交回 `containsAtSign()` 的呼叫端。這項檢查只確認字串是否含有 @，不代表已完整驗證電子郵件格式。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J14-Q010",
+      "skillId": "J14",
+      "difficulty": "advanced",
+      "questionType": "參數命名與呼叫契約",
+      "prompt": "PR 新增運費函式，但呼叫時參數容易混淆。哪種介面最能讓呼叫端看出每個 argument 的用途？",
+      "codeSnippet": "function shippingCost({ weightKg, zone }) {\n  // 計算運費\n}\nshippingCost({ weightKg: 2, zone: 'north' });",
+      "choices": [
+        "使用具名物件參數，例如 `shippingCost({ weightKg: 2, zone: 'north' })`，在呼叫處明示欄位用途與單位。",
+        "把參數名稱改成 a、b，並隨機交換 argument 順序。",
+        "刪除參數，讓函式從全域變數猜測包裹重量和目的地。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。具名物件參數讓呼叫處直接標出重量和區域，weightKg 也明示單位，比依賴位置順序容易審查。",
+        "短名稱和不一致順序使呼叫難以審查。",
+        "隱藏依賴全域狀態會讓函式更難測試及重用。"
+      ],
+      "explanation": "使用物件傳入 `weightKg` 和 `zone`，呼叫處可直接看出每個值代表什麼；欄位名也表明重量單位。函式定義與呼叫應維持一致的介面契約。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J15-Q006",
+      "skillId": "J15",
+      "difficulty": "beginner",
+      "questionType": "區塊作用域",
+      "prompt": "執行最後一行時會發生什麼？",
+      "codeSnippet": "if (true) {\n  const message = '完成';\n}\nconsole.log(message);",
+      "choices": [
+        "發生 ReferenceError，message 只在 if 區塊中可見。",
+        "輸出「完成」，const 會自動變成全域變數。",
+        "輸出 undefined，區塊結束會把 message 清成 undefined。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。const 是區塊作用域綁定，if 區塊外沒有可用的 message。",
+        "const 不會自動成為全域綁定。",
+        "區塊結束不會把區塊內變數轉成 undefined；外部存取是未定義識別字。"
+      ],
+      "explanation": "`message` 在 if 大括號內用 const 宣告，只能在該區塊存取。最後一行位於區塊外，因此讀取時會發生 ReferenceError。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J15-Q007",
+      "skillId": "J15",
+      "difficulty": "beginner",
+      "questionType": "函式作用域",
+      "prompt": "為何 `token` 在函式外無法讀取？",
+      "codeSnippet": "function createSession() {\n  const token = 'abc';\n}\nconsole.log(token);",
+      "choices": [
+        "token 在函式內宣告，作用域限制在 createSession 函式中。",
+        "函式執行時會自動刪除全域所有字串。",
+        "const 只可用於數字和布林值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。函式內的區域綁定在函式外不可見。",
+        "函式不會自動刪除全域資料。",
+        "const 可綁定字串、數字、物件等多種值。"
+      ],
+      "explanation": "`token` 在 `createSession` 函式主體內宣告，是函式內的區域綁定。函式外的 console.log 無法存取它。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J15-Q008",
+      "skillId": "J15",
+      "difficulty": "intermediate",
+      "questionType": "區塊內重新宣告",
+      "prompt": "在區塊中宣告同名 let，不會改變區塊外的值。最後輸出什麼？",
+      "codeSnippet": "let mode = 'light';\nif (true) {\n  let mode = 'dark';\n  console.log(mode);\n}\nconsole.log(mode);",
+      "choices": [
+        "先輸出 dark，再輸出 light。",
+        "兩次都輸出 dark，內層宣告會覆寫外層綁定。",
+        "第二次輸出會因重複宣告而出錯。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。內層 let 建立不同的區塊綁定，兩次輸出分別讀取各自作用域的 mode。",
+        "區塊內外的 let 是不同綁定，內層不會覆寫外層。",
+        "let 可在巢狀區塊建立遮蔽外層名稱的區域綁定。"
+      ],
+      "explanation": "if 區塊內的 `let mode = 'dark'` 建立內層綁定，因此先輸出 dark。離開區塊後，外層 mode 仍是 light，第二次輸出 light。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J15-Q009",
+      "skillId": "J15",
+      "difficulty": "intermediate",
+      "questionType": "var 函式作用域",
+      "prompt": "以下程式最後會輸出什麼？",
+      "codeSnippet": "function getStatus() {\n  if (true) {\n    var status = 'ready';\n  }\n  return status;\n}\nconsole.log(getStatus());",
+      "choices": [
+        "ready，var 在函式內可從 if 區塊外讀取。",
+        "ReferenceError，var 只在 if 區塊內可見。",
+        "ready 會自動成為 window.status。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。var 具有函式作用域，在同一函式的 if 區塊外可讀取。",
+        "這是 let 和 const 的區塊作用域特性，不是 var 的作用域。",
+        "函式內的區域 var 不會因此自動成為 window 屬性。"
+      ],
+      "explanation": "`status` 以 var 在函式內宣告，作用域延伸到整個函式主體。離開 if 區塊後仍可讀取，getStatus 回傳字串 `ready`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J15-Q010",
+      "skillId": "J15",
+      "difficulty": "advanced",
+      "questionType": "全域綁定審查",
+      "prompt": "團隊將共用設定值放進 ES module 檔案頂層 `const`，另一個 module 無法用 `window.apiBase` 讀取。哪個解釋和修正方向正確？",
+      "codeSnippet": "// config.js (ES module)\nconst apiBase = '/api';",
+      "choices": [
+        "module 頂層 const 是 module scope；若要供其他 module 使用，應 export 並在呼叫處 import。",
+        "所有頂層 const 都會自動成為 window 屬性，讀不到表示瀏覽器故障。",
+        "將 const 改成 var 就一定會成為 window.apiBase。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ES module 有自己的作用域，透過 export/import 明確分享綁定。",
+        "module 頂層綁定不會自動成為 window 屬性。",
+        "module 中的頂層 var 也不等同傳統 script 對全域物件的屬性建立方式。"
+      ],
+      "explanation": "ES module 有 module scope，頂層 `const apiBase` 不會自動掛到 window。應在 config.js export 該設定，並由其他 module import，明確建立依賴關係。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

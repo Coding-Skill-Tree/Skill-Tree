@@ -1,0 +1,412 @@
+{
+  "category": "CSS",
+  "batch": "C10-C12",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C10-Q006",
+      "skillId": "C10",
+      "difficulty": "beginner",
+      "questionType": "內容樣式分離",
+      "prompt": "卡片標題和內文已寫在 HTML 中，PR 要調整卡片外觀。哪個修改符合內容與樣式分工？",
+      "codeSnippet": "<article class=\"course-card\">\n  <h2>CSS 基礎</h2>\n  <p>學習選擇器與盒模型</p>\n</article>",
+      "choices": [
+        "在 CSS 中以 `.course-card` 設定背景、間距和字體樣式。",
+        "把標題文字改成 CSS 的 `content`，移除 HTML 內容。",
+        "在每個字元後加空格，讓 HTML 自行呈現卡片間距。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。HTML 保留內容結構，CSS 透過 class  selector 管理卡片的視覺呈現。",
+        "一般內容標題應留在 HTML，CSS content 不適合取代頁面主要內容。",
+        "空格改變文字內容，不能穩定控制卡片版面。"
+      ],
+      "explanation": "這個元件的標題和段落已由 HTML 提供。樣式需求應在 CSS 裡選取 `.course-card`，設定背景、內距或字體，保留可讀的內容結構。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C10-Q007",
+      "skillId": "C10",
+      "difficulty": "beginner",
+      "questionType": "class 作為樣式介面",
+      "prompt": "同一種通知卡會出現在多個頁面，且內容文字各不相同。如何讓它們共用同一套視覺樣式？",
+      "codeSnippet": "<aside class=\"notice-card\">帳號已更新</aside>\n<aside class=\"notice-card\">請確認電子郵件</aside>",
+      "choices": [
+        "在 CSS 用 `.notice-card` 選取兩個元素，內容仍由各自 HTML 文字提供。",
+        "用第一個通知的完整文字當 CSS 選擇器。",
+        "替兩段文字加上相同 id，讓 id 可在多個元素重複使用。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。共用 class 能把呈現樣式套用到多個元素，同時保留不同的 HTML 內容。",
+        "內容文字會改變，不適合作為可重用樣式的選取依據。",
+        "id 應在文件中唯一，重複使用會造成識別和選取歧義。"
+      ],
+      "explanation": "兩個 aside 共用 `notice-card` class，因此同一條 `.notice-card` CSS 規則可以套用相同樣式，而各自的通知文字仍由 HTML 保留。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C10-Q008",
+      "skillId": "C10",
+      "difficulty": "intermediate",
+      "questionType": "內容與裝飾責任",
+      "prompt": "卡片左側要有一條不承載資訊的裝飾線。哪種作法較能保留內容和裝飾的責任分工？",
+      "codeSnippet": "<article class=\"tip-card\">\n  <h2>提交前檢查</h2>\n  <p>確認表單欄位都有標籤。</p>\n</article>",
+      "choices": [
+        "用 `.tip-card` 的 border 或 pseudo-element 畫裝飾線，文字仍保留在 HTML。",
+        "把裝飾線寫成一段文字放進 h2，並用 CSS 把字縮到看不見。",
+        "用 CSS content 替換 h2 和 p，讓卡片只剩樣式。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。純裝飾可由 border 或偽元素呈現，不會取代卡片中的實際資訊。",
+        "把不可見文字混入標題會污染內容和輔助科技讀取結果。",
+        "CSS 裝飾不應取代標題與說明等重要內容。"
+      ],
+      "explanation": "裝飾線沒有需傳達的內容，可用 border 或偽元素繪製。標題「提交前檢查」和說明仍由 HTML 提供，讓文件內容保持完整。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C10-Q009",
+      "skillId": "C10",
+      "difficulty": "intermediate",
+      "questionType": "元件樣式審查",
+      "prompt": "PR 將所有通知卡片的相同 CSS 宣告複製到每個元素的 style 屬性。後續要統一調整色彩和間距，哪個改法最便於維護？",
+      "codeSnippet": "<aside style=\"background:#eef; padding:16px\">更新完成</aside>\n<aside style=\"background:#eef; padding:16px\">需要重新登入</aside>",
+      "choices": [
+        "抽成共用 class，在 CSS 集中設定背景和 padding。",
+        "為每張卡片建立不同 class，並複製相同宣告到各自規則。",
+        "把所有 CSS 值加進通知文字，交由 HTML 空白控制樣式。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。共用 class 集中管理重複樣式，日後調整只需修改一處。",
+        "分散重複宣告會讓統一變更更容易漏改。",
+        "文字空白不能可靠管理背景色或內距。"
+      ],
+      "explanation": "兩張通知卡使用相同背景與內距，適合共用 class 並在 CSS 集中維護。這樣改色或調整間距時，不必逐一搜尋多個 inline style。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C10-Q010",
+      "skillId": "C10",
+      "difficulty": "advanced",
+      "questionType": "樣式變更影響範圍",
+      "prompt": "團隊要讓所有 `.button` 元件的圓角一致，但不改變按鈕文字和操作。哪個 PR 方案最符合需求且影響範圍清楚？",
+      "codeSnippet": "<button class=\"button button-primary\">儲存</button>\n<button class=\"button button-secondary\">取消</button>",
+      "choices": [
+        "新增或修改 `.button { border-radius: ... }`，並檢查 primary 與 secondary 的外觀。",
+        "把按鈕標籤改成帶有圓角文字的圖片。",
+        "在每個按鈕文字前後加入括號，模擬圓角。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。共用 `.button` 規則可以統一兩種按鈕的圓角，文字和原生按鈕操作保持不變。",
+        "圖片會取代可選取文字和可調整的 CSS 外觀，並帶來替代文字需求。",
+        "括號只改變文字，不會建立按鈕邊角外觀。"
+      ],
+      "explanation": "兩個按鈕都具有 `button` class，可在共用規則中統一設定 border-radius。按鈕標籤和操作不需修改，仍由原生 button 元素及其 HTML 文字提供。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C11-Q006",
+      "skillId": "C11",
+      "difficulty": "beginner",
+      "questionType": "content-box 寬度計算",
+      "prompt": "預設 `box-sizing: content-box` 下，元素設定 `width: 200px` 和左右各 20px padding，未設 border。其外部總寬度是多少？",
+      "codeSnippet": ".panel { width: 200px; padding: 0 20px; }",
+      "choices": [
+        "240px，因為 width 不包含左右 padding。",
+        "200px，因為 width 會包含所有 padding。",
+        "220px，因為只計算一側 padding。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。content-box 的 200px 是內容寬度，外部寬度再加左右 40px padding。",
+        "這是 border-box 的計算方式，題目明示為 content-box。",
+        "左右兩側 padding 都要計入外部寬度。"
+      ],
+      "explanation": "content-box 將 `width: 200px` 用於內容區。左右 padding 各 20px，外部總寬度是 200 + 20 + 20 = 240px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C11-Q007",
+      "skillId": "C11",
+      "difficulty": "beginner",
+      "questionType": "border-box 判讀",
+      "prompt": "設定 `box-sizing: border-box` 後，以下元素的 border 外緣總寬度是多少？",
+      "codeSnippet": ".field { box-sizing: border-box; width: 240px; padding: 12px; border: 2px solid; }",
+      "choices": [
+        "240px，padding 和 border 都包含在指定 width 內。",
+        "268px，左右 padding 和 border 仍加在 width 外。",
+        "252px，只將左右 border 包含在 width 內。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。border-box 的 width 包含內容、左右 padding 及左右 border。",
+        "這會按 content-box 的方式額外加上內距與邊框。",
+        "border-box 也會把 padding 包含在指定寬度內。"
+      ],
+      "explanation": "`border-box` 讓指定的 240px 包含內容、左右 12px padding 和左右 2px border。內容區會在總寬度內縮小，元素外寬仍是 240px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C11-Q008",
+      "skillId": "C11",
+      "difficulty": "intermediate",
+      "questionType": "邊框盒模型計算",
+      "prompt": "按鈕使用 border-box。宣告寬度 180px，左右 padding 各 16px，左右 border 各 1px。內容區寬度是多少？",
+      "codeSnippet": ".button { box-sizing: border-box; width: 180px; padding-inline: 16px; border: 1px solid; }",
+      "choices": [
+        "146px。",
+        "180px。",
+        "212px。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。內容區 = 180 - 16 - 16 - 1 - 1 = 146px。",
+        "180px 是包含 padding 和 border 的外部總寬度。",
+        "這是把 padding 和 border 加到寬度外的結果，與 border-box 不符。"
+      ],
+      "explanation": "border-box 的 180px 包含所有盒子內部區域。扣掉 32px 左右 padding 和 2px 左右 border，剩餘內容寬度為 146px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C11-Q009",
+      "skillId": "C11",
+      "difficulty": "intermediate",
+      "questionType": "margin 與盒模型",
+      "prompt": "以下卡片指定 `box-sizing: border-box`。若計算相鄰卡片的外部佔位總寬度，哪項也必須計入？",
+      "codeSnippet": ".card { box-sizing: border-box; width: 300px; margin-inline: 12px; }",
+      "choices": [
+        "左右各 12px margin，因為 margin 在 border 外。",
+        "padding，因為 border-box 會把 margin 包進 width。",
+        "outline，因為 outline 會自動增加盒模型寬度。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。margin 位於 border 外，因此左右 margin 也會佔用排版空間。",
+        "border-box 將內容、padding 和 border 算入 width，不包含 margin。",
+        "outline 通常不參與盒模型尺寸，也不取代 margin 的空間計算。"
+      ],
+      "explanation": "`box-sizing: border-box` 只把內容、padding 和 border 納入 300px。左右 margin 各 12px 位於邊框外，因此單張卡片的外部佔位為 324px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C11-Q010",
+      "skillId": "C11",
+      "difficulty": "advanced",
+      "questionType": "表單欄位溢出除錯",
+      "prompt": "表單欄位設定為父層寬度的 100%，但加入 padding 和 border 後溢出容器。若設計要求欄位外寬仍等於容器可用寬度，哪個修正直接符合盒模型原因？",
+      "codeSnippet": "input { width: 100%; padding: 12px; border: 1px solid #888; }",
+      "choices": [
+        "加入 `box-sizing: border-box`，讓 padding 與 border 納入 100% 寬度。",
+        "再加 `width: 100vw`，讓欄位寬度依視窗計算。",
+        "把 padding 加倍，抵消 border 導致的溢出。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。預設 content-box 會在 100% 內容寬度外加 padding 和 border；border-box 將它們包含在 100% 內。",
+        "100vw 依視窗計算，可能比父層更寬，不符合容器寬度需求。",
+        "增加 padding 會讓 content-box 外部寬度更大。"
+      ],
+      "explanation": "預設 content-box 把 100% 用作內容寬度，左右 padding 和 border 會再加到外側，造成溢出。改為 border-box 後，這些尺寸被包含在 100% 中。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C12-Q006",
+      "skillId": "C12",
+      "difficulty": "beginner",
+      "questionType": "block 行為判讀",
+      "prompt": "兩個區塊標籤要各自另起一行。未受其他版面規則覆寫時，哪個 display 值符合？",
+      "codeSnippet": "<span class=\"label\">姓名</span>\n<span class=\"label\">電子郵件</span>",
+      "choices": [
+        "`display: block`，讓每個 span 以區塊盒排列。",
+        "`display: inline`，讓每個 span 強制另起一行。",
+        "`display: none`，保留可見的兩個標籤。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。block 盒通常從新的一行開始，後續區塊也排在下一行。",
+        "inline 元素會參與行內排版，不會因該值強制各佔一行。",
+        "display:none 會讓元素不參與版面配置，也不顯示。"
+      ],
+      "explanation": "將每個標籤設為 `display: block`，它們就會各自形成區塊並另起一行。HTML 標籤仍是 span，這項修改改變的是 CSS 排版方式。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C12-Q007",
+      "skillId": "C12",
+      "difficulty": "beginner",
+      "questionType": "inline-block 行為",
+      "prompt": "導覽項目需維持同一行排列，同時可設定寬度和上下 padding。哪個 display 值最符合？",
+      "codeSnippet": "<a class=\"nav-item\" href=\"/courses\">課程</a>\n<a class=\"nav-item\" href=\"/about\">關於</a>",
+      "choices": [
+        "`inline-block`，維持行內排列並允許設定盒子尺寸。",
+        "`block`，維持行內排列並忽略上下尺寸。",
+        "`inline`，保證 width 和 height 都會生效。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。inline-block 可參與行內排列，同時允許設定寬度、內距等盒子尺寸。",
+        "block 通常會另起一行，不符合保持同一行的需求。",
+        "inline 元素一般不以 width 和 height 控制行內盒子尺寸。"
+      ],
+      "explanation": "`inline-block` 讓連結仍能與其他項目同一行排版，並可設定寬度和上下 padding。連結仍保有 anchor 的導覽功能。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C12-Q008",
+      "skillId": "C12",
+      "difficulty": "intermediate",
+      "questionType": "display none 影響",
+      "prompt": "表單提交成功後，確認訊息需從畫面和版面中移除。下列宣告套用後會如何？",
+      "codeSnippet": ".success-message { display: none; }",
+      "choices": [
+        "訊息不顯示，也不佔用版面配置空間。",
+        "訊息看不見，但仍保留原本的版面空間。",
+        "訊息變透明，但仍可被看見和操作。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。display:none 會讓元素不產生參與版面的盒子。",
+        "這描述更接近 visibility:hidden，其版面空間仍會保留。",
+        "透明度效果不是 display:none 的行為。"
+      ],
+      "explanation": "`display: none` 會使整個訊息元素不顯示，也不佔據文件流中的版面空間。若需求是隱藏內容但保留空位，才需要考慮其他可見性方式。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C12-Q009",
+      "skillId": "C12",
+      "difficulty": "intermediate",
+      "questionType": "visibility 版面比較",
+      "prompt": "切換提示文字可見性時，版面其他元素不應移動，也不需讓提示文字可見。哪個宣告會隱藏文字並保留原本佔位？",
+      "codeSnippet": ".hint { visibility: hidden; }",
+      "choices": [
+        "`visibility: hidden`，元素不可見但保留版面佔位。",
+        "`display: none`，元素不顯示且不保留佔位。",
+        "`opacity: 0`，元素完全退出版面。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。visibility:hidden 讓元素不可見，原有位置仍留在版面中。",
+        "display:none 會移除版面盒，可能使後續內容移動。",
+        "opacity:0 令元素透明，但它通常仍保留版面空間，也可能仍可互動。"
+      ],
+      "explanation": "`visibility: hidden` 隱藏提示文字，但保留 `.hint` 原本佔用的空間，因此其他元素不會因它消失而重新排列。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C12-Q010",
+      "skillId": "C12",
+      "difficulty": "advanced",
+      "questionType": "互動狀態與版面選擇",
+      "prompt": "桌面版導覽列要在窄螢幕時收起，避免空項目留下空白；展開後連結需要重新出現在版面中。哪種控制方式符合這項視覺需求？",
+      "codeSnippet": ".nav--collapsed .nav-links { display: none; }\n.nav-links { display: flex; }",
+      "choices": [
+        "切換 `nav--collapsed` class，讓收合狀態使用 display:none，展開時恢復 flex。",
+        "收合時設 `visibility: hidden`，因為它會移除空白位置。",
+        "收合時設 `opacity: 0`，因為透明度會讓連結退出版面。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。收合規則移除連結區的版面盒，移除 class 後一般規則恢復 flex 排列。",
+        "visibility:hidden 會保留連結原本的空間，不符合移除空白的需求。",
+        "opacity:0 讓元素透明，但通常仍佔據原本的版面並可能保持可互動。"
+      ],
+      "explanation": "收合時套用 `.nav--collapsed`，連結區 `display:none`，因此不顯示也不佔空間。展開時移除狀態 class，`.nav-links` 的 flex 排列重新生效。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}
