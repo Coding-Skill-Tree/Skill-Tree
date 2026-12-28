@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J16-J18",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J16-Q006",
+      "skillId": "J16",
+      "difficulty": "beginner",
+      "questionType": "箭頭函式呼叫",
+      "prompt": "執行後 total 是多少？",
+      "codeSnippet": "const addTax = (price) => price * 1.05;\nconst total = addTax(100);",
+      "choices": [
+        "105，單一表達式箭頭函式會隱含回傳運算結果。",
+        "undefined，箭頭函式沒有大括號就不能執行。",
+        "100，函式不會回傳乘法結果。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。沒有大括號的單一表達式主體會隱含回傳 100 × 1.05。",
+        "箭頭函式可以用表達式主體，不需大括號。",
+        "主體中的乘法結果會隱含回傳。"
+      ],
+      "explanation": "`(price) => price * 1.05` 使用表達式主體，會隱含回傳乘法結果。呼叫時 price 為 100，因此 total 為 105。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J16-Q007",
+      "skillId": "J16",
+      "difficulty": "beginner",
+      "questionType": "大括號主體回傳",
+      "prompt": "為什麼 `result` 是 undefined？",
+      "codeSnippet": "const getLabel = () => {\n  '已完成';\n};\nconst result = getLabel();",
+      "choices": [
+        "使用大括號主體時沒有 return，函式呼叫因此回傳 undefined。",
+        "箭頭函式不能回傳字串。",
+        "const 變數不能接收函式回傳值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。大括號表示函式主體區塊，需明確寫 return 才會回傳值。",
+        "箭頭函式可回傳字串，需使用表達式主體或 return。",
+        "const 可以綁定函式回傳值。"
+      ],
+      "explanation": "箭頭函式使用大括號主體時不會隱含回傳最後一行。加上 `return '已完成';` 後，result 才會取得該字串。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J16-Q008",
+      "skillId": "J16",
+      "difficulty": "intermediate",
+      "questionType": "事件 callback 回傳",
+      "prompt": "按鈕事件處理器使用下方箭頭函式。點擊時會回傳什麼值給事件系統？",
+      "codeSnippet": "button.addEventListener('click', () => {\n  saveForm();\n});",
+      "choices": [
+        "沒有明確回傳值，函式回傳 undefined；saveForm 的呼叫仍會執行。",
+        "saveForm 函式的回傳值會自動由箭頭函式回傳。",
+        "箭頭函式會隱含回傳大括號內最後一行。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。大括號主體沒有 return，因此 callback 回傳 undefined；主體中的 saveForm 仍會執行。",
+        "大括號主體不會自動回傳最後表達式的值。",
+        "隱含回傳適用於沒有大括號的表達式主體。"
+      ],
+      "explanation": "點擊時 callback 會呼叫 `saveForm()`。但 callback 使用大括號且沒有 return，所以 callback 本身回傳 undefined。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J16-Q009",
+      "skillId": "J16",
+      "difficulty": "intermediate",
+      "questionType": "物件字面值回傳",
+      "prompt": "箭頭函式需要直接回傳物件 `{ id: 7 }`。哪種寫法能避免大括號被當成函式主體？",
+      "codeSnippet": "const createItem = () => /* 在此補上 */;",
+      "choices": [
+        "`({ id: 7 })`，用小括號將物件字面值包起來。",
+        "`{ id: 7 }`，大括號一定會被當成物件回傳。",
+        "`return { id: 7 }`，放在箭頭符號後且不使用函式主體。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。表達式主體的物件字面值需用小括號包住，明確表示它是要回傳的表達式。",
+        "緊接箭頭的大括號會被解析為函式主體區塊。",
+        "return 必須位於大括號函式主體內，不能直接放在箭頭表達式主體位置。"
+      ],
+      "explanation": "`const createItem = () => ({ id: 7 });` 用小括號將物件字面值包起來，讓箭頭函式將它視為表達式並隱含回傳。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J16-Q010",
+      "skillId": "J16",
+      "difficulty": "advanced",
+      "questionType": "箭頭函式回傳值審查",
+      "prompt": "PR 將驗證 callback 改成箭頭函式後，呼叫端拿到 undefined。哪個差異最可能造成回歸？",
+      "codeSnippet": "// 原本：function isValid(value) { return value.length > 0; }\nconst isValid = (value) => { value.length > 0; };",
+      "choices": [
+        "新版使用大括號主體但省略 return，應改成表達式主體或明確 return。",
+        "箭頭函式不能接收參數，因此 value 沒有傳入。",
+        "length 只可用在函式宣告中，箭頭函式不能讀取。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。大括號主體不會隱含回傳，需補 `return value.length > 0;`。",
+        "箭頭函式可接收參數，這裡 value 會正常綁定。",
+        "length 可在多種值上讀取，與函式語法形式無關。"
+      ],
+      "explanation": "新版函式進入大括號主體後沒有 return，表達式只被計算並丟棄。改成 `value => value.length > 0`，或在區塊內明確寫 return，就能恢復布林回傳值。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J17-Q006",
+      "skillId": "J17",
+      "difficulty": "beginner",
+      "questionType": "ReferenceError 判讀",
+      "prompt": "主控台顯示 `ReferenceError: userName is not defined`。這代表什麼？",
+      "codeSnippet": "console.log(userName);",
+      "choices": [
+        "程式讀取了目前作用域中沒有可用綁定的 userName。",
+        "userName 的值是 null，但 JavaScript 禁止輸出 null。",
+        "userName 是物件，但不支援 console.log。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ReferenceError 表示程式找不到該識別字的綁定。",
+        "null 是已存在的值，讀取 null 變數本身不會產生這個未定義識別字錯誤。",
+        "console.log 可輸出物件，錯誤指出的是找不到綁定。"
+      ],
+      "explanation": "程式執行到 userName 時，作用域中沒有同名宣告或可用綁定，因此拋出 ReferenceError。檢查拼字、宣告位置和作用域。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J17-Q007",
+      "skillId": "J17",
+      "difficulty": "beginner",
+      "questionType": "SyntaxError 判讀",
+      "prompt": "瀏覽器載入腳本時出現 `SyntaxError: Unexpected token ')'`。最直接要檢查哪裡？",
+      "codeSnippet": "const total = (price + tax));",
+      "choices": [
+        "檢查多出的右括號或其他不符合 JavaScript 語法的標點。",
+        "檢查 total 是否為 undefined，所有 undefined 都會造成 SyntaxError。",
+        "檢查 price 是否為物件，物件不能參與加法。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。此行在表達式後多出一個右括號，造成語法無法解析。",
+        "undefined 是執行時值，不會單獨使這段語法無效。",
+        "不同值參與加法可能有執行結果或錯誤，但不是這個多餘括號的語法原因。"
+      ],
+      "explanation": "這一行的括號數量不匹配，`(price + tax)` 後多了一個 `)`。SyntaxError 發生在程式解析階段，需先修正語法才能執行。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J17-Q008",
+      "skillId": "J17",
+      "difficulty": "intermediate",
+      "questionType": "TypeError 判讀",
+      "prompt": "點擊儲存後出現 `TypeError: Cannot read properties of null (reading 'value')`。最可能是哪項原因？",
+      "codeSnippet": "const email = document.querySelector('#email');\nconst value = email.value;",
+      "choices": [
+        "querySelector 沒找到符合的元素，email 是 null，接著讀取它的 value 失敗。",
+        "email 是未宣告變數，因此一定是 ReferenceError。",
+        "value 是保留字，不能用作 DOM 屬性。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。找不到 selector 對應元素時 querySelector 回傳 null，讀取 null.value 會拋出 TypeError。",
+        "email 已宣告並取得 querySelector 的回傳值。",
+        "value 是可用的 DOM 屬性名稱，不是這裡的錯誤原因。"
+      ],
+      "explanation": "`querySelector('#email')` 回傳 null 表示目前 DOM 找不到該元素。讀取 `email.value` 時對 null 執行不支援的屬性操作，因此出現 TypeError。檢查 selector 和執行時機。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J17-Q009",
+      "skillId": "J17",
+      "difficulty": "intermediate",
+      "questionType": "DevTools 堆疊追蹤",
+      "prompt": "部署後只有部分頁面點擊按鈕會出錯。DevTools 堆疊追蹤指出 `renderMenu` 的第 42 行。最有效的下一步是什麼？",
+      "codeSnippet": "TypeError at renderMenu (menu.js:42)\nCannot read properties of undefined (reading 'label')",
+      "choices": [
+        "查看該行使用的資料來源和呼叫路徑，再比對失敗頁面是否缺少 label 欄位。",
+        "先在整個專案加入 try/catch 並忽略所有錯誤。",
+        "只改變按鈕顏色，讓錯誤訊息不再出現。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。堆疊位置和錯誤屬性指出要追查的變數、呼叫資料和失敗頁面差異。",
+        "忽略錯誤會掩蓋根因，仍無法正常呈現選單。",
+        "CSS 不會修正讀取 undefined.label 的資料錯誤。"
+      ],
+      "explanation": "先在 renderMenu 第 42 行查看讀取 label 的變數，沿堆疊回查呼叫端資料，再比較失敗頁面是否沒有提供該欄位。這能確認是資料契約或分支處理問題。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "MDN-DEVTOOLS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J17-Q010",
+      "skillId": "J17",
+      "difficulty": "advanced",
+      "questionType": "錯誤分類與修復",
+      "prompt": "功能測試遇到兩個錯誤：A 是 `Unexpected token`；B 是 `Cannot set properties of null`。哪組分類與排查順序正確？",
+      "codeSnippet": "A: const ready = true }\nB: document.querySelector('#status').textContent = '完成';",
+      "choices": [
+        "A 是 SyntaxError，先修語法；B 是 TypeError，檢查 selector 是否找到元素及程式執行時機。",
+        "A 是 ReferenceError，B 是 SyntaxError，兩者都只需新增分號。",
+        "A 是 TypeError，B 是 ReferenceError，兩者都只需重啟瀏覽器。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。A 有不合法的括號結構；B 對 null 設屬性，需檢查 DOM 元素是否存在。",
+        "A 並非找不到識別字，B 也不是語法解析錯誤；加分號無法解決根因。",
+        "錯誤分類對調，而且重啟瀏覽器不會修正程式碼和 selector。"
+      ],
+      "explanation": "A 的右大括號沒有對應語法結構，屬於 SyntaxError，需先讓程式成功解析。B 的 selector 回傳 null，對其設定 textContent 會造成 TypeError，需確認元素存在和執行時機。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J18-Q006",
+      "skillId": "J18",
+      "difficulty": "beginner",
+      "questionType": "重複邏輯抽取",
+      "prompt": "兩個頁面都需要把價格顯示成兩位小數。哪種方式最能避免兩份格式邏輯日後不一致？",
+      "codeSnippet": "// page A 和 page B 都有相同的價格格式化程式",
+      "choices": [
+        "抽成一個接受金額並回傳格式化字串的函式，兩頁共用它。",
+        "保留兩份程式，將其中一份加上不同空格。",
+        "把格式結果寫死成文字，所有金額都顯示相同值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。相同邏輯集中在一個有明確輸入和回傳值的函式，兩個頁面共用呼叫。",
+        "空格差異不會減少邏輯重複，更新仍需改兩處。",
+        "寫死結果無法格式化變動的價格資料。"
+      ],
+      "explanation": "將格式化邏輯抽成 `formatPrice(amount)`，接受金額並回傳字串。兩個頁面呼叫同一函式，未來調整小數位數時只需改一處。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J18-Q007",
+      "skillId": "J18",
+      "difficulty": "beginner",
+      "questionType": "明確輸入與輸出",
+      "prompt": "下列 `double` 函式的輸入和回傳值分別是什麼？",
+      "codeSnippet": "function double(value) {\n  return value * 2;\n}\nconst result = double(6);",
+      "choices": [
+        "輸入是 argument 6，回傳數字 12。",
+        "輸入是 result，回傳函式名稱 double。",
+        "輸入是 12，回傳 argument 6。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。6 傳入 value，函式回傳 value × 2，即 12。",
+        "result 是呼叫端接收回傳值的變數，double 是函式名稱。",
+        "參數 value 接收 6，回傳值是計算後的 12。"
+      ],
+      "explanation": "呼叫時傳入 argument 6，函式內的參數 value 取得 6，`return value * 2` 回傳數字 12，最後由 result 接收。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J18-Q008",
+      "skillId": "J18",
+      "difficulty": "intermediate",
+      "questionType": "副作用與純結果",
+      "prompt": "預覽計算需要取得折扣後金額，但呼叫端應負責更新畫面。哪種函式介面最清楚地把計算和 DOM 更新分開？",
+      "codeSnippet": "function discountedPrice(price, rate) {\n  // 計算折扣後金額\n}",
+      "choices": [
+        "函式回傳計算結果；呼叫端再把結果寫入畫面元素。",
+        "函式直接查詢所有頁面元素並更新文字，呼叫端不需傳資料。",
+        "函式修改全域 price，並假設所有頁面都使用同一個變數。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。函式專注依參數計算並回傳金額，呼叫端決定如何呈現。",
+        "直接存取多個 DOM 元素會綁定特定頁面，降低重用性。",
+        "依賴全域狀態會使函式行為難以測試和重用。"
+      ],
+      "explanation": "讓 `discountedPrice(price, rate)` 回傳計算金額，呼叫端可決定更新哪個預覽元素。這分開了數值計算和畫面副作用，也更容易單獨測試函式。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J18-Q009",
+      "skillId": "J18",
+      "difficulty": "intermediate",
+      "questionType": "共用驗證工具",
+      "prompt": "註冊表單和個人資料表單都要檢查電子郵件格式。哪種抽取方式較容易維護和測試？",
+      "codeSnippet": "// 兩個表單都重複相同 email 檢查",
+      "choices": [
+        "建立接受 email 字串並回傳 boolean 的共用函式，兩個表單都呼叫它。",
+        "讓共用函式直接提交兩個表單，忽略各表單的驗證結果。",
+        "複製兩份正規表示式，並故意使用不同名稱避免碰撞。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。明確的輸入和 boolean 回傳值可供兩處重用，也能針對函式獨立測試。",
+        "驗證和提交是不同責任，直接提交會讓函式副作用過多。",
+        "複製邏輯仍會分散維護，更新時容易產生不同結果。"
+      ],
+      "explanation": "將檢查抽成 `isValidEmail(email)`，回傳 true 或 false。兩個表單可共用同一驗證結果，再各自決定提示文字和提交流程。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J18-Q010",
+      "skillId": "J18",
+      "difficulty": "advanced",
+      "questionType": "函式抽取範圍審查",
+      "prompt": "PR 將多段程式合併成 `handleEverything()`，函式同時讀 DOM、驗證資料、呼叫 API 和顯示通知。reviewer 希望降低耦合，哪個重構方向較清楚？",
+      "codeSnippet": "function handleEverything() {\n  // 讀取欄位、驗證、送出請求、更新畫面\n}",
+      "choices": [
+        "拆成有明確輸入輸出的驗證／資料處理函式，並由事件處理流程協調 API 和畫面更新。",
+        "將更多頁面邏輯塞進 handleEverything，減少函式數量即可降低耦合。",
+        "把所有資料改成全域變數，函式就不需要明確輸入。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。拆分可測試的計算或驗證邏輯，並讓事件流程明確處理 I/O 和 DOM 副作用。",
+        "合併更多責任會增加函式依賴和測試複雜度。",
+        "全域狀態會隱藏依賴，通常使重用和測試更困難。"
+      ],
+      "explanation": "先將資料驗證和純計算抽成有明確參數、回傳值的函式。事件處理流程再協調讀取 DOM、API 請求與通知更新，讓每段責任和依賴更容易審查與測試。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

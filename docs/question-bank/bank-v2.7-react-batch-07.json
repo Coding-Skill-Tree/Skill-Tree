@@ -1,0 +1,397 @@
+{
+  "category": "React",
+  "batch": "R19-R21",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R19-Q006",
+      "skillId": "R19",
+      "difficulty": "beginner",
+      "questionType": "非同步狀態辨識",
+      "prompt": "搜尋請求尚未完成，items 初始值是空陣列。為何只用 items.length 判斷畫面狀態不夠？",
+      "codeSnippet": "const [items, setItems] = useState([]);",
+      "choices": [
+        "初始空陣列可能代表仍在載入，也可能代表查無資料，需另有 loading/error 等狀態區分。",
+        "空陣列只可能代表伺服器錯誤。",
+        "React 不能以陣列呈現清單。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。資料值本身無法分辨請求尚未完成與成功空結果。",
+        "空陣列是合法成功回應，不等於錯誤。",
+        "React 可以呈現 map 產生的陣列。"
+      ],
+      "explanation": "以明確 loading、error 和結果狀態區分請求流程。空陣列只代表目前沒有項目，不能自行判斷原因。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R19-Q007",
+      "skillId": "R19",
+      "difficulty": "beginner",
+      "questionType": "loading 完成",
+      "prompt": "fetch 成功或失敗時都要結束 loading。哪種結構最能確保收尾？",
+      "codeSnippet": "async function handleLoad() {\n  setLoading(true);\n  try {\n    await load();\n  } catch (error) {\n    setError(error);\n  } finally {\n    // finish loading here\n  }\n}",
+      "choices": [
+        "在 finally 中 setLoading(false)。",
+        "只在成功回應後 setLoading(false)。",
+        "把 setLoading(true) 放進 render。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。finally 在成功或錯誤處理後都會執行。",
+        "失敗時仍會保留 loading true。",
+        "render 中更新 state 會造成不必要更新或迴圈。"
+      ],
+      "explanation": "請求開始時開啟 loading，成功更新資料，錯誤更新錯誤狀態，finally 關閉 loading，讓所有路徑都完成收尾。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R19-Q008",
+      "skillId": "R19",
+      "difficulty": "beginner",
+      "questionType": "錯誤與空結果區別",
+      "prompt": "搜尋結果為空陣列且 HTTP status 成功，頁面應呈現什麼？",
+      "codeSnippet": "const response = await fetch(url);",
+      "choices": [
+        "empty 狀態，例如「沒有符合結果」，不應標成網路錯誤。",
+        "error 狀態，因為伺服器沒回傳項目。",
+        "loading 狀態，直到使用者重新整理。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。成功但無資料屬於空結果狀態。",
+        "空結果是合法回應，不代表請求失敗。",
+        "請求已完成，應結束 loading。"
+      ],
+      "explanation": "將成功空結果和請求錯誤分開處理，顯示清楚的 empty state，避免誤導使用者。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R19-Q009",
+      "skillId": "R19",
+      "difficulty": "intermediate",
+      "questionType": "狀態優先順序",
+      "prompt": "資料請求進行中時舊 items 仍存在。產品規格要求載入時不顯示舊資料。哪種呈現順序符合規格？",
+      "codeSnippet": "if (loading) return <Spinner />;",
+      "choices": [
+        "先依 loading 顯示 spinner，再處理 error，最後呈現成功資料或 empty state。",
+        "只要 items 非空就先顯示清單，忽略 loading。",
+        "同時顯示 spinner、error 和清單，不依狀態切換。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。loading 優先時不會呈現舊清單。",
+        "這會在載入新搜尋結果時繼續顯示過期資料，與規格不符。",
+        "同時顯示互斥狀態會使狀況難以理解。"
+      ],
+      "explanation": "依產品規格讓 loading 優先顯示 spinner，再呈現 error 或成功結果。若要保留舊資料需另定義 stale data 的視覺狀態。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R19-Q010",
+      "skillId": "R19",
+      "difficulty": "intermediate",
+      "questionType": "取消請求與錯誤 UI",
+      "prompt": "使用者離開頁面時 cleanup 中止 fetch，catch 收到 AbortError。錯誤 UI 應如何處理？",
+      "codeSnippet": "catch (error) {\n  if (error.name === \"AbortError\") {\n    // request was intentionally cancelled\n  }\n}",
+      "choices": [
+        "辨認為預期取消，不把它呈現成一般載入失敗。",
+        "顯示「伺服器故障」並要求使用者重試。",
+        "在 catch 內重新送出同一個已取消請求。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。使用者切頁等情況造成的 abort 通常是預期流程，不需當成一般錯誤。",
+        "取消請求不等於伺服器故障，錯誤提示會誤導。",
+        "元件已卸載或請求已取消時重試沒有合理目的。"
+      ],
+      "explanation": "切換頁面時 cleanup 中止請求是正常流程。辨認 AbortError 後不顯示一般錯誤訊息，也不要再更新已卸載元件的資料狀態。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R20-Q006",
+      "skillId": "R20",
+      "difficulty": "beginner",
+      "questionType": "搜尋狀態",
+      "prompt": "搜尋框 query 和 API 回傳結果的責任通常怎麼分？",
+      "codeSnippet": "const [query, setQuery] = useState(\"\");\nconst [results, setResults] = useState([]);\n// API response is stored in results",
+      "choices": [
+        "query state 保存使用者輸入，結果 state 保存成功回應資料，介面依請求狀態呈現。",
+        "只存結果，不追蹤目前搜尋字詞。",
+        "把 query 存在 DOM 的 placeholder 裡。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。輸入條件與回傳資料是不同狀態，並需處理 loading/error。",
+        "若不保留 query，難以顯示或重試目前搜尋條件。",
+        "placeholder 是提示文字，不是目前輸入資料來源。"
+      ],
+      "explanation": "搜尋介面至少要追蹤使用者輸入和結果資料，並根據載入、錯誤或空結果顯示適當狀態。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R20-Q007",
+      "skillId": "R20",
+      "difficulty": "beginner",
+      "questionType": "按鈕與表單搜尋",
+      "prompt": "搜尋欄位在 form 內按 Enter 要送出搜尋。使用哪個事件較適合涵蓋 Enter 與按鈕操作？",
+      "codeSnippet": "<form onSubmit={handleSearch}>\n  <input value={query} onChange={(event) => setQuery(event.target.value)} />\n  <button type=\"submit\">搜尋</button>\n</form>",
+      "choices": [
+        "form onSubmit handler，阻止預設導覽後以目前 query 執行搜尋。",
+        "只在搜尋按鈕上加 onClick。",
+        "在 input 上加 onMouseOver。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。form submit 可涵蓋 Enter 和提交按鈕操作。",
+        "只處理 click 可能漏掉按 Enter 提交的流程。",
+        "滑鼠移入不代表使用者送出搜尋。"
+      ],
+      "explanation": "以 form onSubmit 處理送出，能整合鍵盤 Enter 和提交按鈕，並在 handler 中使用目前 query。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R20-Q008",
+      "skillId": "R20",
+      "difficulty": "beginner",
+      "questionType": "搜尋空字詞",
+      "prompt": "產品規格指出 query 去除前後空白後若為空，不應送出 API。在哪裡適合檢查？",
+      "codeSnippet": "function handleSearch(event) {\n  event.preventDefault();\n  const normalizedQuery = query.trim();\n  // decide whether to call the API\n}",
+      "choices": [
+        "在 submit handler 中 preventDefault，trim query，為空時停止，否則送出請求。",
+        "每次 render 都送出請求，讓伺服器判斷空白。",
+        "只用 CSS 隱藏結果列表。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。事件 handler 可驗證使用者提交條件並決定是否呼叫 API。",
+        "這會產生不必要請求，且不符合提交意圖。",
+        "CSS 不會阻止請求或驗證輸入。"
+      ],
+      "explanation": "在提交邊界先取消預設導覽並正規化 query。空白查詢依規格停止請求，非空才執行搜尋。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R20-Q009",
+      "skillId": "R20",
+      "difficulty": "intermediate",
+      "questionType": "搜尋結果競態",
+      "prompt": "先查「cat」，再查「caterpillar」。較慢的 cat 回應最後抵達。避免舊結果覆蓋新結果的兩種可行策略為何？",
+      "codeSnippet": "",
+      "choices": [
+        "取消前次請求，或記錄請求序號並只接受最新序號結果。",
+        "永遠採用最後抵達的回應。",
+        "讓每個請求都更新畫面並把清單合併。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。依發起順序或取消狀態辨識過期回應。",
+        "完成順序不代表使用者最後輸入的搜尋條件。",
+        "合併不同 query 的結果會混淆回應所屬條件。"
+      ],
+      "explanation": "回應順序可能和請求順序不同。AbortController 或 request id 可避免過期回應覆蓋目前 query 的結果。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R20-Q010",
+      "skillId": "R20",
+      "difficulty": "intermediate",
+      "questionType": "搜尋回應與輸入值",
+      "prompt": "使用者仍在輸入時，不希望每個字元都送出昂貴 API。哪種方案能降低請求量並保留最新 query？",
+      "codeSnippet": "",
+      "choices": [
+        "在輸入停止一小段時間後再送請求，並取消或忽略前一個尚未完成的請求。",
+        "每個字元都同步送出請求，並假設回應依序抵達。",
+        "把 query 更新延遲到頁面卸載。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。debounce 減少連續輸入造成的請求，取消或忽略過期結果保證最新資料。",
+        "回應可能亂序，且會造成大量不必要請求。",
+        "頁面卸載後已無需更新目前搜尋結果。"
+      ],
+      "explanation": "debounce 在輸入暫停後才發出請求，可減少流量。搭配 abort 或最新請求識別，避免舊結果更新目前畫面。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R21-Q006",
+      "skillId": "R21",
+      "difficulty": "beginner",
+      "questionType": "BrowserRouter 職責",
+      "prompt": "使用 BrowserRouter 的 React App 主要取得什麼能力？",
+      "codeSnippet": "<BrowserRouter><App /></BrowserRouter>",
+      "choices": [
+        "利用瀏覽器 History API 在前端管理路由導覽。",
+        "自動建立 API 後端資料庫。",
+        "將所有 React state 存進網址。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。BrowserRouter 以瀏覽器 History API 提供路由脈絡。",
+        "Router 不會自動建立後端或資料庫。",
+        "路由不會自動把所有 state 寫進 URL。"
+      ],
+      "explanation": "BrowserRouter 提供以瀏覽器歷史紀錄為基礎的 client-side routing。部署時仍需主機設定深層路徑回退到應用入口。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R21-Q007",
+      "skillId": "R21",
+      "difficulty": "beginner",
+      "questionType": "Routes 與 Route",
+      "prompt": "哪段設定會在路徑 /about 匹配時呈現 About 元件？",
+      "codeSnippet": "<Routes>",
+      "choices": [
+        "<Routes><Route path=\"/about\" element={<About />} /></Routes>",
+        "<Routes><About path=\"/about\" /></Routes>",
+        "<Route path=\"/about\"><Routes /></Route>"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Route 將 path 和要呈現的 element 對應，Routes 負責匹配。",
+        "About 是元件，不是 React Router 的路由設定元件。",
+        "元素層級與 Route/Routes 職責相反。"
+      ],
+      "explanation": "Routes 內的 Route 用 path 配對網址，element 指定匹配時呈現的元件。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R21-Q008",
+      "skillId": "R21",
+      "difficulty": "beginner",
+      "questionType": "路由外殼",
+      "prompt": "Routes 內沒有任何 Route 匹配目前 URL。預設會發生什麼？",
+      "codeSnippet": "<Routes>...</Routes>",
+      "choices": [
+        "不會呈現任何匹配的 route element；可加 path=\"*\" 的 fallback route 提供 404 畫面。",
+        "React Router 自動選擇最接近的路徑。",
+        "瀏覽器一定會載入伺服器端 404 HTML。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。未匹配時沒有 route element 可呈現，可明確設定 fallback。",
+        "路由匹配不會自動猜測最接近路徑。",
+        "client-side route 未匹配通常由 Router 處理，不代表一定重新發送伺服器請求。"
+      ],
+      "explanation": "為未知路徑明確設定 path=\"*\" 的 NotFound route，提供使用者可辨識的 404 導覽。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R21-Q009",
+      "skillId": "R21",
+      "difficulty": "intermediate",
+      "questionType": "深層連結部署",
+      "prompt": "本機點 React Router 的 /products/12 正常，直接重新整理 staging 網址卻由伺服器回 404。最可能要檢查什麼？",
+      "codeSnippet": "",
+      "choices": [
+        "靜態主機是否設定未知路徑回退到 SPA 入口檔，再由 client router 匹配路由。",
+        "把所有 Route 改成 JavaScript if，無需主機處理。",
+        "在瀏覽器刪除 History API。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。重新整理會先向伺服器請求該 pathname，SPA host 需提供 fallback。",
+        "路由元件不能修正伺服器不回傳應用入口的問題。",
+        "History API 是瀏覽器路由機制的一部分，刪除它不會修復 404。"
+      ],
+      "explanation": "client-side navigation 在已載入應用後可匹配路由，但直接載入深層 URL 會先經過主機。靜態部署需設定 fallback 到 SPA entry。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R21-Q010",
+      "skillId": "R21",
+      "difficulty": "intermediate",
+      "questionType": "路由邊界",
+      "prompt": "專案使用 BrowserRouter 的 client routes。部署前應做哪項驗收？",
+      "codeSnippet": "",
+      "choices": [
+        "測試站內連結導覽，也直接載入和重新整理深層 URL，確認主機回傳應用入口且對應 route 呈現。",
+        "只檢查首頁一次，因為 Router 會替主機建立所有網址。",
+        "只檢查按鈕顏色和 CSS class。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。client 導覽與伺服器直接載入是不同流程，都需驗收。",
+        "Router 不能代替主機 fallback 設定。",
+        "視覺樣式不能證明路由和部署深層連結正常。"
+      ],
+      "explanation": "同時驗證 client-side 導覽和深層 URL 直接載入／重新整理，才能確認 React Router 與 hosting fallback 整合完整。",
+      "sourceRefs": [
+        "REACT-ROUTER"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "category": "React",
+  "batch": "R10-R12",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R10-Q006",
+      "skillId": "R10",
+      "difficulty": "beginner",
+      "questionType": "計數器更新",
+      "prompt": "點擊一次後 count 會是多少？",
+      "codeSnippet": "const [count, setCount] = useState(4);\n<button onClick={() => setCount(count + 1)}>增加</button>",
+      "choices": [
+        "4，setter 不會觸發 render。",
+        "5，事件時排程 count + 1。",
+        "undefined，state 不能存數字。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "setter 會排程新 state，並非忽略更新。",
+        "正確。事件 handler 以目前 render 的 count 4 設定新值 5。",
+        "useState 可儲存數字。"
+      ],
+      "explanation": "使用者點擊時呼叫 setter，將 count 設為 4 + 1。React 隨後以新 state 重新 render。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R10-Q007",
+      "skillId": "R10",
+      "difficulty": "beginner",
+      "questionType": "布林狀態切換",
+      "prompt": "收藏按鈕的 isFavorite 初始為 false。點擊時要切換成相反值，哪段符合需求？",
+      "codeSnippet": "const [isFavorite, setIsFavorite] = useState(false);",
+      "choices": [
+        "setIsFavorite(!isFavorite)",
+        "setIsFavorite(isFavorite)",
+        "setIsFavorite(false)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。以目前布林值取反，狀態由 false 變 true 或由 true 變 false。",
+        "此寫法維持原值，不會切換。",
+        "這會固定設為 false，無法取消或新增收藏。"
+      ],
+      "explanation": "把目前布林值取反後交給 setter，可實現收藏和取消收藏的切換。若更新依賴先前值，也可用函式型 updater。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R10-Q008",
+      "skillId": "R10",
+      "difficulty": "beginner",
+      "questionType": "顯示 state",
+      "prompt": "畫面需顯示目前收藏數，切換收藏時數字跟著改變。哪種方式能讓 React 管理這個變化？",
+      "codeSnippet": "const [favoriteCount, setFavoriteCount] = useState(0);",
+      "choices": [
+        "點擊 handler 更新 favoriteCount，再在 JSX 中呈現它。",
+        "只在按鈕點擊時改 DOM 文字，state 永遠維持 0。",
+        "將數字存進 CSS class 名稱。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。state 更新觸發 render，JSX 會根據新值呈現數字。",
+        "手動改 DOM 與 React state 分離，後續 render 可能覆蓋 DOM 修改。",
+        "CSS class 不適合當應用資料來源，也不會管理計數。"
+      ],
+      "explanation": "將會改變的計數放進 state，透過 setter 更新，並由 JSX 根據 state 呈現，避免直接改 DOM。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R10-Q009",
+      "skillId": "R10",
+      "difficulty": "intermediate",
+      "questionType": "避免直接操控 DOM",
+      "prompt": "收藏狀態由 React state 管理。為何不建議只在 click handler 中改按鈕文字？",
+      "codeSnippet": "button.textContent = \"已收藏\";",
+      "choices": [
+        "直接修改 DOM 可能與 React state 不一致，後續 render 會按 JSX/state 覆寫；應更新 state 並由 JSX 呈現。",
+        "React 每次都會保留手動 DOM 變更，state 不需要更新。",
+        "DOM 文字不能改，所以這行一定會 SyntaxError。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。React 以 state 驅動畫面，手動 DOM 修改會造成資料與 UI 不同步。",
+        "React render 可能更新或重建受控內容，並不保證手動變更保留。",
+        "textContent 可修改 DOM，問題在於繞過 React 的狀態資料流。"
+      ],
+      "explanation": "將收藏資料放在 state，事件 handler 更新 state，再讓 JSX 依 state 呈現文字和樣式。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R10-Q010",
+      "skillId": "R10",
+      "difficulty": "intermediate",
+      "questionType": "toggle 按鈕語意",
+      "prompt": "收藏按鈕的名稱固定為「收藏項目」，使用者可切換收藏狀態。要讓輔助科技得知目前是否已收藏，應同步哪個屬性？",
+      "codeSnippet": "const [saved, setSaved] = useState(false);",
+      "choices": [
+        "只改按鈕背景顏色。",
+        "使用 aria-pressed={saved}。",
+        "把按鈕設為 disabled，避免狀態改變。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "只靠顏色無法清楚傳達狀態，也不利無法辨色的使用者。",
+        "正確。aria-pressed 會將 saved state 對應成按鈕目前是否按下的狀態。",
+        "disabled 會阻止使用者操作，並非提供目前狀態。"
+      ],
+      "explanation": "這是名稱固定的 toggle button，應以 aria-pressed={saved} 呈現目前狀態。依 WAI-ARIA 按鈕模式，切換狀態時名稱保持不變。",
+      "sourceRefs": [
+        "REACT-DOCS",
+        "WAI-ARIA-BUTTON"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R11-Q006",
+      "skillId": "R11",
+      "difficulty": "beginner",
+      "questionType": "函式型 updater",
+      "prompt": "這段更新必須依照待處理的前一個 state 計算新值，不能依賴目前 render 捕捉的 count。哪種寫法符合需求？",
+      "codeSnippet": "const [count, setCount] = useState(0);",
+      "choices": [
+        "setCount(count + 1)",
+        "setCount((current) => current + 1)",
+        "setCount(1)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "這會使用目前 render 捕捉的 count，沒有依照題目要求讀取待處理的前一個 state。",
+        "正確。updater 會收到待處理的前一個 state 值。",
+        "固定設為 1，不是累加目前值。"
+      ],
+      "explanation": "函式型 updater 以 React 提供的前一個 state 計算下一個值，適合更新依賴先前 state 的情況。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R11-Q007",
+      "skillId": "R11",
+      "difficulty": "beginner",
+      "questionType": "多次累加",
+      "prompt": "同一次 click handler 中要把 count 增加 3。哪段能明確連續累加三次？",
+      "codeSnippet": "setCount((n) => n + 1);",
+      "choices": [
+        "setCount(count + 1); setCount(count + 1); setCount(count + 1);",
+        "setCount((n) => n + 1); setCount((n) => n + 1); setCount((n) => n + 1);",
+        "setCount(3); setCount(3); setCount(3);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "三次都依同一個 render 快照計算，可能只排入相同的下一個值。",
+        "正確。updater 會依序收到前一個更新產生的新值。",
+        "三次都是指定為 3，結果不是在目前值上增加 3。"
+      ],
+      "explanation": "當同一事件中多次更新需累積前次結果，使用 updater function 讓 React 依序套用各次更新。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R11-Q008",
+      "skillId": "R11",
+      "difficulty": "beginner",
+      "questionType": "避免閉包舊值",
+      "prompt": "計時器 callback 使用 setCount(count + 1)，但 count 常停留舊值。如何讓更新取決於最新 state？",
+      "codeSnippet": "const timerId = setInterval(() => {\n  // 更新計數器\n}, 1000);",
+      "choices": [
+        "setCount((current) => current + 1);",
+        "setCount(0);",
+        "setCount(count);"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。updater 參數提供最新待更新 state，不依賴建立 callback 時捕捉的 count。",
+        "這會把計數固定重設為 0。",
+        "這仍使用 closure 捕捉的舊 count。"
+      ],
+      "explanation": "長時間存在的 callback 可能持有建立時的 render 快照。函式型 updater 根據 React 傳入的前一個值計算新 count。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R11-Q009",
+      "skillId": "R11",
+      "difficulty": "intermediate",
+      "questionType": "更新順序推算",
+      "prompt": "count 初始為 2。依序排入一個 updater 和一個直接值更新，最後 count 為何？",
+      "codeSnippet": "setCount((n) => n + 1);\nsetCount(10);",
+      "choices": [
+        "3，後面更新不會套用。",
+        "10，後排入的直接值成為最後 state。",
+        "11，兩個呼叫都一定累加。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "updater 先得到 3，但後面的 setCount(10) 會把 state 設成 10。",
+        "正確。更新依序處理，最後直接值是 10。",
+        "直接值更新不是增量，不會再加到 updater 結果。"
+      ],
+      "explanation": "React 依序處理更新：先將 2 增到 3，再將 state 設為 10，因此最後值為 10。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R11-Q010",
+      "skillId": "R11",
+      "difficulty": "intermediate",
+      "questionType": "何時使用 updater",
+      "prompt": "使用者操作要把 count 設成伺服器回傳的精確值 serverCount，應採哪種更新？",
+      "codeSnippet": "const serverCount = 12;",
+      "choices": [
+        "setCount(serverCount)",
+        "setCount((current) => current + serverCount)",
+        "setCount((current) => current)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。需求是指定精確伺服器值，直接傳值即可。",
+        "這會把舊值加上伺服器值，改變需求。",
+        "函式型 updater 也能回傳 serverCount，但此處沒有依賴 current，直接傳值較直觀。"
+      ],
+      "explanation": "直接指定伺服器回傳值時呼叫 setCount(serverCount)。updater 適合新值需根據前一個 state 計算的情況。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R12-Q006",
+      "skillId": "R12",
+      "difficulty": "beginner",
+      "questionType": "陣列新增",
+      "prompt": "要將新項目加入 React state 陣列，不修改舊陣列，哪段正確？",
+      "codeSnippet": "const [items, setItems] = useState([\"a\"]);",
+      "choices": [
+        "items.push(\"b\"); setItems(items);",
+        "setItems([...items, \"b\"]);",
+        "setItems(items);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "push 修改原陣列，且傳回的是新長度，不符合不可變更新。",
+        "正確。spread 建立含原項目和新項目的新陣列。",
+        "這會傳回原本陣列參照，並沒有建立加入項目後的新陣列。"
+      ],
+      "explanation": "以 spread 建立新陣列，將原項目與新項目放入新 state；不要直接修改 items。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R12-Q007",
+      "skillId": "R12",
+      "difficulty": "beginner",
+      "questionType": "陣列刪除",
+      "prompt": "要移除 id 為 removeId 的項目，並保留其他項目。哪段最合適？",
+      "codeSnippet": "const [items, setItems] = useState([{ id: 1 }, { id: 2 }]);",
+      "choices": [
+        "setItems(items.filter((item) => item.id !== removeId));",
+        "items.splice(0, 1); setItems(items);",
+        "setItems(items.pop());"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。filter 回傳不含目標項目的新陣列。",
+        "splice 會修改原陣列，且此例也不一定移除指定 id。",
+        "pop 修改原陣列並只回傳尾端項目，不是保留其他項目的新陣列。"
+      ],
+      "explanation": "以 filter 建立新陣列，排除 id 等於 removeId 的項目，符合 React state 不可變更新原則。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R12-Q008",
+      "skillId": "R12",
+      "difficulty": "beginner",
+      "questionType": "物件更新",
+      "prompt": "要把 profile 的 city 改為 Taipei，並保留其他欄位。哪段更新正確？",
+      "codeSnippet": "const [profile, setProfile] = useState({ name: \"Lee\", city: \"Tainan\" });",
+      "choices": [
+        "setProfile({ city: \"Taipei\" });",
+        "setProfile({ ...profile, city: \"Taipei\" });",
+        "profile.city = \"Taipei\"; setProfile(profile);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "這會建立只有 city 的物件，name 欄位遺失。",
+        "正確。spread 複製其餘欄位，再覆寫 city。",
+        "這會直接修改原 state 物件，可能使 React 無法正確辨識更新。"
+      ],
+      "explanation": "建立新物件並複製 profile 欄位，再指定新的 city。React state setter 不會自動合併物件欄位。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R12-Q009",
+      "skillId": "R12",
+      "difficulty": "intermediate",
+      "questionType": "更新清單單一項",
+      "prompt": "假設恰有一筆任務的 id 等於 targetId。只將該任務標記完成，其他任務維持原資料。哪種做法正確？",
+      "codeSnippet": "const [tasks, setTasks] = useState(initialTasks);",
+      "choices": [
+        "setTasks(tasks.map((task) => task.id === targetId ? { ...task, done: true } : task));",
+        "setTasks(tasks.forEach((task) => { if (task.id === targetId) task.done = true; }));",
+        "tasks.find((task) => task.id === targetId).done = true; setTasks(tasks);"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。map 建立新陣列，只替目標物件建立新物件，其餘保留。",
+        "forEach 回傳 undefined，且直接改動物件，不會產生新陣列。",
+        "直接改動 state 中的物件，並把相同陣列參照交回 setter。"
+      ],
+      "explanation": "以 map 建立新陣列，只在 id 相符時複製並更新該任務，避免修改原 state 陣列和物件。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R12-Q010",
+      "skillId": "R12",
+      "difficulty": "intermediate",
+      "questionType": "巢狀物件更新",
+      "prompt": "只更新 settings.theme，以下哪段會同時建立新的 state 物件和新的 settings 物件？",
+      "codeSnippet": "const [state, setState] = useState({ settings: { theme: \"dark\" }, name: \"A\" });",
+      "choices": [
+        "setState({ ...state, settings: { ...state.settings, theme: \"light\" } });",
+        "setState({ ...state, settings: state.settings }); state.settings.theme = \"light\";",
+        "state.settings.theme = \"light\"; setState(state);"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。外層與巢狀 settings 都建立新物件，其他欄位保留。",
+        "第二步仍直接改動舊 settings 物件。",
+        "這只修改既有 state 物件，沒有建立新參照。"
+      ],
+      "explanation": "React state 不會遞迴合併巢狀物件。需逐層複製到要更新的 settings，再指定新的 theme。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

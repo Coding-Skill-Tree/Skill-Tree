@@ -1,0 +1,226 @@
+{
+  "category": "HTML",
+  "batch": "H01",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "H01-Q009",
+      "questionType": "需求分工判讀",
+      "difficulty": "beginner",
+      "prompt": "報名頁需要顯示課程名稱、把卡片排成兩欄，並在點擊「收藏」後切換收藏狀態。哪種分工最合適？",
+      "codeSnippet": null,
+      "choices": [
+        "HTML 標記課程內容與按鈕；CSS 排版卡片；JavaScript 處理收藏狀態。",
+        "HTML 決定兩欄排版；CSS 保存收藏狀態；JavaScript 標記課程標題。",
+        "CSS 建立課程標題與按鈕；HTML 處理點擊；JavaScript 只設定顏色。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。HTML 提供內容結構，CSS 控制呈現，JavaScript 負責點擊後的狀態變化。",
+        "把三種技術的工作對調了；CSS 不會保存應用程式狀態。",
+        "HTML 建立元素，JavaScript 處理互動；CSS 不負責建立內容或點擊行為。"
+      ],
+      "explanation": "這項需求同時包含內容、版面和互動：課程名稱與按鈕由 HTML 表達，兩欄卡片由 CSS 排版，收藏狀態由 JavaScript 更新。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-CSS",
+        "MDN-JAVASCRIPT"
+      ],
+      "skillId": "H01",
+      "progressionLevel": 1
+    },
+    {
+      "id": "H01-Q010",
+      "questionType": "程式碼行為判讀",
+      "difficulty": "beginner",
+      "prompt": "執行下方程式後，頁面會有什麼變化？",
+      "codeSnippet": "<h1>課程目錄</h1>\n<p id=\"status\">尚未載入課程</p>\n<script>\n  document.querySelector('#status').textContent = '共 3 門課程';\n</script>",
+      "choices": [
+        "標題維持「課程目錄」，段落文字改為「共 3 門課程」。",
+        "標題改成「共 3 門課程」，段落文字維持原樣。",
+        "段落變成藍色，但文字不變。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。querySelector 找到 id 為 status 的 p，textContent 將其文字換成指定字串。",
+        "程式選取的是 #status，不是 h1，因此不會改標題。",
+        "程式沒有 CSS 宣告，textContent 只改文字內容。"
+      ],
+      "explanation": "JavaScript 把 id 為 status 的段落文字從「尚未載入課程」改成「共 3 門課程」。這只是畫面文字更新，並未真的載入或保存課程資料。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-JAVASCRIPT"
+      ],
+      "skillId": "H01",
+      "progressionLevel": 1
+    },
+    {
+      "id": "H01-Q011",
+      "questionType": "缺少行為診斷",
+      "difficulty": "beginner",
+      "prompt": "頁面上有一個位於 form 外、沒有註冊事件處理程式的「加入收藏」按鈕。按下後沒有收藏變化，以下哪個判斷最準確？",
+      "codeSnippet": "<button>加入收藏</button>",
+      "choices": [
+        "HTML 已建立按鈕；目前片段沒有提交表單或點擊事件處理程式。",
+        "只要替按鈕加上 CSS 顏色，收藏資料就會自動保存。",
+        "button 元素只能顯示文字，不能接收使用者操作。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。片段只建立原生按鈕；收藏行為需要表單提交機制或 JavaScript 事件邏輯。",
+        "CSS 可改外觀，不能保存收藏資料或建立收藏行為。",
+        "button 是可操作的原生控制項，但片段尚未定義收藏動作。"
+      ],
+      "explanation": "目前按鈕位於 form 外，而且沒有點擊事件處理程式，因此標記本身只建立可操作的按鈕，不會更新收藏資料。要實作收藏，需明確加入互動邏輯並更新狀態；只改顏色不會保存收藏。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-JAVASCRIPT"
+      ],
+      "skillId": "H01",
+      "progressionLevel": 2
+    },
+    {
+      "id": "H01-Q012",
+      "questionType": "樣式與內容分工",
+      "difficulty": "beginner",
+      "prompt": "設計稿要求錯誤提示文字為紅色。以下哪個實作把內容和呈現責任分開？",
+      "codeSnippet": null,
+      "choices": [
+        "HTML 放置錯誤提示，CSS 以 `.error { color: #b00020; }` 設定文字顏色。",
+        "CSS 建立錯誤提示文字，HTML 的 `color` 屬性保存紅色。",
+        "JavaScript 每次 render 都把文字改成紅色，CSS 標記錯誤原因。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。HTML 提供提示內容，CSS class 控制其顏色。",
+        "HTML 的內容不是用 color 屬性設定字色；CSS 才負責呈現樣式。",
+        "JavaScript 可控制狀態或內容，但不是設定字色的必要方式。"
+      ],
+      "explanation": "提示文字是文件內容，紅色是呈現方式。將內容放在 HTML，再由 CSS class 設定顏色，能避免把樣式寫進訊息本身。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-CSS"
+      ],
+      "skillId": "H01",
+      "progressionLevel": 2
+    },
+    {
+      "id": "H01-Q013",
+      "questionType": "互動需求規劃",
+      "difficulty": "intermediate",
+      "prompt": "搜尋欄要保留可提交的表單語意，並在使用者輸入時即時顯示符合筆數。哪種實作方向完整？",
+      "codeSnippet": null,
+      "choices": [
+        "HTML 建立 form 和 input；CSS 排版；JavaScript 監聽 input 並更新筆數。",
+        "CSS 建立 form；HTML 計算符合筆數；JavaScript 只設定欄位寬度。",
+        "只用 JavaScript 建立文字欄位，不需要表單結構或可辨識標籤。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。HTML 建立表單控制項，JavaScript 根據輸入更新結果，CSS 負責呈現。",
+        "HTML 不會計算搜尋結果，CSS 也不建立表單功能。",
+        "JavaScript 可以建立 DOM，但仍需提供合適的表單語意與可辨識名稱。"
+      ],
+      "explanation": "即時搜尋需要三種責任配合：HTML 提供表單和欄位，JavaScript 讀取輸入並計算結果，CSS 控制版面。欄位用途也應有可辨識的標籤。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-JAVASCRIPT"
+      ],
+      "skillId": "H01",
+      "progressionLevel": 3
+    },
+    {
+      "id": "H01-Q014",
+      "questionType": "前端協作審查",
+      "difficulty": "intermediate",
+      "prompt": "PR 把整個報名頁寫在一個長字串裡，再由 JavaScript 同時插入內容、加上樣式並處理提交。Reviewer 最有用的建議是什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "先確認需求與安全性，再把文件結構、呈現樣式和互動責任分清楚，並逐項驗收。",
+        "只要頁面目前看起來正確，就不需檢查表單語意或提交行為。",
+        "把所有 CSS 移到 HTML 標籤上，讓 JavaScript 字串更短。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。拆清責任有助於檢查文件語意、樣式和實際互動，也便於維護與驗收。",
+        "視覺結果無法證明表單能正確提交或可被不同使用者操作。",
+        "行內樣式會讓呈現與內容更緊密耦合，不能解決責任混雜問題。"
+      ],
+      "explanation": "審查重點是需求是否被正確實作，而不是先指定框架。分開檢查 HTML 結構、CSS 呈現和 JavaScript 互動，才能定位問題並清楚驗收表單流程。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-CSS",
+        "MDN-JAVASCRIPT"
+      ],
+      "skillId": "H01",
+      "progressionLevel": 3
+    },
+    {
+      "id": "H01-Q015",
+      "questionType": "瀏覽器結果判讀",
+      "difficulty": "intermediate",
+      "prompt": "開發者工具的 Elements 面板看到 `<h1>課程</h1>`，Computed 面板顯示字色為深藍。哪個結論有證據支持？",
+      "codeSnippet": null,
+      "choices": [
+        "DOM 中有 h1 標題；瀏覽器計算後的字色為深藍，但僅憑這兩項不能判定點擊行為。",
+        "h1 的字色是由 JavaScript 設定，而且標題點擊後一定會載入資料。",
+        "Computed 面板的顏色代表 h1 的 HTML 語意是深藍色。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Elements 顯示 DOM 元素，Computed 顯示最後計算樣式；未提供證據的行為不能推斷。",
+        "畫面資訊沒有指出樣式來源或任何點擊處理程式。",
+        "字色是呈現結果，不是 h1 的 HTML 語意。"
+      ],
+      "explanation": "開發者工具提供兩種不同證據：Elements 顯示瀏覽器目前的 DOM，Computed 顯示套用 CSS 後的計算樣式。它們不能單獨證明互動或伺服器資料狀態。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-CSS"
+      ],
+      "skillId": "H01",
+      "progressionLevel": 4
+    },
+    {
+      "id": "H01-Q016",
+      "questionType": "驗收條件設計",
+      "difficulty": "intermediate",
+      "prompt": "團隊交付一個課程報名頁。哪組檢查最能分別驗收內容結構、視覺樣式和互動？",
+      "codeSnippet": null,
+      "choices": [
+        "檢查 DOM 是否有表單與欄位；檢查窄螢幕版面；實際提交一次並確認成功或錯誤回饋。",
+        "只確認首頁可開啟且主色符合設計稿，便視為報名流程完成。",
+        "只執行建置；沒有編譯錯誤就代表畫面、欄位和資料提交都正確。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。這三項分別檢查 HTML 結構、CSS 呈現和實際提交互動。",
+        "頁面可開啟且配色正確，仍不能證明表單欄位或提交流程正常。",
+        "建置成功不能驗證執行期行為、版面或後端回應。"
+      ],
+      "explanation": "有效驗收要對照需求分開看結構、呈現與互動。報名頁需確認表單元素存在、窄螢幕可用，並操作提交流程檢查回饋；單看建置或外觀不足以判定完成。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-CSS",
+        "MDN-JAVASCRIPT"
+      ],
+      "skillId": "H01",
+      "progressionLevel": 5
+    }
+  ]
+}

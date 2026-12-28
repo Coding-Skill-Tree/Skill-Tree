@@ -1,0 +1,412 @@
+{
+  "category": "CSS",
+  "batch": "C22-C24",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C22-Q006",
+      "skillId": "C22",
+      "difficulty": "beginner",
+      "questionType": "Grid 跨欄設定",
+      "prompt": "通知面板需從第一欄開始，延伸跨越兩個欄位。哪個 grid-column 設定符合？",
+      "codeSnippet": ".notice { grid-column: 1 / span 2; }",
+      "choices": [
+        "從第 1 條欄格線開始，跨越 2 個欄軌道。",
+        "從第 1 條列格線開始，跨越 2 個列軌道。",
+        "把通知文字縮小到 2 個字元。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。grid-column 指定欄方向的起點，span 2 表示跨越兩個欄軌道。",
+        "列方向由 grid-row 指定，不是 grid-column。",
+        "span 設定跨越的軌道數，不影響文字字數。"
+      ],
+      "explanation": "`grid-column: 1 / span 2` 從第 1 條欄格線開始，讓通知面板跨越兩欄。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C22-Q007",
+      "skillId": "C22",
+      "difficulty": "beginner",
+      "questionType": "Grid 列方向放置",
+      "prompt": "側欄面板需在第 2 條到第 4 條列格線之間延伸。應使用哪個屬性？",
+      "codeSnippet": ".sidebar-panel { grid-row: 2 / 4; }",
+      "choices": [
+        "grid-row，指定項目在列方向上的格線起訖位置。",
+        "grid-column，指定列格線的起訖位置。",
+        "grid-template-columns，設定項目的列起點和終點。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。grid-row 控制項目在列軸的放置，2 / 4 指第 2 條到第 4 條列格線。",
+        "grid-column 控制欄方向，不控制列格線。",
+        "grid-template-columns 定義容器欄軌道，不指定單一項目的列位置。"
+      ],
+      "explanation": "`grid-row: 2 / 4` 將面板放在第 2 條與第 4 條列格線之間，因此佔據中間的列軌道範圍。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C22-Q008",
+      "skillId": "C22",
+      "difficulty": "intermediate",
+      "questionType": "命名區域放置",
+      "prompt": "儀表板使用命名 Grid 區域。要把 `.sales` 面板放到名為 `main` 的區域，哪個宣告符合？",
+      "codeSnippet": ".dashboard { display: grid; grid-template-areas: \"main main\" \"side side\"; }",
+      "choices": [
+        "`.sales { grid-area: main; }`。",
+        "`.sales { grid-column: main; }`，名稱會自動指向 template area。",
+        "`.sales { grid-row: main; }`，所有 area 名稱都代表列。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。grid-area 可以用已在 grid-template-areas 命名的區域名稱放置項目。",
+        "grid-column 可以引用已命名的格線線條名稱，但不會直接以此方式選擇 template area。",
+        "grid-row 不會把 template area 名稱自動當成列名。"
+      ],
+      "explanation": "容器把區域命名為 `main`，子項目設定 `grid-area: main` 就能放進該命名區域。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C22-Q009",
+      "skillId": "C22",
+      "difficulty": "intermediate",
+      "questionType": "格線跨越除錯",
+      "prompt": "分析面板意外跨了三欄，需求只要跨兩欄。應如何修正並驗證？",
+      "codeSnippet": ".analytics { grid-column: 2 / span 3; }",
+      "choices": [
+        "將 span 改為 2，並在 Grid overlay 確認起點和實際跨越軌道數。",
+        "將 grid-row 改為 2，因為它會覆寫欄跨越數。",
+        "將 grid-template-rows 改成 2，會把所有項目限制跨兩欄。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。grid-column 的 span 3 明確表示跨三欄，改成 span 2 後可用格線覆疊檢查結果。",
+        "grid-row 控制列軸，不會覆寫欄軸跨越數。",
+        "grid-template-rows 定義列軌道，不會限制所有項目的欄跨越數。"
+      ],
+      "explanation": "問題來自 `span 3`，它指定跨越三個欄軌道。改為 `span 2`，再以瀏覽器開發者工具的 Grid overlay 核對放置結果。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C22-Q010",
+      "skillId": "C22",
+      "difficulty": "advanced",
+      "questionType": "命名格線與內容需求",
+      "prompt": "報表面板須從標記為 `content-start` 的欄格線延伸到 `content-end`，而欄數可能隨斷點改變。哪種方式最能把放置意圖和欄位置分開管理？",
+      "codeSnippet": ".dashboard { display: grid; grid-template-columns: 1fr 2fr 1fr; }",
+      "choices": [
+        "在 template columns 為相關格線命名，並用 `grid-column: content-start / content-end` 放置面板。",
+        "永遠寫死 `grid-column: 2 / 4`，欄數改變時不需再檢查。",
+        "使用 `grid-area: 1fr / 2fr`，把軌道比例當成區域名稱。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。具名格線可讓放置規則使用有意義的起訖名稱，模板重排時可在模板定義處調整線名位置。",
+        "數字線號依模板結構而變，欄數改動後硬編碼位置可能不再符合需求。",
+        "fr 是軌道比例，不是 grid-area 的區域名稱。"
+      ],
+      "explanation": "在 `grid-template-columns` 中為欄格線命名，再以 `grid-column` 引用起訖線，可以讓面板放置意圖保持清楚，並集中在模板中調整斷點的格線結構。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C23-Q006",
+      "skillId": "C23",
+      "difficulty": "beginner",
+      "questionType": "repeat 簡寫判讀",
+      "prompt": "以下設定建立四個 1fr 欄軌道。repeat() 在此有什麼作用？",
+      "codeSnippet": ".grid { display: grid; grid-template-columns: repeat(4, 1fr); }",
+      "choices": [
+        "把相同的 1fr 軌道重複四次，簡化欄定義。",
+        "建立四列，並把每列高度設成 1px。",
+        "讓同一個項目重複顯示四份。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。repeat(4, 1fr) 等同列出四次 1fr 欄軌道。",
+        "宣告在 grid-template-columns 中，因此定義的是欄軌道，1fr 不是 1px。",
+        "repeat() 重複軌道定義，不複製 HTML 子項目。"
+      ],
+      "explanation": "`repeat(4, 1fr)` 是軌道定義的簡寫，等同 `1fr 1fr 1fr 1fr`，建立四個等比例欄位。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C23-Q007",
+      "skillId": "C23",
+      "difficulty": "beginner",
+      "questionType": "minmax 範圍判讀",
+      "prompt": "卡片欄位最窄 14rem，空間足夠時可伸展。以下 minmax() 表達什麼？",
+      "codeSnippet": ".cards { display: grid; grid-template-columns: repeat(2, minmax(14rem, 1fr)); }",
+      "choices": [
+        "每個欄軌道至少 14rem，最大可按 1fr 分配空間。",
+        "每個欄位固定 14rem，1fr 會被忽略。",
+        "每欄最小高度 14rem，最大寬度 1fr。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。minmax() 的第一個值是最小尺寸，第二個值是最大尺寸範圍。",
+        "最大值 1fr 允許欄軌道分配剩餘空間，不是固定 14rem。",
+        "屬性是 grid-template-columns，因此描述欄寬，不是欄高。"
+      ],
+      "explanation": "`minmax(14rem, 1fr)` 讓每欄至少 14rem，並可在容器有空間時伸展到按比例分配的寬度。外層 repeat 指定兩欄。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C23-Q008",
+      "skillId": "C23",
+      "difficulty": "intermediate",
+      "questionType": "auto-fit 行為判讀",
+      "prompt": "容器夠寬時可放多欄卡片；最後一列卡片少於欄數時，希望現有卡片填滿可用寬度。哪個 auto-repeat 關鍵字通常較符合？",
+      "codeSnippet": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }",
+      "choices": [
+        "auto-fit，會折疊沒有項目的重複軌道，讓已放置項目可以伸展。",
+        "auto-fill，會折疊所有有內容的軌道，只留下空欄。",
+        "auto-fit，固定保持所有空欄位的原寬度。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。auto-fit 會折疊空的重複軌道，使有項目的軌道可以使用更多剩餘空間。",
+        "auto-fill 不會折疊有項目的軌道，描述也顛倒了。",
+        "保留空軌道較符合 auto-fill 的效果，不是 auto-fit 的目的。"
+      ],
+      "explanation": "`auto-fit` 依容器空間建立重複欄位，並折疊沒有項目的軌道。最後一列若項目較少，剩餘空間可分配給現有卡片。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C23-Q009",
+      "skillId": "C23",
+      "difficulty": "intermediate",
+      "questionType": "auto-fill 與 auto-fit 取捨",
+      "prompt": "價格卡片需要維持預先排好的欄寬，即使最後一列缺卡也要保留可用的空欄位置。哪個 auto-repeat 行為較符合？",
+      "codeSnippet": ".plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }",
+      "choices": [
+        "auto-fill，保留可容納但目前沒有項目的重複軌道。",
+        "auto-fit，保證空軌道永遠維持原位和寬度。",
+        "auto-fill，會移除所有空軌道並放大最後一張卡。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。auto-fill 會保留容器可容納的空重複軌道，維持欄位佈局。",
+        "auto-fit 會折疊空軌道，讓有項目的軌道利用空間。",
+        "這描述接近 auto-fit 的折疊效果，和 auto-fill 相反。"
+      ],
+      "explanation": "`auto-fill` 會保留可建立但未放入項目的重複軌道。因此最後一列較少卡片時仍留有空欄，適合需要維持欄位位置的版面。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C23-Q010",
+      "skillId": "C23",
+      "difficulty": "advanced",
+      "questionType": "響應式格線審查",
+      "prompt": "PR 以固定三欄展示課程卡片，手機上每欄變得太窄。需求是每張至少 18rem，依空間自動減欄，剩餘卡片填滿列寬。哪個方案最貼合？",
+      "codeSnippet": ".courses { display: grid; grid-template-columns: repeat(3, 1fr); }",
+      "choices": [
+        "使用 `repeat(auto-fit, minmax(18rem, 1fr))`，由可用寬度決定欄數並讓現有卡片伸展。",
+        "將三欄改為 `repeat(auto-fill, 18rem)`，保證手機只顯示一欄且沒有溢出。",
+        "增加 row-gap 到 18rem，欄位會自動縮小。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。auto-fit 配合 18rem 最小值可依容器寬度調整欄數，空軌道折疊後現有卡片可伸展。",
+        "固定 18rem 軌道不保證窄容器可容納，也不保證自動換成一欄。",
+        "row-gap 控制列間距，與欄數和欄寬無關。"
+      ],
+      "explanation": "`repeat(auto-fit, minmax(18rem, 1fr))` 依容器寬度安排能容納的欄數，每欄至少 18rem；空軌道折疊後，現有卡片可填滿剩餘列寬。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C24-Q006",
+      "skillId": "C24",
+      "difficulty": "beginner",
+      "questionType": "Grid 面板區域配置",
+      "prompt": "儀表板需要頁首橫跨兩欄，下方是主內容與側欄。哪種 grid-template-areas 能表達此布局？",
+      "codeSnippet": ".dashboard { display: grid; grid-template-columns: 2fr 1fr; }",
+      "choices": [
+        "`grid-template-areas: \"header header\" \"main sidebar\";`。",
+        "`grid-template-areas: \"header main\" \"sidebar header\";`。",
+        "`grid-template-areas: \"header\" \"main sidebar\";`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。第一列兩格都命名 header，讓頁首跨兩欄；第二列分別配置 main 和 sidebar。",
+        "這會將 header 放到第二列一欄，與頁首需橫跨頂端兩欄的需求不符。",
+        "第一列只描述一欄，與容器兩欄結構不匹配。"
+      ],
+      "explanation": "區域模板以每列字串描述格子。第一列兩格都寫 `header`，表示頁首跨兩欄；第二列分別放置主內容和側欄。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C24-Q007",
+      "skillId": "C24",
+      "difficulty": "beginner",
+      "questionType": "Grid 子項目區域",
+      "prompt": "Grid 容器已定義名為 `sidebar` 的區域。要把導覽面板放進該區，應在面板設定什麼？",
+      "codeSnippet": ".dashboard { display: grid; grid-template-areas: \"main sidebar\"; }",
+      "choices": [
+        "`grid-area: sidebar;`。",
+        "`grid-template-areas: sidebar;`，在子項目重畫容器格線。",
+        "`position: sidebar;`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。grid-area 使用容器已命名的區域，將面板放入 sidebar。",
+        "grid-template-areas 是容器的版面模板，不在子項目上指定放置位置。",
+        "position 不接受 sidebar 作為定位值。"
+      ],
+      "explanation": "容器模板已定義 `sidebar` 區域。子項目以 `grid-area: sidebar` 引用該名稱，瀏覽器便會把導覽面板放在側欄格子。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C24-Q008",
+      "skillId": "C24",
+      "difficulty": "intermediate",
+      "questionType": "區域模板驗收",
+      "prompt": "指定命名區域時，瀏覽器拒絕解析下方模板。哪個問題應先修正？",
+      "codeSnippet": ".dashboard {\n  display: grid;\n  grid-template-areas:\n    \"header header\"\n    \"main side\"\n    \"footer\";\n}",
+      "choices": [
+        "每一列必須描述相同數量的格子，footer 列也要有兩個區域名稱。",
+        "每個區域名稱都必須是 HTML 標籤名稱。",
+        "footer 只能放在 grid-template-columns 裡。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。前兩列各有兩個格子，footer 列只有一個，列字串必須具有一致欄數。",
+        "區域名是自訂識別字，不必與 HTML 標籤名稱相同。",
+        "footer 是區域名稱，可在合法的 grid-template-areas 模板中跨欄描述。"
+      ],
+      "explanation": "此模板前兩列各有兩個欄位，最後一列只有一個。Grid area 模板每列需有相同欄數，可將最後一列改為 `\"footer footer\"` 讓 footer 跨兩欄。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C24-Q009",
+      "skillId": "C24",
+      "difficulty": "intermediate",
+      "questionType": "區域尺寸與軌道配置",
+      "prompt": "儀表板主內容需約為側欄的兩倍寬，頁首則橫跨兩欄。哪組規則同時設定欄比例和區域位置？",
+      "codeSnippet": ".dashboard { display: grid; }",
+      "choices": [
+        "`grid-template-columns: 2fr 1fr; grid-template-areas: \"header header\" \"main sidebar\";`。",
+        "`grid-template-columns: 1fr 2fr; grid-template-areas: \"header main\" \"sidebar sidebar\";`。",
+        "`grid-template-rows: 2fr 1fr; grid-template-areas: \"header header\" \"main sidebar\";`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。兩欄比例為 2:1，第一列兩格同屬 header，第二列分別是 main 和 sidebar。",
+        "欄比例反向，且區域安排未讓 header 橫跨第一列。",
+        "2fr 1fr 放在 grid-template-rows 會改列高比例，不會設定欄寬比例。"
+      ],
+      "explanation": "`grid-template-columns: 2fr 1fr` 將可用欄寬按 2:1 分配。區域模板第一列以 header 填滿兩欄，第二列放 main 與 sidebar。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C24-Q010",
+      "skillId": "C24",
+      "difficulty": "advanced",
+      "questionType": "儀表板斷點重排",
+      "prompt": "桌面儀表板使用 header、main、sidebar 三個命名區域。手機版要讓側欄移到主內容下方並改為單欄，HTML 順序不變。哪項 CSS 策略較直接？",
+      "codeSnippet": ".dashboard { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: \"header header\" \"main sidebar\"; }",
+      "choices": [
+        "在窄螢幕媒體查詢中改為單欄，並重寫 template areas 為 header、main、sidebar 依序各佔一列。",
+        "在手機版將 sidebar 設 `position: fixed`，它就會自動排到 main 下方。",
+        "改 HTML 文字順序即可，CSS Grid 會自動保留桌面欄位定義並改成單欄。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。媒體查詢可覆寫 columns 和 areas，將二欄模板改成一欄多列，同時保留文件結構。",
+        "fixed 元素脫離正常 Grid 排版，不能作為將面板排在 main 下方的方法。",
+        "只改 HTML 順序不會自動改寫 CSS 的兩欄 template areas。"
+      ],
+      "explanation": "在窄螢幕媒體查詢中將 `grid-template-columns` 改為一欄，並把 areas 寫成三列的 header、main、sidebar。Grid 可改變視覺布局，HTML 內容順序仍需維持合理閱讀順序。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

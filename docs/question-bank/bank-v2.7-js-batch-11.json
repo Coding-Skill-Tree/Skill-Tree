@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J31-J33",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J31-Q006",
+      "skillId": "J31",
+      "difficulty": "beginner",
+      "questionType": "named export 匯入",
+      "prompt": "檔案 `format.js` 使用 `export function formatDate(value) { ... }`。在 `app.js` 要匯入它，哪個寫法符合 named export？",
+      "codeSnippet": "// app.js",
+      "choices": [
+        "import formatDate from \"./format.js\";",
+        "import { formatDate } from \"./format.js\";",
+        "import { default as formatDate } from \"./format.js\";"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "沒有 default export 時，不能以預設匯入方式取得該 named export。",
+        "正確。named export 在匯入時需使用相同名稱的大括號語法。",
+        "default as 是替 default export 命名，不是匯入 named export。"
+      ],
+      "explanation": "宣告 export function formatDate 是 named export，需以 import { formatDate } 語法取得。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J31-Q007",
+      "skillId": "J31",
+      "difficulty": "beginner",
+      "questionType": "default export 匯入",
+      "prompt": "`config.js` 的唯一匯出是 `export default config`。哪種匯入方式正確？",
+      "codeSnippet": "// config.js\nconst config = { apiBase: \"/api\" };\nexport default config;",
+      "choices": [
+        "import { config } from \"./config.js\";",
+        "import appConfig from \"./config.js\";",
+        "import * as default from \"./config.js\";"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "大括號表示依名稱匯入 named export，和 default export 不同。",
+        "正確。default export 可在匯入端自訂本地名稱。",
+        "default 不是可用來宣告匯入變數的名稱，此語法也不正確。"
+      ],
+      "explanation": "default export 匯入時不使用大括號，匯入端可自行命名，例如 appConfig。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J31-Q008",
+      "skillId": "J31",
+      "difficulty": "beginner",
+      "questionType": "相對路徑",
+      "prompt": "`src/pages/Profile.js` 要匯入 `src/utils/date.js`。哪個相對路徑正確？",
+      "codeSnippet": "// src/pages/Profile.js",
+      "choices": [
+        "\"./utils/date.js\"",
+        "\"../utils/date.js\"",
+        "\"../date.js\""
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "./utils 會在 src/pages 目錄下尋找，與目標位置不同。",
+        "正確。從 pages 回到 src，再進入 utils/date.js。",
+        "這會尋找 src/date.js，少了 utils 目錄。"
+      ],
+      "explanation": "相對路徑從來源檔所在的 src/pages 開始計算。用 .. 回到 src，再進入 utils/date.js。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J31-Q009",
+      "skillId": "J31",
+      "difficulty": "intermediate",
+      "questionType": "匯出名稱對不上",
+      "prompt": "`helpers.js` 有 `export const parseDate = ...`。執行 `import { parse } from \"./helpers.js\"` 時最可能發生什麼？",
+      "codeSnippet": "// helpers.js\nexport const parseDate = (text) => new Date(text);",
+      "choices": [
+        "成功，named export 會自動忽略名稱差異。",
+        "模組連結時找不到名為 parse 的匯出，應改匯入 parseDate 或在匯出端提供 parse。",
+        "parse 會自動成為 default export。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "named export 需依匯出名稱取得，不會自動忽略差異。",
+        "正確。匯出名稱是 parseDate，匯入的 parse 不存在。",
+        "named export 不會自動轉成 default export。"
+      ],
+      "explanation": "named export 以匯出名稱對應。可寫 import { parseDate }，或在匯出端明確提供別名；不能假設不存在的 parse。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J31-Q010",
+      "skillId": "J31",
+      "difficulty": "intermediate",
+      "questionType": "模組副作用與重用",
+      "prompt": "多個頁面都要格式化日期。以下哪種模組設計較容易重用和測試？",
+      "codeSnippet": "// date.js\nexport function formatDate(date, locale) { return new Intl.DateTimeFormat(locale).format(date); }",
+      "choices": [
+        "把格式化邏輯封裝成匯出函式，呼叫端提供日期與 locale。",
+        "每個頁面都直接讀取全域 DOM，再自行複製格式化程式。",
+        "在模組載入時直接改寫所有頁面文字，並不提供任何匯出。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。明確輸入與回傳值降低對全域狀態和 DOM 的依賴，利於重用與測試。",
+        "複製邏輯容易在不同頁面產生不一致，也難集中修正。",
+        "隱含副作用使模組難以控制和測試，且呼叫端無法重用函式。"
+      ],
+      "explanation": "將日期格式化封裝為有明確輸入的 named export，使頁面可重用同一邏輯並以不同輸入測試。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J32-Q006",
+      "skillId": "J32",
+      "difficulty": "beginner",
+      "questionType": "序列化",
+      "prompt": "執行後 saved 的型別和內容為何？",
+      "codeSnippet": "const user = { name: \"Iris\", active: true };\nconst saved = JSON.stringify(user);",
+      "choices": [
+        "物件，和 user 指向相同資料。",
+        "字串，內容是 `{\"name\":\"Iris\",\"active\":true}`。",
+        "布林值 true。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "JSON.stringify 的用途是把可序列化資料轉為 JSON 字串。",
+        "正確。結果是包含物件 JSON 表示的字串。",
+        "JSON.stringify 回傳字串，不會只回傳物件其中一個屬性。"
+      ],
+      "explanation": "JSON.stringify 將 JavaScript 物件序列化成 JSON 格式字串，適合存進要求字串值的儲存介面。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J32-Q007",
+      "skillId": "J32",
+      "difficulty": "beginner",
+      "questionType": "反序列化",
+      "prompt": "localStorage 中 `settings` 的值是 `{\"theme\":\"dark\"}`。如何讀出物件的 theme？",
+      "codeSnippet": "const raw = localStorage.getItem(\"settings\");",
+      "choices": [
+        "const settings = raw; settings.theme;",
+        "const settings = JSON.parse(raw); settings.theme;",
+        "const settings = JSON.stringify(raw); settings.theme;"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "getItem 回傳字串，字串本身沒有物件的 theme 屬性。",
+        "正確。JSON.parse 將有效 JSON 字串解析為物件。",
+        "再次 stringify 會把字串序列化成 JSON 字串，不會解析成物件。"
+      ],
+      "explanation": "localStorage.getItem 取得字串；以 JSON.parse 解析後，才能透過 settings.theme 存取欄位。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J32-Q008",
+      "skillId": "J32",
+      "difficulty": "beginner",
+      "questionType": "localStorage 字串限制",
+      "prompt": "直接執行 `localStorage.setItem(\"cart\", cart)`，其中 cart 是陣列物件，最可能保存什麼？",
+      "codeSnippet": "const cart = [{ id: 1 }];",
+      "choices": [
+        "可靠的 JSON 陣列，可直接 JSON.parse 還原。",
+        "一般會轉成字串 `[object Object]`，不保留可解析的陣列結構。",
+        "localStorage 會自動建立資料庫表格。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "setItem 不會自動 JSON 序列化物件陣列。",
+        "正確。儲存物件前應明確 JSON.stringify，讀取時再 parse。",
+        "localStorage 是瀏覽器字串儲存 API，不會建立關聯式資料表。"
+      ],
+      "explanation": "localStorage 的鍵和值都是字串。先 JSON.stringify(cart) 可保留 JSON 結構，再以 JSON.parse 讀回。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J32-Q009",
+      "skillId": "J32",
+      "difficulty": "intermediate",
+      "questionType": "資料讀取容錯",
+      "prompt": "舊版資料可能不存在，也可能因手動修改而不是有效 JSON。以下哪種讀取策略較穩健？",
+      "codeSnippet": "const raw = localStorage.getItem(\"prefs\");",
+      "choices": [
+        "只要 raw 不為 null 就直接 JSON.parse，且不處理例外。",
+        "對不存在和無法解析的資料提供預設值，並捕捉 JSON.parse 的 SyntaxError。",
+        "用 JSON.stringify(raw) 取代 parse，就能還原設定物件。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "非 null 的字串仍可能不是有效 JSON，parse 會拋出 SyntaxError。",
+        "正確。先處理 key 不存在，再為解析失敗提供合理復原。",
+        "stringify 會把字串轉成 JSON 字串格式，不會還原原本的物件。"
+      ],
+      "explanation": "getItem 可能回傳 null，儲存內容也可能損壞。讀取程式需分別處理缺值和 parse 例外，並決定預設或重設策略。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J32-Q010",
+      "skillId": "J32",
+      "difficulty": "intermediate",
+      "questionType": "儲存敏感資料",
+      "prompt": "登入後要保存 access token 以供前端日後取用。哪項安全判斷正確？",
+      "codeSnippet": "localStorage.setItem(\"token\", accessToken);",
+      "choices": [
+        "可以直接存，因為 localStorage 只能由目前使用者讀取。",
+        "避免把高敏感 token 長期放在可被同源 JavaScript 讀取的位置，依架構採用較安全的認證儲存策略。",
+        "把 token 先 JSON.stringify 就能加密。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "同源腳本若遭 XSS 可讀取 localStorage，不能只靠使用者介面限制存取。",
+        "正確。應依威脅模型選擇合適的 session/token 設計，HttpOnly cookie 等方案也需搭配 CSRF 等防護評估。",
+        "JSON.stringify 只是序列化，不是加密或存取控制。"
+      ],
+      "explanation": "localStorage 不會加密內容，且同源 JavaScript 可讀取。敏感憑證的儲存方式須配合 XSS、CSRF、有效期和伺服器架構評估。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "OWASP-STORAGE"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J33-Q006",
+      "skillId": "J33",
+      "difficulty": "beginner",
+      "questionType": "Promise 狀態",
+      "prompt": "執行 fetch(\"/api/profile\") 後，request 是什麼？若伺服器回應 HTTP 404，Promise 會如何處理？",
+      "codeSnippet": "const request = fetch(\"/api/profile\");",
+      "choices": [
+        "Promise<Response>；收到 404 時仍會 fulfilled，需檢查 response.ok 或 status。",
+        "Response；fetch 會同步等到伺服器回覆，404 會自動 throw。",
+        "Promise<JSON>；fetch 會自動把回應本文解析成 JSON。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fetch 回傳 Promise，收到 HTTP 404 仍會以 Response fulfilled；網路等請求層級失敗才會 reject。",
+        "fetch 不會同步等待，也不會因 404 狀態自動 reject；呼叫端需檢查 Response。",
+        "fetch 不會自動解析回應本文；確認狀態後還要呼叫 response.json() 等方法。"
+      ],
+      "explanation": "fetch 先回傳 Promise<Response>。收到 404 代表伺服器已回應，因此 Promise 仍會 fulfilled，response.ok 為 false；需自行檢查狀態，再解析回應本文。網路錯誤等請求失敗才會使 Promise reject。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J33-Q007",
+      "skillId": "J33",
+      "difficulty": "beginner",
+      "questionType": "async 回傳值",
+      "prompt": "呼叫 getCount() 後 countPromise 是什麼？",
+      "codeSnippet": "async function getCount() { return 3; }\nconst countPromise = getCount();",
+      "choices": [
+        "數字 3",
+        "fulfilled Promise，之後可取得 3",
+        "undefined，async 函式不能回傳值"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "async 函式會將一般回傳值包裝成 fulfilled Promise。",
+        "正確。await countPromise 會得到 3。",
+        "async 函式可以回傳值，但呼叫結果仍是 Promise。"
+      ],
+      "explanation": "async 函式呼叫永遠回傳 Promise。即使 return 3，呼叫端仍需透過 await 或 Promise chaining 取得 3。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J33-Q008",
+      "skillId": "J33",
+      "difficulty": "beginner",
+      "questionType": "await 執行位置",
+      "prompt": "下列程式的 await 能否在一般非 async 函式中使用？",
+      "codeSnippet": "function load() {\n  const response = await fetch(\"/api/items\");\n}",
+      "choices": [
+        "可以，任何函式都能使用 await。",
+        "不可以，需將函式宣告為 async，或在支援 top-level await 的模組頂層使用。",
+        "不可以，因為 fetch 不能搭配 await。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "一般非 async 函式中不能直接使用 await。",
+        "正確。將 load 宣告成 async 後，才可在其中 await。",
+        "fetch 回傳 Promise，正是常見的 await 使用情境。"
+      ],
+      "explanation": "await 通常需在 async 函式內使用；支援的 ES module 也可在模組頂層使用 top-level await。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J33-Q009",
+      "skillId": "J33",
+      "difficulty": "intermediate",
+      "questionType": "依序等待",
+      "prompt": "要先取得使用者，再用 user.id 載入他的任務。哪段保證第二個請求拿到第一個回應的 id？",
+      "codeSnippet": "async function load() {",
+      "choices": [
+        "const user = await getUser(); const tasks = await getTasks(user.id); return tasks;",
+        "const user = getUser(); const tasks = getTasks(user.id); return tasks;",
+        "const tasks = await getTasks(user.id); const user = await getUser(); return tasks;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。await 先取得 user，再讀取 id 呼叫第二個請求。",
+        "user 是 Promise，尚未解析便讀 user.id。",
+        "呼叫 getTasks 時 user 尚未建立，且先後順序與依賴相反。"
+      ],
+      "explanation": "兩個請求存在資料依賴。先 await getUser 取得物件，再用其 id 呼叫 getTasks。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J33-Q010",
+      "skillId": "J33",
+      "difficulty": "intermediate",
+      "questionType": "並行等待",
+      "prompt": "兩個 API 請求彼此獨立，畫面要等兩者完成後一起顯示。哪種寫法能同時啟動請求並取得兩個結果？",
+      "codeSnippet": "async function load() {",
+      "choices": [
+        "const a = await getA(); const b = await getB(); return [a, b];",
+        "const [a, b] = await Promise.all([getA(), getB()]); return [a, b];",
+        "await getA(); return getB();"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "連續 await 通常會等 A 完成後才啟動 B。",
+        "正確。兩個 Promise 先建立並交給 Promise.all 同時等待。",
+        "只等待 A，回傳的 B 仍是 Promise，未滿足等兩者完成。"
+      ],
+      "explanation": "獨立請求可先同時呼叫，再用 Promise.all 等待全部完成。若其中一個拒絕，Promise.all 也會拒絕，呼叫端應考慮錯誤處理。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

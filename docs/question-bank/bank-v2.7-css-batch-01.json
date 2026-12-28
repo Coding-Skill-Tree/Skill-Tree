@@ -1,0 +1,412 @@
+{
+  "category": "CSS",
+  "batch": "C01-C03",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C01-Q006",
+      "skillId": "C01",
+      "difficulty": "beginner",
+      "questionType": "宣告判讀",
+      "prompt": "下方規則會讓符合選擇器的文字呈現什麼顏色？",
+      "codeSnippet": ".notice { color: #8a1c1c; }",
+      "choices": [
+        "文字顏色設為 #8a1c1c。",
+        "背景顏色設為 #8a1c1c。",
+        "元素寬度設為 8a1c1c 像素。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。color 屬性設定文字前景色，後面的值是顏色。",
+        "背景色要使用 background-color 或 background。",
+        "這不是 width 宣告，且顏色值也不能代表像素尺寸。"
+      ],
+      "explanation": "`.notice` 是選擇器，規則中的 `color` 是屬性，`#8a1c1c` 是屬性值。符合選擇器的文字會套用該文字顏色。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C01-Q007",
+      "skillId": "C01",
+      "difficulty": "beginner",
+      "questionType": "規則套用診斷",
+      "prompt": "PR 新增了 `card.css`，但頁面仍沒有卡片樣式。HTML 尚未引用外部樣式表，應補上什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "在 head 加入 `<link rel=\"stylesheet\" href=\"card.css\">`。",
+        "在 body 加入 `<script src=\"card.css\"></script>`。",
+        "把 CSS 檔名寫進 title。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。link 以 rel=stylesheet 引用 CSS 檔，href 指定檔案位置。",
+        "script 用來載入程式腳本，不會把 CSS 當樣式表載入。",
+        "title 提供文件標題，不引用 CSS。"
+      ],
+      "explanation": "CSS 檔案存在不代表頁面已載入它。HTML head 中的 link rel=stylesheet 會引用 card.css，href 則需依檔案實際位置設定。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C01-Q008",
+      "skillId": "C01",
+      "difficulty": "beginner",
+      "questionType": "宣告與選擇器辨認",
+      "prompt": "以下規則中，哪個部分是 CSS 選擇器？",
+      "codeSnippet": "#submit { background-color: navy; padding: 0.75rem; }",
+      "choices": [
+        "`#submit`。",
+        "`background-color`。",
+        "`navy`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。#submit 選取 id 為 submit 的元素。",
+        "這是屬性名稱，指定背景色。",
+        "這是 background-color 的值。"
+      ],
+      "explanation": "大括號前的 `#submit` 是選擇器。大括號內的每組屬性和值構成宣告。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C01-Q009",
+      "skillId": "C01",
+      "difficulty": "intermediate",
+      "questionType": "錯誤屬性除錯",
+      "prompt": "卡片規則中的文字色沒有生效。檢查後發現作者把 CSS 屬性拼錯，哪個版本能設定文字色？",
+      "codeSnippet": ".card { text-color: #222; }",
+      "choices": [
+        "改成 `color: #222;`。",
+        "改成 `font-color: #222;`。",
+        "把 `#222` 移到選擇器前面。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。color 是設定文字前景色的 CSS 屬性。",
+        "font-color 不是標準 CSS 屬性。",
+        "顏色值應位於宣告的冒號後，不是選擇器內容。"
+      ],
+      "explanation": "CSS 屬性名稱必須有效。`color: #222` 設定文字色；未知的 text-color 宣告會被瀏覽器忽略。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C01-Q010",
+      "skillId": "C01",
+      "difficulty": "intermediate",
+      "questionType": "多項宣告審查",
+      "prompt": "卡片需有深色文字、白色背景與內距。哪組規則分別設定這三項呈現？",
+      "codeSnippet": null,
+      "choices": [
+        "`color: #222; background-color: white; padding: 1rem;`。",
+        "`text: #222; foreground: white; margin-color: 1rem;`。",
+        "`color: white; background-color: #222; padding: 1rem;`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。color 控制文字色，background-color 控制背景，padding 控制內容與邊框間距。",
+        "這些不是有效的對應 CSS 屬性。",
+        "這會得到白色文字和深色背景，與需求相反。"
+      ],
+      "explanation": "每個視覺需求都要對應正確 CSS 屬性。color 設文字色、background-color 設背景、padding 設元素內距。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C02-Q006",
+      "skillId": "C02",
+      "difficulty": "beginner",
+      "questionType": "class 選擇器",
+      "prompt": "只要讓所有帶有 `error` class 的欄位提示變紅，應使用哪個選擇器？",
+      "codeSnippet": null,
+      "choices": [
+        "`.error`。",
+        "`#error`。",
+        "`error`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。句點開頭的選擇器會比對 class 名稱。",
+        "井字號選取 id 為 error 的元素。",
+        "沒有符號的 error 會選取名為 error 的元素標籤。"
+      ],
+      "explanation": "class 選擇器以句點開頭，因此 `.error` 會比對 class 列表中包含 error 的元素。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C02-Q007",
+      "skillId": "C02",
+      "difficulty": "beginner",
+      "questionType": "ID 選擇器",
+      "prompt": "頁面只有一個帶有 `id=\"checkout\"` 的表單區塊。哪個選擇器會選取它？",
+      "codeSnippet": null,
+      "choices": [
+        "`#checkout`。",
+        "`.checkout`。",
+        "`[class=\"checkout\"]`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。井字號選擇器比對 id 值。",
+        "句點比對 class，不是 id。",
+        "這會選取 class 屬性值剛好等於 checkout 的元素。"
+      ],
+      "explanation": "CSS 以 `#` 開頭選取 id，因此 #checkout 會匹配 `id=\"checkout\"`。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C02-Q008",
+      "skillId": "C02",
+      "difficulty": "beginner",
+      "questionType": "元素選擇器",
+      "prompt": "所有 article 元素都要設定最大寬度，不論它們有沒有 class。哪個選擇器符合需求？",
+      "codeSnippet": null,
+      "choices": [
+        "`article`。",
+        "`.article`。",
+        "`#article`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。元素選擇器會匹配所有 article 標籤。",
+        "class 選擇器只匹配 class 含 article 的元素。",
+        "id 選擇器只匹配 id 為 article 的元素。"
+      ],
+      "explanation": "直接寫元素名稱會選取所有該元素，與它們是否具有 class 或 id 無關。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C02-Q009",
+      "skillId": "C02",
+      "difficulty": "intermediate",
+      "questionType": "選擇器群組",
+      "prompt": "頁面主標題和卡片標題都要使用相同字體。哪個寫法能共用一組宣告？",
+      "codeSnippet": null,
+      "choices": [
+        "`h1, .card-title { font-family: sans-serif; }`。",
+        "`h1 .card-title { font-family: sans-serif; }`。",
+        "`h1 > .card-title { font-family: sans-serif; }`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。逗號分隔兩個獨立選擇器，兩者都套用宣告。",
+        "空格要求 class 元素位於 h1 後代，與兩種標題獨立存在不同。",
+        "> 只選取 h1 的直接子元素。"
+      ],
+      "explanation": "逗號建立選擇器清單，h1 和 .card-title 各自被選取。其他選項的空格、加號或大於號會建立元素關係條件。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C02-Q010",
+      "skillId": "C02",
+      "difficulty": "intermediate",
+      "questionType": "class 選取範圍",
+      "prompt": "卡片元件在多個頁面重複使用，樣式只需套用到 `course-card` class，不應依賴某個全站唯一 id。哪個選擇器較適合？",
+      "codeSnippet": null,
+      "choices": [
+        "`.course-card`。",
+        "`#course-card`。",
+        "`course-card`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。class 可重複用於多個元件，句點選擇器會匹配它們。",
+        "id 選擇器比對 id，不會選取 class。",
+        "這會比對名為 course-card 的元素標籤。"
+      ],
+      "explanation": "可重用卡片通常以 class 分類，`.course-card` 可套用到所有帶有該 class 的元件，不受單一 id 限制。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C03-Q006",
+      "skillId": "C03",
+      "difficulty": "beginner",
+      "questionType": "後代組合子",
+      "prompt": "文章內所有 p 都要套用行高，包含巢狀 section 裡的段落。哪個選擇器會匹配任意層級的後代 p？",
+      "codeSnippet": null,
+      "choices": [
+        "`.article p`。",
+        "`.article > p`。",
+        "`.article + p`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。空格表示任意層級的後代關係。",
+        "> 只匹配 article 容器的直接子 p。",
+        "+ 匹配緊接在 article 後的兄弟 p。"
+      ],
+      "explanation": "`.article p` 中的空格是後代組合子，因此會選取 article 內任意巢狀層級的 p。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C03-Q007",
+      "skillId": "C03",
+      "difficulty": "beginner",
+      "questionType": "直接子代組合子",
+      "prompt": "清單元件只要替第一層 li 加上底線，巢狀清單中的 li 不要加。哪個選擇器符合條件？",
+      "codeSnippet": null,
+      "choices": [
+        "`.menu > li`。",
+        "`.menu li`。",
+        "`.menu + li`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。> 只匹配 menu 的直接子 li。",
+        "空格會匹配所有層級的後代 li，也會包含巢狀清單項目。",
+        "+ 會選取緊接在 menu 後面的兄弟 li。"
+      ],
+      "explanation": "直接子代組合子 `>` 將選取限制在 `.menu` 的第一層 li，巢狀清單的後代 li 不符合這個關係。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C03-Q008",
+      "skillId": "C03",
+      "difficulty": "beginner",
+      "questionType": "相鄰兄弟組合子",
+      "prompt": "每個 h2 後面緊接的第一個 p 要加上上方間距，其他段落不變。哪個組合子最符合？",
+      "codeSnippet": null,
+      "choices": [
+        "`h2 + p`。",
+        "`h2 p`。",
+        "`h2 ~ p`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。+ 匹配緊接在 h2 後的相鄰兄弟 p。",
+        "空格會匹配 h2 內的後代 p，不是後面的兄弟。",
+        "~ 會匹配後續所有符合條件的兄弟 p，不限第一個緊鄰段落。"
+      ],
+      "explanation": "相鄰兄弟組合子 `+` 只選取緊接在 h2 後面的 p，符合只調整第一個相鄰段落的需求。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C03-Q009",
+      "skillId": "C03",
+      "difficulty": "intermediate",
+      "questionType": "偽類互動狀態",
+      "prompt": "使用者以鍵盤移到「提交」按鈕時，需要顯示清楚的焦點外框。哪個 selector 針對鍵盤焦點狀態？",
+      "codeSnippet": null,
+      "choices": [
+        "`button:focus-visible`。",
+        "`button::focus-visible`。",
+        "`button:hover`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。focus-visible 是表示元素具有可見焦點狀態的偽類。",
+        "焦點狀態用單冒號偽類，不是雙冒號偽元素。",
+        "hover 對應指標懸停，不代表鍵盤焦點。"
+      ],
+      "explanation": "`:focus-visible` 選取瀏覽器判定應顯示可見焦點指示的元素。不可只以 hover 樣式取代鍵盤焦點回饋。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C03-Q010",
+      "skillId": "C03",
+      "difficulty": "intermediate",
+      "questionType": "偽元素與偽類",
+      "prompt": "必填欄位的 label 要在文字後顯示星號，且星號由 CSS 補上，不成為欄位值。哪段規則能選取標籤並插入星號？",
+      "codeSnippet": "",
+      "choices": [
+        "`label.required::after { content: \" *\"; }`。",
+        "`label.required:focus { content: \" *\"; }`。",
+        "`label.required::before { content: \" *\"; }`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`::after` 建立標籤後方的偽元素，`content` 指定顯示的星號；它不會改變表單欄位值。",
+        "`:focus` 選取焦點狀態，而且 content 不會以這種方式在一般元素上建立偽元素內容。",
+        "::before 會在 label 內容前方插入星號，與需求指定的文字後方位置相反。"
+      ],
+      "explanation": "`label.required::after` 選取必填欄位的標籤並在內容後建立偽元素，`content` 顯示星號。星號只是視覺提示，欄位仍需以 required 等原生屬性表達必填狀態。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

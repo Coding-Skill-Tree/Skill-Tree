@@ -1,0 +1,397 @@
+{
+  "category": "HTML",
+  "batch": "H14-H16",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "H14-Q006",
+      "skillId": "H14",
+      "difficulty": "beginner",
+      "questionType": "標題順序與輔助科技",
+      "prompt": "頁面主標題是 h1，第一個章節標題應用哪個元素，讓標題導覽呈現合理層級？",
+      "codeSnippet": null,
+      "choices": [
+        "h2，表示它是主標題下一層。",
+        "h4，因為數字越大表示字體越大。",
+        "p，再用 CSS 粗體模仿章節標題。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。h2 表達 h1 下的第一層章節。",
+        "heading 數字越大代表階層越深，不代表字體越大。",
+        "p 是段落，CSS 外觀不會建立標題語意。"
+      ],
+      "explanation": "標題層級依內容階層選擇。主標題 h1 下的章節通常使用 h2，輔助科技可用這些標題建立導覽大綱。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H14-Q007",
+      "skillId": "H14",
+      "difficulty": "beginner",
+      "questionType": "替代文字與上下文",
+      "prompt": "文章已寫明「團隊完成 12 項工作」，旁邊圖片只是同一數據的裝飾圖示。如何避免螢幕閱讀器重複朗讀？",
+      "codeSnippet": null,
+      "choices": [
+        "圖片設 `alt=\"\"`，因為旁邊文字已提供相同資訊。",
+        "再把完整句子重複寫進 alt。",
+        "省略 alt，讓瀏覽器讀出檔名。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。此圖沒有新增資訊，空 alt 可讓輔助科技略過它。",
+        "重複資訊會造成多餘朗讀，沒有補充文章內容。",
+        "檔名不是可靠或適當的替代資訊。"
+      ],
+      "explanation": "圖片資訊已由鄰近文字完整提供，而且圖示只作裝飾，因此空 alt 可避免重複朗讀。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H14-Q008",
+      "skillId": "H14",
+      "difficulty": "beginner",
+      "questionType": "功能圖片替代文字",
+      "prompt": "首頁的公司標誌本身是連回首頁的唯一內容。alt 最應傳達什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "說明連結的目的，例如 `alt=\"Skill Tree 首頁\"`。",
+        "只寫 `alt=\"logo.png\"`。",
+        "寫 `alt=\"圖片\"`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。作為連結內容的圖片，替代文字需讓使用者知道連結目的。",
+        "檔名通常不會說明品牌或連結功能。",
+        "「圖片」未提供連結目的。"
+      ],
+      "explanation": "圖片是連結唯一內容時，alt 會成為連結的可存取名稱。文字應讓使用者了解它會導向首頁。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H14-Q009",
+      "skillId": "H14",
+      "difficulty": "intermediate",
+      "questionType": "表格標題關聯",
+      "prompt": "成績表每列第一格是學生姓名，右側是作業分數。哪種標記能把姓名正確關聯到同列分數？",
+      "codeSnippet": null,
+      "choices": [
+        "用 `<th scope=\"row\">` 標記姓名儲存格。",
+        "用 `<td scope=\"col\">` 標記姓名儲存格。",
+        "把姓名加粗，其他格不需要標題關聯。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。th 和 scope=row 表示該學生姓名是同列資料的標題。",
+        "td 是資料儲存格，scope=col 也指向欄而不是列。",
+        "粗體外觀不建立資料與列標題的程式化關係。"
+      ],
+      "explanation": "每位學生姓名標示同列分數，因此使用 th 並設定 scope=\"row\"。視覺粗體不足以提供這種表格關聯。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H14-Q010",
+      "skillId": "H14",
+      "difficulty": "intermediate",
+      "questionType": "無障礙驗收",
+      "prompt": "行動版測試者回報只憑顏色無法分辨「成功」和「失敗」。哪個改法能提供額外可讀資訊？",
+      "codeSnippet": null,
+      "choices": [
+        "在狀態文字中明確寫出「成功」或「失敗」，顏色只作輔助提示。",
+        "把成功綠色調得更亮，繼續只用顏色表示狀態。",
+        "把狀態文字換成無替代文字的勾和叉圖片。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。文字標籤提供不依賴色彩的狀態資訊。",
+        "更亮的色彩仍然依賴使用者分辨顏色。",
+        "沒有替代文字的圖示不會提供可靠的狀態名稱。"
+      ],
+      "explanation": "狀態需用「成功」「失敗」等文字明確表達，顏色可以作為額外提示，避免資訊只透過色彩傳遞。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H15-Q006",
+      "skillId": "H15",
+      "difficulty": "beginner",
+      "questionType": "文件地標結構",
+      "prompt": "登入後的儀表板有全站導覽、主要工作區和頁尾。哪項結構能提供清楚地標？",
+      "codeSnippet": null,
+      "choices": [
+        "用 nav 包導覽、main 包工作區，footer 表示頁面結尾資訊。",
+        "把所有內容包在 span，並用 CSS 排出區塊。",
+        "用 article 取代 nav、main 和 footer，因為頁面只能有一種元素。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。各元素分別表示導覽、主要內容和結尾資訊。",
+        "span 是一般行內容器，不建立頁面地標。",
+        "article 表示獨立內容單位，不能取代不同用途的地標。"
+      ],
+      "explanation": "nav、main 和 footer 分別標示導覽、主要內容和頁尾，讓使用者及輔助科技能辨識文件區域。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H15-Q007",
+      "skillId": "H15",
+      "difficulty": "beginner",
+      "questionType": "Section 命名",
+      "prompt": "頁面有兩個 section，分別是「方案比較」和「常見問題」。如何讓讀者與輔助科技知道每個區段主題？",
+      "codeSnippet": null,
+      "choices": [
+        "各自放置描述區段主題的標題，並保持標題與 section 對應。",
+        "只替 section 設定不同背景色，不提供任何標題。",
+        "將兩個 section 都命名為 content，讓使用者猜測用途。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。主題標題能說明 section 的內容。",
+        "背景色是視覺提示，無法替代區段名稱。",
+        "相同泛稱無法說明各區段不同主題。"
+      ],
+      "explanation": "section 表示主題性內容區段。加入對應的可見標題，能清楚說明區段內容，也讓文件大綱更容易瀏覽。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H15-Q008",
+      "skillId": "H15",
+      "difficulty": "beginner",
+      "questionType": "主要內容辨識",
+      "prompt": "每頁共用導覽列和頁尾固定存在，主要文章內容會因路由改變。哪個元素應包住路由提供的主要文章區？",
+      "codeSnippet": null,
+      "choices": [
+        "main。",
+        "nav。",
+        "footer。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。main 表示文件的主要內容區。",
+        "nav 表示導覽連結區。",
+        "footer 表示頁面或區段的結尾資訊。"
+      ],
+      "explanation": "不同路由的核心內容應放在 main 中，共用導覽和頁尾則各自保留其地標元素。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H15-Q009",
+      "skillId": "H15",
+      "difficulty": "intermediate",
+      "questionType": "區段可存取名稱",
+      "prompt": "工具面板需要成為可辨識的區域，頁面已經有標題「篩選課程」。哪個做法能把標題作為區域名稱？",
+      "codeSnippet": "<h2 id=\"filters-title\">篩選課程</h2>\n<section>...</section>",
+      "choices": [
+        "在 section 加上 `aria-labelledby=\"filters-title\"`。",
+        "把 h2 改成 class=\"region\"，不保留 id 關聯。",
+        "在 section 加上 `href=\"filters-title\"`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。aria-labelledby 以現有標題的 id 命名該區域。",
+        "class 不會建立標題與區域的可存取名稱關係。",
+        "href 用於連結目的地，不命名 section。"
+      ],
+      "explanation": "aria-labelledby 指向 h2 的 id，讓 section 以「篩選課程」作為可存取名稱。需確保 id 唯一且引用正確。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H15-Q010",
+      "skillId": "H15",
+      "difficulty": "intermediate",
+      "questionType": "整體語意審查",
+      "prompt": "PR 把文章、導覽和相關資源都改成沒有標題的 div。視覺仍相同，但快速地標導覽消失。哪項修正方向正確？",
+      "codeSnippet": null,
+      "choices": [
+        "依用途恢復 nav、main、article 或有標題的 section 等語意結構。",
+        "在每個 div 加上相同 role，並不檢查它實際用途。",
+        "只增加 CSS class 名稱，讓讀屏器從 class 猜出地標。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。應依內容角色恢復語意元素，並用標題說明主題區段。",
+        "相同 role 會模糊不同區域用途，也不保留正確結構。",
+        "class 名稱不會成為文件語意或地標。"
+      ],
+      "explanation": "保留原有視覺外觀的同時，依內容用途恢復地標與文章結構。語意元素讓輔助科技能辨識可導覽區域。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H16-Q006",
+      "skillId": "H16",
+      "difficulty": "beginner",
+      "questionType": "表單目的地",
+      "prompt": "註冊表單要把資料送到 `/signup`。form 的哪個屬性指定提交目的地？",
+      "codeSnippet": null,
+      "choices": [
+        "action。",
+        "method。",
+        "name。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。action 指定提交表單的 URL。",
+        "method 指定提交使用的 HTTP 方法。",
+        "name 標記欄位提交資料的名稱。"
+      ],
+      "explanation": "form 的 action 指定表單送往哪個 URL。HTTP 方法由 method 設定，欄位資料名稱則由各控制項的 name 提供。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H16-Q007",
+      "skillId": "H16",
+      "difficulty": "beginner",
+      "questionType": "欄位提交名稱",
+      "prompt": "表單控制項有 value，但提交後伺服器收不到 email 欄位。以下哪項最可能缺少？",
+      "codeSnippet": "<form action=\"/signup\" method=\"post\">\n  <input type=\"email\" value=\"a@example.com\">\n</form>",
+      "choices": [
+        "在 input 加上 `name=\"email\"`。",
+        "把 form 的 action 改成 placeholder。",
+        "加上 CSS class=\"email\"，它就會成為提交欄位名稱。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。name 提供提交資料中的欄位名稱。",
+        "action 用來設定目的 URL，不是欄位名稱。",
+        "class 不會取代表單提交所需的 name。"
+      ],
+      "explanation": "一般表單提交會以控制項的 name 作為資料欄位名稱。此 input 有值但沒有 name，因此提交資料缺少 email 欄位鍵。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H16-Q008",
+      "skillId": "H16",
+      "difficulty": "beginner",
+      "questionType": "GET 與 POST 選擇",
+      "prompt": "課程搜尋條件需能加入書籤或分享網址。表單提交時哪個 method 較符合這項需求？",
+      "codeSnippet": null,
+      "choices": [
+        "GET，表單資料會以查詢參數呈現在 URL 中。",
+        "POST，因為 POST 會自動讓 URL 永遠可分享。",
+        "DELETE，因為搜尋會刪除不符合的課程。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。GET 通常將表單資料編碼進 URL 查詢字串，方便重複或分享搜尋條件。",
+        "POST 不會自動把表單資料放進 URL。",
+        "搜尋不等於刪除資料，DELETE 不是合適的方法。"
+      ],
+      "explanation": "可分享的搜尋條件適合用 GET，瀏覽器會將欄位值放入 URL 查詢參數。敏感資料不應放在 URL。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H16-Q009",
+      "skillId": "H16",
+      "difficulty": "intermediate",
+      "questionType": "提交按鈕行為",
+      "prompt": "同一個 form 內有「儲存草稿」和「正式送出」兩個按鈕。儲存草稿要執行 JavaScript，但不能觸發表單提交，應如何標記？",
+      "codeSnippet": null,
+      "choices": [
+        "把儲存草稿按鈕設為 `type=\"button\"`。",
+        "兩個按鈕都省略 type，並假設瀏覽器不會提交。",
+        "把草稿按鈕改成 input type=\"email\"。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。type=button 不會觸發 form 原生提交，可由 JavaScript 處理草稿動作。",
+        "form 內 button 預設通常具有提交行為，應明確標記非提交按鈕。",
+        "email 是輸入欄位型別，不是操作按鈕。"
+      ],
+      "explanation": "form 內的 button 若未指定 type，通常會作為提交按鈕。草稿操作應設 type=\"button\"，避免意外送出整份表單。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H16-Q010",
+      "skillId": "H16",
+      "difficulty": "intermediate",
+      "questionType": "表單提交流程審查",
+      "prompt": "PR 新增回饋表單，但所有 input 都沒有 name，程式只用 placeholder 判斷資料欄位。提交時最可能出現什麼問題？",
+      "codeSnippet": null,
+      "choices": [
+        "原生表單提交缺少可辨識的欄位名稱，應為控制項設定 name。",
+        "placeholder 會自動變成欄位名稱，所以沒有問題。",
+        "action 會替所有欄位自動產生 name。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。name 用於提交資料鍵，placeholder 只是輸入提示。",
+        "placeholder 不會自動成為提交欄位名稱。",
+        "action 只指定目的地，不會為欄位產生名稱。"
+      ],
+      "explanation": "表單提交需要以 name 辨識各控制項資料。placeholder 是欄位內的提示，不會取代 name 或 label。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

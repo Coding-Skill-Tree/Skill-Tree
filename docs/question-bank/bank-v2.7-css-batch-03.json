@@ -1,0 +1,412 @@
+{
+  "category": "CSS",
+  "batch": "C07-C09",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C07-Q006",
+      "skillId": "C07",
+      "difficulty": "beginner",
+      "questionType": "字級判讀",
+      "prompt": "以下 CSS 設定會讓 `.page-title` 的字體大小是多少？",
+      "codeSnippet": ".page-title { font-size: 2rem; }",
+      "choices": [
+        "根元素字級的 2 倍。",
+        "視窗寬度的 2%。",
+        "行高固定為 2 像素。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。rem 以根元素的字體大小為基準，2rem 是該值的兩倍。",
+        "vw 才是以視窗寬度的百分比計算。",
+        "這是 font-size，值也不是 px。"
+      ],
+      "explanation": "`font-size` 控制文字大小，`2rem` 代表根元素字級的兩倍。實際像素值會隨根元素字級而變。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C07-Q007",
+      "skillId": "C07",
+      "difficulty": "beginner",
+      "questionType": "文字對齊與方向",
+      "prompt": "按鈕文字要靠右排列，但按鈕本身位置不變。應修改哪個宣告？",
+      "codeSnippet": ".save-button { text-align: right; }",
+      "choices": [
+        "`text-align: right`，對齊按鈕內的行內內容。",
+        "`justify-content: right`，移動按鈕在頁面中的位置。",
+        "`float: right`，只將文字往右推，按鈕盒子不動。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。text-align 會影響元素內行內內容的水平對齊，不會把按鈕盒子移到右側。",
+        "justify-content 用於特定版面容器的子項目分布，不是一般文字對齊宣告。",
+        "float 會影響元素盒子的排版位置，不是只對齊文字。"
+      ],
+      "explanation": "需求指定只調整按鈕內文字，因此使用 `text-align: right`。若要移動整個按鈕，才需調整其外層版面或外距。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C07-Q008",
+      "skillId": "C07",
+      "difficulty": "intermediate",
+      "questionType": "行高取捨",
+      "prompt": "文章正文在不同字級下都要維持約 1.6 倍字級的行高。哪種寫法較能讓行高隨文字大小縮放？",
+      "codeSnippet": "body { font-size: 1rem; }\n.article { font-size: 1.25rem; }",
+      "choices": [
+        "`.article { line-height: 1.6; }`，使用無單位倍率。",
+        "`.article { line-height: 1.6rem; }`，將行高固定依根元素字級計算。",
+        "`.article { letter-spacing: 1.6; }`，用字距代替行高。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。無單位的 line-height 會以元素字級作倍率，子元素繼承倍率後也按自己的字級計算。",
+        "rem 值依根元素字級計算，不會隨 `.article` 自身字級按比例改變。",
+        "letter-spacing 控制字元間距，不是行與行之間的距離。"
+      ],
+      "explanation": "`line-height: 1.6` 以目前元素的字級計算行高。當正文從 1rem 改為 1.25rem，行高也會跟著成比例調整。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C07-Q009",
+      "skillId": "C07",
+      "difficulty": "intermediate",
+      "questionType": "字型回退",
+      "prompt": "品牌字型載入失敗時，標題仍需使用系統無襯線字型。哪組 font-family 寫法提供了合理回退？",
+      "codeSnippet": "h1 { font-family: 'Project Sans', Arial, sans-serif; }",
+      "choices": [
+        "先嘗試 Project Sans，再嘗試 Arial，最後使用瀏覽器可用的無襯線字型。",
+        "同時把三種字型混合顯示在每個字元上。",
+        "只要 Project Sans 載入失敗，整條宣告就會讓 h1 隱藏。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。font-family 清單依序列出候選字型，瀏覽器會使用可用的第一個。",
+        "清單代表回退順序，不會將字型混合疊在同一字元上。",
+        "字型不可用時會繼續嘗試後續候選，不會因此隱藏元素。"
+      ],
+      "explanation": "`font-family` 由左至右列出候選。若 Project Sans 不可用，瀏覽器會嘗試 Arial，再使用通用的 sans-serif 字型族。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C07-Q010",
+      "skillId": "C07",
+      "difficulty": "advanced",
+      "questionType": "文字樣式除錯",
+      "prompt": "設計要求正文行距約為字級的 1.5 倍，但以下規則在子元素字級縮放後行距過小。最直接的修正是什麼？",
+      "codeSnippet": "body { font-size: 16px; line-height: 1.5; }\n.small-note { font-size: 12px; line-height: 18px; }\n.small-note strong { font-size: 16px; }",
+      "choices": [
+        "移除 `.small-note` 的固定 18px 行高，讓它使用繼承的無單位 1.5 倍行高。",
+        "把 `strong` 的 font-size 改成 18px，讓字更接近行高。",
+        "將 body 的 line-height 改為 `1.5px`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。固定的 18px 行高不會隨 strong 的 16px 字級增加；移除覆寫後，繼承的 1.5 倍行高會按 strong 字級計算。",
+        "放大文字不會修正固定行高，反而可能使文字超出行盒。",
+        "1.5px 會成為極小的固定行高，不是 1.5 倍。"
+      ],
+      "explanation": "body 的無單位 `line-height: 1.5` 會作為倍率繼承。`.small-note` 以固定 18px 覆寫它，strong 字級變成 16px 後行高仍只有 18px。移除該覆寫即可按 strong 字級計算約 24px 行高。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C08-Q006",
+      "skillId": "C08",
+      "difficulty": "beginner",
+      "questionType": "rem 單位判讀",
+      "prompt": "網站根元素字級為 16px。以下宣告的 `padding` 計算結果是多少？",
+      "codeSnippet": "html { font-size: 16px; }\n.card { padding: 1.5rem; }",
+      "choices": [
+        "上下左右各 24 CSS px。",
+        "上下左右各 1.5 CSS px。",
+        "視窗寬度的 1.5%。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。1rem 等於根元素字級 16px，因此 1.5rem 是 24px。",
+        "rem 不是把數值直接當 px。",
+        "vw 才依視窗寬度計算，rem 不用視窗寬度。"
+      ],
+      "explanation": "`rem` 以根元素字級為基準。根字級為 16px 時，1.5rem 的內距為 24 CSS px，且 padding 的單一值套用在四邊。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C08-Q007",
+      "skillId": "C08",
+      "difficulty": "beginner",
+      "questionType": "視窗單位判讀",
+      "prompt": "視窗寬度為 1200 CSS px 時，主內容最大寬度設為 80vw。未受其他限制時，寬度是多少？",
+      "codeSnippet": ".main { width: 80vw; }",
+      "choices": [
+        "960 CSS px。",
+        "80 CSS px。",
+        "1200 CSS px。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。vw 的 1 單位是視窗寬度的 1%，80vw 即 960px。",
+        "80vw 不是 80px，還要按視窗寬度換算。",
+        "100vw 才等於視窗寬度。"
+      ],
+      "explanation": "`vw` 以視窗寬度為基準，1vw 是 1%。視窗為 1200px 時，80vw = 1200 × 0.8 = 960 CSS px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C08-Q008",
+      "skillId": "C08",
+      "difficulty": "intermediate",
+      "questionType": "字級單位取捨",
+      "prompt": "使用者放大瀏覽器的預設字級後，標題和間距也應依根字級等比例調整。以下哪種尺寸單位較符合？",
+      "codeSnippet": "h1 { font-size: 2rem; margin-bottom: 1.5rem; }",
+      "choices": [
+        "rem，因為尺寸依根元素字級計算。",
+        "vw，因為尺寸依視窗寬度計算。",
+        "px，因為它會自動隨根字級倍增。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。rem 以根元素字級為基準，標題字級和間距可一起隨根字級調整。",
+        "vw 隨視窗寬度改變，與根字級沒有直接關係。",
+        "px 不會因根元素字級改變而自動倍增。"
+      ],
+      "explanation": "題目要求尺寸跟隨根字級，因此 `rem` 比 vw 或固定 px 更直接。根字級改變時，使用 rem 的字級和間距都會按比例重新計算。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C08-Q009",
+      "skillId": "C08",
+      "difficulty": "intermediate",
+      "questionType": "em 巢狀計算",
+      "prompt": "`em` 用於巢狀元素時會依元素自己的字級計算。以下 `.child` 的 padding 是多少？",
+      "codeSnippet": ".parent { font-size: 20px; }\n.child { font-size: 0.5em; padding: 1em; }",
+      "choices": [
+        "10px，因為 child 字級為父層的 0.5 倍，padding 的 1em 再依 child 字級計算。",
+        "20px，因為所有 em 都固定依根元素字級。",
+        "5px，因為 1em 要再乘一次 0.5。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。child 字級為 20px × 0.5 = 10px，padding 的 1em 依 child 字級，因此為 10px。",
+        "em 不是固定依根元素字級，該描述接近 rem 的基準方式。",
+        "0.5em 已用於計算 child 字級，padding 的 1em 以結果 10px 計算。"
+      ],
+      "explanation": "先算 `.child` 字級：父層 20px × 0.5 = 10px。接著 padding 的 1em 依 `.child` 字級計算，所以每側內距為 10px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C08-Q010",
+      "skillId": "C08",
+      "difficulty": "advanced",
+      "questionType": "響應式尺寸分析",
+      "prompt": "設計稿要求內容寬度在手機上保留兩側 16px，在桌面上不超過 72rem。哪個宣告同時表達內距和最大寬度？",
+      "codeSnippet": "html { font-size: 16px; }",
+      "choices": [
+        "`width: min(calc(100% - 2rem), 72rem); margin-inline: auto;`。",
+        "`width: 72vw; padding: 16px;`，寬度永遠不超過 72rem。",
+        "`width: 100%; margin: 16px;`，桌面內容會自動限制在 72rem。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。100% 減去兩個 1rem 留出左右空間，min 再限制寬度不超過 72rem；auto 外距可置中。",
+        "72vw 依視窗寬度而非 72rem 限制，padding 也會增加盒子外側尺寸。",
+        "固定 margin 不會設定最大寬度，寬螢幕仍可能鋪滿可用空間。"
+      ],
+      "explanation": "根字級為 16px，因此 2rem 是兩側各 16px 的總預留空間。`min()` 在可用寬度和 72rem 中取較小值，避免手機溢出並限制桌面最大寬度。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C09-Q006",
+      "skillId": "C09",
+      "difficulty": "beginner",
+      "questionType": "邊框屬性辨認",
+      "prompt": "卡片需要 1px 灰色實線邊框。哪個宣告能指定寬度、樣式與顏色？",
+      "codeSnippet": ".card { border: 1px solid #999; }",
+      "choices": [
+        "`border` 簡寫同時指定 1px、solid 和 #999。",
+        "`border-radius` 指定邊框寬度和顏色。",
+        "`outline-offset` 指定邊框顏色。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。border 簡寫可包含寬度、邊線樣式和顏色。",
+        "border-radius 控制邊角形狀，不設定邊框寬度與顏色。",
+        "outline-offset 控制外框和元素之間距離，不設定其顏色。"
+      ],
+      "explanation": "`border: 1px solid #999` 分別指定 1px 寬、solid 實線，以及 #999 顏色，符合卡片邊框需求。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C09-Q007",
+      "skillId": "C09",
+      "difficulty": "beginner",
+      "questionType": "圓角效果判讀",
+      "prompt": "只要讓圖片四個角呈現圓角，不改變圖片尺寸，應使用哪個屬性？",
+      "codeSnippet": ".avatar { border-radius: 12px; }",
+      "choices": [
+        "`border-radius`，設定邊角曲率。",
+        "`border-width`，設定圖片寬度。",
+        "`box-shadow`，裁切圖片四角。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。border-radius 控制元素邊角的圓弧程度，不會直接改變其寬高。",
+        "border-width 控制邊框厚度，不是圖片尺寸屬性。",
+        "box-shadow 繪製陰影，不會裁切圖片內容。"
+      ],
+      "explanation": "`border-radius: 12px` 將 `.avatar` 的邊角設為圓角。若還要裁切圖片內容配合圓角，需另確認圖片的溢出和容器設定。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C09-Q008",
+      "skillId": "C09",
+      "difficulty": "intermediate",
+      "questionType": "陰影與版面區分",
+      "prompt": "卡片要有柔和陰影，但陰影不應增加元素在文件流中的尺寸。哪項說明正確？",
+      "codeSnippet": ".card { box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }",
+      "choices": [
+        "box-shadow 繪製卡片外觀陰影，不會像 margin 或 padding 一樣增加盒模型尺寸。",
+        "box-shadow 會自動替卡片增加 24px padding。",
+        "陰影的 8px 會把卡片往下推 8px。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。陰影是繪製效果，不會加入元素的盒模型尺寸或文件流間距。",
+        "padding 需另行宣告，陰影模糊半徑不是內距。",
+        "第一個長度是陰影水平偏移，第二個才是垂直偏移；陰影不會移動元素本身。"
+      ],
+      "explanation": "這段設定水平偏移 0、垂直偏移 8px、模糊半徑 24px，並以 0.12 alpha 繪製陰影。它不會改變卡片本身的尺寸或排版位置。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C09-Q009",
+      "skillId": "C09",
+      "difficulty": "intermediate",
+      "questionType": "焦點外框保留",
+      "prompt": "設計要求按鈕保留鍵盤焦點提示。以下 hover 陰影不應取代瀏覽器焦點外框，哪個調整較合適？",
+      "codeSnippet": ".button:hover { box-shadow: 0 0 0 3px #9bdc72; }",
+      "choices": [
+        "保留或另行設計清楚的 `:focus-visible` outline，並測試鍵盤操作。",
+        "加入 `outline: none`，避免焦點外框和陰影同時顯示。",
+        "只保留 hover 陰影，因為鍵盤使用者也會觸發 hover。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。hover 陰影是滑鼠懸停樣式，應為鍵盤焦點提供可辨識的 focus-visible 樣式。",
+        "移除 outline 又未提供替代焦點指示，會使鍵盤使用者難以定位。",
+        "鍵盤焦點與滑鼠 hover 是不同狀態，不能以 hover 樣式取代焦點提示。"
+      ],
+      "explanation": "`:hover` 只描述指標懸停。要讓鍵盤使用者知道焦點位置，應保留瀏覽器外框或提供 `:focus-visible` 樣式，並用鍵盤實際檢查可辨識度。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C09-Q010",
+      "skillId": "C09",
+      "difficulty": "advanced",
+      "questionType": "陰影視覺除錯",
+      "prompt": "元件測試發現卡片陰影在白色頁面看起來太淡。產品要求提升陰影存在感，但不能改動文字顏色或盒子尺寸。應優先調整什麼？",
+      "codeSnippet": ".card { color: #222; background: #fff; box-shadow: 0 4px 12px rgb(0 0 0 / 0.08); }",
+      "choices": [
+        "調整 box-shadow 的顏色 alpha 或模糊／偏移參數，再以實際背景驗收。",
+        "把 color 改成黑色，因為 color 會加深 box-shadow。",
+        "增加 padding，因為內距會讓陰影變深但不改盒子尺寸。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。陰影深淺由陰影顏色及其 alpha 等參數影響，可直接調整 box-shadow 並在實際背景檢視。",
+        "color 控制文字前景色，這段陰影已明確指定自己的 rgb 顏色。",
+        "padding 會影響盒模型內容區域尺寸，且不會提高陰影 alpha。"
+      ],
+      "explanation": "要讓陰影更明顯，應調整 `box-shadow` 本身，例如提高黑色 alpha，再確認不同背景上的效果。文字色、內距和圓角都不是陰影深淺的直接控制項。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

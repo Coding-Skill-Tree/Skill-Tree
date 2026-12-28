@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J01-J03",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J01-Q006",
+      "skillId": "J01",
+      "difficulty": "beginner",
+      "questionType": "console 輸出判讀",
+      "prompt": "開發者在瀏覽器主控台執行這段程式，會看到什麼輸出？",
+      "codeSnippet": "const pageTitle = '課程清單';\nconsole.log(pageTitle);",
+      "choices": [
+        "主控台輸出 `課程清單`。",
+        "頁面會新增一個 h1 標題。",
+        "console.log 會將字串存進 localStorage。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。console.log 將傳入的 pageTitle 值輸出到開發者主控台。",
+        "這段沒有建立或插入 DOM 元素。",
+        "console.log 不會寫入 localStorage。"
+      ],
+      "explanation": "`pageTitle` 的值是字串「課程清單」，`console.log(pageTitle)` 會在開發者主控台印出該值，不會改變頁面內容或瀏覽網址。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "ECMASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J01-Q007",
+      "skillId": "J01",
+      "difficulty": "beginner",
+      "questionType": "script 載入位置",
+      "prompt": "頁面需要載入外部 JavaScript 檔 `app.js`。哪個 HTML 寫法會以 script 元素引用它？",
+      "codeSnippet": "",
+      "choices": [
+        "`<script src=\"app.js\"></script>`。",
+        "`<link rel=\"stylesheet\" href=\"app.js\">`。",
+        "`<img src=\"app.js\" alt=\"\">`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。script 的 src 屬性指定外部 JavaScript 檔案路徑。",
+        "link rel=stylesheet 用來載入 CSS 樣式表，不會執行 app.js。",
+        "img 用來嵌入圖片，不會執行 JavaScript。"
+      ],
+      "explanation": "使用 script 元素並設定 src 為 app.js 來引用外部程式。src 指向檔案路徑，script 元素負責讓瀏覽器載入並執行 JavaScript。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J01-Q008",
+      "skillId": "J01",
+      "difficulty": "intermediate",
+      "questionType": "script 除錯輸出",
+      "prompt": "網頁按鈕點擊後沒有更新畫面。工程師先想確認事件處理器是否收到正確資料，哪種 console.log 放置方式最直接？",
+      "codeSnippet": "saveButton.addEventListener('click', (event) => {\n  // 在這裡檢查事件資料\n});",
+      "choices": [
+        "在事件處理器內記錄 `event.type` 或需要檢查的資料，再於主控台查看。",
+        "在 HTML 標題中加入 console.log 字樣。",
+        "用 console.log 取代 addEventListener，事件就會自動觸發。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。事件處理器執行時可記錄 event 或資料，確認處理器是否觸發及收到什麼值。",
+        "標題文字不會執行 JavaScript。",
+        "console.log 只輸出資料，不會註冊或觸發事件。"
+      ],
+      "explanation": "將 `console.log(event.type)` 放在 callback 內，點擊時即可確認處理器是否執行，以及收到的事件類型。除錯完成後應移除不必要的暫時輸出。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "MDN-CONSOLE"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J01-Q009",
+      "skillId": "J01",
+      "difficulty": "intermediate",
+      "questionType": "錯誤定位順序",
+      "prompt": "按鈕點擊事件沒有輸出預期訊息。要先確認程式是否執行到 callback，哪個檢查最有資訊價值？",
+      "codeSnippet": "button.addEventListener('click', () => {\n  console.log('已儲存');\n});",
+      "choices": [
+        "檢查元素是否成功選取、事件是否綁定，並在 callback 內輸出可辨識的訊息。",
+        "先調整按鈕的 CSS 顏色，顏色變了即可證明 JavaScript 執行。",
+        "清除所有瀏覽器資料，事件就會自動綁定。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先核對 button 參考值、綁定執行時機和 callback 是否執行，能定位事件鏈中斷的位置。",
+        "CSS 顏色不證明事件處理器已綁定或執行。",
+        "清除資料不會自動修正元素選取或事件綁定程式。"
+      ],
+      "explanation": "先確認 `button` 不是 null 且 listener 已成功註冊，再實際點擊並查看主控台。若 callback 沒有輸出，問題在元素參考、綁定時機或事件觸發流程，而非訊息字串長度。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "MDN-CONSOLE"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J01-Q010",
+      "skillId": "J01",
+      "difficulty": "advanced",
+      "questionType": "診斷紀錄審查",
+      "prompt": "PR 加入多個 console.log，內容包含使用者 email 和登入 token。功能測試通過後，合併前應如何處理？",
+      "codeSnippet": "console.log('login', { email: user.email, token: authToken });",
+      "choices": [
+        "移除 token 和個人資料輸出，保留必要且不含敏感資訊的診斷紀錄。",
+        "把 token 改用 console.error 輸出，因為錯誤通道會自動加密。",
+        "保留完整輸出，只要主控台沒有截圖就不會外洩。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。敏感憑證和個人資料不應寫進主控台紀錄，應移除或改成不敏感的診斷資訊。",
+        "console.error 仍會輸出資料，不會自動加密或遮蔽 token。",
+        "瀏覽器主控台可能被使用者、測試或監控工具讀取，不能以未截圖作為保護。"
+      ],
+      "explanation": "console.log 會把物件內容暴露在主控台。合併前移除 token 與 email 等敏感值，只保留排查登入流程所需且不含秘密的訊息。",
+      "sourceRefs": [
+        "MDN-CONSOLE",
+        "OWASP-LOGGING"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J02-Q006",
+      "skillId": "J02",
+      "difficulty": "beginner",
+      "questionType": "const 重新指定",
+      "prompt": "執行時會發生什麼結果？",
+      "codeSnippet": "const status = 'draft';\nstatus = 'published';",
+      "choices": [
+        "第二行會觸發錯誤，因為 const 綁定不能重新指定。",
+        "status 會成功改成 published。",
+        "status 會自動變成 let。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。const 綁定不可重新指定，第二行賦予新值會造成 TypeError。",
+        "成功重新指定是 let 綁定的行為，不是 const。",
+        "宣告不會因賦值自動改變綁定種類。"
+      ],
+      "explanation": "`const` 宣告的 `status` 綁定不能指向另一個值。執行第二行時會發生錯誤，若狀態需要更新，應改用 `let`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J02-Q007",
+      "skillId": "J02",
+      "difficulty": "beginner",
+      "questionType": "let 區塊作用域",
+      "prompt": "`message` 在 if 區塊外能否讀取？",
+      "codeSnippet": "if (true) {\n  let message = '完成';\n}\nconsole.log(message);",
+      "choices": [
+        "不能，message 只在宣告它的 if 區塊內有效，區塊外讀取會出錯。",
+        "可以，let 變數會自動提升成全域變數。",
+        "可以，if 區塊會把 message 複製到 window。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。let 具有區塊作用域，message 在 if 大括號外不可見。",
+        "let 不會自動成為全域變數。",
+        "區塊結束不會把 let 綁定複製到 window。"
+      ],
+      "explanation": "`message` 在 if 大括號內用 let 宣告，只能在該區塊讀取。最後一行在區塊外存取它會得到 ReferenceError。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J02-Q008",
+      "skillId": "J02",
+      "difficulty": "intermediate",
+      "questionType": "const 物件內容",
+      "prompt": "下方程式執行後，`profile.name` 的值是什麼？",
+      "codeSnippet": "const profile = { name: 'Kai' };\nprofile.name = 'Mina';\nconsole.log(profile.name);",
+      "choices": [
+        "Mina，const 禁止重新指定 profile 綁定，但允許修改物件屬性。",
+        "Kai，const 會凍結所有物件內容。",
+        "會因 profile 是 const 而在第二行觸發 TypeError。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。profile 仍指向同一個物件，修改其 name 屬性不屬於重新指定綁定。",
+        "const 不會自動深度凍結物件；凍結需要另外使用 Object.freeze，且其限制也不同。",
+        "第二行修改屬性，不是把 profile 指向另一個值。"
+      ],
+      "explanation": "const 保護的是 `profile` 這個綁定不被重新指定。物件屬性仍可修改，因此 `profile.name` 會變成 `Mina`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J02-Q009",
+      "skillId": "J02",
+      "difficulty": "intermediate",
+      "questionType": "作用域除錯",
+      "prompt": "迴圈中的 callback 都讀到最後一個索引值。團隊希望每次迭代各自保留索引，哪種宣告最直接？",
+      "codeSnippet": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+      "choices": [
+        "將迴圈變數改為 `let i`，讓每次迭代取得自己的區塊綁定。",
+        "保留 var，因為 var 會為每次迭代建立新的區塊作用域。",
+        "將 i 宣告為 const，並保留 i++。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。for 迴圈中的 let 會為每次迭代建立可供 callback 捕捉的綁定。",
+        "var 是函式作用域，不會為每次迭代建立區塊綁定。",
+        "const 不能在迴圈更新式中重新指定 i，i++ 會造成錯誤。"
+      ],
+      "explanation": "`var` 在這個函式中共用同一個 `i` 綁定，callback 執行時迴圈已結束。改用 `let` 後，每次迭代有自己的綁定，callback 可讀取該次索引。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J02-Q010",
+      "skillId": "J02",
+      "difficulty": "advanced",
+      "questionType": "宣告選擇與物件狀態",
+      "prompt": "購物車陣列引用不需重新指定，但操作會加入商品。哪種宣告和更新方式正確表達這個需求？",
+      "codeSnippet": "// cart 需要在多個操作中加入商品",
+      "choices": [
+        "用 `const cart = []`，再呼叫 `cart.push(item)` 修改陣列內容。",
+        "用 `const cart = []`，之後執行 `cart = [...cart, item]`。",
+        "用 `let cart = []`，但不能呼叫 push，因為 let 陣列不可變。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。const 綁定不必更換，push 修改同一陣列物件的內容。",
+        "這會將 const 綁定重新指定到新陣列，造成 TypeError。",
+        "let 不會讓陣列不可變，且 push 也可用於 let 綁定的陣列。"
+      ],
+      "explanation": "需求是保留同一個陣列引用並修改其內容，因此可用 `const` 宣告後呼叫 `push`。若採用不可變更新建立新陣列，則需用 `let` 或更新外層狀態，而不能重新指定 const 綁定。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J03-Q006",
+      "skillId": "J03",
+      "difficulty": "beginner",
+      "questionType": "基本型別辨認",
+      "prompt": "下列哪個值的 typeof 結果是 `boolean`？",
+      "codeSnippet": "",
+      "choices": [
+        "`false`。",
+        "`0`。",
+        "`null`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。false 是 boolean 基本型別值。",
+        "0 是 number。",
+        "null 是特別的空值；JavaScript 的 typeof null 有歷史相容結果 object，並非 boolean。"
+      ],
+      "explanation": "`false` 是 boolean 值。加上引號的 `'false'` 則是字串，兩者不能因文字相同而視為相同型別。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J03-Q007",
+      "skillId": "J03",
+      "difficulty": "beginner",
+      "questionType": "空值差異",
+      "prompt": "API 回傳 `null` 表示找不到使用者。這個 null 在此情境最接近什麼意思？",
+      "codeSnippet": "const user = null;",
+      "choices": [
+        "程式刻意用 null 表示目前沒有使用者物件。",
+        "user 尚未宣告，因此不能在程式中使用。",
+        "null 是字串 'null'。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。null 常用來明確表示刻意的空值或不存在的物件。",
+        "變數已宣告並被指定 null，不是未宣告識別字。",
+        "字串需加引號，這裡的 null 是 null 基本值。"
+      ],
+      "explanation": "程式已將 `user` 指定為 null，代表 API 明確表達目前沒有使用者物件。它不是字串，也不是數字 ID。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J03-Q008",
+      "skillId": "J03",
+      "difficulty": "intermediate",
+      "questionType": "undefined 判讀",
+      "prompt": "呼叫函式時未傳入第二個參數，`theme` 的值通常會是什麼？",
+      "codeSnippet": "function setTheme(name, theme) {\n  console.log(theme);\n}\nsetTheme('Forest');",
+      "choices": [
+        "undefined，因為呼叫時沒有提供 theme 引數。",
+        "null，因為 JavaScript 會將缺少的引數自動設為 null。",
+        "字串 'theme'，因為參數名稱就是字串值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。未提供的參數在函式內其值為 undefined。",
+        "JavaScript 不會把缺少的引數自動轉成 null。",
+        "參數名稱用來引用傳入值，不會自動成為同名字串。"
+      ],
+      "explanation": "呼叫只提供第一個引數，因此 `theme` 沒有收到值，為 undefined。若函式需要預設主題，可在參數上明確設定預設值。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J03-Q009",
+      "skillId": "J03",
+      "difficulty": "intermediate",
+      "questionType": "型別與建構函式名稱",
+      "prompt": "程式要把使用者輸入的數字文字轉成 number。哪項敘述正確？",
+      "codeSnippet": "const quantityText = '3';\nconst quantity = Number(quantityText);",
+      "choices": [
+        "Number 是內建轉型函式名稱，quantity 的值是 number 3。",
+        "Number 是 JavaScript 的基本型別名稱，quantity 仍是字串。",
+        "字串 '3' 會自動轉成 bigint 3n。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Number() 將可解析的字串轉成數字，回傳 number 值 3。",
+        "number 是基本型別名稱；Number 是內建函式／建構函式名稱。",
+        "Number() 不會將值轉成 bigint，bigint 需使用相應語法或轉換方式。"
+      ],
+      "explanation": "`Number('3')` 將數字文字轉成 number 值 3。`Number` 是內建函式名稱，基本型別名稱則是小寫的 `number`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J03-Q010",
+      "skillId": "J03",
+      "difficulty": "advanced",
+      "questionType": "型別檢查除錯",
+      "prompt": "API 欄位 `count` 有時是數字，有時是數字字串。送進加總前要確保使用 number，哪種檢查與轉換較明確？",
+      "codeSnippet": "const rawCount = response.count;",
+      "choices": [
+        "先用 Number(rawCount) 轉換，再以 Number.isFinite 檢查結果是否為有效有限數值。",
+        "用 String(rawCount) 後直接加總，字串會保證執行數值加法。",
+        "用 typeof rawCount === 'Number' 判斷 number 基本型別。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Number 轉型後再檢查有限數值，可避免非數字字串轉成 NaN 後進入加總。",
+        "字串相加可能串接內容，不保證進行數值加法。",
+        "typeof number 基本型別回傳小寫字串 `number`，不是 `Number`。"
+      ],
+      "explanation": "將輸入轉為 number 後，以 `Number.isFinite` 排除 NaN 和無限值，再執行加總。這比假設 API 一定回傳數字型別更可靠。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

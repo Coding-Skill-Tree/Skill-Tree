@@ -1,0 +1,412 @@
+{
+  "category": "CSS",
+  "batch": "C13-C15",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C13-Q006",
+      "skillId": "C13",
+      "difficulty": "beginner",
+      "questionType": "max-width 判讀",
+      "prompt": "文章欄位在桌面上不可超過 720px，但視窗較窄時要能縮小。哪個宣告符合？",
+      "codeSnippet": ".article { width: 100%; max-width: 720px; }",
+      "choices": [
+        "寬度可跟著容器縮小，最大不超過 720px。",
+        "欄位永遠固定 720px，窄螢幕時會自動縮放。",
+        "欄位最小寬度為 720px。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。width:100% 讓它使用容器可用寬度，max-width 限制最大值。",
+        "固定寬度應是 width:720px，max-width 不會令窄視窗自動縮放。",
+        "min-width 才設定最小寬度。"
+      ],
+      "explanation": "`width: 100%` 允許文章欄位配合父層縮小；`max-width: 720px` 讓它在寬螢幕上最多只有 720px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C13-Q007",
+      "skillId": "C13",
+      "difficulty": "beginner",
+      "questionType": "overflow 判讀",
+      "prompt": "通知卡的單行程式碼太長，不能撐寬卡片；卡片仍可橫向捲動查看完整內容。哪個設定符合？",
+      "codeSnippet": ".code-panel { overflow-x: auto; }",
+      "choices": [
+        "在水平方向需要時顯示捲動機制。",
+        "把超出內容裁掉且永遠不提供捲動。",
+        "將卡片最大寬度改成視窗高度。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。overflow-x:auto 會在內容超出水平盒子時提供捲動，未超出時不必顯示捲軸。",
+        "這比較接近 overflow-x:hidden，會隱藏超出部分。",
+        "視窗高度和卡片水平溢出無關。"
+      ],
+      "explanation": "`overflow-x: auto` 管理水平溢出。程式碼超出卡片寬度時，使用者可水平捲動查看，而卡片不必為長字串被撐寬。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C13-Q008",
+      "skillId": "C13",
+      "difficulty": "intermediate",
+      "questionType": "圖片溢出修正",
+      "prompt": "文章內的圖片原始寬度大於手機內容欄，造成頁面水平溢出。圖片應最多與父層一樣寬，且保留比例。哪組宣告較合適？",
+      "codeSnippet": "<img class=\"article-image\" src=\"diagram.png\" alt=\"資料流程圖\">",
+      "choices": [
+        "`max-width: 100%; height: auto;`。",
+        "`min-width: 100%; height: 100vw;`。",
+        "`overflow: hidden; width: 1200px;`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。max-width 限制圖片不超過父層，height:auto 依原始比例調整高度。",
+        "min-width 會要求圖片至少與父層一樣寬，仍可能溢出；height:100vw 也不保證保留圖片比例。",
+        "固定 1200px 仍會超出手機欄位，overflow 需由容器處理且不符合圖片縮放需求。"
+      ],
+      "explanation": "圖片寬度受 `max-width: 100%` 限制，不會大於父層可用寬度。`height: auto` 讓瀏覽器依圖片固有比例計算高度。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C13-Q009",
+      "skillId": "C13",
+      "difficulty": "intermediate",
+      "questionType": "overflow 除錯",
+      "prompt": "手機版卡片內的長 URL 撐出視窗。卡片需保持容器寬度，並允許 URL 在適當位置換行。可先採取哪項 CSS 修正？",
+      "codeSnippet": ".share-url { white-space: nowrap; }",
+      "choices": [
+        "移除 nowrap，並讓長字串可斷行，例如使用 `overflow-wrap: anywhere`。",
+        "改成 `overflow: visible`，讓 URL 繼續延伸到視窗外。",
+        "把卡片設 `min-width: 100vw`，確保 URL 不會折行。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。nowrap 阻止換行，移除後搭配 overflow-wrap 可讓長字串在必要時斷行。",
+        "visible 允許內容溢出，無法避免視窗水平溢出。",
+        "min-width 會加寬卡片，且不會讓 URL 換行。"
+      ],
+      "explanation": "目前的 `white-space: nowrap` 禁止 URL 換行。移除該限制並用 `overflow-wrap: anywhere`，可在長字串無一般斷點時換行，同時讓卡片留在容器內。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C13-Q010",
+      "skillId": "C13",
+      "difficulty": "advanced",
+      "questionType": "溢出策略審查",
+      "prompt": "PR 用 `overflow: hidden` 修掉手機頁面的水平捲動，但測試發現程式碼區右側內容無法查看。若程式碼應保留完整且可操作，哪項改法較合理？",
+      "codeSnippet": ".page { overflow: hidden; }\n.code { white-space: pre; }",
+      "choices": [
+        "避免在整頁裁切內容，將水平捲動限制在程式碼容器，例如 `.code { max-width: 100%; overflow-x: auto; }`。",
+        "把 `.code` 設 `display: none`，讓溢出消失。",
+        "把整頁寬度設為 200vw，讓隱藏內容出現在視窗外。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。只在程式碼區處理水平溢出，使用者可以捲動讀完整片段，頁面其他區域仍保持寬度。",
+        "隱藏程式碼會移除必要資訊，也沒有解決內容可讀性需求。",
+        "加寬整頁會造成更大的水平溢出，內容仍在視窗外。"
+      ],
+      "explanation": "整頁 `overflow:hidden` 會裁切超出視窗的內容。將 `max-width` 和 `overflow-x:auto` 放在程式碼容器，可在必要時提供局部捲動，讓片段保持可讀和可操作。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C14-Q006",
+      "skillId": "C14",
+      "difficulty": "beginner",
+      "questionType": "relative 定位判讀",
+      "prompt": "卡片內的角標稍微往右移 4px，但原本預留的版面位置要維持。哪個定位設定符合？",
+      "codeSnippet": ".badge { position: relative; left: 4px; }",
+      "choices": [
+        "元素相對原本位置偏移，仍保留原先的版面空間。",
+        "元素從正常流程移除，其他內容會接手原來位置。",
+        "元素固定在視窗右側 4px。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。relative 先按正常流程佔位，再依 left 偏移繪製位置。",
+        "absolute 或 fixed 等定位可能將元素移出正常流程；relative 仍保留原位。",
+        "left:4px 相對原位置偏移，不表示固定在視窗右側。"
+      ],
+      "explanation": "`position: relative` 保留角標在正常流程中原先佔用的空間，再用 `left: 4px` 將它向右偏移 4px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C14-Q007",
+      "skillId": "C14",
+      "difficulty": "beginner",
+      "questionType": "absolute 包含區塊",
+      "prompt": "價格角標要定位在卡片右上角，而不是整個頁面右上角。哪個結構與 CSS 設定能讓卡片作為定位參考？",
+      "codeSnippet": "<article class=\"product-card\">\n  <span class=\"price-badge\">特價</span>\n</article>",
+      "choices": [
+        "`.product-card { position: relative; }`，`.price-badge { position: absolute; top: 0; right: 0; }`。",
+        "只設 `.price-badge { position: fixed; top: 0; right: 0; }`。",
+        "在 `.product-card` 設 `float: right`，角標就會固定於卡片內。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。相對定位的卡片可作為後代 absolute 元素的定位包含區塊。",
+        "fixed 通常相對視窗定位，頁面捲動時也不會跟著卡片移動。",
+        "float 影響排版和文字環繞，不會把角標定位在卡片右上角。"
+      ],
+      "explanation": "讓卡片成為定位參考，再將角標 absolute 定位到它的右上角。如此角標會隨卡片一起移動，而不是釘在瀏覽器視窗。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C14-Q008",
+      "skillId": "C14",
+      "difficulty": "intermediate",
+      "questionType": "定位流程分析",
+      "prompt": "側欄中的提示框設為 absolute 後，原本位於提示框下方的內容向上移。原因是什麼？",
+      "codeSnippet": ".tooltip { position: absolute; top: 100%; }",
+      "choices": [
+        "absolute 元素通常脫離正常文件流程，不再為它保留原本的版面位置。",
+        "absolute 會自動把下方內容的 margin 設為負值。",
+        "top:100% 會把父元素高度縮成零。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。absolute 元素不佔正常流程中的空間，其他內容會按剩餘元素重新排列。",
+        "這段宣告不會自動改變其他元素的 margin。",
+        "top:100% 是定位偏移值，不會自動設定父元素高度。"
+      ],
+      "explanation": "absolute 定位的提示框通常退出正常文件流程，因此原本在它後面的內容不再為這個盒子保留空間。若提示框要參與內容流，應選擇符合需求的其他版面方式。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C14-Q009",
+      "skillId": "C14",
+      "difficulty": "intermediate",
+      "questionType": "fixed 與 sticky 比較",
+      "prompt": "客服頁面的聯絡按鈕需要在文件捲動時固定停留於瀏覽器視窗右下角。哪種定位和偏移設定符合？",
+      "codeSnippet": ".contact { position: fixed; right: 1rem; bottom: 1rem; }",
+      "choices": [
+        "fixed 以視窗作為常見定位參考，right 和 bottom 設定與視窗邊緣的距離。",
+        "relative 會讓按鈕在捲動時永遠停在視窗右下角。",
+        "static 會根據 right 和 bottom 自動固定在視窗。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fixed 可把元素定位於視窗邊緣附近，right 和 bottom 定義偏移距離。",
+        "relative 依元素原本位置偏移，會隨文件正常捲動。",
+        "static 不採用 right 和 bottom 定位偏移。"
+      ],
+      "explanation": "`position: fixed` 讓聯絡按鈕脫離文件流並以視窗作為常見定位參考。`right` 和 `bottom` 各留 1rem，捲動文件時按鈕仍停在視窗右下方。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C14-Q010",
+      "skillId": "C14",
+      "difficulty": "advanced",
+      "questionType": "定位祖先除錯",
+      "prompt": "圖片檢視器內的工具列設為 fixed，但捲動時仍跟著檢視器移動。檢查發現檢視器祖先套用了 transform。下一步應如何判斷定位原因？",
+      "codeSnippet": ".viewer { transform: translateZ(0); }\n.viewer-toolbar { position: fixed; top: 0; }",
+      "choices": [
+        "檢查 transform 是否建立了 fixed 元素的定位包含區塊，並在移除或調整它後重測。",
+        "改成 `z-index: 999999`，因為堆疊順序會改變 fixed 的定位參考。",
+        "增加 toolbar 的 padding，因為內距會讓它改以視窗定位。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。某些祖先屬性如 transform 可能建立 fixed 元素的定位包含區塊，應隔離檢查該祖先影響。",
+        "z-index 改變堆疊順序，不會解除 transform 對定位包含區塊的影響。",
+        "padding 改變工具列內部尺寸，不會更改定位參考。"
+      ],
+      "explanation": "fixed 元素通常依視窗定位，但祖先的 `transform` 等屬性可能建立新的定位包含區塊。先暫時移除或調整 `.viewer` 的 transform，再觀察工具列是否回到視窗定位，可確認原因。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C15-Q006",
+      "skillId": "C15",
+      "difficulty": "beginner",
+      "questionType": "角標定位參考",
+      "prompt": "卡片的「新課程」角標要放在卡片右上角，並隨卡片一起移動。哪個設定最直接？",
+      "codeSnippet": "<article class=\"course-card\">\n  <span class=\"badge\">新課程</span>\n</article>",
+      "choices": [
+        "卡片設 `position: relative`，角標設 `position: absolute; top: 0; right: 0`。",
+        "角標設 `position: fixed; top: 0; right: 0`。",
+        "卡片設 `position: static`，角標用 `float: right`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。relative 卡片建立定位參考，absolute 角標可對齊卡片上方和右側。",
+        "fixed 會相對視窗固定，不會因卡片移動而保持在卡片角落。",
+        "static 不建立定位包含區塊，float 也不會將角標精準定位在角落。"
+      ],
+      "explanation": "卡片設為 relative 後成為角標的定位參考；角標 absolute 並設 top、right 為 0，就會貼在卡片右上角並隨卡片移動。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C15-Q007",
+      "skillId": "C15",
+      "difficulty": "beginner",
+      "questionType": "sticky 門檻判讀",
+      "prompt": "章節導覽要在捲動到頁面頂端時黏住。使用 sticky 時，還需要哪項設定才能指出黏附門檻？",
+      "codeSnippet": ".chapter-nav { position: sticky; }",
+      "choices": [
+        "設定例如 `top: 0` 的 inset 值，指定到達哪個位置開始黏附。",
+        "設定 `z-index: 0`，它會自動代表頂端門檻。",
+        "設定 `float: top`，讓元素黏在視窗。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。sticky 需要 top、bottom 等 inset 值來定義黏附位置。",
+        "z-index 控制堆疊順序，不定義 sticky 的偏移門檻。",
+        "float 沒有用 top 表示的固定或黏附位置。"
+      ],
+      "explanation": "`position: sticky` 需搭配 `top: 0` 等 inset 值，瀏覽器才知道元素捲到哪個位置時開始黏附。實際效果也受最近捲動容器和可用空間影響。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C15-Q008",
+      "skillId": "C15",
+      "difficulty": "intermediate",
+      "questionType": "sticky 容器除錯",
+      "prompt": "章節導覽設定 `position: sticky; top: 0`，但在側欄容器內捲動時沒有貼住側欄視窗頂端。應優先檢查什麼？",
+      "codeSnippet": ".sidebar { overflow: auto; height: 20rem; }\n.chapter-nav { position: sticky; top: 0; }",
+      "choices": [
+        "確認最近的捲動容器是否為 `.sidebar`，並檢查它的高度、可捲動內容和 sticky 可用空間。",
+        "只提高 `z-index`，它會讓元素跨越所有捲動容器固定。",
+        "把 top 改成文字顏色，因為 sticky 會從 color 推算位置。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。sticky 以最近的捲動容器為關聯，需要檢查該容器是否可捲動及是否提供足夠空間。",
+        "z-index 只影響前後堆疊，不會跨越或更換捲動容器。",
+        "top 接受位置值，color 與 sticky 門檻無關。"
+      ],
+      "explanation": "側欄的 `overflow:auto` 可能成為最近的捲動容器。sticky 會依該容器運作，因此先確認實際捲動發生在哪裡，以及導覽元素在容器內是否有可黏附空間。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C15-Q009",
+      "skillId": "C15",
+      "difficulty": "intermediate",
+      "questionType": "fixed 與 sticky 取捨",
+      "prompt": "文章頁的章節導覽只需在文章閱讀區內捲動時留在上方；離開文章區後不應遮住頁尾。哪種定位通常較符合？",
+      "codeSnippet": "<main class=\"article-layout\">\n  <nav class=\"chapter-nav\">章節</nav>\n  <article>...</article>\n</main>",
+      "choices": [
+        "在文章版面內使用 `position: sticky; top: 0`，並檢查其捲動容器與父層邊界。",
+        "使用 `position: fixed; top: 0`，讓導覽永遠固定在視窗。",
+        "使用 `position: absolute; bottom: 0`，它會在文章捲動時黏於頂端。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。sticky 可在符合條件時黏附，並受包含區域邊界限制，較適合只在文章範圍內停留。",
+        "fixed 通常不受文章父層邊界約束，容易在頁尾仍覆蓋視窗內容。",
+        "absolute 依定位包含區塊定位，不會因捲動自動黏在頂端。"
+      ],
+      "explanation": "sticky 導覽可在文章範圍內到達頂端時黏住，並受包含區域邊界限制。上線前仍需驗證最近捲動容器、父層高度和遮擋情況。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C15-Q010",
+      "skillId": "C15",
+      "difficulty": "advanced",
+      "questionType": "定位疊層驗收",
+      "prompt": "卡片角標已定位在右上角，但被後方圖片蓋住。角標仍應留在卡片內且顯示於圖片上方。哪個調整方向能處理堆疊順序？",
+      "codeSnippet": ".card { position: relative; }\n.card img { position: relative; z-index: 2; }\n.badge { position: absolute; top: 0; right: 0; }",
+      "choices": [
+        "在同一父層堆疊脈絡中把 `.badge` 設為 `z-index: 3`，並確認祖先沒有把它限制在較低的 stacking context。",
+        "把角標改成 fixed，因為 fixed 永遠顯示在所有內容最上層。",
+        "增加角標的 top 值，垂直位移會自動改變繪製層級。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。圖片目前是 z-index:2；角標設為較高層級可繪製在圖片上方，但仍須確認祖先 stacking context 沒有形成限制。",
+        "fixed 不保證永遠高於其他 stacking context，並且會改變角標相對定位方式。",
+        "top 改變位置，不會改變堆疊順序。"
+      ],
+      "explanation": "圖片在目前堆疊脈絡中的層級是 2。把定位中的 `.badge` 設為 `z-index: 3`，可讓它排在圖片上方；若祖先另建 stacking context，需在該脈絡內確認兩者的層級關係。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}
