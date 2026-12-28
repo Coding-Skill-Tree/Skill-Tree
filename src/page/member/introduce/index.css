@@ -286,15 +286,11 @@ body:where(:has(.welcome-page)) {
   text-align: left;
 }
 
-:where(.welcome-page) .skill-tile:not(:disabled) {
+:where(.welcome-page) .skill-tile {
   cursor: default;
 }
 
 :where(.welcome-page) .skill-tile:hover {
-  border-color: var(--color-primary);
-}
-
-:where(.welcome-page) .skill-tile[aria-pressed="true"] {
   border-color: var(--color-primary);
 }
 
