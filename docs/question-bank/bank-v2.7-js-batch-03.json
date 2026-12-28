@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J07-J09",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J07-Q006",
+      "skillId": "J07",
+      "difficulty": "beginner",
+      "questionType": "嚴格相等",
+      "prompt": "表單值是字串 `'5'`，以下嚴格比較結果為何？",
+      "codeSnippet": "const inputValue = '5';\nconst matches = inputValue === 5;",
+      "choices": [
+        "false，兩邊的值型別不同，=== 不會先做型別轉換。",
+        "true，=== 會把字串轉成數字再比較。",
+        "字串 `'5'`，=== 回傳原始運算元。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。嚴格相等要求值和型別都相同，字串 '5' 與數字 5 不相等。",
+        "自動轉型比較不是 === 的行為。",
+        "=== 回傳布林結果，不回傳運算元。"
+      ],
+      "explanation": "`inputValue` 是 string，右側 `5` 是 number。`===` 不進行型別轉換，因此 `matches` 為 false。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J07-Q007",
+      "skillId": "J07",
+      "difficulty": "beginner",
+      "questionType": "短路預設值",
+      "prompt": "若 API 的 displayName 是空字串，頁面要改顯示「訪客」。此運算會得到什麼？",
+      "codeSnippet": "const displayName = '';\nconst label = displayName || '訪客';",
+      "choices": [
+        "字串「訪客」，因為空字串是 falsy，|| 會回傳右側運算元。",
+        "布林值 false，因為 || 永遠只回傳布林結果。",
+        "空字串，因為 || 會固定回傳左側。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。空字串為 falsy，|| 會評估並回傳右側的「訪客」。",
+        "|| 在 JavaScript 可回傳運算元，不一定回傳 boolean。",
+        "左側 falsy 時會回傳右側運算元。"
+      ],
+      "explanation": "空字串是 falsy，因此 `displayName || '訪客'` 回傳右側字串「訪客」。原本的 displayName 仍是空字串。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J07-Q008",
+      "skillId": "J07",
+      "difficulty": "intermediate",
+      "questionType": "短路型別判讀",
+      "prompt": "功能旗標 `enabled` 是 true 時，以下 `&&` 表達式回傳什麼？",
+      "codeSnippet": "const enabled = true;\nconst result = enabled && '已啟用';",
+      "choices": [
+        "字串「已啟用」，因為左側 truthy 時，&& 回傳右側運算元。",
+        "布林值 true，因為 && 一律只回傳 true 或 false。",
+        "undefined，因為短路會跳過所有運算元。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。enabled 為 truthy，&& 繼續評估並回傳右側字串。",
+        "&& 可回傳任一運算元，不一定產生布林值。",
+        "左側為 true 時會繼續求值右側，不會跳過它。"
+      ],
+      "explanation": "`enabled` 為 true，屬於 truthy，所以 `&&` 會繼續評估並回傳右側的字串「已啟用」。它不會自動將結果轉成 boolean。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J07-Q009",
+      "skillId": "J07",
+      "difficulty": "intermediate",
+      "questionType": "短路副作用",
+      "prompt": "只有使用者已登入時才呼叫 `loadProfile()`。如果 `isLoggedIn` 為 false，函式會執行嗎？",
+      "codeSnippet": "const result = isLoggedIn && loadProfile();",
+      "choices": [
+        "不會，&& 左側為 falsy 時會短路，右側函式不會被呼叫。",
+        "會，&& 會先呼叫右側，再檢查登入狀態。",
+        "會，函式名稱出現在程式碼就一定立刻執行。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。左側為 false 時短路，loadProfile() 不會被求值或執行。",
+        "&& 先檢查左側，再依短路規則決定是否求值右側。",
+        "函式呼叫是否發生由執行流程決定，不是只要文字出現就執行。"
+      ],
+      "explanation": "`&&` 先檢查 `isLoggedIn`。若為 false，左側已決定結果，右側 `loadProfile()` 不會執行。這種短路可用於條件呼叫，但需確認左側確實是所需條件。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J07-Q010",
+      "skillId": "J07",
+      "difficulty": "advanced",
+      "questionType": "真假值與空字串策略",
+      "prompt": "API 的暱稱可能是 `''` 或 `null`。需求是只有 null / undefined 才使用「訪客」，保留空字串。哪個運算子符合？",
+      "codeSnippet": "const nickname = '';",
+      "choices": [
+        "`nickname ?? '訪客'`，nullish coalescing 只在 null 或 undefined 時使用右側值。",
+        "`nickname || '訪客'`，它只會在 null 或 undefined 時使用右側值。",
+        "`nickname && '訪客'`，空字串會回傳右側值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。?? 僅在左側為 null 或 undefined 時回傳右側，空字串會被保留。",
+        "|| 會把空字串也視為 falsy，回傳「訪客」，不符合保留空字串的需求。",
+        "空字串會令 && 短路並回傳空字串，不會回傳右側「訪客」。"
+      ],
+      "explanation": "需求要區分 nullish 值與空字串。`??` 只在暱稱為 null 或 undefined 時回退到「訪客」，若暱稱是 `''`，結果仍保留空字串。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J08-Q006",
+      "skillId": "J08",
+      "difficulty": "beginner",
+      "questionType": "if else 分支",
+      "prompt": "使用者年齡為 17，以下程式輸出什麼？",
+      "codeSnippet": "const age = 17;\nif (age >= 18) {\n  console.log('成人');\n} else {\n  console.log('未成年');\n}",
+      "choices": [
+        "未成年，因為 age >= 18 為 false，會執行 else 區塊。",
+        "成人，因為 17 接近 18。",
+        "兩個訊息都會輸出，if 和 else 會依序執行。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。17 不大於或等於 18，條件為 false，因此執行 else。",
+        "條件比較不會因為接近門檻而視為 true。",
+        "if 與 else 是互斥分支，一次只執行符合的一邊。"
+      ],
+      "explanation": "`17 >= 18` 為 false，程式跳過 if 區塊並執行 else，因此輸出「未成年」。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J08-Q007",
+      "skillId": "J08",
+      "difficulty": "beginner",
+      "questionType": "else if 順序",
+      "prompt": "分數為 82 時，哪個訊息會輸出？",
+      "codeSnippet": "const score = 82;\nif (score >= 90) {\n  console.log('優秀');\n} else if (score >= 80) {\n  console.log('通過');\n} else {\n  console.log('需補考');\n}",
+      "choices": [
+        "通過，第一個條件不成立，第二個條件成立。",
+        "優秀，82 會四捨五入成 90。",
+        "通過和需補考都會輸出。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。82 >= 90 為 false，但 82 >= 80 為 true，所以執行第二個分支。",
+        "條件比較不會自動將 82 四捨五入。",
+        "else if 成立後會跳過其餘分支，不會再執行 else。"
+      ],
+      "explanation": "程式依序檢查條件。82 未達 90，但達到 80，因此輸出「通過」，後面的 else 不會執行。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J08-Q008",
+      "skillId": "J08",
+      "difficulty": "intermediate",
+      "questionType": "條件範圍除錯",
+      "prompt": "狀態應分為 `已付款`、`待付款`、`無效金額`。目前 amount 為 -5，輸出哪個結果？",
+      "codeSnippet": "const amount = -5;\nif (amount > 0) {\n  console.log('已付款');\n} else if (amount === 0) {\n  console.log('待付款');\n} else {\n  console.log('無效金額');\n}",
+      "choices": [
+        "無效金額，負數不符合前兩個條件，進入 else。",
+        "待付款，所有非正數都等於 0。",
+        "已付款，負數仍大於 0。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。-5 不大於 0，也不嚴格等於 0，因此執行 else。",
+        "負數不等於 0。",
+        "-5 小於 0，不大於 0。"
+      ],
+      "explanation": "amount 為 -5，`amount > 0` 和 `amount === 0` 都是 false，所以執行 else 並輸出「無效金額」。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J08-Q009",
+      "skillId": "J08",
+      "difficulty": "intermediate",
+      "questionType": "條件排序",
+      "prompt": "優惠規則：消費滿 1000 折 100；否則滿 500 折 30；其他不折抵。訂單為 1200，為何應先檢查較高門檻？",
+      "codeSnippet": "let discount;\nconst total = 1200;\nif (total >= 500) {\n  discount = 30;\n} else if (total >= 1000) {\n  discount = 100;\n}",
+      "choices": [
+        "目前先命中 >=500 分支，後面的 >=1000 不會執行；應先檢查 >=1000。",
+        "if/else if 會自動選折扣最大的條件，不必調整順序。",
+        "兩個分支都會執行，因此折扣會自動相加。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。1200 同時符合兩個門檻，但條件鏈會執行第一個成立的分支，因此較高門檻要放前面。",
+        "條件鏈不會自動依折扣金額排序或挑最大的分支。",
+        "第一個成立的分支執行後會跳過後續 else if。"
+      ],
+      "explanation": "目前 `total >= 500` 先成立，折扣會被設為 30，後面的條件不再檢查。將 `total >= 1000` 放前面，1200 才會取得 100 的折扣。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J08-Q010",
+      "skillId": "J08",
+      "difficulty": "advanced",
+      "questionType": "條件分支測試案例",
+      "prompt": "QA 要驗證折扣在 500 和 1000 兩個門檻正確切換。最小且有效的邊界測試組合是哪一組？",
+      "codeSnippet": "if (total >= 1000) discount = 100;\nelse if (total >= 500) discount = 30;\nelse discount = 0;",
+      "choices": [
+        "測 499、500、999、1000，分別涵蓋兩門檻的前一值與命中值。",
+        "只測 750，因為它位於兩個門檻之間。",
+        "只測 0 和 2000，涵蓋最小及最大可能值即可。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。499/500 驗證第一門檻邊界，999/1000 驗證第二門檻邊界。",
+        "750 只能確認中間區間，無法驗證兩個邊界是否包含等於值。",
+        "極端值沒有檢查 500 與 1000 附近的切換錯誤。"
+      ],
+      "explanation": "條件使用 `>=`，所以測試邊界前一值和門檻本身可確認切換點。499/500 與 999/1000 能驗證兩個門檻各自的前後行為。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J09-Q006",
+      "skillId": "J09",
+      "difficulty": "beginner",
+      "questionType": "switch 分支判讀",
+      "prompt": "頁面收到 `status = 'ready'`，switch 會輸出什麼？",
+      "codeSnippet": "const status = 'ready';\nswitch (status) {\n  case 'loading': console.log('載入中'); break;\n  case 'ready': console.log('可使用'); break;\n  default: console.log('未知');\n}",
+      "choices": [
+        "可使用，status 嚴格符合 ready case。",
+        "載入中，switch 會執行第一個 case。",
+        "載入中和可使用都會輸出。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。switch 以嚴格相等比對，status 與 'ready' 相等後執行該 case。",
+        "case 不會只因排在第一個就執行，需比對值。",
+        "loading 分支有 break，且 status 不符合該 case。"
+      ],
+      "explanation": "`status` 的值是字串 `'ready'`，與第二個 case 嚴格相等，因此輸出「可使用」，接著 break 離開 switch。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J09-Q007",
+      "skillId": "J09",
+      "difficulty": "beginner",
+      "questionType": "switch fall-through",
+      "prompt": "`level` 為 1 時，這段程式會輸出哪些訊息？",
+      "codeSnippet": "const level = 1;\nswitch (level) {\n  case 1: console.log('新手');\n  case 2: console.log('一般'); break;\n  default: console.log('其他');\n}",
+      "choices": [
+        "新手和一般，case 1 沒有 break，會繼續執行下一個 case。",
+        "只有新手，switch 在每個 case 後都自動停止。",
+        "三個訊息都會輸出，default 永遠接續執行。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。命中 case 1 後沒有 break，會落入 case 2，直到 break 停止。",
+        "switch 不會在每個 case 後自動停止，break 才會結束。",
+        "case 2 的 break 會阻止 default 執行。"
+      ],
+      "explanation": "switch 命中 case 1 後輸出「新手」。因為該分支缺少 break，流程接續 case 2 輸出「一般」，再遇到 break 離開 switch。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J09-Q008",
+      "skillId": "J09",
+      "difficulty": "intermediate",
+      "questionType": "switch 多值共用分支",
+      "prompt": "狀態 `queued` 和 `running` 都要顯示「處理中」，其餘狀態顯示「已結束」。哪種 switch 寫法正確？",
+      "codeSnippet": "switch (job.status) {\n  // 在此補上條件\n}",
+      "choices": [
+        "`case 'queued': case 'running': show('處理中'); break; default: show('已結束');`。",
+        "`case 'queued' || 'running': show('處理中'); break;`。",
+        "`default: show('處理中'); case 'running': show('已結束');`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。連續兩個 case 標籤可共用同一段程式，再以 break 結束分支。",
+        "case 後的 || 表達式不會建立兩個獨立 case 比對值。",
+        "default 順序和 fall-through 會令結果難以符合兩個狀態共用處理中訊息的需求。"
+      ],
+      "explanation": "將 `queued` 和 `running` 寫成相鄰 case 標籤，中間不放程式，兩者便會進入同一段處理中邏輯，執行後用 break 避免繼續落入其他分支。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J09-Q009",
+      "skillId": "J09",
+      "difficulty": "intermediate",
+      "questionType": "三元運算子判讀",
+      "prompt": "以下三元運算式會產生哪個按鈕標籤？",
+      "codeSnippet": "const isEditing = true;\nconst buttonLabel = isEditing ? '更新' : '建立';",
+      "choices": [
+        "更新，條件為 true 時選取問號後的表達式。",
+        "建立，冒號後的表達式永遠先執行。",
+        "true，三元運算子只回傳條件布林值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。條件為 true，三元運算子選擇冒號前的 `更新` 表達式。",
+        "冒號後是條件為 false 時的備選表達式。",
+        "三元運算子回傳兩個分支其中之一，不是條件本身。"
+      ],
+      "explanation": "`isEditing` 是 true，因此 `?` 後、`:` 前的表達式被選中，`buttonLabel` 為「更新」。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J09-Q010",
+      "skillId": "J09",
+      "difficulty": "advanced",
+      "questionType": "條件表達式可讀性",
+      "prompt": "PR 用巢狀三元運算子處理三種錯誤狀態，reviewer 難以確認每種訊息。哪種改法更容易維護和測試？",
+      "codeSnippet": "const message = hasNetworkError ? '網路錯誤' : hasPermissionError ? '權限不足' : hasInputError ? '欄位有誤' : '未知錯誤';",
+      "choices": [
+        "改用清楚排序的 if / else if / else 分支，逐項處理並測試各條件。",
+        "再多加幾層三元運算子，讓每種狀態都擠在同一行。",
+        "將所有條件用 && 串接，無論真偽都會回傳對應訊息。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。多個互斥錯誤條件可用明確的條件分支表達，較容易逐一閱讀、排序和撰寫測試。",
+        "增加巢狀層次會讓分支關係更難讀，不利於 review。",
+        "&& 會短路，不能可靠表達多個互斥訊息的選擇流程。"
+      ],
+      "explanation": "這個需求有多個需要依順序判斷的錯誤條件。改成 if / else if / else 後，每個分支有清楚的條件和訊息，reviewer 可直接確認優先順序並為各分支撰寫測試。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "category": "Git",
+  "batch": "G10-G12",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "G10-Q006",
+      "skillId": "G10",
+      "difficulty": "beginner",
+      "questionType": "修正未分享提交訊息",
+      "prompt": "你剛建立一筆本機提交，訊息寫成 `update`，但尚未 push，也沒有其他人以它為基礎。要修正最近一筆提交訊息，保留原提交內容，應怎麼做？",
+      "codeSnippet": "git log -1 --oneline\n# 91ac4de update",
+      "choices": [
+        "執行 `git commit --amend -m \"fix: preserve form values\"`。",
+        "執行 `git revert HEAD`，再把新訊息寫進反向提交。",
+        "執行 `git reset --hard HEAD~1`，這會只改訊息而保留原提交內容。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。amend 會以新訊息重建最近一筆本機提交，適合尚未分享的提交。",
+        "revert 會新增反向變更提交，並不會替原提交改訊息。",
+        "reset --hard 會移動分支並重設 index 和工作目錄，不是單純改訊息。"
+      ],
+      "explanation": "尚未分享的最近提交可用 `git commit --amend -m ...` 重建成包含新訊息的提交。amend 會改變 commit ID；若提交已 push 或被其他人使用，先協調，不要直接改寫共享歷史。",
+      "sourceRefs": [
+        "GIT-COMMIT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G10-Q007",
+      "skillId": "G10",
+      "difficulty": "intermediate",
+      "questionType": "從未分享提交排除檔案",
+      "prompt": "最近一筆尚未 push 的提交誤含 `debug.log`，但功能程式 `src/form.js` 要保留。要從最新提交移除 log，並保留本機檔案供檢查，哪組作法合適？",
+      "codeSnippet": "git show --stat HEAD\n# src/form.js | ...\n# debug.log   | ...",
+      "choices": [
+        "加入 `debug.log` ignore 規則，執行 `git rm --cached debug.log`，確認 staged diff 後用 `git commit --amend --no-edit`。",
+        "執行 `git restore debug.log`，再新增一筆空提交。",
+        "直接對共享分支 `git reset --hard HEAD~1` 並 force push，不需查看其他提交。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。這會從 index 移除 log、保留本機副本，再以 amend 修正尚未分享的最近提交；先檢查差異可避免誤移功能檔。",
+        "restore 可能覆蓋工作目錄檔案，空提交也不會把 log 從既有提交移除。",
+        "這是未協調改寫共享歷史的高風險操作，且題目只要求修正一個未分享提交。"
+      ],
+      "explanation": "先排除 `debug.log` 的未來追蹤，再用 `git rm --cached` 將它從 index 移除但保留本機副本。檢查 staged patch 確認 `src/form.js` 仍在後，以 `--amend --no-edit` 重建尚未分享的最近提交。",
+      "sourceRefs": [
+        "GIT-RM",
+        "GITIGNORE",
+        "GIT-COMMIT",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G10-Q008",
+      "skillId": "G10",
+      "difficulty": "intermediate",
+      "questionType": "保留變更重新整理提交",
+      "prompt": "最近一筆本機提交尚未 push，提交內容需要重新拆分，但所有程式修改都要保留在 index，方便重新選擇檔案後提交。哪個命令符合目標？",
+      "codeSnippet": "git log -1 --oneline\n# 最近提交尚未分享",
+      "choices": [
+        "確認工作狀態後執行 `git reset --soft HEAD~1`，再檢查 index 並重新提交。",
+        "執行 `git reset --hard HEAD~1`，它會保留所有修改在 index。",
+        "執行 `git revert HEAD`，它會移除原提交並把內容放回 index。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。soft reset 移動 HEAD，但保留 index 和工作目錄內容，讓你重新整理暫存內容。",
+        "hard reset 會重設 index 和工作目錄，可能丟掉要保留的修改。",
+        "revert 建立新的反向提交，原提交仍保留在歷史中。"
+      ],
+      "explanation": "`git reset --soft HEAD~1` 只移動目前分支參照，保留 index 和工作目錄內容。確認提交未分享後，可重新檢查並分批暫存，再建立整理過的提交。",
+      "sourceRefs": [
+        "GIT-RESET",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G10-Q009",
+      "skillId": "G10",
+      "difficulty": "advanced",
+      "questionType": "由 reflog 找回移動前提交",
+      "prompt": "你在本機 feature 分支誤執行 `git reset --hard HEAD~1`，發現剛移走的提交仍需要保留。尚未執行其他清理。要先找出 reset 前的提交識別碼，應查哪裡？",
+      "codeSnippet": "git reset --hard HEAD~1\n# 最新提交不再由目前分支指向",
+      "choices": [
+        "執行 `git reflog` 查看 HEAD 移動紀錄，再核對 reset 前的 commit。",
+        "執行 `git status`，它會列出所有已從分支移除的提交。",
+        "執行 `git clean -fd`，它會把提交重新掛回分支。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。reflog 記錄本機 HEAD 和分支參照移動，可協助找到 reset 前的 commit；確認後再建立救援分支或移回參照。",
+        "status 只報告目前檔案與分支狀態，不列出 HEAD 移動歷史。",
+        "clean 會移除未追蹤檔案，不會復原提交參照，反而可能造成更多資料遺失。"
+      ],
+      "explanation": "本機 reflog 記錄 HEAD 和分支參照最近的移動。先用 `git reflog` 找出 reset 前的 commit ID，檢查該提交內容，再以新分支或適當的 reset 恢復可達參照。避免在確認前執行可能清除物件的維護操作。",
+      "sourceRefs": [
+        "GIT-REFLOG",
+        "GIT-RESET"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G10-Q010",
+      "skillId": "G10",
+      "difficulty": "advanced",
+      "questionType": "解決 revert 衝突並續行",
+      "prompt": "你執行 `git revert a1b2c3d` 撤銷共享提交時發生內容衝突。你已手動整合正確結果並移除衝突標記。接下來應如何完成這次 revert？",
+      "codeSnippet": "git status\n# currently reverting a commit\n# src/Checkout.jsx has conflicts",
+      "choices": [
+        "檢查整合結果，`git add src/Checkout.jsx` 標記已解決，再執行 `git revert --continue`。",
+        "再次執行 `git revert a1b2c3d`，Git 就會自動略過衝突並完成。",
+        "執行 `git reset --hard`，再直接 push 原分支。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。解決衝突後先將檔案加入 index，再用 revert --continue 完成目前的 revert sequencer。",
+        "重跑原命令不會替你解決衝突，也可能讓操作狀態更難判讀。",
+        "reset --hard 會丟棄目前工作內容，不會完成 revert。"
+      ],
+      "explanation": "revert 遇到衝突時會暫停。檢查最終檔案並移除標記後，先 `git add` 標記該路徑已解決，再執行 `git revert --continue` 建立反向提交；完成後檢查新提交與測試結果。",
+      "sourceRefs": [
+        "GIT-REVERT",
+        "GIT-ADD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G11-Q006",
+      "skillId": "G11",
+      "difficulty": "beginner",
+      "questionType": "branch 名稱與提交參照",
+      "prompt": "`git branch` 顯示 `* feature/search`。這個星號最直接表示什麼？",
+      "codeSnippet": "git branch\n  main\n* feature/search",
+      "choices": [
+        "目前檢出的分支是 feature/search；該分支名稱指向目前所在提交。",
+        "feature/search 是遠端伺服器，Git 正在自動上傳提交。",
+        "目前有兩份獨立工作目錄，一份對應 main，一份對應 feature/search。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。星號標示目前分支；一般分支是指向提交的可移動參照。",
+        "分支名稱不是遠端，也不會單獨觸發 push。",
+        "一般分支只是提交參照，不代表建立另一份工作目錄。"
+      ],
+      "explanation": "`git branch` 輸出前的 `*` 標示目前 checkout 的分支。分支是指向提交的名稱，建立新提交時目前分支參照會前進。",
+      "sourceRefs": [
+        "GIT-BRANCH"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G11-Q007",
+      "skillId": "G11",
+      "difficulty": "beginner",
+      "questionType": "HEAD 與目前 checkout",
+      "prompt": "目前切在 `feature/search`，要確認 HEAD 目前綁定的本機分支名稱。以下哪個查詢最直接？",
+      "codeSnippet": "git status --short --branch\n## feature/search",
+      "choices": [
+        "git symbolic-ref --short HEAD",
+        "git remote get-url origin",
+        "git rev-parse --show-toplevel"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。在一般附著狀態下，它會顯示 HEAD symbolic ref 指向的本機分支名稱。",
+        "這會查 origin 遠端 URL，不會查目前分支。",
+        "這會顯示 repository 根目錄路徑，不是 HEAD 指向的分支。"
+      ],
+      "explanation": "附著在分支時，HEAD 會透過 symbolic ref 指向目前分支。`git symbolic-ref --short HEAD` 可讀出該分支名稱；若處於 detached HEAD，這個查詢會失敗。",
+      "sourceRefs": [
+        "GIT-SYMBOLIC-REF",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G11-Q008",
+      "skillId": "G11",
+      "difficulty": "beginner",
+      "questionType": "查詢目前分支",
+      "prompt": "部署前的檢查腳本要輸出目前本機分支名稱，避免把 `feature/payment-form` 誤當成 `main`。應使用哪個命令？",
+      "codeSnippet": "# 只需要分支名稱，不需要遠端 URL 或檔案差異",
+      "choices": [
+        "git branch --show-current",
+        "git remote -v",
+        "git diff --staged"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。它輸出目前 checkout 的本機分支名稱。",
+        "remote -v 顯示遠端名稱與 URL，不會輸出目前分支。",
+        "diff --staged 檢視 index 差異，不會識別目前分支名稱。"
+      ],
+      "explanation": "用 `git branch --show-current` 可取得目前分支名稱，再由腳本比對是否符合部署條件。這個查詢不會改變分支或檔案。",
+      "sourceRefs": [
+        "GIT-BRANCH"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G11-Q009",
+      "skillId": "G11",
+      "difficulty": "intermediate",
+      "questionType": "detached HEAD 保留新提交",
+      "prompt": "為了檢查 production bug，你執行 `git switch --detach abc1234`。現在要在這個版本上修正問題並保留新提交，開始修改前應怎麼做？",
+      "codeSnippet": "git status --short --branch\n## HEAD (no branch)",
+      "choices": [
+        "先執行 `git switch -c fix/production-bug` 建立並切換到新分支，再開始修改。",
+        "留在 detached HEAD，因為下一筆 commit 一定會自動掛到 main。",
+        "執行 `git branch -d main`，讓 HEAD 自動建立新分支。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。新分支會把目前提交記錄為起點，之後的提交由分支名稱保留。",
+        "detached HEAD 下建立的新提交不會自動更新 main，若沒有建立參照可能較難找到。",
+        "刪除 main 會破壞分支參照，不會替 detached HEAD 建立修正分支。"
+      ],
+      "explanation": "detached HEAD 表示 HEAD 直接指向提交，而非跟隨一般分支參照。要保留從該提交開始的新工作，先建立 `fix/production-bug` 分支，再修改、提交與測試。",
+      "sourceRefs": [
+        "GIT-SWITCH",
+        "GIT-BRANCH"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G11-Q010",
+      "skillId": "G11",
+      "difficulty": "intermediate",
+      "questionType": "新提交如何移動分支參照",
+      "prompt": "`main` 指向提交 `a1`，`feature/search` 指向提交 `b2`。你切到 `feature/search` 並成功建立新提交 `c3`。在一般附著狀態下，哪個描述正確？",
+      "codeSnippet": "git switch feature/search\ngit commit -m \"feat: filter products\"",
+      "choices": [
+        "`feature/search` 會前進到 c3，`main` 仍指向 a1，HEAD 透過 feature/search 指向 c3。",
+        "`main` 和 `feature/search` 都會自動前進到 c3，HEAD 改指向 main。",
+        "HEAD 直接固定在 b2，建立提交不會更新目前分支參照。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。新提交由目前 checkout 的分支保留，因此 feature/search 前進；未切換的 main 不變。",
+        "Git 不會同步移動其他分支，HEAD 也不會自動切換到 main。",
+        "一般附著狀態下，HEAD 指向目前分支；該分支會在成功提交後移動到新提交。"
+      ],
+      "explanation": "一般分支是指向提交的可移動參照。切到 `feature/search` 後建立 `c3`，該分支參照移到新提交；`main` 仍留在 `a1`，HEAD 仍附著於 feature/search。",
+      "sourceRefs": [
+        "GIT-BRANCH",
+        "GIT-COMMIT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G12-Q006",
+      "skillId": "G12",
+      "difficulty": "beginner",
+      "questionType": "建立並切換功能分支",
+      "prompt": "要從目前提交建立新的 `feature/profile` 分支，並立即在該分支開發。哪個命令同時完成建立和切換？",
+      "codeSnippet": "git branch --show-current\n# main",
+      "choices": [
+        "git switch -c feature/profile",
+        "git switch feature/profile",
+        "git branch -d feature/profile"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`-c` 建立新分支並立即切換到它。",
+        "不帶 `-c` 是切換到已存在的分支；此題說它是新分支。",
+        "`-d` 用於刪除已合併分支，不會建立或切換。"
+      ],
+      "explanation": "`git switch -c feature/profile` 以目前提交為起點建立新分支，並立即切換過去。建立後可用 `git branch --show-current` 確認。",
+      "sourceRefs": [
+        "GIT-SWITCH"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G12-Q007",
+      "skillId": "G12",
+      "difficulty": "beginner",
+      "questionType": "切換到既有分支",
+      "prompt": "`feature/login` 已存在於本機，且你要在該分支繼續修正登入表單。哪個命令符合需求？",
+      "codeSnippet": "git branch --list feature/login\n# feature/login",
+      "choices": [
+        "git switch feature/login",
+        "git switch -c feature/login",
+        "git branch feature/login"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`git switch <name>` 切換到已存在分支。",
+        "`-c` 是建立新分支；相同名稱已存在時會失敗。",
+        "`git branch feature/login` 建立分支但不會切換，且名稱已經存在。"
+      ],
+      "explanation": "分支已存在時執行 `git switch feature/login`。使用 `-c` 是建立新分支，不能用來切換同名既有分支。",
+      "sourceRefs": [
+        "GIT-SWITCH",
+        "GIT-BRANCH"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G12-Q008",
+      "skillId": "G12",
+      "difficulty": "intermediate",
+      "questionType": "切換分支與未提交修改",
+      "prompt": "你在 `main` 修改了 `src/Header.jsx`，尚未 commit，準備切到 `feature/nav`。何時 Git 可能允許切換並保留這份修改？",
+      "codeSnippet": "git status --short\n#  M src/Header.jsx",
+      "choices": [
+        "當切換不會覆蓋該修改，或同一檔案在目標分支的內容可安全承載這份工作時。",
+        "只要工作目錄有未提交修改，Git 永遠會自動 commit 後切換。",
+        "Git 會將未提交修改 push 到 feature/nav，然後切換。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。若 checkout 不會覆蓋工作目錄內容，Git 可保留修改；若目標版本會造成覆蓋，通常會拒絕切換。",
+        "切換分支不會自動建立提交，需由工程師自行保存工作。",
+        "push 只傳送已建立提交，switch 不會上傳工作目錄變更。"
+      ],
+      "explanation": "Git 會嘗試保留可安全攜帶的未提交修改；若切換可能覆蓋內容，通常會拒絕操作。為避免混淆分支工作，先 commit、stash 或備份是更可控的做法。",
+      "sourceRefs": [
+        "GIT-SWITCH",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G12-Q009",
+      "skillId": "G12",
+      "difficulty": "intermediate",
+      "questionType": "符合團隊命名慣例",
+      "prompt": "Issue 123 是「個人頁面表單」功能，團隊要求功能分支以 `feature/<issue>-<簡短名稱>` 命名。哪個命令符合規則並開始新分支？",
+      "codeSnippet": "# 從目前分支建立新功能分支",
+      "choices": [
+        "git switch -c feature/123-profile-form",
+        "git switch -c main",
+        "git switch feature/123-profile-form"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。名稱包含 feature 類型、issue 編號與簡短功能名稱，且 -c 會建立並切換。",
+        "這會以 main 為新分支名稱，不符合命名規則，也可能與既有分支衝突。",
+        "不帶 -c 只能切換到已存在的同名分支，題目要求建立新分支。"
+      ],
+      "explanation": "依團隊規則建立 `feature/123-profile-form`，讓分支目的和 issue 可追溯。`git switch -c` 負責建立並切換，不會自行建立遠端分支。",
+      "sourceRefs": [
+        "GIT-SWITCH"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G12-Q010",
+      "skillId": "G12",
+      "difficulty": "advanced",
+      "questionType": "驗證切換結果",
+      "prompt": "執行 `git switch -c feature/cart` 後，CI 腳本要確認目前 checkout 正是新分支，且不處於 detached HEAD。哪個檢查最直接？",
+      "codeSnippet": "# 執行建立和切換後\n",
+      "choices": [
+        "檢查 `git branch --show-current` 輸出為 `feature/cart`，並確認 `git status --short --branch` 顯示該分支。",
+        "只執行 `git remote -v`，有 origin 就代表已切到 feature/cart。",
+        "檢查 `git diff HEAD~1` 為空；差異為空就代表目前分支名稱正確。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。第一個命令回報目前分支名稱，status 的 branch 標頭也可交叉確認 checkout 狀態。",
+        "遠端設定與目前本機 checkout 的分支名稱是兩件事。",
+        "工作目錄差異是否為空不能證明目前分支名稱。"
+      ],
+      "explanation": "建立後用 `git branch --show-current` 核對分支名稱，並檢視 status 的分支標頭。這能驗證本機 checkout 結果，不能以 remote URL 或檔案差異代替。",
+      "sourceRefs": [
+        "GIT-BRANCH",
+        "GIT-STATUS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

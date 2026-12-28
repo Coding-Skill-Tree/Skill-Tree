@@ -1,0 +1,527 @@
+{
+  "category": "React",
+  "batch": "R25-R28",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R25-Q006",
+      "skillId": "R25",
+      "difficulty": "beginner",
+      "questionType": "useRef 保存值",
+      "prompt": "計時器 ID 要在開始與停止兩次點擊之間保留下來，但 ID 本身不顯示在畫面上。哪種 Hook 適合保存它？",
+      "codeSnippet": "const intervalRef = useRef(null);\nfunction handleStart() {\n  intervalRef.current = setInterval(tick, 1000);\n}\nfunction handleStop() {\n  clearInterval(intervalRef.current);\n}",
+      "choices": [
+        "useState，因為每次變更都要更新 UI。",
+        "useRef，將 id 存在 intervalRef.current。",
+        "useEffect，因為它會自動保存任意值。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "若值不影響畫面，使用 state 會造成不必要 render。",
+        "正確。ref 在 render 間維持同一物件，current 可保存 interval id。",
+        "Effect 用於與外部系統同步，不是一般可變儲存容器。"
+      ],
+      "explanation": "useRef 適合保存不需參與畫面呈現的值，例如計時器 id。更新 current 不會觸發 render。",
+      "sourceRefs": [
+        "REACT-REFS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R25-Q007",
+      "skillId": "R25",
+      "difficulty": "beginner",
+      "questionType": "ref 不觸發 render",
+      "prompt": "使用者點擊「暫停影片」後播放停止，但元件沒有重新 render。這代表 pause 操作失敗嗎？",
+      "codeSnippet": "const videoRef = useRef(null);\nreturn (\n  <>\n    <video ref={videoRef} src=\"/demo.mp4\" />\n    <button onClick={() => videoRef.current?.pause()}>暫停影片</button>\n  </>\n);",
+      "choices": [
+        "不是。ref 可執行 DOM 命令式操作，但改變 ref 不會觸發 React render。",
+        "是，所有 ref 操作都會自動更新 React state。",
+        "是，useRef 只能存數字，不能指向 DOM。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。pause 是直接呼叫 DOM API，影片可立即暫停，與是否重新 render 無關。",
+        "ref 改變不會自動更新 state 或觸發 render。",
+        "ref 可用來參照 DOM 元素。"
+      ],
+      "explanation": "ref 用於取得 video DOM 節點並呼叫 pause。影片播放狀態由瀏覽器媒體 API 改變，不需透過 React state 重新 render。",
+      "sourceRefs": [
+        "REACT-REFS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R25-Q008",
+      "skillId": "R25",
+      "difficulty": "beginner",
+      "questionType": "DOM ref 初始化",
+      "prompt": "React 正在第一次執行元件函式、尚未提交 input DOM 節點時，inputRef.current 是什麼？",
+      "codeSnippet": "const inputRef = useRef(null);\nreturn <input ref={inputRef} />;",
+      "choices": [
+        "null，React 建立 DOM 節點後才設定為對應元素。",
+        "永遠是 undefined，ref 不會連結 DOM。",
+        "input 的文字內容。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。初始值為 null，DOM 節點提交後 React 會填入 current。",
+        "ref prop 可把 DOM 節點關聯到 ref object。",
+        "ref 指向元素，不會自動存入 input 文字。"
+      ],
+      "explanation": "初次 render 時 DOM 尚未建立，current 為 null。React 提交 input 後會將 DOM 節點放入 ref.current。",
+      "sourceRefs": [
+        "REACT-REFS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R25-Q009",
+      "skillId": "R25",
+      "difficulty": "intermediate",
+      "questionType": "state 與 ref 選擇",
+      "prompt": "計數要顯示在按鈕文字上。使用者點擊後數值有加一，但畫面沒有立即變化，原因是什麼？",
+      "codeSnippet": "const countRef = useRef(0);\nfunction handleClick() {\n  countRef.current += 1;\n}\nreturn <button onClick={handleClick}>已點擊 {countRef.current} 次</button>;",
+      "choices": [
+        "改 ref.current 不會觸發 render，不能單靠它更新畫面；應用 useState 管理呈現資料。",
+        "ref.current 會自動重新 render，但速度較慢。",
+        "state 只能存字串，不能存計數。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。畫面需要依數值更新，應由 state 驅動畫面。",
+        "ref 更新不會通知 React 重新 render。",
+        "state 可保存數字。"
+      ],
+      "explanation": "凡是需要呈現在 UI 的值應放 state。ref 適合不直接影響呈現的資訊，例如 timer id。",
+      "sourceRefs": [
+        "REACT-REFS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R25-Q010",
+      "skillId": "R25",
+      "difficulty": "intermediate",
+      "questionType": "ref 安全讀取",
+      "prompt": "搜尋欄會在側欄開啟時才掛載。關閉側欄後再呼叫 focusSearch，哪個改法可避免讀取 null 時拋錯？",
+      "codeSnippet": "const inputRef = useRef(null);\nfunction focusSearch() {\n  inputRef.current.focus();\n}",
+      "choices": [
+        "檢查 current 是否存在，再呼叫 DOM 方法。",
+        "假設 ref 永遠有值並直接呼叫 focus。",
+        "讀取 inputRef.current.value = 0，React 就會建立 input。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ref 初期或節點卸載後可能為 null，需檢查再使用。",
+        "current 為 null 時直接讀取會拋出錯誤。",
+        "ref 不會藉由寫入 current.value 建立 DOM 節點。"
+      ],
+      "explanation": "DOM ref 在初次建立前和卸載後可能是 null。使用前確認節點存在，再呼叫命令式 DOM API。",
+      "sourceRefs": [
+        "REACT-REFS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R26-Q006",
+      "skillId": "R26",
+      "difficulty": "beginner",
+      "questionType": "自訂 Hook 命名",
+      "prompt": "團隊把內含 useState 的函式命名為 getWindowWidth，Hook lint 因此沒有把它當自訂 Hook 檢查。應如何改名？",
+      "codeSnippet": "function getWindowWidth() {\n  const [width, setWidth] = useState(window.innerWidth);\n  return width;\n}\nfunction Header() {\n  const width = getWindowWidth();\n  return <span>{width}</span>;\n}",
+      "choices": [
+        "以 use 開頭，例如 useWindowWidth。",
+        "以 get 開頭，React 才能追蹤其 state。",
+        "一定要以 React 開頭。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。自訂 Hook 名稱以 use 開頭，讓工具辨認 Hook 規則。",
+        "get 開頭不符合 Hook 命名慣例，也無法表示內含 Hook。",
+        "自訂 Hook 不需以 React 開頭。"
+      ],
+      "explanation": "自訂 Hook 以 use 開頭，並在函式內組合內建 Hooks，供元件重用狀態邏輯。",
+      "sourceRefs": [
+        "REACT-HOOKS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R26-Q007",
+      "skillId": "R26",
+      "difficulty": "beginner",
+      "questionType": "Hook 頂層規則",
+      "prompt": "以下寫法在哪裡違反 Hook 規則？",
+      "codeSnippet": "function Panel({ enabled }) {\n  if (enabled) { const [open, setOpen] = useState(false); }\n  return null;\n}",
+      "choices": [
+        "Hook 被放在條件分支中，可能讓不同 render 呼叫順序不一致。",
+        "useState 只能在 class component 呼叫。",
+        "Hook 的變數名稱一定要叫 state。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。條件可能改變 Hook 呼叫順序，破壞 React 對應 state 的方式。",
+        "useState 是函式元件和自訂 Hook 使用的 Hook。",
+        "解構變數可以自行命名。"
+      ],
+      "explanation": "Hook 應在元件或自訂 Hook 頂層呼叫，且每次 render 呼叫順序一致。條件邏輯可放在 Hook 呼叫之後。",
+      "sourceRefs": [
+        "REACT-HOOKS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R26-Q008",
+      "skillId": "R26",
+      "difficulty": "beginner",
+      "questionType": "自訂 Hook 共用邏輯",
+      "prompt": "Header 和 Checkout 都呼叫 useOnlineStatus()。抽成自訂 Hook 後，兩個元件會自動讀寫同一份 Hook state 嗎？",
+      "codeSnippet": "function Header() {\n  const isOnline = useOnlineStatus();\n  return <span>{isOnline ? \"線上\" : \"離線\"}</span>;\n}\nfunction Checkout() {\n  const isOnline = useOnlineStatus();\n  return <button disabled={!isOnline}>送出訂單</button>;\n}",
+      "choices": [
+        "重用狀態與副作用邏輯；每個元件呼叫時仍有自己的 Hook state。",
+        "讓所有呼叫者自動共用同一份 state 變數。",
+        "讓元件不必遵守 Hook 呼叫規則。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。自訂 Hook 重用邏輯，不會自動建立全域共享 state。",
+        "每個元件實例通常各有自己的 Hook state，除非另用共享來源。",
+        "自訂 Hook 也必須遵守 Hook 規則。"
+      ],
+      "explanation": "自訂 Hook 抽取重複的狀態邏輯。每個使用它的元件呼叫會有各自的 state，並非自動共享單一資料。",
+      "sourceRefs": [
+        "REACT-HOOKS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R26-Q009",
+      "skillId": "R26",
+      "difficulty": "intermediate",
+      "questionType": "事件 handler 呼叫 Hook",
+      "prompt": "下列元件把 useOnlineStatus 放在 click handler 裡，違反哪項規則？",
+      "codeSnippet": "function StatusButton() {\n  return <button onClick={() => useOnlineStatus()}>檢查狀態</button>;\n}",
+      "choices": [
+        "在元件頂層呼叫 useOnlineStatus，再由 click handler 使用回傳值。",
+        "在 onClick={() => useOnlineStatus()} 中呼叫 Hook。",
+        "在條件成立時才呼叫 useOnlineStatus。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Hook 在元件 render 頂層呼叫，handler 使用該次 render 值。",
+        "事件發生時不是 React render 階段，不能在 handler 內呼叫 Hook。",
+        "條件呼叫會破壞 Hook 順序。"
+      ],
+      "explanation": "Hook 只能在函式元件或自訂 Hook 的頂層呼叫，不能在事件 handler 或條件分支中呼叫。",
+      "sourceRefs": [
+        "REACT-HOOKS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R26-Q010",
+      "skillId": "R26",
+      "difficulty": "intermediate",
+      "questionType": "自訂 Hook API",
+      "prompt": "useWindowSize 在元件卸載後仍持續收到 resize 事件。Hook 少了哪個必要步驟？",
+      "codeSnippet": "function useWindowSize() {\n  const [size, setSize] = useState({ width: window.innerWidth, height: window.innerHeight });\n  useEffect(() => {\n    function updateSize() {\n      setSize({ width: window.innerWidth, height: window.innerHeight });\n    }\n    window.addEventListener(\"resize\", updateSize);\n  }, []);\n  return size;\n}",
+      "choices": [
+        "在 useEffect cleanup 中移除同一個 updateSize listener。",
+        "把 useEffect 改成每次 render 都註冊一個新的 listener。",
+        "將 setSize 移到事件 listener 外，讓元件不需清理。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Effect cleanup 會在元件卸載時移除訂閱，也會在需要時先清理舊訂閱。",
+        "這會重複註冊 listener，並未解除卸載後的更新來源。",
+        "setSize 是更新 React state 的函式，移出 listener 也沒有處理訂閱清理。"
+      ],
+      "explanation": "addEventListener 註冊了外部事件訂閱，useEffect 必須回傳 cleanup，呼叫 removeEventListener 並傳入同一個 updateSize 函式，避免元件卸載後仍收到事件。",
+      "sourceRefs": [
+        "REACT-HOOKS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R27-Q006",
+      "skillId": "R27",
+      "difficulty": "beginner",
+      "questionType": "Components 面板",
+      "prompt": "結帳頁的「送出訂單」按鈕意外呈現 disabled。想確認它所屬的 React 元件和收到的 saving prop，先用什麼工具？",
+      "codeSnippet": "function SubmitOrderButton({ saving }) {\n  return <button disabled={saving}>送出訂單</button>;\n}",
+      "choices": [
+        "React Developer Tools 的 Components 面板。",
+        "只用 Network 面板查看 CSS。",
+        "Git log 查看 DOM 樹。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Components 面板可檢視 React 元件樹和元件資料。",
+        "Network 面板查看網路請求，不會呈現 React component tree。",
+        "Git log 顯示版本歷史，不會檢查執行中 UI。"
+      ],
+      "explanation": "React Developer Tools 可檢查元件樹、props 和 state，協助定位是哪個元件提供畫面資料。",
+      "sourceRefs": [
+        "REACT-DEVTOOLS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R27-Q007",
+      "skillId": "R27",
+      "difficulty": "beginner",
+      "questionType": "Profiler 用途",
+      "prompt": "使用者回報輸入搜尋字時商品清單卡頓。React Developer Tools 的 Profiler 可協助團隊先確認什麼？",
+      "codeSnippet": "function ProductList({ products, query }) {\n  const visible = products.filter((item) => item.name.includes(query));\n  return visible.map((item) => <ProductCard key={item.id} product={item} />);\n}",
+      "choices": [
+        "錄製互動期間的 render，找出實際耗時或不必要更新的元件。",
+        "自動修復所有網路 API 錯誤。",
+        "替代正式環境 build。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Profiler 可協助分析 React render 與效能問題。",
+        "Profiler 不會修正 API 後端錯誤。",
+        "效能分析與 build 驗收是不同工作。"
+      ],
+      "explanation": "先以 Profiler 觀察互動時哪些元件 render 和耗時，再根據量測結果選擇優化方式。",
+      "sourceRefs": [
+        "REACT-DEVTOOLS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R27-Q008",
+      "skillId": "R27",
+      "difficulty": "beginner",
+      "questionType": "正式建置驗收",
+      "prompt": "本機 Vite dev server 正常，但 PR 要確認正式 bundle 能生成。依 package.json 的設定應執行哪個 script？",
+      "codeSnippet": "{\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  }\n}",
+      "choices": [
+        "執行專案的 build script，並處理建置輸出的錯誤。",
+        "只在 Components 面板看一次元件樹。",
+        "停用 CI build，避免它回報問題。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。production build 可發現只在建置階段出現的錯誤。",
+        "元件檢查不會證明 production bundle 能成功產生。",
+        "停用 CI 會隱藏而非修正問題。"
+      ],
+      "explanation": "開發模式和正式建置的處理不同。依專案 script 執行 build，並確認產物能生成。",
+      "sourceRefs": [
+        "VITE-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R27-Q009",
+      "skillId": "R27",
+      "difficulty": "intermediate",
+      "questionType": "效能優化證據",
+      "prompt": "搜尋列表輸入時卡頓，團隊提議先對每張卡片加 memo。沒有量測資料時，下一步怎麼做較合理？",
+      "codeSnippet": "function ProductList({ products, query }) {\n  const visible = products.filter((item) =>\n    item.name.toLowerCase().includes(query.toLowerCase())\n  );\n  return visible.map((item) => <ProductCard key={item.id} product={item} />);\n}",
+      "choices": [
+        "先用 Profiler 重現和定位瓶頸，再選擇對應優化並比較量測結果。",
+        "一律對所有元件使用 memo，越多越快。",
+        "只憑元件行數決定優化方式。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。以量測和重現結果決定是否需優化。",
+        "memo 有成本且不保證改善所有場景。",
+        "行數與實際 render 成本沒有直接等價關係。"
+      ],
+      "explanation": "效能優化先量測實際瓶頸，做有針對性的改動後再量測，避免無證據地增加複雜度。",
+      "sourceRefs": [
+        "REACT-DEVTOOLS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R27-Q010",
+      "skillId": "R27",
+      "difficulty": "intermediate",
+      "questionType": "故障定位工具選擇",
+      "prompt": "DevTools Components 顯示 props 正確，但 API response 為 500。下一步最有效的檢查位置是什麼？",
+      "codeSnippet": "async function loadOrders() {\n  const response = await fetch(\"/api/orders\");\n  console.log(response.status); // 500\n  return response.json();\n}",
+      "choices": [
+        "Network 面板檢查 request URL、method、status 和 response body，並同步查看後端錯誤紀錄。",
+        "反覆在 React 元件中改 props 名稱。",
+        "Profiler 查看哪個元件 render 最快。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。HTTP 500 是請求或伺服器回應問題，應查看網路細節和後端紀錄。",
+        "props 已正確且 response 500，重命名 props 不針對根因。",
+        "Profiler 分析 render 效能，不會解釋伺服器 500。"
+      ],
+      "explanation": "React DevTools 已確認元件輸入正確。HTTP 500 應沿請求與伺服器處理路徑查 URL、狀態、回應及後端紀錄。",
+      "sourceRefs": [
+        "CHROME-DEVTOOLS-NETWORK"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R28-Q006",
+      "skillId": "R28",
+      "difficulty": "beginner",
+      "questionType": "關注點分離",
+      "prompt": "搜尋頁和收藏頁要呈現同一種商品卡片，但各自取得商品清單。哪種介面能共用 ProductCard，又讓資料責任清楚？",
+      "codeSnippet": "function SearchPage() {\n  const products = useSearchResults();\n  return products.map((product) => <ProductCard key={product.id} product={product} />);\n}\nfunction FavoritesPage() {\n  const products = useFavorites();\n  return products.map((product) => <ProductCard key={product.id} product={product} />);\n}",
+      "choices": [
+        "ProductCard 接收 product、isFavorite 和 onToggleFavorite；各頁負責取得清單並傳入卡片。",
+        "ProductCard 只接收 productId，再自行讀取目前 route、呼叫搜尋或收藏 API。",
+        "複製兩套幾乎相同的 ProductCard，之後分別修改。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。呈現元件用 props 表達所需資料，容器管理各自資料流程。",
+        "隱含全域依賴讓元件難重用和測試。",
+        "複製元件會造成相同 UI 漸漸不一致。"
+      ],
+      "explanation": "共用卡片呈現產品和收藏操作，搜尋、收藏頁容器各自管理資料查詢，再以 props 提供明確輸入。",
+      "sourceRefs": [
+        "REACT-SHARING-STATE"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R28-Q007",
+      "skillId": "R28",
+      "difficulty": "beginner",
+      "questionType": "搜尋與收藏獨立狀態",
+      "prompt": "點擊收藏按鈕時搜尋文字被清空。下面的 state 更新方式有什麼問題？",
+      "codeSnippet": "const [query, setQuery] = useState(\"\");\nconst [favorites, setFavorites] = useState([]);\nfunction toggleFavorite(product) {\n  setFavorites([product]);\n  setQuery(\"\");\n}",
+      "choices": [
+        "setFavorites((current) => current.some((item) => item.id === product.id) ? current.filter((item) => item.id !== product.id) : [...current, product])，並刪除 setQuery(\"\")。",
+        "每次收藏都用 [product] 取代整個清單，並清空 query。",
+        "只切換按鈕 CSS class，不更新 favorites state。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。收藏新增或取消應依商品 id 更新集合，搜尋 query 保持不變。",
+        "這會清除搜尋字串，也會用單一商品覆蓋原本已收藏的其他商品。",
+        "只改 class 不會更新 React 資料，其他畫面也無法反映收藏狀態。"
+      ],
+      "explanation": "收藏操作只應更新 favorites。依商品 id 判斷新增或取消，保留其他已收藏項目，也不要順手清除無關的搜尋 query。",
+      "sourceRefs": [
+        "REACT-SHARING-STATE"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R28-Q008",
+      "skillId": "R28",
+      "difficulty": "beginner",
+      "questionType": "單一收藏資料來源",
+      "prompt": "收藏頁能看到剛收藏的商品，但搜尋結果卡片仍顯示未收藏。兩個頁面目前各自保存 favorites state。應如何修正？",
+      "codeSnippet": "function SearchPage() {\n  const [favorites, setFavorites] = useState([]);\n  return <SearchCard favorites={favorites} />;\n}\nfunction FavoritesPage() {\n  const [favorites, setFavorites] = useState([]);\n  return favorites.map((item) => <p key={item.id}>{item.name}</p>);\n}",
+      "choices": [
+        "把 favorites state 提升到同時包含兩頁的共同父層，再將清單和更新 callback 傳給兩頁。",
+        "保留兩份 useState，並期待 React 依相同變數名稱自動同步。",
+        "只在卡片 DOM 加 CSS class，不保存收藏資料。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。共同父層成為單一資料來源，更新後兩頁都收到同一份 favorites。",
+        "不同元件中的 useState 是不同狀態，不會因變數同名而同步。",
+        "CSS class 不是可靠資料來源，重新 render 也可能消失。"
+      ],
+      "explanation": "SearchPage 和 FavoritesPage 各自呼叫 useState，會各自保存一份陣列。把 favorites 提升到共同父層並傳入兩頁，卡片狀態與收藏清單才能由同一份資料推導。",
+      "sourceRefs": [
+        "REACT-SHARING-STATE"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R28-Q009",
+      "skillId": "R28",
+      "difficulty": "intermediate",
+      "questionType": "責任邊界測試",
+      "prompt": "以下 ProductCard 同時讀 URL、抓資料、管理收藏並格式化價格。為了讓卡片容易單獨測試，先怎麼拆責任較合適？",
+      "codeSnippet": "function ProductCard() {\n  const { id } = useParams();\n  const product = useProduct(id);\n  const [saved, setSaved] = useState(false);\n  const price = formatPrice(product.price);\n  return <button onClick={() => document.querySelector(\"#favorites\")}>\n    {price} {saved ? \"已收藏\" : \"收藏\"}\n  </button>;\n}",
+      "choices": [
+        "讓頁面或 Hook 管理資料與路由，純 formatter 處理格式，ProductCard 專注呈現並透過 props 互動。",
+        "把所有邏輯搬到一個更大的 ProductCard 函式。",
+        "改用 DOM querySelector 取代所有 props。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。依職責分開可降低耦合，讓呈現、資料處理和路由較易獨立測試。",
+        "增加單一元件責任會讓測試和維護更困難。",
+        "DOM query 繞過 React 資料流，難以測試和同步。"
+      ],
+      "explanation": "將路由和資料載入放在適當容器或 Hook，格式化獨立處理，卡片以 props 呈現與回報操作。",
+      "sourceRefs": [
+        "REACT-SHARING-STATE"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R28-Q010",
+      "skillId": "R28",
+      "difficulty": "intermediate",
+      "questionType": "端到端驗收",
+      "prompt": "搜尋、收藏和商品詳情頁剛整合。哪組測試最能抓出跨元件與直接進入 URL 時的問題？",
+      "codeSnippet": "<Route path=\"/products/:id\" element={<ProductDetail />} />\n<Link to={`/products/${product.id}`}>{product.name}</Link>",
+      "choices": [
+        "搜尋成功、空結果與失敗狀態；收藏新增／取消後清單頁同步；詳情路由直接載入和返回列表。",
+        "只確認首頁出現商品卡片。",
+        "只檢查資料庫有商品，忽略前端互動。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。覆蓋資料狀態、跨頁共享狀態及路由邊界。",
+        "首頁卡片不能證明搜尋、收藏和路由流程完整。",
+        "資料存在不代表 API、前端狀態和頁面導覽整合正確。"
+      ],
+      "explanation": "端到端驗收應覆蓋搜尋載入結果和錯誤、收藏狀態跨頁同步，以及詳情 URL 直接載入和返回導覽。",
+      "sourceRefs": [
+        "REACT-SHARING-STATE"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

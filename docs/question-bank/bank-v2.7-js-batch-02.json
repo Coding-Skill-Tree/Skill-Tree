@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J04-J06",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J04-Q006",
+      "skillId": "J04",
+      "difficulty": "beginner",
+      "questionType": "算術與指定",
+      "prompt": "執行後 `subtotal` 的值是多少？",
+      "codeSnippet": "let subtotal = 120;\nsubtotal = subtotal + 30;",
+      "choices": [
+        "150。",
+        "30。",
+        "12030。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先以目前的 120 加上 30，再把結果指定回 subtotal。",
+        "30 是新增的數值，不是加總後的 subtotal。",
+        "數值相加會計算為 150，不會像字串一樣串接。"
+      ],
+      "explanation": "加號在兩個運算元都是 number 時執行數值相加，結果 150 再由指定運算子存回 `subtotal`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J04-Q007",
+      "skillId": "J04",
+      "difficulty": "beginner",
+      "questionType": "字串數字轉型",
+      "prompt": "表單欄位讀到字串 8。要把它轉成數字後計算下方總量，最後是多少？",
+      "codeSnippet": "const input = '8';\nconst total = Number(input) + 2;",
+      "choices": [
+        "10，Number(input) 先得到數字 8，再和 2 相加。",
+        "82，Number() 會把 8 留在字串並串接 2。",
+        "'10'，Number() 回傳字串。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Number('8') 回傳 number 8，加上 number 2 得到 10。",
+        "轉型後兩側都是 number，+ 執行加法而非字串串接。",
+        "Number() 回傳 number 型別，不是字串。"
+      ],
+      "explanation": "`Number(input)` 將數字字串 `'8'` 轉成 number 8，之後 `8 + 2` 執行算術加法得到 10。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J04-Q008",
+      "skillId": "J04",
+      "difficulty": "intermediate",
+      "questionType": "加號型別行為",
+      "prompt": "訂單資料中的 `quantity` 是字串，程式直接加上 1。結果會是什麼？",
+      "codeSnippet": "const quantity = '4';\nconst nextQuantity = quantity + 1;",
+      "choices": [
+        "字串 `'41'`，+ 遇到字串時會進行字串串接。",
+        "數字 5，+ 永遠代表數值加法。",
+        "數字 41，字串會自動轉成 number。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。字串參與 + 時會轉成字串串接，結果內容為 '41'。",
+        "+ 也可進行字串串接，不保證一定是數值加法。",
+        "這裡 + 的結果是字串串接，不是算術相加。"
+      ],
+      "explanation": "`quantity` 是字串 `'4'`。使用 `+` 時會將另一邊轉成字串並串接，因此 `nextQuantity` 是字串 `'41'`，不是數字 5。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J04-Q009",
+      "skillId": "J04",
+      "difficulty": "intermediate",
+      "questionType": "表單數值乘法",
+      "prompt": "價格輸入值是字串，數量是數字。要計算數值小計並讓結果為 number，哪項寫法明確？",
+      "codeSnippet": "const priceText = '25';\nconst quantity = 3;",
+      "choices": [
+        "`Number(priceText) * quantity`，先將價格文字轉為數字再乘數量。",
+        "`priceText + quantity`，加號會先轉為數字再計算小計。",
+        "`String(priceText) * quantity`，字串相乘會保留文字型別。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Number 將 '25' 轉為 number 25，再乘以數量 3 得到 75。",
+        "+ 遇到字串會串接，結果是字串 '253'，不是小計。",
+        "String 會確保輸入是字串，並不能保證乘法結果保持文字型別。"
+      ],
+      "explanation": "先用 `Number(priceText)` 將 `'25'` 轉成 number，再乘以 3，得到數值小計 75。明確轉型可避免使用加號時發生字串串接。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J04-Q010",
+      "skillId": "J04",
+      "difficulty": "advanced",
+      "questionType": "表單輸入驗證與轉型",
+      "prompt": "折扣欄位可能是空字串或數字文字。提交計算前，哪種處理能避免空欄位被當成 0 而誤算？",
+      "codeSnippet": "const discountText = form.elements.discount.value;",
+      "choices": [
+        "先檢查 trim() 後是否為空，再轉成 Number 並用 Number.isFinite 驗證。",
+        "直接用 Number(discountText)，空字串會產生 NaN，因此會自動被拒絕。",
+        "用 Boolean(discountText) 作為折扣金額，空字串就是數字 0。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Number('') 會得到 0，因此要先區分空白輸入，再檢查轉型結果是否為有限數字。",
+        "Number('') 的結果是 0，不是 NaN，不能用這個方式識別空欄位。",
+        "Boolean 只回傳真或假，不會保留折扣數值。"
+      ],
+      "explanation": "空字串經 Number 轉換會成為 0，可能被當成有效折扣。先以 `discountText.trim() === ''` 判斷是否未輸入，再轉型並用 `Number.isFinite` 驗證數字。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J05-Q006",
+      "skillId": "J05",
+      "difficulty": "beginner",
+      "questionType": "template literal 插值",
+      "prompt": "要產生包含使用者名稱的歡迎訊息，哪個寫法會把變數值放進字串？",
+      "codeSnippet": "const name = 'Iris';",
+      "choices": [
+        "使用反引號：`歡迎，${name}`。",
+        "`'歡迎，${name}'`，單引號會自動解析插值。",
+        "`'歡迎，' + '${name}'`，引號內的變數名稱會自動取值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。template literal 用反引號包住內容，${name} 會插入 Iris。",
+        "單引號字串不會解析 template literal 的插值語法。",
+        "第二個字串中的 ${name} 位於引號內，會保留為字面文字。"
+      ],
+      "explanation": "使用反引號建立 template literal，`${name}` 會被替換為變數值，因此結果是「歡迎，Iris」。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J05-Q007",
+      "skillId": "J05",
+      "difficulty": "beginner",
+      "questionType": "includes 搜尋",
+      "prompt": "搜尋功能要判斷標題是否包含使用者輸入的關鍵字。下列結果是什麼？",
+      "codeSnippet": "const title = 'CSS 版面實戰';\nconst matched = title.includes('版面');",
+      "choices": [
+        "matched 是 true，因為 title 含有連續子字串「版面」。",
+        "matched 是 false，因為 includes 只能查完整相等字串。",
+        "matched 是數字 2，表示找到的字元數。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。String.prototype.includes 檢查字串是否包含指定子字串並回傳 boolean。",
+        "includes 可檢查子字串，不只檢查整段完全相等。",
+        "includes 回傳 true 或 false，不回傳索引或字元數。"
+      ],
+      "explanation": "`title` 包含子字串「版面」，所以 `includes('版面')` 回傳 true。includes 只回報是否找到，不會改寫 title。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J05-Q008",
+      "skillId": "J05",
+      "difficulty": "intermediate",
+      "questionType": "UTF-16 length 判讀",
+      "prompt": "執行後 `length` 的結果是多少？",
+      "codeSnippet": "const label = 'A😀';\nconst length = label.length;",
+      "choices": [
+        "3，因為 A 佔 1 個 UTF-16 code unit，😀 佔 2 個。",
+        "2，因為畫面上有兩個使用者可見字元。",
+        "4，因為每個字元都會佔 2 個 code unit。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。length 計算 UTF-16 code units，A 為 1，😀 由代理對表示為 2，合計 3。",
+        "使用者看到的字素數量與 UTF-16 code unit 數可能不同。",
+        "基本拉丁字元 A 只需 1 個 UTF-16 code unit。"
+      ],
+      "explanation": "JavaScript 字串的 `length` 回傳 UTF-16 code units 數量。`A` 佔 1 個，表情符號 😀 佔 2 個，所以結果是 3，不等同可見字元數。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J05-Q009",
+      "skillId": "J05",
+      "difficulty": "intermediate",
+      "questionType": "字串插值除錯",
+      "prompt": "頁面顯示字面文字 `${userName}`，沒有顯示變數值。程式碼如下，應如何修正？",
+      "codeSnippet": "const userName = 'Noah';\nconst message = '你好，${userName}';",
+      "choices": [
+        "把字串外層改成反引號，讓 template literal 解析 `${userName}`。",
+        "在 userName 變數前加 `$`，單引號就會插值。",
+        "移除大括號，單引號會自動尋找變數。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。${...} 插值語法需寫在反引號包住的 template literal 中。",
+        "$ 不是修改字串定界符的方法。",
+        "單引號字串不會插值，移除大括號也不會讀取變數。"
+      ],
+      "explanation": "目前使用單引號，`${userName}` 會被當成一般字元。改成反引號後，template literal 才會插入變數值 Noah。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J05-Q010",
+      "skillId": "J05",
+      "difficulty": "advanced",
+      "questionType": "搜尋介面字串檢查",
+      "prompt": "搜尋欄輸入可能包含前後空白。要檢查標題是否包含去除前後空白後的關鍵字，哪個寫法符合？",
+      "codeSnippet": "const title = 'HTML 表單驗證';\nconst query = '  表單  ';",
+      "choices": [
+        "`title.includes(query.trim())`，先移除 query 兩端空白再搜尋。",
+        "`title.includes(query)`，includes 會自動忽略所有空白。",
+        "`title.trim().includes(query)`，trim 會修改 title 並移除中間空格。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。query.trim() 回傳去掉頭尾空白的新字串，再用 includes 檢查子字串。",
+        "includes 不會自動忽略 query 中的空白。",
+        "trim 只移除字串頭尾空白，不會移除中間空格；此需求要先處理 query。"
+      ],
+      "explanation": "`query.trim()` 會回傳「表單」，去除前後空白後再傳給 `title.includes()`，即可找到標題中的子字串。原始 query 不會被 trim 原地修改。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J06-Q006",
+      "skillId": "J06",
+      "difficulty": "beginner",
+      "questionType": "執行順序追蹤",
+      "prompt": "程式最後輸出的 `total` 是多少？",
+      "codeSnippet": "let total = 5;\ntotal += 3;\nconsole.log(total);",
+      "choices": [
+        "8。",
+        "5。",
+        "3。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。+= 先將目前的 5 加上 3，再把 8 指定回 total。",
+        "5 是更新前的值。",
+        "3 是加上的數值，不是最後總量。"
+      ],
+      "explanation": "程式先把 5 存入 total，再執行 `total += 3`，等同 `total = total + 3`，因此最後輸出 8。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J06-Q007",
+      "skillId": "J06",
+      "difficulty": "beginner",
+      "questionType": "重新指定追蹤",
+      "prompt": "`status` 最後的值和型別是什麼？",
+      "codeSnippet": "let status = 'pending';\nstatus = 2;\nconsole.log(status, typeof status);",
+      "choices": [
+        "2 和 `number`，第二行把 status 重新指定為數字。",
+        "'pending' 和 `string`，let 宣告後型別不能改。",
+        "undefined 和 `undefined`，重新指定會清除變數。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。let 綁定可重新指定，第二行的數字 2 取代原本的字串。",
+        "let 不會限制綁定只能保存某一種型別。",
+        "指定新值不會清除綁定。"
+      ],
+      "explanation": "`status` 起初是字串，第二行重新指定為數字 2。JavaScript 變數不會因第一次存入字串就固定型別，因此 typeof 結果為 `number`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J06-Q008",
+      "skillId": "J06",
+      "difficulty": "intermediate",
+      "questionType": "運算結果逐步追蹤",
+      "prompt": "逐行追蹤後，`label` 的最後輸出是什麼？",
+      "codeSnippet": "let count = 2;\ncount = count * 3;\nconst label = `項目 ${count}`;\nconsole.log(label);",
+      "choices": [
+        "`項目 6`，先將 count 更新為 6，再插入 template literal。",
+        "`項目 2`，template literal 讀取宣告時的初始值。",
+        "`項目 23`，乘號會把數字 2 和 3 串接。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。count 先由 2 乘以 3 更新為 6，之後 template literal 讀取目前值。",
+        "插值讀取建立字串當下的 count 值，不是舊值快照。",
+        "乘號執行乘法，結果是數字 6，不是字串串接。"
+      ],
+      "explanation": "先計算 `2 * 3`，將 count 更新為 6。template literal 在下一行讀取目前的 count，因此 `label` 是「項目 6」。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J06-Q009",
+      "skillId": "J06",
+      "difficulty": "intermediate",
+      "questionType": "型別轉換追蹤",
+      "prompt": "以下程式最後輸出什麼型別和值？",
+      "codeSnippet": "const input = '7';\nconst amount = Number(input);\nconst message = amount + ' 件';\nconsole.log(message, typeof message);",
+      "choices": [
+        "字串 `7 件` 和 `string`，數字與字串用 + 會形成字串。",
+        "數字 7 和 `number`，Number 會讓後續所有運算都保持數字。",
+        "字串 `7` 和 `number`，typeof 只看轉型前的 input。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。amount 是 number 7，但與字串 ' 件' 使用 + 時會串接成字串。",
+        "Number 只轉換 input，後續 + 遇到字串會串接。",
+        "message 是新建立的字串，typeof 檢查 message 的型別。"
+      ],
+      "explanation": "`Number(input)` 得到數字 7。再與字串 `' 件'` 使用加號，結果是字串 `7 件`，所以 typeof message 為 `string`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J06-Q010",
+      "skillId": "J06",
+      "difficulty": "advanced",
+      "questionType": "除錯值追蹤",
+      "prompt": "價格總計顯示 `1225`，預期應為 300。追蹤變數後，最可能的直接原因是什麼？",
+      "codeSnippet": "const unitPrice = '12';\nconst quantity = '25';\nconst total = unitPrice + quantity;\nconsole.log(total);",
+      "choices": [
+        "兩個值都是字串，+ 執行串接，結果是字串 '1225'，應先驗證並轉成數字。",
+        "JavaScript 乘法結果被瀏覽器顯示成四位數。",
+        "const 讓 12 和 00 自動合併為數字 1200。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。兩個字串用 + 串接後得到 '1225'，這段程式沒有執行乘法。",
+        "程式沒有使用乘號，輸出不是乘法結果。",
+        "const 不會合併值，也不會把字串轉成數字。"
+      ],
+      "explanation": "`unitPrice` 和 `quantity` 都是字串，`+` 因此執行串接，得到 `'1225'`。若需求是 12 × 25 = 300，應先驗證並轉成 number，再使用乘法運算子。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

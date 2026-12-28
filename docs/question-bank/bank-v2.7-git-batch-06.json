@@ -1,0 +1,410 @@
+{
+  "category": "Git",
+  "batch": "G16-G18",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "G16-Q006",
+      "skillId": "G16",
+      "difficulty": "beginner",
+      "questionType": "核對 fetch/push 遠端位置",
+      "prompt": "你準備從命令列 push 前端專案。要同時確認遠端別名及 fetch/push URL，哪個命令最直接？",
+      "codeSnippet": "# 先核對 repository 指向，再送出提交",
+      "choices": [
+        "git remote -v",
+        "git branch --show-current",
+        "git config user.name"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`-v` 會列出每個遠端名稱及其 fetch、push URL，可先核對目標 repository。",
+        "這只顯示目前本機分支，不會顯示 remote URL。",
+        "這只查詢 commit 作者名稱，不會顯示遠端位置。"
+      ],
+      "explanation": "push 前先執行 `git remote -v`，確認 origin 的 fetch 和 push URL 都指向預期的組織 repository，避免推到錯誤專案。",
+      "sourceRefs": [
+        "GIT-REMOTE"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G16-Q007",
+      "skillId": "G16",
+      "difficulty": "beginner",
+      "questionType": "origin 是可設定的別名",
+      "prompt": "git remote -v 顯示 origin。關於 origin，哪項正確？",
+      "codeSnippet": "git remote -v\norigin  https://github.com/team/storefront.git (fetch)\norigin  https://github.com/team/storefront.git (push)",
+      "choices": [
+        "origin 是本機 remote 的名稱，通常由 clone 建立，但名稱和 URL 都可調整。",
+        "origin 是 GitHub 固定伺服器名稱，所有 repository 都必須使用它。",
+        "origin 表示目前 checkout 的本機分支。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。origin 是慣用遠端別名，實際 URL 要以此 repository 的設定為準。",
+        "遠端名稱可修改，也可指向 GitHub 以外的 Git 伺服器。",
+        "分支與 remote 是不同種類的參照；目前分支可用 `git branch --show-current` 查詢。"
+      ],
+      "explanation": "`origin` 通常是 clone 時建立的 remote 別名，不是不可變的伺服器。用 `git remote -v` 核對它實際對應的 fetch 和 push URL。",
+      "sourceRefs": [
+        "GIT-REMOTE"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G16-Q008",
+      "skillId": "G16",
+      "difficulty": "beginner",
+      "questionType": "clone 的本機副本內容",
+      "prompt": "git clone https://example.com/team/app.git 會通常建立什麼？",
+      "codeSnippet": "git clone https://github.com/team/storefront.git",
+      "choices": [
+        "建立工作目錄和本機 Git repository，並通常設定 origin 指向來源 URL。",
+        "只下載目前檔案快照，不含 Git 提交歷史。",
+        "在 GitHub 上新建一個空 repository，尚未建立本機資料夾。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。clone 取得 repository 資料並建立本機工作目錄和 remote 設定。",
+        "一般 clone 會取得提交歷史；只有下載 source archive 才是單純檔案快照。",
+        "clone 是從現有遠端複製到本機，不會在 GitHub 新建遠端 repository。"
+      ],
+      "explanation": "`git clone <url>` 將遠端 repository 複製到本機，建立 Git metadata、工作目錄和通常名為 origin 的 remote。後續可 fetch、pull 或 push，具體寫入權限仍由遠端授權決定。",
+      "sourceRefs": [
+        "GIT-CLONE",
+        "GIT-REMOTE"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G16-Q009",
+      "skillId": "G16",
+      "difficulty": "intermediate",
+      "questionType": "遠端 URL 與授權排查",
+      "prompt": "push 顯示 repository not found，但本機 commit 正常。先檢查哪項最能定位問題？",
+      "codeSnippet": "git push origin feature/profile\n# remote: Repository not found",
+      "choices": [
+        "先用 `git remote -v` 核對 URL，再確認 repository 是否存在／可見，以及目前憑證是否有寫入權限。",
+        "執行 `git reset --hard`，再重試 push；這會修正 remote URL 和 repository 權限。",
+        "執行 `git config user.email`，再重試 push；這會修正 Repository not found 的寫入權限。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先區分 URL 拼錯、repository 權限或憑證問題，再採取對應修正。",
+        "reset --hard 不會修正 URL 或授權，且可能覆蓋工作目錄修改。",
+        "`user.email` 是 commit 作者資料，不會修正 remote URL 或 GitHub repository 寫入權限。"
+      ],
+      "explanation": "`Repository not found` 可能來自 URL、repository 可見性或目前憑證權限。先查看 `git remote -v`，再分別確認組織／repo 名稱和帳號授權，不要先執行會覆蓋工作內容的命令。",
+      "sourceRefs": [
+        "GIT-REMOTE",
+        "GITHUB-REMOTE-REPOS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G16-Q010",
+      "skillId": "G16",
+      "difficulty": "intermediate",
+      "questionType": "新增遠端別名",
+      "prompt": "本機剛 git init，尚未設定遠端。已確認組織 repository URL，要新增名為 origin 的 remote。應執行什麼？",
+      "codeSnippet": "# 目前 repository 由 git init 建立，尚無 remote",
+      "choices": [
+        "git remote add origin <repository-url>",
+        "git remote set-url origin <repository-url>",
+        "git branch --set-upstream-to=origin/main"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`remote add` 以 origin 為別名記錄遠端 URL。",
+        "這用來改已有 remote 的 URL；目前沒有 origin 時，需先用 remote add 建立它。",
+        "這設定本機分支的 upstream 追蹤關係，不會新增 remote 名稱或記錄 repository URL。"
+      ],
+      "explanation": "`git remote add <name> <url>` 將遠端 repository URL 與本機別名關聯。設定後用 `git remote -v` 核對地址，再依需要設定 upstream。",
+      "sourceRefs": [
+        "GIT-REMOTE"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G17-Q006",
+      "skillId": "G17",
+      "difficulty": "beginner",
+      "questionType": "push 傳送已提交內容",
+      "prompt": "feature/profile 有一筆本機 commit，GitHub 還看不到。push 的作用是什麼？",
+      "codeSnippet": "git log -1 --oneline\n# 93fe1a2 fix: retain profile form values",
+      "choices": [
+        "把本機已建立的提交送到遠端對應分支。",
+        "把所有未 commit 的工作目錄檔案自動 add、commit 後送出。",
+        "從遠端下載提交到本機，不傳送資料。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。push 傳送本機可達且遠端尚未有的提交，實際更新哪個 remote/ref 依命令和設定而定。",
+        "push 不會自動替工作目錄內容建立提交；先檢查、add 和 commit。",
+        "從遠端取得更新是 fetch/pull 的方向，不是 push。"
+      ],
+      "explanation": "`git push` 分享已建立的本機提交，不會幫你提交未暫存或未 commit 的檔案。推送前核對目前分支、remote 和目標 ref。",
+      "sourceRefs": [
+        "GIT-PUSH",
+        "GIT-COMMIT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G17-Q007",
+      "skillId": "G17",
+      "difficulty": "beginner",
+      "questionType": "首次推送並設定 upstream",
+      "prompt": "新分支 feature/profile 第一次 push，想設定後續追蹤的 upstream。常見命令是？",
+      "codeSnippet": "# 本機新分支 feature/profile 尚未發布",
+      "choices": [
+        "git push -u origin feature/profile",
+        "git fetch origin feature/profile",
+        "git branch --set-upstream-to=origin/feature/profile feature/profile"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。它推送指定分支並以 `-u` 設定 upstream 追蹤關係。",
+        "fetch 下載遠端分支資訊但不發布本機新分支，也不設定 push upstream。",
+        "這需要遠端追蹤分支已存在，且只設定本機 upstream，不會首次 push 新分支。"
+      ],
+      "explanation": "第一次發布本機分支可執行 `git push -u origin feature/profile`。成功後 upstream 追蹤關係可供後續簡化 push/pull 使用；仍需確認 origin 和分支名稱正確。",
+      "sourceRefs": [
+        "GIT-PUSH"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G17-Q008",
+      "skillId": "G17",
+      "difficulty": "beginner",
+      "questionType": "未提交內容不能 push",
+      "prompt": "本機 feature 分支有未 commit 的修改，尚無任何新 commit。單獨執行 git push 能上傳這些修改嗎？",
+      "codeSnippet": "git status --short\n M src/ProfileForm.jsx\n# 尚無新 commit",
+      "choices": [
+        "不能。push 傳送提交；需先檢查、暫存並 commit 要分享的修改。",
+        "可以。push 會自動替所有修改建立 commit。",
+        "可以。Git 會只挑出沒有語法錯誤的檔案上傳。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。工作目錄修改尚未成為提交，push 沒有新的 commit 可傳。",
+        "push 不會替工作目錄變更自動 add 或 commit。",
+        "push 不會解析應用程式語法，也不會挑選檔案。"
+      ],
+      "explanation": "`M` 顯示工作目錄有修改，但題目指出尚無新 commit。先檢查差異、add 預期內容並 commit，再 push 該提交。",
+      "sourceRefs": [
+        "GIT-STATUS",
+        "GIT-ADD",
+        "GIT-COMMIT",
+        "GIT-PUSH"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G17-Q009",
+      "skillId": "G17",
+      "difficulty": "intermediate",
+      "questionType": "non-fast-forward 拒絕後處理",
+      "prompt": "push 被拒絕，提示遠端包含本機沒有的提交。較安全的下一步通常是什麼？",
+      "codeSnippet": "! [rejected] feature/profile -> feature/profile (fetch first)",
+      "choices": [
+        "先 fetch 並檢視遠端新增提交，依團隊策略整合和測試，再推送。",
+        "不查看遠端內容直接 force push 覆蓋，因為本機提交一定較新。",
+        "刪除本機 repository，再把未提交檔案直接 push。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。拒絕表示遠端有本機尚未整合的提交；先了解差異並依規範整合。",
+        "強推可能覆蓋組員已發布的提交，不能在不了解遠端狀態時使用。",
+        "刪除 clone 不會解決遠端分支歷史問題，也不會把未提交檔案變成提交。"
+      ],
+      "explanation": "先 `git fetch origin`，查看本機和遠端分支差異，再依團隊流程 merge 或 rebase、執行測試，最後 push。不要把拒絕訊息當成直接強推的理由。",
+      "sourceRefs": [
+        "GIT-PUSH",
+        "GIT-FETCH",
+        "GIT-LOG"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G17-Q010",
+      "skillId": "G17",
+      "difficulty": "intermediate",
+      "questionType": "核對 push 目標分支",
+      "prompt": "部署分支 main 和個人 feature 分支都存在。push 前要避免把功能提交推到 main，應確認什麼？",
+      "codeSnippet": "git branch --show-current\n# feature/profile",
+      "choices": [
+        "核對本機分支，並明確確認 push 命令中的 remote 和遠端 branch。",
+        "只看 origin URL，因為它會告訴 Git 應 push 到 main 還是 feature。",
+        "只看 `git diff --staged`，patch 內容會決定推送到哪個分支。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。本機 checkout 和 push refspec 都需核對，才能避免把提交送到錯誤分支。",
+        "remote URL 指向 repository，不會單獨決定目標分支。",
+        "diff 檢視檔案差異，不會指定 push 目的地。"
+      ],
+      "explanation": "push 目標由 remote 和 refspec／upstream 決定。先核對 `git branch --show-current`，再明確指定或確認 `origin feature/profile`，不要從 URL 或 patch 猜目的分支。",
+      "sourceRefs": [
+        "GIT-PUSH",
+        "GIT-BRANCH"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G18-Q006",
+      "skillId": "G18",
+      "difficulty": "beginner",
+      "questionType": "fetch 更新遠端追蹤參照",
+      "prompt": "執行 git fetch origin 後，通常發生什麼？",
+      "codeSnippet": "git fetch origin\n# origin/main advanced from 12ab to 34cd",
+      "choices": [
+        "取得遠端物件並更新如 origin/main 的遠端追蹤參照，但不自動整合到目前分支。",
+        "把 origin/main 自動 merge 到目前分支。",
+        "刪除本機所有分支，再重建遠端分支。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fetch 更新遠端追蹤資訊和物件，不會移動目前本機分支。",
+        "整合更新是 pull 或另行 merge/rebase 的步驟，fetch 單獨不會做。",
+        "fetch 不會刪除本機分支。"
+      ],
+      "explanation": "`git fetch origin` 下載遠端 refs 和相關物件，更新 `origin/main` 等遠端追蹤參照。它不會把更新合併進目前分支，方便先檢查再決定如何整合。",
+      "sourceRefs": [
+        "GIT-FETCH"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G18-Q007",
+      "skillId": "G18",
+      "difficulty": "beginner",
+      "questionType": "pull 的取得與整合流程",
+      "prompt": "一般設定下執行 git pull 的概念流程為何？",
+      "codeSnippet": "git pull origin main",
+      "choices": [
+        "先取得遠端更新，再依 pull 設定以 merge 或 rebase 等策略整合到目前分支。",
+        "先執行 `git fetch origin main`，只取得更新，尚未整合到目前分支。",
+        "執行 `git merge origin/main`，整合目前已知的遠端追蹤版本，但不會先取得遠端最新資料。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。pull 結合 fetch 和設定的整合策略；實際結果受分支與設定影響。",
+        "這只完成 pull 的取得階段，仍需依設定整合到目前分支。",
+        "merge 會整合本機已知的 origin/main，但不會自行 fetch 遠端最新 refs。"
+      ],
+      "explanation": "一般 `git pull` 先取得遠端更新，再依設定將其整合到目前分支。執行前確認目前分支和工作目錄狀態，並了解專案採 merge 或 rebase 的規範。",
+      "sourceRefs": [
+        "GIT-PULL"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G18-Q008",
+      "skillId": "G18",
+      "difficulty": "beginner",
+      "questionType": "fetch 後比較本機與遠端",
+      "prompt": "fetch origin 後，要比較目前 branch 和遠端追蹤分支 origin/main 的提交差異。哪項可協助查看內容？",
+      "codeSnippet": "git fetch origin\n# 現在要檢視 origin/main 的新增提交和檔案差異",
+      "choices": [
+        "用 `git log HEAD..origin/main --oneline` 看遠端多出的提交，再用 `git diff HEAD...origin/main` 查看變更。",
+        "執行 `git status`，它會把 origin/main 自動 merge 到 HEAD。",
+        "執行 `git add origin/main`，把遠端追蹤分支加入 index。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。雙點 log 可列出遠端有而目前 HEAD 不可達的提交；三點 diff 比較共同祖先到遠端分支的變更。",
+        "status 回報狀態，不會整合遠端提交。",
+        "origin/main 是 ref，不是待 add 的檔案路徑。"
+      ],
+      "explanation": "fetch 後可先用 `git log HEAD..origin/main` 查看遠端分支多出的提交，再以三點 diff 檢查遠端相對共同祖先的程式變更。檢視階段不會修改目前分支。",
+      "sourceRefs": [
+        "GIT-FETCH",
+        "GIT-LOG",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G18-Q009",
+      "skillId": "G18",
+      "difficulty": "intermediate",
+      "questionType": "pull 前保護本機工作",
+      "prompt": "目前有未提交修改，想執行 pull 更新 main。較安全的前置檢查是什麼？",
+      "codeSnippet": "git status --short\n M src/ResultsList.jsx",
+      "choices": [
+        "檢查 status 和 diff，先 commit、stash 或妥善保存本機工作，再確認分支及 pull 策略。",
+        "直接 pull，Git 會自動把本機修改 commit 到遠端。",
+        "先刪除所有未追蹤檔案，才能安全執行 pull。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先保存本機工作可降低衝突或覆蓋風險，再依團隊策略整合遠端更新。",
+        "pull 不會替本機修改自動 commit 或 push。",
+        "未追蹤檔案未必需要刪除；先辨識內容並保護需要保留的檔案。"
+      ],
+      "explanation": "pull 可能與本機修改衝突，也可能因安全覆蓋檢查而停止。先讀 status 和 diff，保存需要的工作，再在正確分支依 merge/rebase 規範更新。",
+      "sourceRefs": [
+        "GIT-PULL",
+        "GIT-STATUS",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G18-Q010",
+      "skillId": "G18",
+      "difficulty": "intermediate",
+      "questionType": "只取得而暫不整合",
+      "prompt": "你只想更新遠端參照，先檢視同事提交再決定是否整合。應選哪個命令？",
+      "codeSnippet": "# 先更新遠端追蹤資料，再檢查提交；現在不想改動目前分支",
+      "choices": [
+        "git fetch origin",
+        "git pull origin main",
+        "git merge origin/main"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fetch 更新遠端追蹤資訊但不整合到目前分支。",
+        "pull 會取得並依設定整合遠端更新，超出目前「暫不整合」的要求。",
+        "merge 會將 origin/main 整合到目前分支。"
+      ],
+      "explanation": "需求是先取得遠端資訊並檢查，暫時不改目前分支。`git fetch origin` 分開取得和整合兩步；檢視後再決定是否 merge 或 rebase。",
+      "sourceRefs": [
+        "GIT-FETCH"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

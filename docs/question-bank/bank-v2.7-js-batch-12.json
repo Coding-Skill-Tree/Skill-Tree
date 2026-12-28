@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J34-J36",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J34-Q006",
+      "skillId": "J34",
+      "difficulty": "beginner",
+      "questionType": "fetch 回應解析",
+      "prompt": "這段程式的 response 是什麼？",
+      "codeSnippet": "const response = await fetch(\"/api/tasks\");",
+      "choices": [
+        "解析後的任務陣列。",
+        "HTTP Response 物件，尚未讀取 body。",
+        "只要 HTTP 狀態是 404，fetch 一定 reject。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "fetch 不會自動解析回應本文。",
+        "正確。需另外呼叫 response.json() 等方法讀取 body。",
+        "fetch 的 Promise 通常仍會在 HTTP 404 等狀態 fulfilled，需檢查 response.ok 或 status。"
+      ],
+      "explanation": "fetch 成功取得 HTTP 回應時解析為 Response。即使是 404，仍須檢查 HTTP 狀態，不能只依 Promise 是否 reject 判斷。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J34-Q007",
+      "skillId": "J34",
+      "difficulty": "beginner",
+      "questionType": "檢查 HTTP 狀態",
+      "prompt": "API 回傳 500，但 fetch Promise fulfilled。如何讓錯誤進入 catch？",
+      "codeSnippet": "const response = await fetch(\"/api/tasks\");",
+      "choices": [
+        "先檢查 response.ok，若為 false 就 throw Error。",
+        "只要 fetch 沒 reject，就直接把回應當成功資料。",
+        "對 response 呼叫 JSON.stringify，讓 500 變成成功。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fetch 通常不會因 4xx/5xx 自動 reject，需依 ok/status 判斷。",
+        "fulfilled 只代表收到 HTTP response，不代表業務請求成功。",
+        "序列化 Response 不會改變 HTTP 狀態或產生正確資料。"
+      ],
+      "explanation": "response.ok 只在成功狀態範圍為 true。若為 false，明確丟出錯誤可讓後續 catch 統一處理。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J34-Q008",
+      "skillId": "J34",
+      "difficulty": "beginner",
+      "questionType": "解析 JSON",
+      "prompt": "取得成功 Response 後，要讀取 JSON body，哪個呼叫正確？",
+      "codeSnippet": "const response = await fetch(\"/api/tasks\");",
+      "choices": [
+        "const tasks = await response.json();",
+        "const tasks = JSON.parse(response);",
+        "const tasks = await JSON.stringify(response);"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Response.json() 讀取並解析回應本文，回傳 Promise。",
+        "JSON.parse 需要 JSON 字串，Response 物件不是字串。",
+        "stringify 是序列化方向，也不會讀取 Response body。"
+      ],
+      "explanation": "呼叫 response.json() 讀取 body 並解析為 JavaScript 值。因為它回傳 Promise，需 await 或接續 then。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J34-Q009",
+      "skillId": "J34",
+      "difficulty": "intermediate",
+      "questionType": "POST 請求格式",
+      "prompt": "要以 JSON 建立任務，使用 fetch POST 時哪項至少要補上正確的 body 與 Content-Type？",
+      "codeSnippet": "const task = { title: \"Fix search\" };",
+      "choices": [
+        "body: task, headers: { \"Content-Type\": \"application/json\" }",
+        "body: JSON.stringify(task), headers: { \"Content-Type\": \"application/json\" }",
+        "body: JSON.parse(task), headers: { \"Content-Type\": \"text/plain\" }"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "fetch body 不會自動將一般物件轉成 JSON 字串。",
+        "正確。序列化資料並標示 JSON 媒體類型，伺服器才能依預期解析。",
+        "task 是物件，不是 JSON 字串，JSON.parse 的輸入型別不符；媒體類型也不符需求。"
+      ],
+      "explanation": "JSON request body 要先用 JSON.stringify 序列化，並設定 Content-Type 為 application/json。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J34-Q010",
+      "skillId": "J34",
+      "difficulty": "intermediate",
+      "questionType": "HTTP method 與狀態",
+      "prompt": "新增 API 回傳 201 Created，response.ok 的值通常為何？",
+      "codeSnippet": "const response = await fetch(\"/api/tasks\", { method: \"POST\" });",
+      "choices": [
+        "true，201 屬於 200–299 成功狀態範圍。",
+        "false，只有狀態 200 才算 ok。",
+        "undefined，POST 不會有 response.ok。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。201 在 2xx 範圍，Response.ok 為 true。",
+        "ok 不限於 200，成功狀態包含 201 等 2xx 狀態。",
+        "Response 物件有 ok 屬性，與 method 無關。"
+      ],
+      "explanation": "201 表示資源已建立，屬於 2xx 成功狀態，因此 response.ok 為 true。呼叫端仍可檢查 status 以處理不同成功結果。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J35-Q006",
+      "skillId": "J35",
+      "difficulty": "beginner",
+      "questionType": "catch 非同步錯誤",
+      "prompt": "async function 內 fetch reject 時，哪種結構可處理此錯誤並顯示提示？",
+      "codeSnippet": "async function load() {",
+      "choices": [
+        "try { await fetch(\"/api/items\"); } catch (error) { showError(error); }",
+        "if (await fetch(\"/api/items\")) { } else { showError(); }",
+        "finally { showError(); }"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。await 遇到 rejected Promise 會在 try 區塊拋出，可由 catch 接住。",
+        "Response 物件不是用真假值可靠代表網路成功或失敗。",
+        "finally 不接收錯誤分支，且通常用於無論成敗都執行的清理。"
+      ],
+      "explanation": "try/catch 可處理 await 拋出的 rejection。catch 中應呈現適合使用者的錯誤訊息，並可記錄必要診斷資訊。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J35-Q007",
+      "skillId": "J35",
+      "difficulty": "beginner",
+      "questionType": "finally 清理",
+      "prompt": "請求期間設 loading=true。哪裡適合在成功或失敗後都將 loading 設回 false？",
+      "codeSnippet": "try { /* request */ } catch (error) { /* show error */ }",
+      "choices": [
+        "只在 try 最後設 false，因為 catch 不會執行。",
+        "在 finally 設 false，讓兩種結果都完成清理。",
+        "在 catch 設 false，成功時不需要清理。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "請求若進入 catch，就不會執行 try 區塊後續的清理行。",
+        "正確。finally 在 try 成功或 catch 處理後都會執行。",
+        "成功時仍需結束 loading 狀態。"
+      ],
+      "explanation": "finally 適合清除載入狀態等必要收尾，確保成功與錯誤路徑都恢復介面。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J35-Q008",
+      "skillId": "J35",
+      "difficulty": "beginner",
+      "questionType": "錯誤顯示與細節",
+      "prompt": "API 失敗時要讓使用者知道稍後可重試，又要保留工程除錯資訊。較合適的處理方式是什麼？",
+      "codeSnippet": "try { await loadData(); } catch (error) { }",
+      "choices": [
+        "將原始堆疊和伺服器內部錯誤直接顯示在頁面。",
+        "顯示清楚且安全的使用者提示，並在適當的開發或監控管道記錄必要診斷資訊。",
+        "完全忽略錯誤，讓畫面一直顯示載入中。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "堆疊或內部錯誤可能揭露不必要細節，也不適合一般使用者閱讀。",
+        "正確。使用者提示應可理解，診斷資訊則依權限和環境處理。",
+        "忽略錯誤會讓使用者無從判斷狀態，載入畫面也無法結束。"
+      ],
+      "explanation": "分離使用者回饋與工程診斷。介面提供可理解的失敗狀態和下一步，診斷資料避免包含憑證或個資。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "OWASP-LOGGING"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J35-Q009",
+      "skillId": "J35",
+      "difficulty": "intermediate",
+      "questionType": "錯誤範圍",
+      "prompt": "loadProfile 可能遇到網路失敗、HTTP 500，或成功回應卻不是有效 JSON。哪種處理方式能避免把這些情況全部誤報成「網路中斷」？",
+      "codeSnippet": "async function loadProfile() {\n  const response = await fetch(\"/api/profile\");\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  return response.json();\n}",
+      "choices": [
+        "將所有錯誤都改寫成「網路中斷」，讓錯誤提示維持一致。",
+        "保留 fetch rejection、HTTP 狀態錯誤和 JSON 解析錯誤的不同原因，再依情境呈現提示或記錄診斷資訊。",
+        "移除 response.ok 檢查和 JSON 解析，讓任何 Response 都當成有效資料。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "這會把 HTTP 500 和資料格式問題錯誤歸類成網路中斷，降低診斷準確度。",
+        "正確。fetch rejection、明確丟出的 HTTP 錯誤和 response.json() 的解析錯誤代表不同故障原因，應保留可判別資訊。",
+        "HTTP 錯誤或格式不符仍可能造成資料使用失敗，只是失去明確檢查點。"
+      ],
+      "explanation": "fetch rejection 通常表示請求層級失敗；response.ok 為 false 時代表收到非 2xx HTTP 回應；response.json() 也可能因本文不是有效 JSON 而 reject。保留這些原因，才能提供準確回饋並讓工程人員定位問題。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J35-Q010",
+      "skillId": "J35",
+      "difficulty": "intermediate",
+      "questionType": "中斷過期請求",
+      "prompt": "搜尋 API 的舊請求有時比新請求晚回來，覆蓋畫面上的新結果。要取消尚未完成的舊請求，應如何使用 AbortController？",
+      "codeSnippet": "async function search(query) {\n  const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);\n  render(await response.json());\n}",
+      "choices": [
+        "每次搜尋建立 AbortController，把 signal 傳給 fetch；新搜尋前中止舊 controller，並把 AbortError 視為預期取消。",
+        "只對舊回應加 setTimeout，讓它晚一點更新畫面。",
+        "讓所有回應依完成順序更新，因為較晚完成的資料一定對應較新的搜尋字串。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fetch 接收 signal 後可由 controller.abort() 中止；捕捉 AbortError 時不應顯示成一般請求失敗。",
+        "延遲舊回應不會取消請求，也不能避免它最後覆蓋新結果。",
+        "請求完成順序不等於送出順序，舊查詢確實可能較晚完成。"
+      ],
+      "explanation": "為每次搜尋建立 AbortController，將 signal 傳入 fetch。開始新搜尋時呼叫舊 controller.abort()，並在錯誤處理中把 AbortError 視為預期取消，避免顯示錯誤提示。若請求已完成，另可用遞增序號拒絕過期結果。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J36-Q006",
+      "skillId": "J36",
+      "difficulty": "beginner",
+      "questionType": "搜尋資料流程",
+      "prompt": "搜尋 API 回傳 JSON 的推薦流程順序是什麼？",
+      "codeSnippet": "const response = await fetch(url);",
+      "choices": [
+        "先解析 JSON，再檢查 response.ok，接著才顯示成功。",
+        "先檢查 response.ok，再解析 body，依結果更新介面。",
+        "先把 Response 顯示成文字，再略過錯誤處理。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "HTTP 錯誤回應的 body 未必符合成功資料形狀，應先確認狀態。",
+        "正確。先判斷 HTTP 狀態，再解析和呈現預期資料。",
+        "Response 物件不是畫面文案，且略過錯誤處理會讓失敗狀態不明。"
+      ],
+      "explanation": "先檢查 response.ok，對非成功狀態進入錯誤處理；成功時才解析 JSON，並依結果更新搜尋列表或空結果提示。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J36-Q007",
+      "skillId": "J36",
+      "difficulty": "beginner",
+      "questionType": "空結果狀態",
+      "prompt": "API 成功並回傳空陣列，搜尋頁面應呈現哪個狀態？",
+      "codeSnippet": "const results = await response.json();",
+      "choices": [
+        "顯示「查無符合結果」或等效空狀態，並保留搜尋條件。",
+        "顯示網路錯誤，因為沒有資料。",
+        "一直維持載入動畫。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。空陣列是成功回應但沒有匹配資料，應提供明確空狀態。",
+        "沒有匹配資料與網路失敗是不同狀態。",
+        "解析完成後應結束 loading，不能一直等待。"
+      ],
+      "explanation": "成功回應中的空陣列應轉成空結果 UI，而不是錯誤或載入狀態；保留查詢內容有助於使用者修改條件。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J36-Q008",
+      "skillId": "J36",
+      "difficulty": "beginner",
+      "questionType": "狀態拆分",
+      "prompt": "搜尋頁要分別呈現載入、成功有結果、成功無結果和請求失敗。哪種設計較清楚？",
+      "codeSnippet": "let state = \"idle\";",
+      "choices": [
+        "用單一布林值 hasData 代表所有狀態。",
+        "以明確狀態值或結構表示 loading、success、empty、error，依目前狀態渲染對應 UI。",
+        "只用 CSS 顯示隱藏，完全不保存請求狀態。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "有資料或無資料不能代表載入中或失敗等其他狀態。",
+        "正確。明確狀態可避免不同結果互相混淆。",
+        "CSS 無法可靠表示請求結果和錯誤資料。"
+      ],
+      "explanation": "請求有多種互斥狀態。明確表示每種狀態，讓載入指示、結果、空狀態和錯誤提示各自對應正確情況。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J36-Q009",
+      "skillId": "J36",
+      "difficulty": "intermediate",
+      "questionType": "回應資料防護",
+      "prompt": "API 文件約定回傳陣列，但部署環境意外回傳 `{ \"items\": [...] }`。呼叫端應怎麼做？",
+      "codeSnippet": "const data = await response.json();",
+      "choices": [
+        "未檢查結構就直接呼叫 data.map，讓錯誤發生後再忽略。",
+        "核對並驗證實際回應契約，按文件取出陣列或回報格式錯誤，再決定如何顯示。",
+        "把任何物件用 Object.values(data) 當作任務清單。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "未確認型別就 map 會在物件上失敗，忽略錯誤也無法恢復介面。",
+        "正確。資料形狀變更需依契約處理，不能默默假定。",
+        "Object.values 只是取值，可能混入 metadata，不能替代 API 契約驗證。"
+      ],
+      "explanation": "解析 JSON 只代表取得 JavaScript 值，不保證形狀正確。驗證資料契約後再使用，格式不符時呈現受控錯誤並提供診斷。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J36-Q010",
+      "skillId": "J36",
+      "difficulty": "intermediate",
+      "questionType": "載入狀態完整流程",
+      "prompt": "搜尋頁在請求失敗後一直顯示 spinner。哪個處理最能修正狀態流程？",
+      "codeSnippet": "async function search() {",
+      "choices": [
+        "開始時設 loading，成功更新結果，catch 設 error，finally 關閉 loading。",
+        "只在成功時設 loading=false。",
+        "失敗時重複送出相同請求直到成功，不更新 UI。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。try/catch/finally 明確處理成功、失敗與收尾。",
+        "失敗路徑仍維持 loading，會造成 spinner 不消失。",
+        "無限重試會造成負載和不確定等待，仍沒有明確狀態。"
+      ],
+      "explanation": "finally 一定會執行，因此可在此關閉 loading。成功更新結果，錯誤更新 error 狀態，介面就能呈現對應回饋。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

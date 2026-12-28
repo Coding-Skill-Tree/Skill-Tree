@@ -1,0 +1,268 @@
+{
+  "category": "Git",
+  "batch": "G19-G20",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "G19-Q006",
+      "skillId": "G19",
+      "difficulty": "beginner",
+      "questionType": "review scope",
+      "prompt": "PR 頁面顯示 base: main、compare: feature/search。你要審查這次搜尋功能變更，第一步應看哪裡？",
+      "codeSnippet": "",
+      "choices": [
+        "檢視 PR 的 Files changed，確認差異是否符合搜尋需求並注意改動範圍。",
+        "只看 Commits 清單，確認作者有提交後就批准，不逐項比對程式差異。",
+        "只在本機開啟搜尋頁確認畫面能顯示，不檢查 PR 同時修改的共用元件與路由。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Files changed 呈現提案分支相對 base 的差異，是檢查實際改動的主要入口。",
+        "提交紀錄能顯示變更歷程，卻不能取代 Files changed 對實際程式與需求的核對。",
+        "本機畫面只涵蓋單一情境，無法確認共用元件、路由等其他變更是否符合需求。"
+      ],
+      "explanation": "審查者應以 base 與 compare 的實際差異為依據，逐項核對程式是否實現搜尋需求、是否帶入無關改動。",
+      "sourceRefs": [
+        "GIT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G19-Q007",
+      "skillId": "G19",
+      "difficulty": "beginner",
+      "questionType": "review branch direction",
+      "prompt": "你要把 `feature/cart` 的購物車變更送入 `main`。建立 PR 時，base 與 compare 應如何設定？",
+      "codeSnippet": "",
+      "choices": [
+        "base 為 main，compare 為 feature/cart。",
+        "base 為 feature/cart，compare 為 main。",
+        "兩者都選 main，讓 GitHub 自動找功能分支。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。base 是接收變更的目標分支，compare 是提出變更的分支。",
+        "方向相反。這會把 main 設為 compare 來源，並以 feature/cart 為 base 目標。",
+        "compare 必須指出提出變更的分支。"
+      ],
+      "explanation": "將功能分支合併回主線時，PR 的 base 指向 main，compare 指向 feature/cart。建立後仍要確認差異方向和檔案範圍。",
+      "sourceRefs": [
+        "GIT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G19-Q008",
+      "skillId": "G19",
+      "difficulty": "beginner",
+      "questionType": "review request",
+      "prompt": "PR 的 CI 檢查通過，但你發現新增的表單缺少錯誤訊息，需求明確要求欄位錯誤可被理解。合適的審查回應是什麼？",
+      "codeSnippet": "",
+      "choices": [
+        "指出具體欄位、重現方式與需求落差，請作者補上可理解的錯誤提示後再檢查。",
+        "因 CI 全綠就批准，功能細節交給使用者回報。",
+        "建議把錯誤訊息放進 placeholder，驗證失敗時不必另外呈現錯誤狀態。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。可定位、可重現並連回需求的回饋，能讓作者知道如何修正。",
+        "CI 通過只代表自動檢查結果，未必驗證使用者需求。",
+        "placeholder 是輸入提示，驗證失敗後仍需提供可辨認的錯誤回饋，不能用它取代錯誤狀態。"
+      ],
+      "explanation": "檢查通過不等於需求完整。指出哪個欄位、在什麼情況缺少提示，以及需求依據，能讓修正與再次審查聚焦。",
+      "sourceRefs": [
+        "GIT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G19-Q009",
+      "skillId": "G19",
+      "difficulty": "advanced",
+      "questionType": "review stale diff",
+      "prompt": "你在 PR 留下「此處需處理空結果」的評論。作者推送新提交後改了該程式區塊。審查時應如何確認問題是否解決？",
+      "codeSnippet": "",
+      "choices": [
+        "重新查看更新後的 diff 和評論所在程式，確認空結果情境已處理，再回覆或結案評論。",
+        "只依賴舊評論的 resolved 標記，不檢查新提交。",
+        "比較 PR 提交數，增加一筆就代表問題已修正。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。新提交可能修好、部分修好或改動其他位置，需核對最新差異。",
+        "標記狀態不能證明實際程式符合要求。",
+        "提交數量與修正內容無直接關係。"
+      ],
+      "explanation": "作者更新分支後，審查者應以最新 diff 驗證原問題，並在評論中說明確認結果，避免只看狀態標記。",
+      "sourceRefs": [
+        "GIT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G19-Q010",
+      "skillId": "G19",
+      "difficulty": "advanced",
+      "questionType": "change-request decision",
+      "prompt": "PR 的主要功能符合需求，但有一個可重現的安全問題，會讓使用者提交的文字被當成 HTML 插入頁面。你應採取哪個審查決定？",
+      "codeSnippet": "",
+      "choices": [
+        "提出具體修改要求，說明輸入情境與風險，修正並驗證後再批准。",
+        "先批准，因為主要功能已完成，安全問題可留到下個版本。",
+        "只要求改變變數命名，避免提及安全問題。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。可執行內容注入是合併前需處理的實質風險，應用可重現情境說清楚。",
+        "已知安全問題不應因功能完成而略過。",
+        "命名建議無法處理實際的輸入安全缺陷。"
+      ],
+      "explanation": "安全缺陷會影響使用者，應在 PR 中指出來源、觸發方式和預期安全處理，待新差異通過檢查後再批准。",
+      "sourceRefs": [
+        "GIT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G20-Q006",
+      "skillId": "G20",
+      "difficulty": "beginner",
+      "questionType": "identify deployment source",
+      "prompt": "一個 GitHub Pages 專案在 Settings 中設定為 GitHub Actions 部署。修改 main 分支後，哪個方式能確認此次網站建置結果？",
+      "codeSnippet": "Pages settings\nBuild and deployment: GitHub Actions",
+      "choices": [
+        "查看 Actions 中對應 workflow 的執行結果，確認它建置並部署了預期提交。",
+        "只在 main 分支看到新提交就認定網站已更新。",
+        "查看 PR 是否已合併，不檢查部署流程。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Actions 部署需檢查 workflow 執行與其部署的提交。",
+        "提交存在不代表 workflow 成功完成。",
+        "合併是來源變更整合，部署仍可能失敗或尚未執行。"
+      ],
+      "explanation": "先依專案設定確認部署來源。既然此專案使用 Actions，就在 workflow 執行中核對建置狀態及部署提交，再檢查網站。",
+      "sourceRefs": [
+        "GITHUB-PAGES-ACTIONS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G20-Q007",
+      "skillId": "G20",
+      "difficulty": "beginner",
+      "questionType": "branch-folder publishing",
+      "prompt": "GitHub Pages 設定為從 `main` 分支的 `/docs` 資料夾發布。新的首頁只改在專案根目錄 `index.html`，網站沒有變化。最直接的原因是什麼？",
+      "codeSnippet": "Pages build and deployment\nSource: Deploy from a branch\nBranch: main / Folder: /docs",
+      "choices": [
+        "發布來源是 main 的 /docs，根目錄的 index.html 不在目前發布目錄。",
+        "Pages 會自動把 main 根目錄的檔案複製到 /docs，所以應該再重跑一次部署。",
+        "先反覆重新整理並等待快取更新，不需要檢查 Pages 設定的發布資料夾。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。分支／資料夾模式只從設定的發布目錄提供網站內容。",
+        "分支資料夾發布不會自動搬移根目錄檔案；重跑部署仍會使用設定的 /docs。",
+        "快取可能影響看到的版本，但此情境的檔案位於發布目錄之外，應先修正來源位置。"
+      ],
+      "explanation": "檢查 Pages 的發布來源後，應將首頁放在設定的 main:/docs，或由負責人調整發布設定並驗證結果。",
+      "sourceRefs": [
+        "GITHUB-PAGES-BRANCH"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G20-Q008",
+      "skillId": "G20",
+      "difficulty": "beginner",
+      "questionType": "deployment failure",
+      "prompt": "團隊將網站 PR 合併到 `main`。Pages 設定使用 GitHub Actions，但該次 workflow 顯示建置失敗。此時最準確的判斷為何？",
+      "codeSnippet": "Actions workflow run for the merge commit\nBuild: failed\nDeploy: skipped",
+      "choices": [
+        "程式已進入 main，但這次部署尚未成功，應查看 workflow 錯誤並修正後重新部署。",
+        "只要 PR 合併，Pages 就必定已發布成功。",
+        "workflow 失敗代表 Git 合併自動回復。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。合併狀態與部署狀態是不同階段。",
+        "部署流程仍可能失敗。",
+        "workflow 失敗不會自動撤銷 Git 合併。"
+      ],
+      "explanation": "先保留已合併的程式狀態，從失敗的 workflow 日誌找出建置或部署原因，修正後重新執行並驗證網站。",
+      "sourceRefs": [
+        "GITHUB-PAGES-ACTIONS",
+        "GITHUB-ACTIONS-JS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G20-Q009",
+      "skillId": "G20",
+      "difficulty": "advanced",
+      "questionType": "verify published artifact",
+      "prompt": "Pages workflow 顯示成功，但網站首頁仍呈現舊版本。你需先確認發布是否包含最新提交。哪組檢查最有用？",
+      "codeSnippet": "Workflow run\ntrigger SHA: 8ac31f2\ndeploy job artifact: site-dist",
+      "choices": [
+        "在 workflow 執行中確認觸發提交與 deploy job 使用的產物，再檢查網站實際頁面。",
+        "只查看 repository 的最新 commit 時間。",
+        "多次重新整理直到內容改變，不查看 workflow 細節。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。workflow 可能觸發於不同提交，或部署的產物不是預期建置結果。",
+        "最新提交時間不能指出部署工作使用哪個提交或產物。",
+        "反覆重新整理無法排除部署目標錯誤。"
+      ],
+      "explanation": "逐層確認 workflow 的觸發 SHA、建置產物和部署 job，再以網站實際內容驗證。若產物正確，也可排查快取，但不可先假設是快取。",
+      "sourceRefs": [
+        "GITHUB-PAGES-ACTIONS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G20-Q010",
+      "skillId": "G20",
+      "difficulty": "advanced",
+      "questionType": "source configuration change",
+      "prompt": "專案原本從 `main:/docs` 發布 Pages。團隊準備改用 Actions，避免把產物提交到來源資料夾。合適的變更流程是什麼？",
+      "codeSnippet": "Current Pages source: main:/docs\nProposed source: GitHub Actions workflow",
+      "choices": [
+        "先確認 workflow 會建置正確目錄並部署預期產物，再依專案設定切換 Pages 來源，執行後檢查 workflow 與實際網站。",
+        "只新增一個 workflow 檔案，其他設定與部署驗證都不需要。",
+        "先刪除 main:/docs，再研究如何部署。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。部署來源切換需確認 workflow 產物、Pages 設定和實際部署結果。",
+        "workflow 檔案存在不代表 Pages 已指向該 workflow 或部署成功。",
+        "先刪除舊發布內容會造成不必要中斷。"
+      ],
+      "explanation": "將來源切換視為部署設定變更。先驗證 workflow 的建置路徑和產物，再按專案設定切換來源，最後核對部署執行和公開頁面。",
+      "sourceRefs": [
+        "GITHUB-PAGES-ACTIONS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "category": "React",
+  "batch": "R13-R15",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R13-Q006",
+      "skillId": "R13",
+      "difficulty": "beginner",
+      "questionType": "受控文字欄",
+      "prompt": "輸入欄由 React state 控制。哪段會在使用者輸入時更新 state，並同步顯示值？",
+      "codeSnippet": "const [name, setName] = useState(\"\");",
+      "choices": [
+        "<input value={name} onChange={(event) => setName(event.target.value)} />",
+        "<input value={name} />",
+        "<input defaultValue={name} onChange={() => setName(name)} />"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。value 由 state 提供，onChange 讀取新值並更新 state。",
+        "只有 value 而沒有更新 state 的 handler，欄位無法正常輸入新值。",
+        "defaultValue 設定初始值，且 handler 重新傳入舊 name，不會更新 state。"
+      ],
+      "explanation": "受控 input 以 value 綁定 state，onChange 取得 event.target.value 並呼叫 setter，讓欄位能隨輸入更新。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R13-Q007",
+      "skillId": "R13",
+      "difficulty": "beginner",
+      "questionType": "避免受控唯讀",
+      "prompt": "文字欄顯示 state，但使用者無法編輯。最可能漏掉什麼？",
+      "codeSnippet": "const [email, setEmail] = useState(\"\");\n<input value={email} />",
+      "choices": [
+        "onChange handler 沒有呼叫 setEmail 更新 state。",
+        "value 屬性應改成 className。",
+        "useState 不能存字串。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。提供 value 但不更新 state，React 會維持原值。",
+        "className 控制 CSS，不是欄位值。",
+        "useState 可以存字串。"
+      ],
+      "explanation": "受控欄位的 value 由 React state 決定。需用 onChange 更新 state，否則每次 render 都維持舊值。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R13-Q008",
+      "skillId": "R13",
+      "difficulty": "beginner",
+      "questionType": "表單提交",
+      "prompt": "使用者在 form 中按 Enter 送出。哪個 React handler 應負責接住提交並阻止整頁導覽？",
+      "codeSnippet": "function handleSubmit(event) {\n  // handle the submitted form\n}\n<form onSubmit={handleSubmit}>",
+      "choices": [
+        "在 form 的 onSubmit handler 內呼叫 event.preventDefault()。",
+        "只在文字 input 上設 onClick。",
+        "在 form 的 onChange 中呼叫 event.stopPropagation()。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。表單提交可由 onSubmit 處理，preventDefault 取消瀏覽器預設導覽。",
+        "點擊 input 不會涵蓋 Enter、提交按鈕等表單提交方式。",
+        "stopPropagation 不等於取消表單預設提交。"
+      ],
+      "explanation": "在 form 的 onSubmit 統一處理提交，並視需求呼叫 preventDefault 後驗證或送出資料。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R13-Q009",
+      "skillId": "R13",
+      "difficulty": "intermediate",
+      "questionType": "提交時讀 state",
+      "prompt": "受控表單的 email state 已同步欄位輸入。handleSubmit 要送出目前值時應讀什麼？",
+      "codeSnippet": "const [email, setEmail] = useState(\"\");",
+      "choices": [
+        "讀 email state，再提交該值。",
+        "讀 event.target.textContent。",
+        "重新 querySelector 全文件第一個 input，並假設它是此表單。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。state 已是受控欄位的資料來源，可直接提交。",
+        "表單文字內容不會包含 input 目前 value。",
+        "全文件查詢可能讀到其他表單欄位，也不需繞過 React state。"
+      ],
+      "explanation": "受控欄位的 state 保存目前輸入值，提交 handler 可使用該 state，不必再跨文件查 DOM。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R13-Q010",
+      "skillId": "R13",
+      "difficulty": "intermediate",
+      "questionType": "提交忙碌狀態",
+      "prompt": "表單送出期間要防止重複點擊並告知使用者正在處理。哪種方式恰當？",
+      "codeSnippet": "const [isSubmitting, setIsSubmitting] = useState(false);",
+      "choices": [
+        "送出開始設為 true，完成或失敗後設回 false，並依狀態停用或標示按鈕。",
+        "提交時刪除 form 元素，成功後不再顯示結果。",
+        "只把按鈕文字改成「處理中」，但不改 state。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。明確 state 驅動禁用狀態和回饋，finally 可負責還原。",
+        "移除表單會破壞操作流程且不清楚如何重試。",
+        "直接改 DOM 文字可能與 React render 不一致。"
+      ],
+      "explanation": "以 isSubmitting state 呈現提交狀態並防止重複操作，請求完成後恢復。失敗時仍需顯示原因並允許修正或重試。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R14-Q006",
+      "skillId": "R14",
+      "difficulty": "beginner",
+      "questionType": "共同父層狀態",
+      "prompt": "搜尋欄和結果列表是兄弟元件，都需要目前 query。狀態通常應放在哪裡？",
+      "codeSnippet": "function Page() { return <><Search /><Results /></>; }",
+      "choices": [
+        "放在最近的共同父元件 Page，再把值和更新 callback 傳給子元件。",
+        "各自建立獨立 query state，期待兩者自動同步。",
+        "放在 Search 的區域變數，讓 Results 直接讀取它。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。共同父元件可持有共用狀態並傳給兩個子元件。",
+        "兩份獨立 state 不會自動保持一致。",
+        "函式元件的區域變數不是其他元件可直接存取的共享狀態。"
+      ],
+      "explanation": "將共用 query 提升到最近共同父元件，由父元件傳值給 Results，並將更新函式傳給 Search。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R14-Q007",
+      "skillId": "R14",
+      "difficulty": "beginner",
+      "questionType": "子元件回報事件",
+      "prompt": "父元件擁有 selectedId state，子元件呈現選項。子元件選到新 id 後如何通知父元件？",
+      "codeSnippet": "function Option({ onSelect, id }) {",
+      "choices": [
+        "呼叫 onSelect(id)，由父元件更新 selectedId。",
+        "直接寫 window.selectedId = id。",
+        "修改父元件沒有傳入的區域變數。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。callback prop 傳回事件資料，父元件保有 state 控制權。",
+        "全域變數不會自動觸發 React render，也破壞資料流。",
+        "子元件無法直接存取父元件區域變數。"
+      ],
+      "explanation": "父元件把 onSelect callback 傳給子元件。選取時子元件回報 id，父元件呼叫 setter 更新自己的 state。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R14-Q008",
+      "skillId": "R14",
+      "difficulty": "beginner",
+      "questionType": "單一資料來源",
+      "prompt": "購物車總數在 CartSummary 和 Header 都要顯示。如何避免兩處數字不同步？",
+      "codeSnippet": "function Page() {\n  const [cartItems, setCartItems] = useState([]);\n  return (\n    <>\n      <Header count={cartItems.length} />\n      <CartSummary count={cartItems.length} />\n    </>\n  );\n}",
+      "choices": [
+        "在兩個元件各存一份 cartCount，再各自加減。",
+        "將購物車資料放在共同祖先或適當的共用狀態中，兩處由同一來源推導數量。",
+        "每次 render 用 querySelector 讀另一個元件的文字。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "兩份 state 需要同步維護，容易出現不同數值。",
+        "正確。單一資料來源讓兩個呈現處使用一致購物車狀態。",
+        "跨元件讀 DOM 不符合 React 資料流，也容易讀取過期畫面。"
+      ],
+      "explanation": "讓購物車資料由共同的狀態來源管理，Header 和 CartSummary 都根據該狀態計算或呈現數量。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R14-Q009",
+      "skillId": "R14",
+      "difficulty": "intermediate",
+      "questionType": "過度提升狀態",
+      "prompt": "單一 Tooltip 只被自己使用，沒有其他元件需要。是否一定要把 open state 提升到整頁？",
+      "codeSnippet": "const [open, setOpen] = useState(false);",
+      "choices": [
+        "不需要。若只有 Tooltip 使用，保留在 Tooltip 可減少不必要的 props 傳遞。",
+        "一定要提升到 root，所有 state 都應放根元件。",
+        "用 DOM query 取代 state，才不會傳 props。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。狀態應放在需要共同協調的最接近元件，而非一律提升到 root。",
+        "把私用 state 提升會增加不需要的 props 和狀態協調工作。",
+        "DOM query 繞過 React state，不會改善狀態所有權。"
+      ],
+      "explanation": "只有多個元件需要協調狀態時才提升到共同父層。單一元件私用狀態留在該元件通常更清楚。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R14-Q010",
+      "skillId": "R14",
+      "difficulty": "intermediate",
+      "questionType": "兄弟元件同步更新",
+      "prompt": "FilterPanel 改變 sortOrder，ProductList 要依它重新排序。兩者目前是兄弟元件，最合理的資料流是？",
+      "codeSnippet": "function Page() { return <><FilterPanel /><ProductList /></>; }",
+      "choices": [
+        "Page 持有 sortOrder，將目前值傳給 ProductList，將更新 callback 傳給 FilterPanel。",
+        "ProductList 直接讀取 FilterPanel 的內部 state。",
+        "FilterPanel 每次修改時直接重寫 ProductList 的 DOM。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。共同父層持有狀態，兩個子元件透過 props 協作。",
+        "兄弟元件不應直接讀取彼此的內部 state。",
+        "直接重寫 DOM 會與 React 管理的 UI 脫節。"
+      ],
+      "explanation": "將需要同步的 sortOrder 提升到共同父層。FilterPanel 回報變更，ProductList 根據新 prop 呈現排序結果。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R15-Q006",
+      "skillId": "R15",
+      "difficulty": "beginner",
+      "questionType": "衍生可見清單",
+      "prompt": "todoItems state 保存完整項目，searchText state 保存查詢。可見清單通常如何取得？",
+      "codeSnippet": "const [todoItems, setTodoItems] = useState([{ title: \"Review PR\" }, { title: \"Update CSS\" }]);\nconst [searchText, setSearchText] = useState(\"review\");",
+      "choices": [
+        "todoItems.filter((todo) => todo.title.toLowerCase().includes(searchText.toLowerCase()))",
+        "useEffect(() => setVisibleItems(todoItems), [todoItems])，再忽略 searchText。",
+        "將搜尋結果只在初次 render 時計算，之後不隨 searchText 更新。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。filter 依目前 todoItems 和 searchText 產生新陣列，毋須另存同步用 state。",
+        "此 Effect 只複製原清單，沒有依 searchText 篩選，結果不符合搜尋條件。",
+        "searchText 改變後應重新計算可見項目，固定初次結果會顯示過期清單。"
+      ],
+      "explanation": "visibleItems 是 todoItems 和 searchText 的衍生結果。直接計算可避免兩份 state 不同步。",
+      "sourceRefs": [
+        "REACT-DOCS",
+        "MDN-STRING-INCLUDES"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R15-Q007",
+      "skillId": "R15",
+      "difficulty": "beginner",
+      "questionType": "搜尋字串比對",
+      "prompt": "搜尋任務名稱時要忽略大小寫差異。哪段判斷可達成需求？",
+      "codeSnippet": "const task = { title: \"CSS Grid Layout\" };\nconst searchText = \"css\";",
+      "choices": [
+        "task.title.includes(searchText)",
+        "task.title.toLowerCase().includes(searchText.toLowerCase())",
+        "task.title === searchText"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "大小寫不同時 includes 仍可能不匹配。",
+        "正確。比較前將兩邊轉成相同大小寫格式。",
+        "相等判斷要求整個標題與查詢完全相同，不是部分搜尋。"
+      ],
+      "explanation": "把標題與查詢都轉成小寫後再 includes，可進行不區分大小寫的部分匹配。",
+      "sourceRefs": [
+        "REACT-DOCS",
+        "MDN-STRING-INCLUDES"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R15-Q008",
+      "skillId": "R15",
+      "difficulty": "beginner",
+      "questionType": "空查詢",
+      "prompt": "當 searchText 是空字串時，通常希望顯示所有待辦項目。JavaScript 的 includes 判斷會如何支援？",
+      "codeSnippet": "\"Review\".includes(\"\")",
+      "choices": [
+        "回傳 true，因此未加入額外條件時會保留所有標題。",
+        "回傳 false，因此必須直接清空清單。",
+        "拋出 SyntaxError。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。字串 includes 空字串會回傳 true，filter 會保留所有項目。",
+        "空查詢不會讓一般字串 includes 回傳 false。",
+        "空字串是合法的搜尋參數。"
+      ],
+      "explanation": "空字串是每個字串的子字串，因此 includes(\"\") 為 true。若產品需要不同空查詢規則，應明確實作。",
+      "sourceRefs": [
+        "REACT-DOCS",
+        "MDN-STRING-INCLUDES"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R15-Q009",
+      "skillId": "R15",
+      "difficulty": "intermediate",
+      "questionType": "組合條件篩選",
+      "prompt": "可見任務需符合搜尋字詞，且 status filter 為 active 時只顯示未完成項目。哪段條件正確？",
+      "codeSnippet": "const query = \"review\";\nconst status = \"active\";\nconst todoItems = [\n  { title: \"Review PR\", done: false },\n  { title: \"Review release notes\", done: true },\n  { title: \"Update CSS\", done: false }\n];\ntodoItems.filter((todo) => /* choose predicate */);",
+      "choices": [
+        "todo.title.toLowerCase().includes(query.toLowerCase()) && (status !== \"active\" || !todo.done)",
+        "todo.title.includes(query) || (status === \"active\" && todo.done)",
+        "status === \"active\" && todo.done"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。需同時符合文字搜尋，並在 active 篩選時排除 done 項目。",
+        "|| 會讓符合其中一條件的項目通過，不能保證兩個需求都符合。",
+        "沒有檢查 query，而且條件選出的剛好是已完成任務。"
+      ],
+      "explanation": "篩選需同時符合搜尋條件和狀態條件。active 篩選時保留未完成項目，其餘狀態可通過第二個條件。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R15-Q010",
+      "skillId": "R15",
+      "difficulty": "intermediate",
+      "questionType": "不重複存衍生狀態",
+      "prompt": "搜尋與完成狀態篩選可由原始 tasks、query、status 推算。若把 filteredTasks 也存成 state，主要風險是什麼？",
+      "codeSnippet": "",
+      "choices": [
+        "每次三份資料更新容易漏掉一處，造成畫面清單和來源 state 不一致。",
+        "React 不允許 state 存陣列。",
+        "存衍生清單一定會讓程式比較快且不會造成問題。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。重複保存可推導資料會增加同步責任和不一致風險。",
+        "React state 可以存陣列。",
+        "額外 state 不保證更快，且需額外維護同步。"
+      ],
+      "explanation": "先保留原始 tasks、query 和 filter state，再在 render 中計算 filteredTasks。只有效能測量證明必要時，才考慮 memoization。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

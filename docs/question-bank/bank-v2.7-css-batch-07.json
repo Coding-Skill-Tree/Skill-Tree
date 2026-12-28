@@ -1,0 +1,412 @@
+{
+  "category": "CSS",
+  "batch": "C19-C21",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C19-Q006",
+      "skillId": "C19",
+      "difficulty": "beginner",
+      "questionType": "flex-grow 判讀",
+      "prompt": "導覽列剩餘空間要由搜尋框吸收，讓它比固定寬度的按鈕伸展。哪個設定符合？",
+      "codeSnippet": ".toolbar { display: flex; }\n.search { flex-grow: 1; }\n.actions { flex: 0 0 8rem; }",
+      "choices": [
+        "搜尋框可分配 Flex 容器的剩餘主軸空間，按鈕維持 8rem 基準。",
+        "flex-grow 會將搜尋框移到交叉軸末端。",
+        "按鈕因 flex-grow 預設為 1 而一定比搜尋框寬。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。搜尋框 grow factor 為 1，可取得可分配的剩餘空間；按鈕的 grow 為 0 且 basis 為 8rem。",
+        "flex-grow 分配主軸剩餘空間，不控制交叉軸位置。",
+        "flex: 0 0 8rem 將按鈕 grow 設為 0，不會吸收剩餘空間。"
+      ],
+      "explanation": "`.toolbar` 是 Flex 容器；`.search` 的 grow factor 為 1，會依比例吸收可分配的剩餘主軸空間。`.actions` 的 grow 和 shrink 都為 0，並以 8rem 作為固定基準。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C19-Q007",
+      "skillId": "C19",
+      "difficulty": "beginner",
+      "questionType": "flex-shrink 判讀",
+      "prompt": "工具列空間不足時，圖示按鈕不能被壓縮，旁邊的文字區可以縮小。哪個設定用來阻止按鈕收縮？",
+      "codeSnippet": ".icon-button { flex: 0 0 3rem; }\n.label { flex: 1 1 12rem; }",
+      "choices": [
+        "按鈕的第二個 flex 值是 0，代表 flex-shrink 為 0。",
+        "按鈕的第一個 flex 值是 0，代表它不能顯示。",
+        "文字區的 flex-basis 會禁止按鈕收縮。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。flex 簡寫依序為 grow、shrink、basis；按鈕第二值 0 會阻止它收縮。",
+        "第一值是 flex-grow，0 表示不分配剩餘空間，不代表隱藏。",
+        "文字區基準影響自身尺寸計算，不負責設定按鈕的 shrink。"
+      ],
+      "explanation": "`flex: 0 0 3rem` 分別設定 grow 0、shrink 0、basis 3rem，因此圖示按鈕不伸展也不收縮。文字區則可在空間不足時縮小。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C19-Q008",
+      "skillId": "C19",
+      "difficulty": "intermediate",
+      "questionType": "flex 簡寫解析",
+      "prompt": "以下簡寫中，項目可伸展、可收縮，主軸基準尺寸為 14rem。哪個解讀正確？",
+      "codeSnippet": ".result { flex: 1 1 14rem; }",
+      "choices": [
+        "flex-grow 為 1、flex-shrink 為 1、flex-basis 為 14rem。",
+        "flex-grow 為 14rem、flex-shrink 為 1、flex-basis 為 1。",
+        "元素寬度固定 14rem，任何空間下都不可改變。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。三個值依序表示伸展係數、收縮係數和主軸尺寸基準。",
+        "flex-basis 是第三個值，兩個數字是 grow 和 shrink。",
+        "grow 和 shrink 都為 1，表示可依空間調整，不是固定尺寸。"
+      ],
+      "explanation": "`flex: 1 1 14rem` 將 grow、shrink 設為 1，並以 14rem 作為主軸尺寸起點。最終尺寸會依容器可用空間調整。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C19-Q009",
+      "skillId": "C19",
+      "difficulty": "intermediate",
+      "questionType": "flex 尺寸分配",
+      "prompt": "兩個 flex items 的 basis 合計 400px，容器主軸可用 500px，兩者 grow 都為 1。其他條件相同時，剩餘空間如何分配？",
+      "codeSnippet": ".first, .second { flex: 1 1 200px; }",
+      "choices": [
+        "剩餘 100px 依相同 grow factor 平分，各增加 50px。",
+        "每個項目都再增加完整 100px，總寬變成 600px。",
+        "剩餘 100px 平分給兩項各 50px，但只能分配給 basis 較大的項目。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。兩項 grow factor 相同時，100px 剩餘主軸空間按比例平均分配。",
+        "若各增加 100px，會超出 500px 容器的可用空間。",
+        "題目中兩項 basis 相同，且 grow 分配依因子比例，不按 basis 大小決定。"
+      ],
+      "explanation": "兩個 200px basis 合計 400px，容器還有 100px 可分配。grow factor 都是 1，因此各分到 50px，最後各為 250px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C19-Q010",
+      "skillId": "C19",
+      "difficulty": "advanced",
+      "questionType": "flex 壓縮驗收",
+      "prompt": "兩個內容區在窄視窗中按比例縮小，但主要操作按鈕必須保留可點擊寬度。哪種做法較能明確表達這個尺寸策略？",
+      "codeSnippet": ".content { flex: 1 1 20rem; }\n.submit { flex: 0 1 9rem; }",
+      "choices": [
+        "將 submit 的 shrink 設為 0，例如 `flex: 0 0 9rem`，再測試窄視窗溢出或換行方案。",
+        "把 submit 的 grow 設為 9，這會固定它在 9rem。",
+        "增加 content 的 flex-basis，這會讓 submit 不再收縮。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。shrink 0 會阻止按鈕在主軸空間不足時變窄，但仍須安排窄螢幕版面。",
+        "grow 是剩餘空間比例，不是 9rem 的尺寸值，也不會固定寬度。",
+        "content 的基準值不會直接取消 submit 自身的 shrink。"
+      ],
+      "explanation": "目前 `flex: 0 1 9rem` 允許 submit 收縮。改成 `flex: 0 0 9rem` 可保留 9rem 基準寬度，並需再驗收容器是否要換行、捲動或調整其他項目。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C20-Q006",
+      "skillId": "C20",
+      "difficulty": "beginner",
+      "questionType": "一維版面選擇",
+      "prompt": "頁面有一列標籤，項目只需沿單一方向排列並控制間距。哪種版面模型最直接？",
+      "codeSnippet": "<div class=\"filter-list\">\n  <button>全部</button>\n  <button>HTML</button>\n  <button>CSS</button>\n</div>",
+      "choices": [
+        "Flex，適合沿單一主軸排列項目並處理對齊與間距。",
+        "Grid，因為它只能建立一條一維列，不能建立欄。",
+        "position:absolute，因為它會自動平均排列按鈕。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。此需求是一列項目，可用 Flex 設定主軸排列、對齊與 gap。",
+        "Grid 能建立二維列與欄，也能做一維布局，但題目要求的單列排列用 Flex 更直接。",
+        "absolute 需逐一指定位置，不會自動平均排列。"
+      ],
+      "explanation": "篩選按鈕只需沿一條主軸排列。將 `.filter-list` 設為 flex，並用 gap 控制按鈕間距，能直接表達這種一維布局。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C20-Q007",
+      "skillId": "C20",
+      "difficulty": "beginner",
+      "questionType": "主軸交叉軸實作",
+      "prompt": "卡片標題列由左側標題和右側狀態組成。兩者要在水平方向分居兩端，並在垂直方向置中。哪組設定符合？",
+      "codeSnippet": "<header class=\"card-heading\">\n  <h2>任務</h2><span>進行中</span>\n</header>",
+      "choices": [
+        "`display:flex; justify-content:space-between; align-items:center;`。",
+        "`display:flex; align-items:space-between; justify-content:center;`。",
+        "`display:block; gap:space-between;`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。row 主軸上用 space-between 分居兩端，align-items:center 沿交叉軸置中。",
+        "space-between 不是 align-items 的值，justify-content:center 也不會讓兩端分開。",
+        "block 不會因 gap:space-between 自動建立 Flex 分布，該值也無效。"
+      ],
+      "explanation": "Flex 預設 row 主軸為水平。`justify-content: space-between` 把標題和狀態推向兩端；`align-items: center` 將它們在垂直交叉軸置中。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C20-Q008",
+      "skillId": "C20",
+      "difficulty": "intermediate",
+      "questionType": "Flex 適用邊界",
+      "prompt": "儀表板的卡片需要固定的兩欄和三列，並讓每張卡對齊同一列的軌道。為何這個需求較適合用 Grid 描述？",
+      "codeSnippet": "<section class=\"dashboard\">\n  <article>收入</article><article>流量</article>\n  <article>訂單</article><article>錯誤率</article>\n</section>",
+      "choices": [
+        "需求同時指定欄和列的二維軌道，Grid 可直接定義 rows 與 columns。",
+        "Flex 不能顯示兩個以上的項目。",
+        "Grid 會依內容自動將卡片改成按鈕。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Grid 可同時建立列與欄軌道並將項目放進二維版面。",
+        "Flex 可排列多個項目，限制在於它以單一主軸為核心。",
+        "Grid 只控制版面軌道，不改變 HTML 元素種類或語意。"
+      ],
+      "explanation": "卡片要對齊固定兩欄與三列，屬於二維版面。Grid 可用 grid-template-columns 和 grid-template-rows 定義軌道，讓項目依格線排列。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C20-Q009",
+      "skillId": "C20",
+      "difficulty": "intermediate",
+      "questionType": "主軸方向除錯",
+      "prompt": "使用者回報 Flex 清單垂直排列時，原本靠左的標籤反而移到水平中央。檢查 CSS 發現方向改為 column 並保留 `align-items:center`。原因是什麼？",
+      "codeSnippet": ".filters { display: flex; flex-direction: column; align-items: center; }",
+      "choices": [
+        "column 令交叉軸變成水平，align-items:center 因此讓標籤水平置中。",
+        "column 令主軸水平，align-items:center 會改文字對齊。",
+        "align-items 會把整個 filters 容器移到視窗中央。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。column 主軸垂直，交叉軸水平，因此 align-items 控制水平對齊。",
+        "column 的主軸是垂直，且 align-items 不改變文字對齊方式。",
+        "align-items 作用於容器中的 flex items，不移動容器本身。"
+      ],
+      "explanation": "切換成 column 後，交叉軸改為水平方向。保留 `align-items: center` 就會讓每個標籤在水平交叉軸置中；若要靠左，需改成符合需求的交叉軸對齊值。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C20-Q010",
+      "skillId": "C20",
+      "difficulty": "advanced",
+      "questionType": "布局模型取捨",
+      "prompt": "搜尋結果卡片要依內容高度自然延伸，但每列卡片頂端對齊；桌機每行可顯示多張，手機則逐張排列。已確認設計不要求跨列共用固定軌道高度。哪種實作較符合這些條件？",
+      "codeSnippet": "<div class=\"results\">\n  <article class=\"result\">...</article>\n  <article class=\"result\">...</article>\n</div>",
+      "choices": [
+        "以 Flex 搭配 wrap，設定卡片基準寬度和 align-items:flex-start，並用媒體查詢調整手機寬度。",
+        "使用 absolute 並為每張卡硬編碼座標，讓不同高度自動重新排版。",
+        "將每張卡設 inline，並要求 width 和 height 必定控制盒子尺寸。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Flex wrap 可讓卡片依容器寬度換行，flex-start 可讓同一行項目從交叉軸起點對齊。",
+        "absolute 不會依正常文件流重新排版，也不會因內容高度自動重排。",
+        "inline 項目通常不以 width 和 height 控制行內盒尺寸。"
+      ],
+      "explanation": "需求是卡片依容器寬度換行、保持內容自然高度並對齊列首。Flex wrap 和 `align-items:flex-start` 可滿足此一維布局，再以媒體查詢調整手機卡片基準寬度。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C21-Q006",
+      "skillId": "C21",
+      "difficulty": "beginner",
+      "questionType": "Grid 容器判讀",
+      "prompt": "下方容器要用 CSS Grid 排列其直接子元素。應加入哪個宣告？",
+      "codeSnippet": ".dashboard { display: grid; }",
+      "choices": [
+        "display:grid，建立 Grid 格式，直接子元素成為 grid items。",
+        "grid-template-columns，單獨就會建立 Grid 容器。",
+        "align-items:grid，將一般 block 轉成 Grid。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。display:grid 讓 `.dashboard` 成為 grid container。",
+        "grid-template-columns 定義軌道，但需在 Grid 容器上使用。",
+        "align-items 沒有 grid 這個值，也不會建立 Grid 格式。"
+      ],
+      "explanation": "要使用 Grid 排列子元素，先在父元素設定 `display: grid`。它會建立 Grid 格式，讓 `.dashboard` 的直接子元素成為 grid items。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C21-Q007",
+      "skillId": "C21",
+      "difficulty": "beginner",
+      "questionType": "格線軌道定義",
+      "prompt": "儀表板需要三個等寬欄位。哪個宣告直接定義三欄？",
+      "codeSnippet": ".dashboard { display: grid; }",
+      "choices": [
+        "`grid-template-columns: repeat(3, 1fr);`。",
+        "`grid-template-rows: repeat(3, 1fr);`。",
+        "`column-gap: 3fr;`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。repeat(3, 1fr) 建立三個等比例欄軌道。",
+        "這建立三列而非三欄。",
+        "column-gap 設欄間距，不建立欄軌道。"
+      ],
+      "explanation": "Grid 容器的 `grid-template-columns` 定義欄軌道。`repeat(3, 1fr)` 建立三欄，並將可分配空間平均分給每欄。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C21-Q008",
+      "skillId": "C21",
+      "difficulty": "intermediate",
+      "questionType": "fr 可用空間判讀",
+      "prompt": "Grid 容器可用寬度為 900px，沒有 gap 或 padding，三欄都使用 1fr。每欄軌道寬度是多少？",
+      "codeSnippet": ".grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }",
+      "choices": [
+        "300px，三個等比例軌道平均分配 900px。",
+        "900px，每個 1fr 都代表 900px。",
+        "1rem，fr 依根元素字級換算。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。三個相同的 1fr 軌道平分容器可用寬度，各為 900 ÷ 3 = 300px。",
+        "三個軌道合計需符合 900px，不會各自佔滿整個容器。",
+        "rem 才依根元素字級換算，fr 分配 Grid 可用空間。"
+      ],
+      "explanation": "三個 1fr 欄位的比例相同。在無 gap 或其他空間消耗的情況下，900px 可用寬度平均分配，每欄為 300px。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C21-Q009",
+      "skillId": "C21",
+      "difficulty": "intermediate",
+      "questionType": "Grid 自適應欄位",
+      "prompt": "卡片數量少於可容納欄數時，空白欄位要收合，讓已有卡片延展填滿；每欄至少 15rem。哪種 Grid 寫法符合？",
+      "codeSnippet": ".cards { display: grid; }",
+      "choices": [
+        "`grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));`。",
+        "`grid-template-columns: repeat(15rem, auto-fit);`。",
+        "`grid-template-rows: minmax(15rem, 1fr);`，自動建立欄位。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。auto-fit 會收合沒有項目的重複軌道，讓已有欄位延展；minmax 保證欄寬下限為 15rem。",
+        "repeat 的參數順序與型態不符，不能以 15rem 作重複次數。",
+        "grid-template-rows 定義列軌道，不會自動建立欄位。"
+      ],
+      "explanation": "`auto-fit` 會收合沒有項目的重複軌道，讓已有卡片延展填滿可用空間；`minmax(15rem, 1fr)` 讓每欄至少 15rem，並可在空間充足時伸展。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C21-Q010",
+      "skillId": "C21",
+      "difficulty": "advanced",
+      "questionType": "Grid 最小尺寸溢出",
+      "prompt": "Grid 使用 `1fr 1fr` 兩欄，但第一欄的長字串仍把版面撐出容器。若允許該欄縮小並在內部斷行，應先怎麼調整欄軌道？",
+      "codeSnippet": ".layout { display: grid; grid-template-columns: 1fr 1fr; }\n.log { overflow-wrap: anywhere; }",
+      "choices": [
+        "將欄軌道改為 `minmax(0, 1fr) minmax(0, 1fr)`，讓兩欄最小軌道尺寸可降至 0。",
+        "將兩欄改成 `2fr 2fr`，比例數字會自動取消內容最小尺寸。",
+        "將容器設 `width: 200vw`，讓長字串不再超出畫面。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。明確使用 minmax(0,1fr) 可讓軌道最小值不被內容的最小尺寸撐大；overflow-wrap 再處理長字串換行。",
+        "2fr 2fr 仍可能受軌道最小尺寸和內容影響，改比例不會移除該下限。",
+        "加寬到 200vw 會造成更嚴重的視窗溢出，沒有修正欄軌道原因。"
+      ],
+      "explanation": "`1fr` 軌道在某些內容情況下會受到自動最小尺寸影響。改用 `minmax(0, 1fr)` 允許軌道縮小，再由 `.log` 的 `overflow-wrap:anywhere` 讓長字串在必要處斷行。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

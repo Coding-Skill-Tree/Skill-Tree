@@ -29,8 +29,11 @@
 }
 
 .learning-materials-page .main-content {
+  --material-gutter: clamp(16px, 2vw, 30px);
+  --page-header-gutter: var(--material-gutter);
+  --page-header-bleed: var(--material-gutter);
   min-width: 0;
-  padding: 24px clamp(16px, 2vw, 30px) 40px;
+  padding: 0 var(--material-gutter) 40px;
 }
 
 .learning-material {
@@ -314,7 +317,8 @@
 
 @media (max-width: 620px) {
   .learning-materials-page .main-content {
-    padding: 14px 12px 28px;
+    --material-gutter: 12px;
+    padding-bottom: 28px;
   }
 
   .material-practice-grid {

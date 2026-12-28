@@ -39,6 +39,7 @@ function ProfilePage() {
         <main className="profile-main">
         <PageHeader
           title={PROFILE_TEXT.title}
+          eyebrow="GUILD CARD"
           avatarSrc={member.avatar?.image ?? null}
           onOpenMobileNav={() => setIsMobileNavOpen(true)}
           mobileNavToggleRef={mobileNavToggleRef}

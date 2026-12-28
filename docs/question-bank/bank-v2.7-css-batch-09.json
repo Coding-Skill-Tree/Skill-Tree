@@ -1,0 +1,555 @@
+{
+  "category": "CSS",
+  "batch": "C25-C28",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "C25-Q006",
+      "skillId": "C25",
+      "difficulty": "beginner",
+      "questionType": "media query 條件判讀",
+      "prompt": "側欄在可視區寬度至少 900px 時才顯示。哪個媒體查詢符合？",
+      "codeSnippet": "@media (min-width: 900px) {\n  .sidebar { display: block; }\n}",
+      "choices": [
+        "當媒體可視區寬度為 900px 或以上，套用側欄規則。",
+        "當文件高度至少 900px，套用側欄規則。",
+        "當螢幕解析度剛好為 900 個實體像素才套用。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。min-width 比較 CSS viewport 寬度的下限，900px 以上符合條件。",
+        "width 條件不是高度條件。",
+        "媒體查詢用 CSS px 的可視區寬度判斷，不是要求實體像素剛好相等。"
+      ],
+      "explanation": "`min-width: 900px` 表示 CSS viewport 寬度至少為 900px 時套用大螢幕規則。條件不符合時，側欄仍由其他基礎規則決定。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C25-Q007",
+      "skillId": "C25",
+      "difficulty": "beginner",
+      "questionType": "Mobile First 判讀",
+      "prompt": "Mobile First 的樣式表通常先寫哪一類版面，再用媒體查詢逐步擴充？",
+      "codeSnippet": ".cards { display: block; }\n@media (min-width: 48rem) { .cards { display: grid; } }",
+      "choices": [
+        "先提供小螢幕的基本樣式，再於較寬視窗增加或調整版面。",
+        "先寫桌面固定寬度，再禁止手機載入 CSS。",
+        "先用 JavaScript 判斷裝置品牌，再輸出 CSS。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。基礎規則支援較窄視窗，min-width 媒體查詢再為較寬版面加入 Grid 等調整。",
+        "Mobile First 不代表桌面固定寬度，也不需要禁止手機載入樣式。",
+        "這段以可視區寬度作 CSS 條件，不需按裝置品牌判斷。"
+      ],
+      "explanation": "預設 `.cards` 為 block，先支援較窄版面；可視區達 48rem 後，媒體查詢將它改為 Grid。這是先建立小螢幕基礎再逐步擴充的 Mobile First 寫法。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C25-Q008",
+      "skillId": "C25",
+      "difficulty": "intermediate",
+      "questionType": "內容斷點取捨",
+      "prompt": "平板寬度下導覽項目開始碰撞，但其他區塊仍有足夠空間。決定媒體查詢斷點時，哪種依據較合理？",
+      "codeSnippet": "@media (min-width: 768px) { /* 目前桌面導覽規則 */ }",
+      "choices": [
+        "從實際導覽內容開始無法清楚排列的寬度找斷點，並在該範圍測試修正。",
+        "一律把所有網站斷點設為常見手機型號的精確實體解析度。",
+        "只看開發者自己的螢幕，不必檢查內容是否碰撞。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。斷點應回應內容與布局在可視區寬度下的實際失效位置，並經過測試確認。",
+        "CSS viewport 與裝置實體解析度不同，固定型號也無法涵蓋所有尺寸。",
+        "只測一台裝置會漏掉內容碰撞和其他 viewport 狀況。"
+      ],
+      "explanation": "斷點應設在導覽內容開始互相碰撞或無法清楚使用的寬度附近，再於不同 viewport 驗證。這比把每個規則綁定單一實體裝置型號更貼近布局需求。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C25-Q009",
+      "skillId": "C25",
+      "difficulty": "intermediate",
+      "questionType": "media query 作用域",
+      "prompt": "桌面版的雙欄內容只應在寬度至少 64rem 時啟用，較窄時維持單欄。哪個結構最能避免規則套用到所有尺寸？",
+      "codeSnippet": ".content { display: block; }",
+      "choices": [
+        "保留單欄基礎規則，再把雙欄宣告放進 `@media (min-width: 64rem)`。",
+        "把雙欄宣告放在媒體查詢外，再於查詢中留空。",
+        "用 `@media (max-height: 64rem)` 判斷內容寬度。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。雙欄規則僅置於寬度條件內，其他寬度保留單欄基礎樣式。",
+        "媒體查詢外的雙欄宣告會在所有尺寸套用。",
+        "max-height 比較高度，不會依 64rem 寬度切換。"
+      ],
+      "explanation": "先讓 `.content` 維持單欄，再在 `@media (min-width: 64rem)` 內設定雙欄。媒體查詢限制了較寬版面規則的套用範圍。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C25-Q010",
+      "skillId": "C25",
+      "difficulty": "advanced",
+      "questionType": "響應式回歸檢查",
+      "prompt": "PR 新增 900px 斷點後，導覽只在 899px 和 900px 附近重疊。要確認是斷點切換造成，哪種驗收方式最直接？",
+      "codeSnippet": "@media (min-width: 900px) { .nav { gap: 2rem; } }",
+      "choices": [
+        "用 responsive viewport 在斷點前後及中間尺寸檢查計算樣式、換行和元素碰撞。",
+        "只確認 CSS 檔案成功載入，便可判定布局無誤。",
+        "只測 1920px，因為大螢幕能顯示就代表 900px 以下正常。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。斷點回歸需檢查 900px 兩側與相關中間尺寸，觀察規則切換及內容是否碰撞。",
+        "載入成功不能證明不同 viewport 的計算結果符合版面需求。",
+        "1920px 不能代表斷點附近或小螢幕的狀態。"
+      ],
+      "explanation": "這個問題集中在 900px 斷點附近，應用 responsive viewport 檢查斷點前後和中間尺寸，觀察 `.nav` 的 gap、計算樣式、換行與碰撞情況。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C26-Q006",
+      "skillId": "C26",
+      "difficulty": "beginner",
+      "questionType": "clamp 尺寸範圍",
+      "prompt": "標題字級隨視窗寬度增長，但最小 1.5rem、最大 3rem。clamp() 的三個參數應如何安排？",
+      "codeSnippet": "h1 { font-size: clamp(1.5rem, 4vw, 3rem); }",
+      "choices": [
+        "依序是最小值、偏好值、最大值；4vw 會在上下限間作為彈性值。",
+        "依序是最大值、固定值、最小值。",
+        "三個參數會相加成為最終字級。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。clamp(min, preferred, max) 會限制偏好值在最小與最大值之間。",
+        "參數順序寫反，會誤解尺寸上下限。",
+        "三個參數不是相加，瀏覽器在上下限內採用偏好值。"
+      ],
+      "explanation": "`clamp(1.5rem, 4vw, 3rem)` 以 4vw 作彈性偏好值，但字級不會小於 1.5rem，也不會大於 3rem。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C26-Q007",
+      "skillId": "C26",
+      "difficulty": "beginner",
+      "questionType": "max-width 與圖片比例",
+      "prompt": "文章圖片要隨容器縮小，不超過欄寬且不拉伸變形。哪組宣告符合？",
+      "codeSnippet": ".article img { max-width: 100%; height: auto; }",
+      "choices": [
+        "圖片最多與父層一樣寬，並依原始比例計算高度。",
+        "圖片固定與視窗一樣高，寬度忽略原始比例。",
+        "圖片會超過父層寬度並自動裁切。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。max-width 限制圖片寬度，height:auto 依比例調整高度。",
+        "沒有 height:100vh 宣告，而且該值也不會保留原比例。",
+        "max-width:100% 不允許圖片寬度超過父層。"
+      ],
+      "explanation": "`max-width: 100%` 將圖片寬度限制在父層範圍內；`height: auto` 讓高度依圖片固有比例變化。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C26-Q008",
+      "skillId": "C26",
+      "difficulty": "intermediate",
+      "questionType": "clamp 流動間距",
+      "prompt": "區塊上下間距要隨視窗變寬而增加，但不得低於 1rem、不得超過 4rem。哪種宣告適合？",
+      "codeSnippet": ".section { padding-block: clamp(1rem, 5vw, 4rem); }",
+      "choices": [
+        "以 clamp 設最小 1rem、偏好 5vw、最大 4rem，套用到上下 padding。",
+        "以 5vw 作為固定間距，無論尺寸都不受上下限限制。",
+        "將 padding-block 改成 clamp(4rem, 5vw, 1rem)，交換最大與最小值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。clamp 的最小、偏好、最大值依序為 1rem、5vw 和 4rem。",
+        "只用 5vw 不會套用題目要求的上下限。",
+        "min 大於 max 的順序不符合 clamp 參數設計，也顛倒了需求。"
+      ],
+      "explanation": "`padding-block` 套用在區塊的上下方向。`clamp(1rem, 5vw, 4rem)` 讓間距隨 viewport 調整，同時保持設定的下限和上限。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C26-Q009",
+      "skillId": "C26",
+      "difficulty": "intermediate",
+      "questionType": "object-fit 判讀",
+      "prompt": "商品圖片要填滿固定比例的縮圖框，但不可變形；超出框的部分可裁切。應使用哪個 object-fit 值？",
+      "codeSnippet": ".thumbnail { width: 12rem; height: 8rem; object-fit: cover; }",
+      "choices": [
+        "cover，保持圖片比例並填滿盒子，必要時裁切部分內容。",
+        "contain，保持比例且一定裁切到圖片填滿整個盒子。",
+        "fill，保持比例並裁切溢出的邊緣。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。cover 保留圖片比例並覆蓋整個內容盒，超出部分可能被裁切。",
+        "contain 會完整顯示圖片並可能留下空白，不會保證填滿。",
+        "fill 會把圖片拉伸至盒子尺寸，可能改變比例。"
+      ],
+      "explanation": "`object-fit: cover` 讓圖片等比例放大或縮小至覆蓋 12rem × 8rem 的盒子，盒子外的部分可被裁切，因此不會拉伸變形。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C26-Q010",
+      "skillId": "C26",
+      "difficulty": "advanced",
+      "questionType": "圖片裁切位置驗收",
+      "prompt": "縮圖用 object-fit: cover 後，人物臉部被裁掉。框的尺寸不能改，但希望裁切區域偏向圖片上方。應調整哪個屬性？",
+      "codeSnippet": ".portrait { width: 10rem; height: 10rem; object-fit: cover; }",
+      "choices": [
+        "設定 `object-position`，調整圖片在內容盒中的對齊位置，再檢查多張圖片。",
+        "改 `box-sizing`，將裁切焦點移到上方。",
+        "增加 `flex-grow`，移動圖片中的臉部。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。object-position 控制 replaced content 在盒子內的對齊位置，可調整 cover 裁切區域。",
+        "box-sizing 控制盒模型尺寸，不指定圖片內容的裁切焦點。",
+        "flex-grow 分配 Flex 項目空間，不移動圖片內的內容。"
+      ],
+      "explanation": "`object-fit: cover` 決定如何覆蓋框，`object-position` 決定圖片內容在框內的對齊位置。調整 object-position 後，應檢查不同人物照片以避免裁切重要內容。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C27-Q006",
+      "skillId": "C27",
+      "difficulty": "beginner",
+      "questionType": "鍵盤焦點可見性",
+      "prompt": "鍵盤使用者移到連結時，需要清楚看到焦點位置。哪個 CSS 狀態選擇器可用來設計鍵盤焦點樣式？",
+      "codeSnippet": "a:focus-visible { outline: 3px solid currentColor; }",
+      "choices": [
+        ":focus-visible，為符合瀏覽器判定需要明顯焦點指示的情境提供樣式。",
+        ":hover，只在滑鼠指標經過時表示鍵盤焦點。",
+        ":visited，表示目前鍵盤位置。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。focus-visible 可針對需要明顯焦點指示的互動狀態提供樣式。",
+        "hover 是指標懸停狀態，不能取代鍵盤焦點樣式。",
+        "visited 表示曾造訪的連結狀態，不是目前焦點。"
+      ],
+      "explanation": "`:focus-visible` 可用於提供鍵盤焦點樣式。這段以 3px outline 圍出連結，讓使用者辨識目前焦點位置。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS",
+        "WCAG-FOCUS",
+        "WCAG-COLOR"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C27-Q007",
+      "skillId": "C27",
+      "difficulty": "beginner",
+      "questionType": "transition 範圍判讀",
+      "prompt": "按鈕背景色切換時需要 150ms 平滑過渡，但文字和布局不需動畫。哪種 transition 寫法限制效果範圍？",
+      "codeSnippet": ".button { transition: background-color 150ms ease; }",
+      "choices": [
+        "只對 background-color 的變化套用 150ms 過渡。",
+        "所有可能屬性的變化都套用 150 秒動畫。",
+        "固定每 150ms 改變一次按鈕寬度。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。transition-property 指定 background-color，duration 為 150ms，timing function 為 ease。",
+        "150ms 是 0.15 秒，且指定屬性不是 all。",
+        "沒有 width transition，這段不會動畫按鈕寬度。"
+      ],
+      "explanation": "這段只對 `background-color` 變化設定 150ms 的 ease 過渡。它不會改變點擊時機，也不會為文字或布局加入動畫。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C27-Q008",
+      "skillId": "C27",
+      "difficulty": "intermediate",
+      "questionType": "減少動態偏好",
+      "prompt": "介面有淡入動畫，但應尊重使用者作業系統的減少動態偏好。哪個媒體查詢可針對該偏好調整？",
+      "codeSnippet": ".panel { transition: opacity 250ms ease; }",
+      "choices": [
+        "`@media (prefers-reduced-motion: reduce)`，在偏好減少動態時縮短或移除非必要過渡。",
+        "`@media (min-width: reduce)`，以螢幕寬度控制動畫。",
+        "`:hover(reduce)`，只在滑鼠移動時停用所有樣式。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。prefers-reduced-motion: reduce 用來偵測使用者偏好減少非必要動態效果。",
+        "min-width 比較寬度，reduce 不是其尺寸值。",
+        "hover 不接受這種參數，也不是系統動態偏好媒體查詢。"
+      ],
+      "explanation": "可在 `@media (prefers-reduced-motion: reduce)` 中將非必要 transition 設為更短或移除，讓偏好減少動態效果的使用者不必看到完整淡入動畫。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS",
+        "WCAG-MOTION",
+        "MDN-REDUCED-MOTION"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C27-Q009",
+      "skillId": "C27",
+      "difficulty": "intermediate",
+      "questionType": "焦點樣式審查",
+      "prompt": "設計稿要求所有連結 hover 時底線消失。PR 加了以下規則。無障礙審查時最應補查什麼？",
+      "codeSnippet": "a:hover { text-decoration: none; }",
+      "choices": [
+        "確認鍵盤焦點仍有清楚且不只靠顏色的指示，並以鍵盤操作驗收。",
+        "確認滑鼠 hover 時連結完全不能點擊。",
+        "移除所有 outline，讓 hover 和 focus 樣式一致。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。hover 底線移除後仍需檢查 keyboard focus 的可見提示，不應只依賴顏色差異。",
+        "hover 樣式不會自動停用連結的點擊功能。",
+        "移除 outline 且沒有替代指示會使鍵盤使用者難以辨識焦點。"
+      ],
+      "explanation": "這條規則只移除滑鼠 hover 的底線。審查時仍要用鍵盤確認連結的焦點可見，且有清楚的外框或其他非單靠顏色的提示。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS",
+        "WCAG-FOCUS",
+        "WCAG-COLOR"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C27-Q010",
+      "skillId": "C27",
+      "difficulty": "advanced",
+      "questionType": "動態效果回歸驗收",
+      "prompt": "面板切換含有 transform 和 opacity 動畫。QA 發現啟用減少動態偏好的使用者仍看到滑動效果。哪種修正和測試方式較完整？",
+      "codeSnippet": ".panel { transition: transform 300ms ease, opacity 300ms ease; }",
+      "choices": [
+        "加入 prefers-reduced-motion: reduce 規則，移除或減少非必要 transform 動畫，並在瀏覽器模擬該偏好驗收。",
+        "只把 duration 改成 299ms，因為任何動畫短於 300ms 都符合偏好。",
+        "只改 opacity，滑動 transform 仍可保留給減少動態使用者。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。偏好規則應處理非必要的位移動畫，並以瀏覽器或作業系統的減少動態設定實際驗證。",
+        "偏好減少動態不等於設定固定 299ms 時長，仍需評估動畫是否應移除或減少。",
+        "只處理 opacity 而保留滑動 transform，仍會讓使用者看到位移效果。"
+      ],
+      "explanation": "在 `prefers-reduced-motion: reduce` 條件下覆寫非必要的 transform 過渡，並檢查其他動畫也符合偏好。QA 應啟用瀏覽器或系統模擬設定，再確認面板不再滑動。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS",
+        "WCAG-MOTION",
+        "MDN-REDUCED-MOTION"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "C28-Q006",
+      "skillId": "C28",
+      "difficulty": "beginner",
+      "questionType": "響應式組合判讀",
+      "prompt": "頁面要在手機避免卡片超出容器，寬螢幕時內容不可無限變寬。哪組設定能同時提供彈性寬度和最大寬度？",
+      "codeSnippet": ".page-content { width: 100%; max-width: 72rem; margin-inline: auto; }",
+      "choices": [
+        "內容可填滿窄螢幕父層，寬螢幕最多 72rem，並以 auto 外距置中。",
+        "內容永遠固定 72rem，手機會自動縮到容器內。",
+        "max-width 會把手機 viewport 強制擴大到 72rem。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。width:100% 配合父層縮放，max-width 限制最大寬度，auto 外距可水平置中。",
+        "width:100% 會依父層縮小，max-width 是上限，不是固定值。",
+        "max-width 限制元素寬度，不會改變 viewport 寬度。"
+      ],
+      "explanation": "`width:100%` 讓內容配合父層，`max-width:72rem` 限制寬螢幕的最大尺寸，左右 auto margin 則在有剩餘空間時將內容置中。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "C28-Q007",
+      "skillId": "C28",
+      "difficulty": "beginner",
+      "questionType": "媒體內容適配",
+      "prompt": "文章圖片在手機版造成水平捲動。要讓圖片縮在父層內並維持比例，哪個規則合適？",
+      "codeSnippet": "img { max-width: 100%; height: auto; }",
+      "choices": [
+        "限制圖片最大寬度為父層的 100%，並讓高度自動依比例計算。",
+        "將圖片設為 100vw 並固定 600px 高，確保所有圖片比例一致。",
+        "將圖片設為 min-width:1000px，讓手機內容完整顯示。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。max-width 避免圖片超過父層，height:auto 保留原始比例。",
+        "固定高度會改變部分圖片比例，100vw 也可能大於內層容器。",
+        "min-width 會讓手機圖片更容易溢出。"
+      ],
+      "explanation": "`max-width:100%` 防止圖片寬於父層，`height:auto` 依圖片比例計算高度。這兩項可一起降低媒體內容造成的水平溢出。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "C28-Q008",
+      "skillId": "C28",
+      "difficulty": "intermediate",
+      "questionType": "響應式版面除錯",
+      "prompt": "手機 QA 回報頁面出現水平捲動，只有一個程式碼區和一張圖片超出螢幕。哪種排查順序較能找出實際溢出來源？",
+      "codeSnippet": "<main class=\"content\">\n  <pre class=\"example\">長程式碼...</pre>\n  <img src=\"chart.png\" alt=\"資料圖表\">\n</main>",
+      "choices": [
+        "用 DevTools 找出超出 viewport 的元素，分別檢查程式碼換行／局部捲動及圖片最大寬度。",
+        "直接把 body 設 overflow:hidden，隱藏所有溢出後就算修好。",
+        "將整個頁面縮放到 50%，不用確認是哪個元素超出。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先定位造成溢出的元素，再按程式碼和圖片各自的需求處理，避免裁掉必要內容。",
+        "隱藏溢出可能讓使用者無法查看程式碼，沒有解決元件的尺寸或換行原因。",
+        "縮放頁面不是響應式修正，也無法定位是哪個元素造成問題。"
+      ],
+      "explanation": "先以 DevTools 找出實際超出 viewport 的元素。長程式碼可在其容器提供局部捲動或適當換行，圖片則限制最大寬度並保留比例。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "C28-Q009",
+      "skillId": "C28",
+      "difficulty": "intermediate",
+      "questionType": "響應式斷點與內容",
+      "prompt": "卡片區需在容器寬度能容納兩張至少 18rem 的卡片時自動改成兩欄，其他寬度維持一欄。哪個 Grid 寫法最直接？",
+      "codeSnippet": ".cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }",
+      "choices": [
+        "使用 `repeat(auto-fit, minmax(min(100%, 18rem), 1fr))`，讓欄數依可用寬度調整，窄容器也不超出。",
+        "所有螢幕固定兩欄，靠 overflow:hidden 隱藏窄螢幕的第二張卡。",
+        "固定容器寬 18rem，讓兩張卡片在任何視窗都並排。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。每欄以 18rem 為目標下限，但容器更窄時可縮至 100%；容器足以放下兩欄和 gap 時，auto-fit 會建立兩欄。",
+        "固定兩欄會在窄容器造成擠壓或溢出，overflow:hidden 還會讓使用者看不到內容。",
+        "18rem 的容器不足以容納兩張各 18rem 的卡片和間距。"
+      ],
+      "explanation": "`minmax(min(100%, 18rem), 1fr)` 讓欄位通常至少 18rem，極窄容器則可縮至容器寬度，避免最小值本身造成溢出。`auto-fit` 依可用寬度安排欄數；容器能容納兩欄和 1rem gap 時排列為兩欄，否則維持一欄。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "C28-Q010",
+      "skillId": "C28",
+      "difficulty": "advanced",
+      "questionType": "響應式整體驗收",
+      "prompt": "新頁面合併了 Grid 卡片、clamp 標題字級和 object-fit 圖片。PR 驗收需確認不同尺寸下沒有溢出、文字可讀且主體沒有被不當裁切。哪個驗收方案涵蓋需求？",
+      "codeSnippet": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }\nh1 { font-size: clamp(1.5rem, 4vw, 3rem); }\nimg { width: 100%; height: 12rem; object-fit: cover; }",
+      "choices": [
+        "在手機、斷點附近和桌面 viewport 檢查格線換欄、文字上下限、圖片裁切焦點及水平溢出。",
+        "只在桌面檢查 CSS 檔成功載入，其他效果都由瀏覽器保證正確。",
+        "只驗證 Grid 欄數，因為 clamp 和 object-fit 不會影響使用者內容。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。各種尺寸與斷點附近都需驗收布局、尺寸邊界、裁切結果和溢出。",
+        "樣式表載入不能證明多尺寸布局、圖片焦點或文字可讀性符合需求。",
+        "clamp 改變文字尺寸，object-fit 會裁切圖片內容，兩者都需視覺驗收。"
+      ],
+      "explanation": "在多個 viewport 和斷點附近測試 Grid 欄數、標題是否落在 clamp 範圍、圖片主體是否被 cover 裁切，以及是否產生水平捲動。再以不同圖片比例驗證裁切焦點。",
+      "sourceRefs": [
+        "CSS-W3C",
+        "MDN-CSS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}
