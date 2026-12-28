@@ -1,0 +1,449 @@
+.skill-map-page .catalog-learning-map .catalog-tree-viewport {
+  container-type: inline-size;
+  min-height: 0;
+  height: clamp(430px, 70dvh, 800px);
+}
+
+.skill-map-page .catalog-tree {
+  --tree-track-width: 242px;
+  --tree-column-gap: 24px;
+  --tree-row-gap: 48px;
+  --tree-locked-line: #89958d;
+  min-width: calc(3 * var(--tree-track-width) + 2 * var(--tree-column-gap));
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.skill-map-page .catalog-tree-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(var(--tree-track-width), calc((100% - 2 * var(--tree-column-gap)) / 3));
+  gap: var(--tree-row-gap) var(--tree-column-gap);
+  align-items: start;
+  padding-block: 6px;
+}
+
+.skill-map-page .catalog-tree-main {
+  grid-area: 2 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tree-row-gap) var(--tree-column-gap);
+  align-items: start;
+}
+
+.skill-map-page .catalog-tree-main > :is([data-track="html"], [data-track="react"]) {
+  grid-column: 1 / 3;
+  justify-self: center;
+  width: calc((100% - var(--tree-column-gap)) / 2);
+}
+
+.skill-map-page .catalog-tree-main > [data-track="html"] { grid-row: 1; }
+.skill-map-page .catalog-tree-main > [data-track="css"] { grid-area: 2 / 1; }
+.skill-map-page .catalog-tree-main > [data-track="javascript"] { grid-area: 2 / 2; }
+.skill-map-page .catalog-tree-main > [data-track="react"] { grid-row: 3; }
+
+.skill-map-page .catalog-tree-grid > [data-track="git"] {
+  grid-area: 2 / 2;
+  margin-top: 72px;
+}
+
+.skill-map-page .catalog-tree-milestone {
+  grid-column: 1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-family: var(--label-font);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.skill-map-page .catalog-tree-milestone[data-track="start"] { grid-row: 1; }
+.skill-map-page .catalog-tree-milestone[data-track="finish"] { grid-row: 3; }
+
+.skill-map-page .catalog-tree-icon {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+
+.skill-map-page .catalog-tree-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.skill-map-page :is(.catalog-tree-line, .catalog-tree-arrow) {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.skill-map-page .catalog-tree-line {
+  opacity: .82;
+  stroke-dasharray: 5 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.skill-map-page .catalog-tree-track {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 3px 0 var(--shadow);
+}
+
+.skill-map-page .catalog-tree .catalog-category-header {
+  display: block;
+  container-type: inline-size;
+  padding: 12px;
+}
+
+.skill-map-page .catalog-tree .catalog-category-heading {
+  display: grid;
+  gap: 4px;
+}
+
+.skill-map-page .catalog-tree .catalog-category-heading h3 {
+  font-size: clamp(17px, 8cqi, 20px);
+  line-height: 24px;
+  letter-spacing: clamp(-0.35px, 0.5cqi - 1.4px, 0px);
+  white-space: nowrap;
+}
+
+.skill-map-page .catalog-tree .catalog-category-count {
+  line-height: 16px;
+  text-align: start;
+}
+
+.skill-map-page .catalog-tree :is(.catalog-category-count, .catalog-unit-count, .catalog-category-label, .catalog-unit-label) {
+  font-size: 11px;
+}
+
+.skill-map-page .catalog-tree .catalog-category-header + .catalog-route-unit {
+  margin-top: 0;
+}
+
+.skill-map-page .catalog-tree .catalog-unit-header {
+  gap: 8px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+}
+
+.skill-map-page .catalog-tree .catalog-unit-heading h4 {
+  font-size: 14px;
+}
+
+.skill-map-page .catalog-tree .catalog-route-nodes {
+  --step: 100px;
+  --catalog-list-start: 12px;
+  --catalog-list-end: 8px;
+  --catalog-node-center: 32px;
+}
+
+.skill-map-page .catalog-tree .catalog-route-nodes .catalog-route-node {
+  --anchor: 56px;
+  --x: var(--tree-x);
+  --skew: var(--tree-skew);
+}
+
+.skill-map-page .catalog-tree .catalog-route-node.has-map-edge::after {
+  top: var(--catalog-node-center);
+}
+
+.skill-map-page .catalog-tree .catalog-route-node.has-unit-exit::after {
+  height: calc(var(--step) - var(--catalog-node-center) + var(--catalog-list-end));
+  transform: none;
+}
+
+.skill-map-page .catalog-tree .catalog-route-node.has-map-edge::after,
+.skill-map-page .catalog-tree .catalog-route-node.has-unit-entry::before {
+  border-left: 2px dashed var(--tree-locked-line);
+}
+
+.skill-map-page .catalog-tree .catalog-route-node.has-map-edge[data-tree-edge-open="true"]::after,
+.skill-map-page .catalog-tree .catalog-route-node.has-unit-entry:not(.is-locked)::before {
+  border-left: 2px solid var(--accent);
+}
+
+.skill-map-page .catalog-tree .catalog-route-node .node-button {
+  top: 7px;
+  left: calc(var(--anchor) + var(--x) - 25px);
+  right: 10px;
+  grid-template-columns: 50px minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  column-gap: 10px;
+  row-gap: 4px;
+}
+
+.skill-map-page .catalog-tree .catalog-route-node .node-icon {
+  grid-row: 1 / 3;
+  width: 50px;
+  height: 50px;
+}
+
+.skill-map-page .catalog-tree .catalog-route-node .node-title {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+}
+
+.skill-map-page .catalog-tree .catalog-route-node .node-status {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+}
+
+.skill-map-page .catalog-tree .catalog-route-node .node-stars {
+  display: none;
+}
+
+.skill-map-page .catalog-tree-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.skill-map-page .catalog-tree-toggle:hover {
+  color: var(--accent);
+}
+
+.skill-map-page .catalog-tree-chevron {
+  width: 8px;
+  height: 8px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.skill-map-page .catalog-tree-toggle[aria-expanded="true"] .catalog-tree-chevron {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.skill-map-page .catalog-tree-other {
+  margin-block: 22px 6px;
+}
+
+.skill-map-page .catalog-tree-other h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.skill-map-page .catalog-tree-other-tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--tree-track-width), 1fr));
+  gap: var(--tree-column-gap);
+}
+
+.skill-map-page .catalog-tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.skill-map-page .catalog-tree-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.skill-map-page .catalog-tree-legend span::before {
+  content: "";
+  width: 18px;
+  border-top: 2px solid var(--accent);
+}
+
+.skill-map-page .catalog-tree-legend .is-suggested::before { border-top-style: dashed; }
+.skill-map-page .catalog-tree-legend .is-locked::before { border-top: 2px dashed #89958d; }
+
+.skill-map-page .catalog-tree-scroll-hint {
+  display: none;
+  position: sticky;
+  left: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@container (max-width: 773px) {
+  .skill-map-page .catalog-tree-scroll-hint {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 1420px) {
+  .skill-map-page .catalog-learning-layout.has-catalog-tree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.skill-map-page :is(.catalog-mobile-tree, .catalog-tree-mobile-count, .map-intro .catalog-tree-mobile-help) {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .skill-map-page .has-catalog-tree :is(
+    .catalog-tree,
+    .catalog-task-column,
+    .catalog-tree-scroll-hint,
+    .map-stats,
+    .map-intro > p:not(.catalog-tree-mobile-help),
+    .map-intro .map-icon,
+    .map-toolbar > p,
+    .catalog-map-progress,
+    .catalog-map-footer,
+    .catalog-tree-legend span:not(.is-suggested)
+  ) {
+    display: none;
+  }
+
+  .skill-map-page .has-catalog-tree :is(.catalog-mobile-tree, .catalog-tree-mobile-count, .map-intro .catalog-tree-mobile-help) {
+    display: block;
+  }
+
+  .skill-map-page .has-catalog-tree .catalog-learning-map {
+    gap: 8px;
+  }
+
+  .skill-map-page .has-catalog-tree .map-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .skill-map-page .has-catalog-tree .map-intro h2 {
+    margin: 0 0 4px;
+  }
+
+  .skill-map-page .catalog-tree-mobile-count {
+    color: var(--text);
+    font-family: var(--label-font);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .skill-map-page .has-catalog-tree .map-toolbar {
+    justify-content: flex-end;
+  }
+
+  .skill-map-page .has-catalog-tree .catalog-tree-legend {
+    order: 1;
+  }
+
+  .skill-map-page .has-catalog-tree .catalog-learning-map .catalog-tree-viewport {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 2px 0;
+  }
+
+  .skill-map-page .catalog-mobile-tree-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4% 42% 4% 42% 8%;
+    grid-template-rows: repeat(5, 78px);
+    align-items: center;
+  }
+
+  .skill-map-page .catalog-mobile-tree-grid > :is([data-track="start"], [data-track="html"], [data-track="finish"]) {
+    grid-column: 2 / 5;
+    justify-self: center;
+  }
+
+  .skill-map-page .catalog-mobile-tree-grid > [data-track="start"] { grid-row: 1; }
+  .skill-map-page .catalog-mobile-tree-grid > [data-track="html"] { grid-row: 2; width: min(100%, 164px); }
+  .skill-map-page .catalog-mobile-tree-grid > [data-track="css"] { grid-area: 3 / 2; }
+  .skill-map-page .catalog-mobile-tree-grid > [data-track="javascript"] { grid-area: 3 / 4; }
+  .skill-map-page .catalog-mobile-tree-grid > [data-track="react"] { grid-area: 4 / 2; }
+  .skill-map-page .catalog-mobile-tree-grid > [data-track="git"] { grid-area: 4 / 4; }
+  .skill-map-page .catalog-mobile-tree-grid > [data-track="finish"] { grid-row: 5; }
+
+  .skill-map-page .catalog-mobile-tree .catalog-tree-milestone {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .skill-map-page .catalog-mobile-tree-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: 52px;
+    padding: 5px 6px;
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--text);
+    text-align: start;
+  }
+
+  .skill-map-page .catalog-mobile-tree-track[data-current="true"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .skill-map-page .catalog-mobile-tree-track .catalog-tree-icon {
+    width: clamp(17px, 5vw, 25px);
+    height: clamp(17px, 5vw, 25px);
+    color: var(--accent);
+  }
+
+  .skill-map-page .catalog-mobile-tree-track[data-current="true"] .catalog-tree-icon {
+    color: inherit;
+  }
+
+  .skill-map-page .catalog-mobile-tree-track-copy {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+    padding-inline-start: 6px;
+    border-inline-start: 1px solid currentColor;
+    line-height: 1.2;
+  }
+
+  .skill-map-page .catalog-mobile-tree-track-copy strong {
+    font-size: clamp(12px, 3.6vw, 15px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-map-page .catalog-mobile-tree-track-copy > span {
+    font-family: var(--label-font);
+    font-size: 11px;
+  }
+
+  .skill-map-page .catalog-mobile-tree-other {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+  }
+}
