@@ -1,32 +1,28 @@
+import { Check, Compass, Flash, Lock, Medal, Play, TriangleFlag } from "iconoir-react";
+
 // 介紹頁用的線條圖示（純裝飾，對輔助科技隱藏），顏色跟著文字色 currentColor。
+// 僅（swords）是手寫路徑。
+const ICONOIR = {
+  bolt: Flash,
+  medal: Medal,
+  compass: Compass,
+  check: Check,
+  flag: TriangleFlag,
+  lock: Lock,
+  play: Play,
+};
+
 const PATHS = {
-  bolt: <path d="M13 3 5 13.5h6L10 21l9-11.5h-6Z" />,
-  compass: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m15.5 8.5-2 5-5 2 2-5Z" />
-    </>
-  ),
   swords: <path d="M4 4h3l11 11M4 4v3l11 11M20 4h-3l-4 4M20 4v3l-4 4M4 20l4-4M20 20l-4-4M13 19l6-6M5 13l6 6" />,
-  medal: (
-    <>
-      <circle cx="12" cy="9" r="6" />
-      <path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7" />
-      <circle cx="12" cy="9" r="2" />
-    </>
-  ),
-  play: <path d="M8 5v14l11-7Z" />,
-  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
-  flag: <path d="M6 21V4h11l-2 4 2 4H6" />,
-  lock: (
-    <>
-      <rect x="5" y="11" width="14" height="9" rx="2" />
-      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-    </>
-  ),
 };
 
 export default function Icon({ name, className = "" }) {
+  const IconoirIcon = ICONOIR[name];
+  if (IconoirIcon) {
+    // 線條粗細和手寫圖示一致（2）；尺寸由 CSS 的 .icon 決定
+    return <IconoirIcon className={`icon ${className}`} strokeWidth={2} aria-hidden="true" focusable="false" />;
+  }
+
   return (
     <svg
       className={`icon ${className}`}

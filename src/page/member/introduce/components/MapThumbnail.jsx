@@ -1,52 +1,28 @@
-// 「技能樹地圖」卡片的示意圖：沿用 skill-map 頁學習地圖的 class 與樣式（全部限定在 .skill-map-page 底下），
-// 內容是固定的示範資料，節點不能點，也不讀取任何進度。
-import "../../../skill-map/style/skill-map.css";
-import Icon from "../../../skill-map/components/Icon.jsx";
-
-// x 是節點的左右偏移格數，skew 是通往下一個節點的虛線角度（算法同 skill-map 頁）
+// 「技能樹地圖」卡片的示意圖：三個節點連成的地圖路線，內容是固定的示範資料。
 const NODES = [
-  { number: "01", title: "認識 JavaScript", status: "available", x: 0, skew: 1 },
-  { number: "02", title: "變數與常數", status: "locked", x: 1, skew: -1 },
-  { number: "03", title: "資料型別", status: "locked", x: 0, skew: 0 },
+  { number: "01", status: "done" },
+  { number: "02", status: "current" },
+  { number: "03", status: "locked" },
 ];
 
 function MapThumbnail({ label }) {
   return (
-    <div className="skill-map-page map-thumbnail" role="img" aria-label={label}>
-      <div className="map-viewport">
-        <div className="skill-path catalog-route">
-          <section className="catalog-route-group">
-            <header className="unit-header">
-              <p>CATEGORY 03</p>
-              <h3>JavaScript</h3>
-              <p>36 個節點</p>
-            </header>
-            <ol className="node-list catalog-route-nodes">
-              {NODES.map((node) => (
-                <li
-                  key={node.number}
-                  className={`skill-node catalog-route-node is-${node.status} has-map-edge`}
-                  style={{
-                    "--catalog-x": `${node.x * 42}px`,
-                    "--catalog-mobile-x": `${node.x * 25}px`,
-                    "--catalog-skew": `${node.skew * 20.4}deg`,
-                    "--catalog-mobile-skew": `${node.skew * 14}deg`,
-                  }}
-                >
-                  <div className="node-button" aria-pressed={node.status === "available"}>
-                    <span className="node-icon">{node.number}</span>
-                    <span className="node-title">{node.title}</span>
-                    <span className="node-stars">JavaScript</span>
-                    <span className="node-status">
-                      {node.status === "locked" && <Icon name="lock" />}
-                      {node.status === "locked" ? "尚未解鎖" : "可查看"}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
+    <div className="feature-thumbnail" role="img" aria-label={label}>
+      <div className="feature-thumbnail-card">
+        <p className="feature-thumbnail-row">
+          <span className="feature-thumbnail-label tone-primary">CATEGORY 01・JAVASCRIPT</span>
+          <span className="feature-thumbnail-label tone-info">地圖路線</span>
+        </p>
+        <div className="map-route">
+          {NODES.map((node, index) => (
+            <span key={node.number} className="map-route-step">
+              {/* 節點之間的連線：走過的是實線，還沒走到的是虛線 */}
+              {index > 0 && <span className={`map-route-line is-${NODES[index - 1].status}`} />}
+              <span className={`map-route-node is-${node.status}`}>{node.number}</span>
+            </span>
+          ))}
         </div>
+        <p className="feature-thumbnail-text">認識 JavaScript → 變數與運算 → 條件流程</p>
       </div>
     </div>
   );

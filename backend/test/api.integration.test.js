@@ -1334,7 +1334,7 @@ test('Skill Tree API integration contract', async (t) => {
           body: { ordinal: question.ordinal, selectedChoices: [question.correctChoices[0]] },
         });
         assert.equal(answer.status, 200);
-        assert.equal((await answer.json()).data.answer.isCorrect, true);
+        assert.deepEqual((await answer.json()).data.answer, { selectedChoices: question.correctChoices });
       }
     }
 
@@ -1634,4 +1634,68 @@ test('Skill Tree API integration contract', async (t) => {
       await pool.query('UPDATE schema_migrations SET checksum = $1 WHERE name = $2', [checksum, migrationName]);
     }
   });
+});
+
+
+test('quiz drafts can be revised without feedback and lock only at final completion', async () => {
+  const draftMember = await createMember('draft');
+  const draftCookie = await loginMember(draftMember);
+  const strangerCookie = await loginMember(await createMember('stranger'));
+  for (const correctCount of [3, 4]) {
+    const skillId = await createFinalizeSkill(80 + correctCount);
+    const start = await api('/api/quizzes/attempts', {
+      method: 'POST', cookie: draftCookie, origin: appOrigin,
+      headers: { 'Idempotency-Key': randomUUID() }, body: { skillId },
+    });
+    assert.equal(start.status, 201);
+    const { attemptId } = (await start.json()).data;
+    const answersUrl = `/api/quizzes/attempts/${attemptId}/answers`;
+    const save = (ordinal, choice, cookie = draftCookie) => api(answersUrl, {
+      method: 'POST', cookie, origin: appOrigin, body: { ordinal, selectedChoices: [choice] },
+    });
+    const readSnapshot = async () => {
+      const response = await api(`/api/quizzes/attempts/${attemptId}`, { cookie: draftCookie });
+      assert.equal(response.status, 200);
+      const data = (await response.json()).data;
+      for (const question of data.questions) {
+        for (const field of ['correctChoices', 'correctChoice', 'explanation', 'choiceExplanations', 'isCorrect']) {
+          assert.equal(Object.hasOwn(question, field), false);
+        }
+        if (question.answer) assert.deepEqual(Object.keys(question.answer), ['selectedChoices']);
+      }
+      return data;
+    };
+    assert.equal((await save(1, 1, strangerCookie)).status, 404);
+    // Non-contiguous saves and repeated edits are valid, and reveal no correctness.
+    assert.deepEqual((await (await save(3, 1)).json()).data, { ordinal: 3, answer: { selectedChoices: [1] } });
+    assert.equal((await readSnapshot()).answeredCount, 1);
+    assert.equal((await finalize(draftCookie, attemptId)).status, 409);
+    assert.equal((await api(`/api/quizzes/attempts/${attemptId}/result`, { cookie: draftCookie })).status, 409);
+    for (let ordinal = 1; ordinal <= 5; ordinal++) {
+      assert.equal((await save(ordinal, 1)).status, 200);
+      const choice = ordinal <= correctCount ? 0 : 1;
+      const saved = await save(ordinal, choice);
+      assert.equal(saved.status, 200);
+      assert.deepEqual((await saved.json()).data.answer, { selectedChoices: [choice] });
+    }
+    const restored = await readSnapshot();
+    assert.equal(restored.answeredCount, 5);
+    assert.deepEqual(restored.questions.map((q) => q.answer.selectedChoices[0]), [0, 0, 0, correctCount === 4 ? 0 : 1, 1]);
+    const completed = await finalize(draftCookie, attemptId);
+    assert.equal(completed.status, 200);
+    const result = (await completed.json()).data;
+    assert.equal(result.correctCount, correctCount);
+    assert.equal(result.passed, correctCount === 4);
+    assert.equal((await save(1, 2)).status, 409);
+    const repeated = await finalize(draftCookie, attemptId);
+    assert.equal(repeated.status, 200);
+    assert.equal((await repeated.json()).data.correctCount, correctCount);
+    const published = await api(`/api/quizzes/attempts/${attemptId}/result`, { cookie: draftCookie });
+    assert.equal(published.status, 200);
+    const final = (await published.json()).data;
+    assert.equal(final.questions.filter((q) => q.answer.isCorrect).length, correctCount);
+    assert.ok(final.questions.every((q) => q.correctChoices.length === 1 && q.explanation && q.choiceExplanations.length === 3));
+    const events = await pool.query('SELECT count(*)::int AS count FROM xp_outbox WHERE source_id = $1', [attemptId]);
+    assert.equal(events.rows[0].count, correctCount === 4 ? 1 : 0);
+  }
 });

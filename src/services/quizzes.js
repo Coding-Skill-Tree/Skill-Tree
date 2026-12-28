@@ -37,7 +37,7 @@ export function getQuizAttempt(attemptId) {
   return apiRequest(`/quizzes/attempts/${encodeURIComponent(attemptId)}`);
 }
 
-// ============ API03 提交單題答案 ============
+// ============ API03 儲存單題答案（正式結算前可修改） ============
 export function submitQuizAnswer(attemptId, ordinal, selectedChoices) {
   return apiRequest(
     `/quizzes/attempts/${encodeURIComponent(attemptId)}/answers`,

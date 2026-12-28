@@ -29,7 +29,7 @@ export function toSkillNodes(catalog) {
       !Array.isArray(skill.prerequisiteSkillIds) ||
       !skill.prerequisiteSkillIds.every((id) => typeof id === "string")
     ) {
-      throw new Error("技能節點資料格式錯誤");
+      throw new Error("技能關卡資料格式錯誤");
     }
 
     seenIds.add(skill.skillId);
@@ -60,7 +60,7 @@ export function groupSkillNodesByUnit(units, nodes) {
       && Number.isSafeInteger(unit.sortOrder))
     .sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
   const groups = new Map(orderedUnits.map((unit) => [unit.id, { ...unit, nodes: [] }]));
-  const unassigned = { id: null, title: "其他節點", nodes: [] };
+  const unassigned = { id: null, title: "其他關卡", nodes: [] };
 
   for (const node of nodes) {
     const group = groups.get(node.unitId) ?? unassigned;

@@ -3,7 +3,7 @@ import { SKILLS } from "../data/welcomeContent.js";
 import Adaptive from "./Adaptive.jsx";
 import Icon from "../../../skill-map/components/Icon.jsx";
 
-// 可以學的技能：點選的卡片以亮綠底標示（和 skill-map 頁一致），預設 HTML；只切換外觀，不影響其他區塊。
+// 可以學的技能：點選的卡片以主色外框標示，預設 HTML；只切換外觀，不影響其他區塊。
 function SkillCards() {
   const [selectedId, setSelectedId] = useState("html");
 

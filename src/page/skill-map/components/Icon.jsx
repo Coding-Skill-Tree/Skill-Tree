@@ -6,6 +6,7 @@ const shapes = {
   badge: <> <circle cx="12" cy="9" r="6"></circle><path d="m8 14-2 7 6-3 6 3-2-7"></path> </>,
   user: <> <circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"></path> </>,
   flag: <> <path d="M5 21V3m0 2c5-4 8 4 14 0v10c-6 4-9-4-14 0"></path> </>,
+  fire: <path d="M12 3c1 5 5 6 7 10a7 7 0 1 1-14 0c0-3 2-6 5-8-1 4 1 5 2 5 2-3 1-5 0-7Zm0 11c-2 2-3 3-3 5a3 3 0 0 0 6 0c0-2-1-3-3-5Z" />,
   lock: <> <rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path> </>,
   html: <> <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"></path> </>,
   css: (

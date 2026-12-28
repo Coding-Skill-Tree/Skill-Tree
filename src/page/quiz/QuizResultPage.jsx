@@ -1,12 +1,10 @@
 import QuizAnswerList from "./components/QuizAnswerList.jsx";
 import "./QuizResultPage.css";
-import { Refresh } from "iconoir-react";
-import { ArrowRight } from "iconoir-react";
+import { Refresh, ArrowRight, Trophy, OpenBook, Map } from "iconoir-react";
 import { useState, useEffect } from "react";
 import { getQuizResult } from "../../services/quizzes.js";
 import { notifyMemberStateUpdated } from "../../services/memberStateEvents.js";
 import { useParams, useNavigate, useLocation } from "react-router";
-import SkillUnlockNotification from "../skill-map/components/SkillUnlockNotification.jsx";
 
 function isValidQuizResult(data, attemptId) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
@@ -119,21 +117,11 @@ function QuizResultPage() {
 
 function QuizResultContent({ attemptId }) {
   const navigate = useNavigate();
-  const { pathname, search, hash, state } = useLocation();
-  const notification = state?.newlyUnlockedSkills;
-  const [unlockedSkills, setUnlockedSkills] = useState(() =>
-    Array.isArray(notification) ? notification : [],
-  );
+  const { state } = useLocation();
   const [result, setResult] = useState(null);
   const [isLoading, setIsLoading] = useState(Boolean(attemptId));
   const [loadError, setLoadError] = useState(attemptId ? "" : "缺少測驗識別碼");
   const [retryCount, setRetryCount] = useState(0);
-
-  useEffect(() => {
-    if (notification) {
-      navigate({ pathname, search, hash }, { replace: true, state: null });
-    }
-  }, [notification, navigate, pathname, search, hash]);
 
   // ============= 建立 useEffect 與依賴陣列 =============
   useEffect(() => {
@@ -220,6 +208,20 @@ function QuizResultContent({ attemptId }) {
     navigate(`/learn/${encodeURIComponent(result.skillId)}`);
   }
 
+  function handleReturnToSkillMap() {
+    const unlockedSkills = state?.newlyUnlockedSkills;
+    if (result?.passed && Array.isArray(unlockedSkills) && unlockedSkills.length > 0) {
+      // Replace the result history entry so going back cannot replay this unlock.
+      navigate("/skillmap", {
+        replace: true,
+        state: { newlyUnlockedSkills: unlockedSkills },
+      });
+      return;
+    }
+
+    navigate("/skillmap");
+  }
+
   if (isLoading) {
     return (
       <section className="quiz-result-page">
@@ -253,7 +255,7 @@ function QuizResultContent({ attemptId }) {
             <button
               type="button"
               className="quiz-result-back-button"
-              onClick={() => navigate("/skillmap")}
+              onClick={handleReturnToSkillMap}
             >
               返回技能樹
               <ArrowRight />
@@ -268,6 +270,9 @@ function QuizResultContent({ attemptId }) {
   const totalQuestions = result.totalCount;
   const isPassed = result.passed;
   const canRetry = !isPassed;
+  const hasNewlyUnlockedSkills = Array.isArray(state?.newlyUnlockedSkills) && state.newlyUnlockedSkills.length > 0;
+  const accuracy = Math.round(correctCount / totalQuestions * 100);
+  const earnedXp = result.xpStatus === "completed" ? result.xpAmount : null;
   const xpMessage = result.xpStatus === "completed"
     ? "+" + result.xpAmount + " XP 已入帳"
     : result.xpStatus === "pending" || result.xpStatus === "processing"
@@ -281,26 +286,35 @@ function QuizResultContent({ attemptId }) {
   return (
     <section className="quiz-result-page">
       <div className="quiz-result-container">
+        <header className="quiz-result-top">
+          <div className="quiz-result-top-row">
+            <span className="quiz-result-skill">QUEST QUIZ · {result.skillId}</span>
+            <span>第 {totalQuestions} / {totalQuestions} 題</span>
+            <span className="quiz-result-top-correct">答對 {correctCount} 題</span>
+            <button type="button" className="quiz-result-review-button" onClick={handleRestart}><OpenBook />回顧教學</button>
+          </div>
+          <div className="quiz-result-progress" role="progressbar" aria-label="測驗完成進度" aria-valuenow={totalQuestions} aria-valuemin={0} aria-valuemax={totalQuestions} />
+        </header>
+        <div className={`quiz-result-summary ${isPassed ? "passed" : "failed"}`}>
         <div className={`quiz-result-icon ${isPassed ? "passed" : "failed"}`}>
-          ✧
+          <Trophy />
         </div>
-        <p className="quiz-result-response">
-          {isPassed ? "SKILL UNLOCKED" : "CHALLENGE FAILED"}
-        </p>
+        {isPassed && <div className="quiz-result-stars" aria-hidden="true">★★★</div>}
         <h2 className="quiz-result-title">
-          {isPassed ? "技能掌握，前進一步" : "挑戰未完成，再接再厲"}
+          {isPassed ? "試煉通過！" : "挑戰未通過"}
         </h2>
         <div className="quiz-result-description">
           <p>
-            你答對了{correctCount}/{totalQuestions}題。
-          </p>
-          <p>
-            {isPassed
-              ? "已達到測驗通過標準，繼續探索下一個技能。"
-              : "尚未達到通過標準，可以重新挑戰"}
+            {isPassed ? `恭喜完成 ${result.skillId}「${result.skillTitle}」試煉${hasNewlyUnlockedSkills ? "，已解鎖下一關！" : "！"}` : `已完成 ${result.skillId}「${result.skillTitle}」試煉。`}
           </p>
         </div>
+        <div className="quiz-result-stats">
+          <div><strong>{correctCount} / {totalQuestions}</strong><span>答對題數</span></div>
+          <div><strong>{accuracy}%</strong><span>正確率</span></div>
+          <div><strong>{earnedXp === null ? "—" : `+${earnedXp} XP`}</strong><span>獲得經驗</span></div>
+        </div>
         <p className="quiz-result-xpCount" role="status">{xpMessage}</p>
+        </div>
         <QuizAnswerList questions={result.questions} />
         <div className="quiz-result-change">
           {canRetry && (
@@ -316,19 +330,13 @@ function QuizResultContent({ attemptId }) {
           <button
             type="button"
             className="quiz-result-back-button"
-            onClick={() => navigate("/skillmap")}
+            onClick={handleReturnToSkillMap}
           >
-            返回技能樹
-            <ArrowRight />
+            返回學習地圖
+            <Map />
           </button>
         </div>
       </div>
-      {isPassed && unlockedSkills.length > 0 && (
-        <SkillUnlockNotification
-          nodes={unlockedSkills}
-          onClose={() => setUnlockedSkills([])}
-        />
-      )}
     </section>
   );
 }

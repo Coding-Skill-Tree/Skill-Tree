@@ -45,17 +45,18 @@
   transform: translateY(1px);
 }
 
-/* ---------- 樣式 ---------- */
 
-/* 主要：一個畫面通常只放一個 */
 .btn-primary {
+  border-width: 1px;
+  border-radius: 12px;
   background: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-bg);
 }
 
 .btn-primary:not(:disabled):hover {
-  filter: brightness(1.08);
+  background: #d2f69b;
+  border-color: #d2f69b;
 }
 
 /* 次要：外框 */
@@ -80,7 +81,6 @@
   background: var(--color-surface-raised);
 }
 
-/* 危險：停權、刪除等不可輕易復原的動作 */
 .btn-danger {
   background: var(--color-danger);
   border-color: var(--color-danger);
@@ -91,9 +91,6 @@
   filter: brightness(1.08);
 }
 
-/* ---------- 尺寸 ---------- */
-
-/* 小按鈕：字小一點，但高度仍維持 44px */
 .btn-small {
   padding: 6px 14px;
   font-size: 14px;
@@ -110,9 +107,6 @@
   width: 100%;
 }
 
-/* ---------- 停用 ----------
-   換成灰底＋虛線框＋禁止游標，不只靠顏色；
-   建議旁邊再加一行文字說明為什麼不能按 */
 .btn:disabled,
 .btn[aria-disabled="true"] {
   background: var(--color-surface-raised);

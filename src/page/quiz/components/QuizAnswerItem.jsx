@@ -1,21 +1,23 @@
-import { useState } from "react";
-import { CheckCircle, XmarkCircle } from "iconoir-react";
+import { CheckCircle, XmarkCircle, NavArrowDown } from "iconoir-react";
 
 function QuizAnswerItem({
   questionNumber,
   questionText,
+  codeSnippet,
   userAnswer,
   correctAnswer,
   isCorrect,
   explanation,
   options,
+  isOpen,
+  onToggle,
 }) {
-  const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="quiz-answer-item">
+    <div className={`quiz-answer-item ${isOpen ? "is-open" : ""}`}>
       <button
+        type="button"
         className="quiz-answer-header"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={onToggle}
         aria-expanded={isOpen}
       >
         {isCorrect ? (
@@ -25,16 +27,21 @@ function QuizAnswerItem({
         )}
         <span>第{questionNumber}題</span>
         <span>{questionText}</span>
-        <span>{isOpen ? "▲" : "▼"}</span>
+        <NavArrowDown className="quiz-answer-chevron" />
       </button>
 
       {isOpen && (
         <div className="quiz-answer-detail">
+          {codeSnippet?.trim() && (
+            <pre className="quiz-answer-code-snippet" aria-label="題目程式碼範例">
+              <code>{codeSnippet}</code>
+            </pre>
+          )}
           <p className="quiz-answer-question-explanation">
             整題解析：{explanation}
           </p>
           {options.map((option) => (
-            <div key={option.id} className="quiz-answer-option">
+            <div key={option.id} className={`quiz-answer-option ${option.id === correctAnswer ? "is-correct" : option.id === userAnswer ? "is-selected-wrong" : ""}`}>
               <div className="quiz-answer-option-header">
                 <span>
                   {option.id}. {option.text}
@@ -47,9 +54,7 @@ function QuizAnswerItem({
                 )}
               </div>
 
-              {option.id === userAnswer && (
-                <span className="quiz-option-selected">你的答案</span>
-              )}
+              {option.id === userAnswer && <span className="quiz-option-selected">你的答案</span>}
 
               <p className="quiz-answer-option-explanation">
                 解析：{option.explanation}

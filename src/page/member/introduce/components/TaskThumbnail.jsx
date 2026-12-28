@@ -1,35 +1,18 @@
-// 「闖關學習」卡片的示意圖：沿用 skill-map 頁任務面板的 class 與樣式（全部限定在 .skill-map-page 底下），
-// 內容是固定的示範資料，和左邊地圖卡的第一個節點對應。
-import "../../../skill-map/style/skill-map.css";
-import Icon from "../../../skill-map/components/Icon.jsx";
-
+// 「闖關學習」卡片的示意圖：一張任務卡（語言標籤、關卡編號、標題、說明、標籤），內容是固定的示範資料。
 function TaskThumbnail({ label }) {
   return (
-    <div className="skill-map-page task-thumbnail" role="img" aria-label={label}>
-      <div className="task-panel">
-        <header className="task-header">
-          <h2>
-            <Icon name="flag" />
-            學習任務
-          </h2>
-          <p className="task-node-id">J01</p>
-        </header>
-        <section className="task-content">
-          <Icon name="javascript" className="task-icon" />
-          <h3>認識 JavaScript</h3>
-          <p className="task-description">本節點的學習範圍：script、console.log、JS 執行方式。</p>
-          <ul className="task-tags">
-            <li>JavaScript</li>
-            <li>學習節點</li>
-            <li>可查看</li>
-          </ul>
-          <dl className="task-meta">
-            <div>
-              <dt>前置條件</dt>
-              <dd>無</dd>
-            </div>
-          </dl>
-        </section>
+    <div className="feature-thumbnail" role="img" aria-label={label}>
+      <div className="feature-thumbnail-card">
+        <p className="feature-thumbnail-row">
+          <span className="task-quest-badge">JS</span>
+          <span className="feature-thumbnail-label task-quest-id">QUEST J01</span>
+        </p>
+        <strong className="task-quest-title">認識 JavaScript</strong>
+        <p className="feature-thumbnail-text">本節重點學習變數宣告、型別與 console.log 執行方式。</p>
+        <p className="task-quest-tags">
+          <span className="tone-primary">let / const</span>
+          <span className="tone-info">+100 EXP</span>
+        </p>
       </div>
     </div>
   );

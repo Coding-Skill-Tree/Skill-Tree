@@ -8,7 +8,7 @@
 .profile-body {
   flex: 1;
   display: grid;
-  grid-template-columns: var(--sidebar-width, 224px) minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width, 260px) minmax(0, 1fr);
   align-items: start;
 }
 
@@ -27,35 +27,92 @@
   padding: 24px clamp(16px, 2vw, 30px) 40px;
 }
 
+/* 儀錶板的 Dashboard.css、ProfileInfo.css 也有 .profile-card（padding、height），所以這裡用 .profile-main > 提高權重並明確設定 padding、height。 */
 .profile-main > .profile-card {
   width: 100%;
-  max-width: 848px;
+  max-width: 740px;
+  height: auto;
   margin: 0 auto;
-}
-
-.profile-main .profile-card {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 6px 0 #070b08;
 }
 
-.profile-card {
+.profile-banner {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  min-height: 128px;
+  padding: 16px;
+  border-bottom: 2px solid var(--color-border);
+  background:
+    linear-gradient(to top, var(--color-surface), rgb(23 28 22 / 55%) 50%, rgb(23 28 22 / 10%)),
+    url("../../../assets/auth-forest.jpg") center 42% / cover no-repeat,
+    var(--color-bg);
+}
+
+.profile-banner-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  background: var(--color-primary);
+  box-shadow: 0 4px 0 #070b08;
+}
+
+.profile-banner-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.profile-banner-name {
+  min-width: 0;
+  margin: 0 0 6px;
+  overflow: hidden;
+  color: var(--color-text);
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 60%);
+}
+
+.profile-card-body {
   display: flex;
   flex-direction: column;
   gap: 24px;
   padding: 24px 16px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
 }
 
 .profile-section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .profile-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-primary);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -69,15 +126,22 @@
 
 
 @media (min-width: 640px) {
-  .profile-card {
-    gap: 28px;
-    padding: 32px 28px;
+  .profile-banner {
+    min-height: 144px;
+    padding: 20px 24px;
   }
-}
 
+  .profile-banner-avatar {
+    width: 80px;
+    height: 80px;
+  }
 
-@media (min-width: 1024px) {
-  .profile-card {
-    padding: 36px 40px;
+  .profile-banner-name {
+    font-size: 24px;
+  }
+
+  .profile-card-body {
+    gap: 28px;
+    padding: 28px 24px 32px;
   }
 }

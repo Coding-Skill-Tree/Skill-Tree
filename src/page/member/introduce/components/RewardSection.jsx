@@ -50,10 +50,16 @@ function RewardSection() {
             </div>
             <div className="reward-detail only-desktop">
               <h3>{level.title}</h3>
-              <ul className="reward-badges">
-                {level.badges.map((badge) => (
-                  <li key={badge.label} className={`tone-${badge.tone}`}>
-                    {badge.label}
+              <ul className="reward-achievements">
+                {level.achievements.map((item) => (
+                  <li key={item.name} className="reward-achievement">
+                    <span className="reward-achievement-icon" aria-hidden="true">
+                      {item.icon}
+                    </span>
+                    <div>
+                      <strong>{item.name}</strong>
+                      <p>{item.description}</p>
+                    </div>
                   </li>
                 ))}
               </ul>

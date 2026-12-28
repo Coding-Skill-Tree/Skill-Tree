@@ -17,8 +17,8 @@ V2.2 題庫包含 681 題、132 個節點，每節點至少五題；正式題目
 | 1 | GET /api/skills | 讀取節點目錄，包含 skillId、nodeType、學習項目和先修關係 |
 | 2 | GET /api/skills/{skillId}/quiz-availability | 以登入會員身分檢查節點先修和可用題數；不回題目或正解 |
 | 3 | POST /api/quizzes/attempts | 使用 Idempotency-Key 建立五題快照；建立時重新檢查題目與先修 |
-| 4 | GET /api/quizzes/attempts/{attemptId} | 讀取本人快照；尚未作答時不洩漏正解，已答題只回傳選擇與對錯 |
-| 5 | POST /api/quizzes/attempts/{attemptId}/answers | 驗證 attempt owner、題號和單一選項；使用伺服器快照判斷，提交後不可修改 |
+| 4 | GET /api/quizzes/attempts/{attemptId} | 讀取本人快照；尚未作答時不洩漏正解，已答題只回傳使用者選擇，不回傳正誤 |
+| 5 | POST /api/quizzes/attempts/{attemptId}/answers | 驗證 attempt owner、題號和單一選項；正式結算前可覆寫答案，不回傳正誤；結算後不可修改 |
 | 6 | POST /api/quizzes/attempts/{attemptId}/complete | 重新計分；通過時在同一交易寫永久完成紀錄、revision 和首通 XP Outbox |
 | 7 | GET /api/quizzes/attempts/{attemptId}/result | 僅供本人讀已完成測驗，回傳成績、正解、各選項解析和 XP 入帳狀態 |
 
@@ -55,3 +55,18 @@ XP worker 依測驗建立時保存的 catalog version 和 nodeType 發放 XP，�
 - npm run test:api 使用獨立測試資料庫通過 93/93；包含會員註冊與登入、技能目錄與進度版本、題目可用性、測驗作答與首通 XP、管理員題目流程、XP worker、migration 重跑與 forgot-password 不洩漏帳號資訊。
 - V2.2 題庫檔含 681 題，覆蓋 132 個節點，每節點至少五題；題目結構檢查包含三選一答案、正解索引、完整選項解析和詳解。其中 56 題來自兩份 HTML 單元草稿，另 625 題由節點規則產生。獨立領域審題尚未記錄，規則產生題仍須內容審查，不能以自動結構檢查代替人工審題。
 - 前台沿用既有地圖、儀表板和教學視窗版型；節點目錄、學習項目、解鎖條件、題庫可用數、XP、等級和完成進度由 API 提供。H01 會員測試完成 5/5 題後入帳 100 XP，並解鎖 H02。
+
+## 作答草稿與正式提交
+
+選取選項只顯示選取狀態，測驗期間不公布正誤。下一題／上一題會先保存尚未儲存的修改，保存失敗不切題；第五題的下一題按鈕改為提交測驗，確認全部最新答案已保存後才呼叫 complete。所有答案在 attempt completed 後才鎖定，正解及解析只透過結果 API 公布。
+
+QuizPage 的 sessionStorage 只保存 attemptId 對應的未儲存答案、其伺服器基準選擇及目前題號。恢復時先驗證本人 attempt，再與伺服器答案比較；已同步或基準不符的草稿會被丟棄，避免覆蓋較新的已存答案。保存成功即移除對應草稿，正式完成後清除整份草稿。只支援同分頁重新整理恢復，不承諾多分頁修改衝突合併；伺服器交易依實際儲存順序處理。
+
+API03 保留 POST 路徑與 request 欄位 ordinal、selectedChoices；answer response 僅包含 selectedChoices。API02 的 answer 同樣不含 isCorrect，answeredCount 表示已保存答案的題數而非連續鎖定進度。既有進行中 attempt 可繼續改答，已完成／取消的狀態限制不變。前後端須同步部署。
+
+本次作答流程驗收（2026-12-20）：
+
+- 前端 lint、build 通過；build 仍有既有的 bundle 大小提示。
+- 本機專用 skill_tree_quiz_test_20261220 資料庫完成 API 測試 112/112，含覆寫、答案隔離、60/80 分門檻、完成鎖定，以及既有解鎖與 XP 整合測試。
+- Playwright 使用 localhost:5174 前端、3001 API 與隔離測試會員，驗證前後切題、改答、未保存草稿重新整理恢復、過期草稿丟棄、保存成功清除草稿，以及中途／最後一題保存失敗均不結算。
+- 正常流程 H01 改答後 5/5 通過，結果頁公布五題正解與解析；H02 解鎖，實際 XP worker 入帳 100 XP，側欄為 Lv.2；歷史新增一筆，已完成 attempt 重開導向結果頁。

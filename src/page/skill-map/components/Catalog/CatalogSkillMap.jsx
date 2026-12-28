@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { getMemberProgress } from "../../../../services/progress.js";
 import { useMember } from "../../../shared-components/memberContext.js";
@@ -11,11 +11,20 @@ import {
 } from "../../lib/skillMapReturn.js";
 import CatalogNodeDetails from "./CatalogNodeDetails.jsx";
 import CatalogRouteGroup from "./CatalogRouteGroup.jsx";
+import CatalogSkillTree from "./CatalogSkillTree.jsx";
+import CatalogMobileSkillTree from "./CatalogMobileSkillTree.jsx";
 import Icon from "../Icon.jsx";
 import SkillHistoryModal from "../SkillHistoryModal.jsx";
 import SkillSelector from "../SkillSelector.jsx";
+import SkillUnlockNotification from "../SkillUnlockNotification.jsx";
 
 const PROGRESS_REQUEST_TIMEOUT_MS = 12000;
+const CAMPFIRE_QUOTES = [
+  "「不必一次點亮整片森林，今天只要先學會一個新標籤，營火就會為你亮著。」",
+  "「每個資深工程師，都曾經卡在第一個 CSS 置中任務里。喝口熱茶再試一次！」",
+  "「Console 裡的紅色錯誤訊息不是失敗，而是魔法書給你的線索。」",
+  "「把大魔王拆成小關卡，每次推進 100 EXP，很快就能滿級轉職。」",
+];
 
 function getCatalogProgress(nodes, completedSkillIds) {
   const total = nodes.length;
@@ -29,15 +38,24 @@ function getCatalogProgress(nodes, completedSkillIds) {
 
 function getCatalogCardSummary({ total, completed, percent }) {
   return {
-    summary: `${completed ?? "—"} / ${total} 節點 · ${percent ?? "—"}%`,
+    summary: `${completed ?? "—"} / ${total} 關卡 · ${percent ?? "—"}%`,
     summaryLabel:
-      completed === null ? `共 ${total} 個節點，學習進度尚未取得` : undefined,
+      completed === null ? `共 ${total} 個關卡，學習進度尚未取得` : undefined,
   };
 }
 
-export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCatalog }) {
+export default function CatalogSkillMap({
+  catalog,
+  nodes,
+  memberStats,
+  onRetryCatalog,
+}) {
   const navigate = useNavigate();
-  const { search } = useLocation();
+  const { pathname, search, hash, state } = useLocation();
+  const notification = state?.newlyUnlockedSkills;
+  const [unlockedSkills, setUnlockedSkills] = useState(() =>
+    Array.isArray(notification) ? notification : [],
+  );
   const { memberDataRevision, user } = useMember();
   const memberId = user?.userId;
   const { catalogVersion } = catalog;
@@ -46,6 +64,8 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
   );
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [view, setView] = useState("route");
+  const mapRef = useRef(null);
+  const taskPanelRef = useRef(null);
   const [progress, setProgress] = useState({ completedSkillIds: null });
   const [progressRequest, setProgressRequest] = useState(0);
   const [historyNode, setHistoryNode] = useState(null);
@@ -62,7 +82,13 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
   useEffect(() => {
     const controller = new AbortController();
     function settle(status, completedSkillIds = null) {
-      setProgress({ status, completedSkillIds, catalogVersion, memberDataRevision, progressRequest });
+      setProgress({
+        status,
+        completedSkillIds,
+        catalogVersion,
+        memberDataRevision,
+        progressRequest,
+      });
     }
     const timeoutId = window.setTimeout(() => {
       controller.abort();
@@ -72,7 +98,8 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
     getMemberProgress({ signal: controller.signal })
       .then((snapshot) => {
         if (controller.signal.aborted) return;
-        const { catalogVersion: snapshotVersion, completedSkillIds: ids } = snapshot ?? {};
+        const { catalogVersion: snapshotVersion, completedSkillIds: ids } =
+          snapshot ?? {};
         if (
           !["string", "number"].includes(typeof snapshotVersion) ||
           !Array.isArray(ids) ||
@@ -99,9 +126,20 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
   }, [catalogVersion, memberDataRevision, progressRequest]);
 
   const { completedSkillIds } = progress;
-  const progressStatus = progress.catalogVersion === catalogVersion &&
+  const progressStatus =
+    progress.catalogVersion === catalogVersion &&
     progress.memberDataRevision === memberDataRevision &&
-    progress.progressRequest === progressRequest ? progress.status : "loading";
+    progress.progressRequest === progressRequest
+      ? progress.status
+      : "loading";
+
+  useEffect(() => {
+    if (notification && progressStatus === "ready") {
+      // Consume the navigation payload before refresh or browser history can replay it.
+      navigate({ pathname, search, hash }, { replace: true, state: null });
+    }
+  }, [notification, progressStatus, navigate, pathname, search, hash]);
+
   const versionMismatch = progressStatus === "version-mismatch";
   const nodesById = new Map(nodes.map((node) => [node.skillId, node]));
   const selectedNode = nodesById.get(selectedId) ?? nodes[0];
@@ -141,17 +179,27 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
   );
   const visibleGroups = showAllSkills ? populatedGroups : [activeGroup];
   const visibleProgress = showAllSkills ? totalProgress : activeGroup.progress;
+  const showSkillTree = showAllSkills && view === "route";
   const categoryName = activeGroup.category.name;
   const mapTitle = showAllSkills ? "全部技能" : `${categoryName} 學習地圖`;
+  const mapDescription = showAllSkills
+    ? `${visibleGroups.length} 個分類 · ${visibleProgress.total} 個關卡`
+    : activeGroup.category.goal?.trim() ||
+      activeGroup.category.description?.trim() ||
+      `探索${categoryName}的學習內容。`;
   const mapIcon = showAllSkills
     ? "map"
     : (CATEGORY_ICONS[activeGroup.category.id] ?? "map");
+  const campfireQuote =
+    CAMPFIRE_QUOTES[
+      showAllSkills ? 0 : groups.indexOf(activeGroup) % CAMPFIRE_QUOTES.length
+    ];
 
   function selectCategory(categoryId) {
     if (categoryId === null) {
       if (!showAllSkills) {
         setShowAllSkills(true);
-        setView("list");
+        setView("route");
       }
       return;
     }
@@ -162,8 +210,26 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
     setView("route");
   }
 
+  function selectTreeNode(skillId) {
+    setSelectedId(skillId);
+    const map = mapRef.current;
+    const details = taskPanelRef.current;
+    if (map && details && details.getBoundingClientRect().top >= map.getBoundingClientRect().bottom) {
+      details.focus({ preventScroll: true });
+      details.scrollIntoView({ block: "start" });
+    }
+  }
+
   return (
     <>
+      <section className="catalog-hero" aria-labelledby="catalog-hero-title">
+        <div className="catalog-hero-content">
+          <h2 id="catalog-hero-title">
+            {showAllSkills ? mapTitle : categoryName}
+          </h2>
+          <p>{mapDescription}</p>
+        </div>
+      </section>
       {progressStatus === "loading" && (
         <p className="catalog-notice" role="status">
           技能進度載入中…
@@ -192,33 +258,30 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
         label="選擇學習技能分類"
         controls="catalog-map"
       />
-      <div className="learning-layout catalog-learning-layout">
+      <div className={`learning-layout catalog-learning-layout${showSkillTree ? " has-catalog-tree" : ""}`}>
         <section
           id="catalog-map"
           className="learning-map catalog-learning-map"
           aria-labelledby="catalog-map-title"
+          ref={mapRef}
         >
           <header className="map-header">
             <div className="map-intro">
               {!showAllSkills && (
                 <p>{categoryName.toUpperCase()} LEARNING MAP</p>
               )}
-              <h2 id="catalog-map-title">
+              <h2 id="catalog-map-title" tabIndex={-1}>
                 <Icon name={mapIcon} className="map-icon" />
                 {mapTitle}
               </h2>
-              {showAllSkills ? (
-                <p>
-                  {visibleGroups.length} 個分類 · {visibleProgress.total} 個節點
-                </p>
-              ) : (
-                <p>
-                  {activeGroup.category.goal?.trim() ||
-                    activeGroup.category.description?.trim() ||
-                    `探索${categoryName}的學習內容。`}
-                </p>
-              )}
+              <p>{mapDescription}</p>
+              {showSkillTree && <p className="catalog-tree-mobile-help">點選技能，查看關卡。</p>}
             </div>
+            {showSkillTree && (
+              <p className="catalog-tree-mobile-count">
+                {visibleProgress.completed ?? "—"} / {visibleProgress.total} 關卡
+              </p>
+            )}
             <dl className="map-stats">
               <div>
                 <dt>目前等級</dt>
@@ -229,7 +292,7 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
                 </dd>
               </div>
               <div>
-                <dt>已完成節點</dt>
+                <dt>已完成關卡</dt>
                 <dd>
                   {visibleProgress.completed ?? "—"} / {visibleProgress.total}
                 </dd>
@@ -289,47 +352,113 @@ export default function CatalogSkillMap({ catalog, nodes, memberStats, onRetryCa
               </div>
             </div>
           </div>
+          {showSkillTree && (
+            <div className="catalog-tree-legend" aria-label="路線圖例">
+              <span className="is-suggested">建議學習順序</span>
+              <span>路徑已解鎖</span>
+              <span className="is-locked">尚未解鎖</span>
+            </div>
+          )}
           <div
             key={showAllSkills ? "all" : `category:${activeGroup.category.id}`}
-            className={`map-viewport catalog-route-viewport${view === "list" ? " map-list" : ""}`}
+            className={`map-viewport catalog-route-viewport${view === "list" ? " map-list" : ""}${showSkillTree ? " catalog-tree-viewport" : ""}`}
             role="region"
-            aria-label={`${mapTitle}節點`}
+            aria-label={`${mapTitle}關卡`}
+            aria-describedby={showSkillTree ? "catalog-route-note" : undefined}
             tabIndex={0}
           >
-            <div className="skill-path catalog-route">
-              {visibleGroups.map((group) => (
-                <CatalogRouteGroup
-                  key={group.category.id}
-                  group={group}
-                  number={groups.indexOf(group) + 1}
+            {showSkillTree ? (
+              <>
+                <p className="catalog-tree-scroll-hint">左右捲動可查看完整分支。</p>
+                <CatalogSkillTree
+                  groups={visibleGroups}
                   selectedId={selectedNode.skillId}
-                  onSelectNode={setSelectedId}
+                  onSelectNode={selectTreeNode}
                   completedSkillIds={completedSkillIds}
                 />
-              ))}
-            </div>
+                <CatalogMobileSkillTree
+                  groups={visibleGroups}
+                  activeCategoryId={activeGroup.category.id}
+                  onSelectCategory={(categoryId) => {
+                    selectCategory(categoryId);
+                    window.requestAnimationFrame(() => mapRef.current?.querySelector("h2")?.focus());
+                  }}
+                />
+              </>
+            ) : (
+              <div className="skill-path catalog-route">
+                {visibleGroups.map((group) => (
+                  <CatalogRouteGroup
+                    key={group.category.id}
+                    group={group}
+                    number={groups.indexOf(group) + 1}
+                    showCategoryLabel={!showAllSkills}
+                    selectedId={selectedNode.skillId}
+                    onSelectNode={setSelectedId}
+                    completedSkillIds={completedSkillIds}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-          <p className="catalog-map-footer">
-            節點位置與先修連線來自正式技能目錄。
+          <p id="catalog-route-note" className="catalog-map-footer">
+            {showSkillTree
+              ? "箭頭表示建議學習順序。各分類都可從第一關獨立開始。"
+              : "關卡位置與先修連線來自正式技能目錄。"}
           </p>
+          <div className="catalog-map-progress">
+            <label htmlFor="catalog-map-progress">學習進度</label>
+            <progress
+              id="catalog-map-progress"
+              max={100}
+              value={visibleProgress.percent ?? undefined}
+            />
+            <span>
+              {visibleProgress.completed ?? "—"} / {visibleProgress.total} 關卡
+              ({visibleProgress.percent ?? "—"}%)
+            </span>
+          </div>
         </section>
-        <CatalogNodeDetails
-          node={selectedNode}
-          nodesById={nodesById}
-          completedSkillIds={completedSkillIds}
-          onStartLearning={() => {
-            rememberSkillMapReturn(memberId, selectedNode.skillId);
-            navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`);
-          }}
-          onShowHistory={() => setHistoryNode(selectedNode)}
-        />
+        <div className="catalog-task-column" ref={taskPanelRef} tabIndex={showSkillTree ? -1 : undefined}>
+          <CatalogNodeDetails
+            node={selectedNode}
+            nodesById={nodesById}
+            completedSkillIds={completedSkillIds}
+            onStartLearning={() => {
+              rememberSkillMapReturn(memberId, selectedNode.skillId);
+              navigate(`/learn/${encodeURIComponent(selectedNode.skillId)}`);
+            }}
+            onShowHistory={() => setHistoryNode({
+              ...selectedNode,
+              unit: activeGroup.category.units?.find((unit) => unit.id === selectedNode.unitId),
+            })}
+          />
+          <section
+            className="catalog-daily-tip"
+            aria-labelledby="catalog-daily-tip-title"
+          >
+            <header>
+              <h2 id="catalog-daily-tip-title">DAILY TIP</h2>
+              <Icon name="fire" />
+            </header>
+            <p>{campfireQuote}</p>
+          </section>
+        </div>
       </div>
       {historyNode && (
         <SkillHistoryModal
           key={historyNode.skillId}
           skillId={historyNode.skillId}
           skillTitle={historyNode.title}
+          categoryName={historyNode.categoryName}
+          unit={historyNode.unit}
           onClose={() => setHistoryNode(null)}
+        />
+      )}
+      {completedSkillIds !== null && unlockedSkills.length > 0 && (
+        <SkillUnlockNotification
+          nodes={unlockedSkills}
+          onClose={() => setUnlockedSkills([])}
         />
       )}
     </>

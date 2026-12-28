@@ -74,6 +74,26 @@
 @keyframes sut-halo { 0% { transform: scale(.63); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1.05); opacity: 1; } }
 @keyframes sut-spark { 0% { opacity: 0; transform: translateY(9px) scale(.5); } 60% { opacity: 1; } 100% { opacity: .86; transform: translateY(0) scale(1); } }
 
+@media (min-width: 601px) {
+  .sut-card { width: min(100%, 480px); padding: 26px 30px 28px; border-radius: 24px; }
+  .sut-close { top: 18px; right: 18px; width: 36px; height: 36px; }
+  .sut-eyebrow { font-size: 11px; }
+  .sut-visual { height: 160px; }
+  .sut-halo { width: 152px; height: 152px; }
+  .sut-icon-frame { width: 104px; height: 104px; border-radius: 28px; }
+  .sut-icon-content { width: 46px; height: 46px; }
+  .sut-spark-1 { top: 21px; left: calc(50% - 92px); }
+  .sut-spark-2 { top: 29px; right: calc(50% - 97px); }
+  .sut-spark-3 { bottom: 26px; left: calc(50% - 83px); }
+  .sut-spark-4 { bottom: 24px; right: calc(50% - 86px); }
+  .sut-title { font-size: 27px; }
+  .sut-subtitle { font-size: 14px; margin-bottom: 24px; }
+  .sut-skill-block { padding: 16px 18px 18px; }
+  .sut-skill-name { font-size: 19px; }
+  .sut-description { font-size: 13px; }
+  .sut-hint { margin-top: 18px; font-size: 12px; }
+}
+
 @media (max-width: 600px) {
   .sut-layer { align-items: center; justify-content: center; padding: 12px max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)); }
   .sut-card { width: 100%; max-width: 410px; max-height: calc(100dvh - 24px); padding: 18px 18px 19px; border-radius: 18px; animation-name: sut-enter-mobile; }

@@ -4,9 +4,9 @@ import Icon from "./Icons.jsx";
 import MapThumbnail from "./MapThumbnail.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 import TaskThumbnail from "./TaskThumbnail.jsx";
+import GrowthThumbnail from "./GrowthThumbnail.jsx";
 
-// 有 art 的卡片沿用 skill-map 頁的畫面當示意圖
-const THUMBNAILS = { skillMap: MapThumbnail, task: TaskThumbnail };
+const THUMBNAILS = { skillMap: MapThumbnail, task: TaskThumbnail, growth: GrowthThumbnail };
 
 function FeatureSection() {
   return (

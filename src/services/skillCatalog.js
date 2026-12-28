@@ -130,6 +130,7 @@ export async function getSkillNode(skillId, options = {}) {
   return {
     ...skill,
     categoryName: category.name,
+    unit: category.units?.find((unit) => unit.id === skill.unitId),
     learningItems: Array.isArray(skill.learningItems)
       ? skill.learningItems.filter((value) => typeof value === "string")
       : [],

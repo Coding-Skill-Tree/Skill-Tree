@@ -6,8 +6,15 @@
   margin: 0;
   padding: 16px;
   background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border);
   border-radius: 12px;
+}
+
+/* 每一列下方一條分隔線，最後一列不加 */
+.basic-info > .basic-info-item:not(:last-child),
+.basic-info-readonly > .basic-info-item:not(:last-child) {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .basic-info-item {
@@ -29,25 +36,8 @@
   font-weight: 600;
 }
 
-/* Email 可能很長：允許在任何位置換行，避免撐出水平捲軸 */
 .basic-info-email {
   overflow-wrap: anywhere;
-}
-
-.basic-info-avatar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.basic-info-avatar-image {
-  display: block;
-  flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
-  border: 2px solid var(--color-border);
-  border-radius: 8px;
-  image-rendering: pixelated;
 }
 
 /* 區塊標題列：「基本資料」＋編輯按鈕 */
@@ -59,19 +49,39 @@
   gap: 8px 12px;
 }
 
-/* ---------- 編輯狀態 ---------- */
+.basic-info-title-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.basic-info-edit {
+  gap: 6px;
+  border-width: 2px;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #070b08;
+}
+
+.basic-info-edit:not(:disabled):active {
+  box-shadow: 0 2px 0 #070b08;
+}
+
+.basic-info-edit-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
 .basic-info-form {
   gap: 24px;
 }
 
-/* 卡片內較窄（約 640px 寬時每格只剩 72px），角色圖縮到不超出格子 */
 .basic-info-form .avatar-option-image {
   width: min(64px, 100%);
   height: auto;
   aspect-ratio: 1;
 }
 
-/* 編輯時的 Email、加入日期（唯讀），和檢視狀態同樣的排法 */
 .basic-info-readonly {
   display: flex;
   flex-direction: column;
