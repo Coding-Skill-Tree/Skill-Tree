@@ -3,6 +3,7 @@
   "name": "skill-tree-production-api",
   "account_id": "7a338122bf7e8d95e1b4d7d7cfa98aef",
   "workers_dev": true,
+  "preview_urls": true,
   "main": "deploy/cloudflare-worker.js",
   "compatibility_date": "2026-12-16",
   "compatibility_flags": ["nodejs_compat"],
@@ -13,7 +14,9 @@
     "SESSION_COOKIE_SECURE": "true",
     "TRUST_PROXY_HOPS": "1",
         "GOOGLE_CLIENT_ID": "35977986230-ea9kcr6g3pjq1i3m584a8paq50pu38lb.apps.googleusercontent.com",
-    "EMAIL_DELIVERY_MODE": "disabled"
+    "EMAIL_DELIVERY_MODE": "disabled",
+    "EMAIL_FROM": "Skill Tree <noreply@skill-tree.cc>",
+    "PUBLIC_APP_URL": "https://skill-tree.cc"
   },
   "hyperdrive": [
     {
@@ -33,6 +36,9 @@
       "head_sampling_rate": 1,
       "invocation_logs": true,
       "persist": true
+    },
+    "issues": {
+      "enabled": false
     }
   },
   "routes": [
