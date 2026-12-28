@@ -6,6 +6,10 @@ import { getQuizResult } from "../../services/quizzes.js";
 import { notifyMemberStateUpdated } from "../../services/memberStateEvents.js";
 import { useParams, useNavigate, useLocation } from "react-router";
 
+const XP_STATUS_INITIAL_POLL_DELAY_MS = 1500;
+const XP_STATUS_POLL_INTERVAL_MS = 5000;
+const XP_STATUS_POLL_WINDOW_MS = 90_000;
+
 function isValidQuizResult(data, attemptId) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return false;
@@ -166,9 +170,8 @@ function QuizResultContent({ attemptId }) {
     }
     let ignore = false;
     let timer;
-    let checks = 0;
+    const startedAt = Date.now();
     async function refreshXpStatus() {
-      checks += 1;
       try {
         const data = await getQuizResult(attemptId);
         if (ignore) return;
@@ -177,14 +180,19 @@ function QuizResultContent({ attemptId }) {
         if (data.xpStatus === "completed") {
           notifyMemberStateUpdated();
         }
-        if (["pending", "processing"].includes(data.xpStatus) && checks < 8) {
-          timer = setTimeout(refreshXpStatus, 1500);
+        if (
+          ["pending", "processing"].includes(data.xpStatus)
+          && Date.now() - startedAt < XP_STATUS_POLL_WINDOW_MS
+        ) {
+          timer = setTimeout(refreshXpStatus, XP_STATUS_POLL_INTERVAL_MS);
         }
       } catch {
-        if (!ignore && checks < 8) timer = setTimeout(refreshXpStatus, 1500);
+        if (!ignore && Date.now() - startedAt < XP_STATUS_POLL_WINDOW_MS) {
+          timer = setTimeout(refreshXpStatus, XP_STATUS_POLL_INTERVAL_MS);
+        }
       }
     }
-    timer = setTimeout(refreshXpStatus, 1500);
+    timer = setTimeout(refreshXpStatus, XP_STATUS_INITIAL_POLL_DELAY_MS);
     return () => {
       ignore = true;
       clearTimeout(timer);
