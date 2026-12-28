@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { getRequestRuntime } from "../lib/request-runtime.js";
 
 const smtpKeys = ["SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM"];
 let transporter;
@@ -12,15 +13,21 @@ function smtpValues() {
   );
 }
 
-export function validateEmailRuntime() {
+export function validateEmailRuntime({ hasEmailBinding = false, allowEmailDisabled = false } = {}) {
   const values = smtpValues();
   const configuredCount = smtpKeys.filter((key) => values[key]).length;
+  const hasResendKey = Boolean((process.env.RESEND_API_KEY || "").trim());
+  const hasEmailProvider = hasEmailBinding || hasResendKey || configuredCount === smtpKeys.length;
   const production = process.env.NODE_ENV === "production";
+  const emailDisabled = allowEmailDisabled;
   if (configuredCount > 0 && configuredCount < smtpKeys.length) {
     throw new Error(`SMTP 設定不完整，需提供：${smtpKeys.join(", ")}`);
   }
-  if (production && configuredCount !== smtpKeys.length) {
-    throw new Error(`正式環境必須設定 SMTP：${smtpKeys.join(", ")}`);
+  if (production && !hasEmailProvider && !emailDisabled) {
+    throw new Error("正式環境必須設定 Cloudflare Email、RESEND_API_KEY 或完整 SMTP 設定");
+  }
+  if (production && hasEmailProvider && !emailDisabled && !(process.env.EMAIL_FROM?.trim() || values.SMTP_FROM)) {
+    throw new Error("正式環境啟用 Email 傳送時必須設定 EMAIL_FROM 或 SMTP_FROM");
   }
 
   const publicAppUrl = process.env.PUBLIC_APP_URL || "http://localhost:5173";
@@ -58,35 +65,80 @@ function getTransporter() {
   return transporter;
 }
 
+async function deliverEmail(message) {
+  const runtime = getRequestRuntime();
+  const sender = process.env.EMAIL_FROM?.trim() || smtpValues().SMTP_FROM;
+  const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
+  const emailBinding = runtime?.email;
+  if (runtime?.emailDisabled) {
+    throw new Error("Email delivery is disabled for this staging environment.");
+  }
+
+  if (emailBinding?.send) {
+    if (!sender) throw new Error("EMAIL_FROM is required when Cloudflare Email Sending is enabled.");
+    await emailBinding.send({ from: sender, ...message });
+    return;
+  }
+
+  if (resendApiKey) {
+    if (!sender) throw new Error("EMAIL_FROM is required when Resend delivery is enabled.");
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ...message, from: sender, to: [message.to] }),
+    });
+    if (!response.ok) throw new Error(`Resend email delivery failed (${response.status}).`);
+    return;
+  }
+
+  const { SMTP_HOST, SMTP_FROM } = smtpValues();
+  if (!SMTP_HOST && process.env.NODE_ENV !== "production") return;
+  await getTransporter().sendMail({ from: SMTP_FROM, ...message });
+}
+
 export async function sendWelcomeEmail({ to }) {
   const subject = "歡迎加入 Skill Tree";
+  const publicAppUrl = process.env.PUBLIC_APP_URL || "http://localhost:5173";
   const text = `嗨！
 
 你的 Skill Tree 帳號已建立，歡迎開始探索技能樹。
-前往網站：https://skill-tree.cc
+前往網站：${publicAppUrl}
 
 Skill Tree 團隊`;
-  const { SMTP_HOST, SMTP_FROM } = smtpValues();
 
-  if (!SMTP_HOST && process.env.NODE_ENV !== "production") {
+  if (!smtpValues().SMTP_HOST && !process.env.RESEND_API_KEY && process.env.NODE_ENV !== "production" && !getRequestRuntime()?.email) {
     console.info("[DEV EMAIL]", JSON.stringify({ to, subject, text }));
     return;
   }
 
-  await getTransporter().sendMail({ from: SMTP_FROM, to, subject, text });
+  await deliverEmail({ to, subject, text });
+}
+
+export async function sendAdminInviteEmail({ to, inviteUrl, role }) {
+  const roleLabel = role === 'writer' ? '題庫作家' : '會員管理員';
+  const subject = 'Skill Tree 後台管理邀請';
+  const text = `你收到 Skill Tree 後台邀請，角色為「${roleLabel}」。\n\n請在 72 小時內開啟以下連結，設定你的管理員帳號和密碼：\n${inviteUrl}\n\n如果你沒有預期收到這封信，請忽略即可。`;
+
+  if (!smtpValues().SMTP_HOST && !process.env.RESEND_API_KEY && process.env.NODE_ENV !== 'production' && !getRequestRuntime()?.email) {
+    console.info('[DEV EMAIL]', JSON.stringify({ to, subject, text }));
+    return;
+  }
+
+  await deliverEmail({ to, subject, text });
 }
 
 export async function sendPasswordResetCodeEmail({ to, code }) {
   const resetUrl = new URL(
     "/reset-password",
-    process.env.PUBLIC_APP_URL ||
-      "https://31636a5e.skill-tree-staging.pages.dev",
+    process.env.PUBLIC_APP_URL || "http://localhost:5173",
   );
   const subject = "Skill Tree 密碼重設驗證碼";
   const text = `你的密碼重設驗證碼是：${code}\n請在 10 分鐘內前往以下頁面，輸入註冊 Email、驗證碼並設定新密碼：\n${resetUrl.toString()}\n若你沒有提出申請，請忽略此信。`;
-  const { SMTP_HOST, SMTP_FROM } = smtpValues();
 
-  if (!SMTP_HOST && process.env.NODE_ENV !== "production") {
+  if (!smtpValues().SMTP_HOST && !process.env.RESEND_API_KEY && process.env.NODE_ENV !== "production" && !getRequestRuntime()?.email) {
     console.info(
       "[DEV EMAIL]",
       JSON.stringify({ to, subject, code, resetUrl: resetUrl.toString() }),
@@ -94,5 +146,5 @@ export async function sendPasswordResetCodeEmail({ to, code }) {
     return;
   }
 
-  await getTransporter().sendMail({ from: SMTP_FROM, to, subject, text });
+  await deliverEmail({ to, subject, text });
 }

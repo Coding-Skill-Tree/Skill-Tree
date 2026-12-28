@@ -1,0 +1,30 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "skill-tree-production-api",
+  "account_id": "7a338122bf7e8d95e1b4d7d7cfa98aef",
+  "main": "deploy/cloudflare-worker.js",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "NODE_ENV": "production",
+    "APP_ORIGINS": "https://skill-tree.cc,https://skill-tree-production.pages.dev",
+    "DATABASE_SSL": "true",
+    "SESSION_COOKIE_SECURE": "true",
+    "TRUST_PROXY_HOPS": "1",
+    "PUBLIC_APP_URL": "https://skill-tree.cc",
+    "EMAIL_DELIVERY_MODE": "disabled"
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "REPLACE_WITH_PRODUCTION_RUNTIME_HYPERDRIVE_ID"
+    },
+    {
+      "binding": "XP_HYPERDRIVE",
+      "id": "REPLACE_WITH_PRODUCTION_XP_HYPERDRIVE_ID"
+    }
+  ],
+  "triggers": {
+    "crons": ["* * * * *"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "skill-tree-production",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-16",
+  "vars": {
+    "SKILL_TREE_API_URL": "https://skill-tree-production-api.zxc555432.workers.dev"
+  }
+}
