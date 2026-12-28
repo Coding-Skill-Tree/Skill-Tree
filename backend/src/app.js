@@ -19,7 +19,11 @@ import { skillsRouter } from './routes/skills.js';
 import { quizzesRouter } from './routes/quizzes.js';
 import { devWorkbenchRouter } from './routes/dev-workbench.js';
 
-const openApiDocument = JSON.parse(readFileSync(new URL('../openapi.json', import.meta.url), 'utf8'));
+let openApiDocument;
+function getOpenApiDocument() {
+  openApiDocument ??= JSON.parse(readFileSync(new URL('../openapi.json', import.meta.url), 'utf8'));
+  return openApiDocument;
+}
 const apiDocsDirectory = fileURLToPath(new URL('../docs-ui', import.meta.url));
 const swaggerPageDirectory = fileURLToPath(new URL('../swagger-ui', import.meta.url));
 const require = createRequire(import.meta.url);
@@ -45,7 +49,7 @@ export function createApp() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
-    app.get('/api/openapi.json', (_request, response) => response.json(openApiDocument));
+    app.get('/api/openapi.json', (_request, response) => response.json(getOpenApiDocument()));
     app.use('/api/docs', express.static(apiDocsDirectory, { index: 'index.html' }));
     const swaggerAssetsDirectory = require('swagger-ui-dist').getAbsoluteFSPath();
     app.get('/api/swagger', (_request, response) => response.sendFile('index.html', { root: swaggerPageDirectory }));

@@ -25,6 +25,16 @@
       "id": "6fac8794eda94ff7bab6b02537861ccc"
     }
   ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    }
+  },
   "routes": [
     {
       "pattern": "skill-tree.cc/api/*",
