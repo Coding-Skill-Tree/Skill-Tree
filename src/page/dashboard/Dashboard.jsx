@@ -103,14 +103,13 @@ function MemberDashboard({ onUnauthorized }) {
         onCloseMobileNav={closeMobileNav}
       />
       <div className="dashboard-layout">
-        <div className="dashboard-page-header">
-          <PageHeader
-            title="學習儀錶板"
-            avatarSrc={member.avatar?.image ?? null}
-            onOpenMobileNav={openMobileNav}
-            mobileNavToggleRef={mobileNavToggleRef}
-          />
-        </div>
+        <PageHeader
+          title="學習儀錶板"
+          eyebrow="QUEST DASHBOARD"
+          avatarSrc={member.avatar?.image ?? null}
+          onOpenMobileNav={openMobileNav}
+          mobileNavToggleRef={mobileNavToggleRef}
+        />
         <main className="dashboard-main">
           <section className="dashboard-xp" aria-label="經驗值">
             <XpOverview

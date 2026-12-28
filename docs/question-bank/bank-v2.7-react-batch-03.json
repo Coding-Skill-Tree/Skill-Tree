@@ -1,0 +1,397 @@
+{
+  "category": "React",
+  "batch": "R07-R09",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R07-Q006",
+      "skillId": "R07",
+      "difficulty": "beginner",
+      "questionType": "陣列轉 JSX",
+      "prompt": "items 有兩個文字項目，要各自產生 li。哪種寫法會把 map 回傳的 JSX 清單放在 ul 中？",
+      "codeSnippet": "const items = [\"HTML\", \"CSS\"];",
+      "choices": [
+        "<ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>",
+        "<ul>{items.forEach((item) => <li>{item}</li>)}</ul>",
+        "<ul>{items.filter((item) => <li>{item}</li>)}</ul>"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。map 將每項轉成 li，並以此清單中的唯一文字值作穩定 key。",
+        "forEach 回傳 undefined，不會把 callback 產生的元素集合交回 JSX。",
+        "filter 預期 callback 回傳條件布林值，不是用來轉換項目。"
+      ],
+      "explanation": "用 map 將每個 item 轉成 li 元素，並提供穩定唯一的 key，再把新陣列放入 ul。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R07-Q007",
+      "skillId": "R07",
+      "difficulty": "beginner",
+      "questionType": "key 唯一性",
+      "prompt": "後端清單每筆任務都有唯一 id。map 呈現時應用什麼作為 key？",
+      "codeSnippet": "tasks.map((task) => <TaskRow task={task} />)",
+      "choices": [
+        "task.title 的第一個字元",
+        "task.id",
+        "Math.random()"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "標題首字可能重複，不能可靠識別任務。",
+        "正確。穩定且唯一的 id 可協助 React 比對清單項目。",
+        "每次 render 都產生新 key，會令 React 將項目視為全新元素。"
+      ],
+      "explanation": "key 在同層清單項目間需穩定且唯一。資料 id 通常是合適選擇，避免使用 render 時新產生的隨機值。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R07-Q008",
+      "skillId": "R07",
+      "difficulty": "beginner",
+      "questionType": "key 警告原因",
+      "prompt": "開發工具出現 Each child in a list should have a unique key。最直接的修正是什麼？",
+      "codeSnippet": "items.map((item) => <li>{item.name}</li>)",
+      "choices": [
+        "為每個同層回傳的 li 提供穩定唯一 key。",
+        "把 map 改成 forEach，但保留原 JSX。",
+        "在 ul 上加 key，讓所有子項共用它。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。key 應加在 map 回傳的每個同層元素上。",
+        "forEach 不會回傳 JSX 清單，反而無法呈現項目。",
+        "父層 ul 的 key 不能取代每個子項目的 key。"
+      ],
+      "explanation": "React 需要清單中每個同層項目的 key 來追蹤插入、刪除和排序。將 key 放在 map 回傳的最外層元素。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R07-Q009",
+      "skillId": "R07",
+      "difficulty": "intermediate",
+      "questionType": "避免索引 key",
+      "prompt": "可排序的待辦清單使用 index 作 key。使用者完成一項後清單會重新排序。可能的風險是什麼？",
+      "codeSnippet": "items.map((item, index) => <TaskRow key={index} task={item} />)",
+      "choices": [
+        "React 可能把原本屬於另一筆任務的元件狀態保留到新位置，應優先用穩定資料 id。",
+        "index 會讓陣列本身被排序，因此資料一定損壞。",
+        "key 是給 CSS 使用，與 React 比對清單無關。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。位置索引變化時，key 不再代表同一筆資料，可能錯誤重用元件狀態。",
+        "index key 不會主動排序或修改原陣列。",
+        "key 用於 React 協調清單元素，不是 CSS 選擇器。"
+      ],
+      "explanation": "排序或刪除會改變後續項目的 index。穩定 id 能代表同一筆任務，讓 React 正確匹配元件。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R07-Q010",
+      "skillId": "R07",
+      "difficulty": "intermediate",
+      "questionType": "空清單和 key",
+      "prompt": "API 可能回傳空陣列。以下哪段可正確呈現空狀態與有資料時的清單？",
+      "codeSnippet": "function TaskList({ tasks }) {\n  const rows = tasks.map((task) => <li key={task.id}>{task.title}</li>);\n  return (\n    /* choose the expression below */\n  );\n}",
+      "choices": [
+        "tasks.length === 0 ? <p>目前沒有任務</p> : <ul>{rows}</ul>",
+        "tasks.map((task) => <li key={task.id}>{task.title}</li>) || <p>目前沒有任務</p>",
+        "tasks.length && <ul>{rows}</ul>"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。明確判斷長度，空陣列顯示訊息，否則顯示清單。",
+        "空陣列仍是 truthy，map 會得到空陣列，不會使用右側 fallback。",
+        "長度為 0 時，JSX 可能顯示數字 0，而且不提供空狀態文案。"
+      ],
+      "explanation": "明確檢查 tasks.length 可分清空集合與有資料狀態，並提供適當的使用者回饋。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R08-Q006",
+      "skillId": "R08",
+      "difficulty": "beginner",
+      "questionType": "事件屬性大小寫",
+      "prompt": "React 按鈕被點擊時要呼叫 handleSave。哪段 JSX 正確？",
+      "codeSnippet": "function handleSave() {}",
+      "choices": [
+        "<button onclick={handleSave}>儲存</button>",
+        "<button onClick={handleSave}>儲存</button>",
+        "<button onClick=\"handleSave()\">儲存</button>"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "React 事件 prop 使用 camelCase onClick，不是原生字串屬性寫法。",
+        "正確。傳入函式參照，使用者點擊時 React 呼叫函式。",
+        "React 事件 prop 要傳函式，不是字串。"
+      ],
+      "explanation": "React 使用 onClick 等 camelCase 事件 prop，值是函式參照。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R08-Q007",
+      "skillId": "R08",
+      "difficulty": "beginner",
+      "questionType": "不提前呼叫",
+      "prompt": "按鈕 render 時 handleDelete 不應立即執行，點擊時才執行。正確的 handler 寫法是？",
+      "codeSnippet": "const item = { id: \"task-17\" };\nfunction handleDelete(id) { /* send id to parent */ }",
+      "choices": [
+        "<button onClick={handleDelete(item.id)}>刪除</button>",
+        "<button onClick={() => handleDelete(item.id)}>刪除</button>",
+        "<button onClick={handleDelete}>刪除</button>"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "此寫法會在 render 時呼叫 handleDelete，並把回傳值當 handler。",
+        "正確。箭頭函式會等事件發生時才呼叫 handleDelete，並傳入 id。",
+        "若函式需要 item.id 作參數，直接傳函式參照不會提供該 id。"
+      ],
+      "explanation": "以箭頭函式建立事件處理函式，讓 handleDelete 在 click 時執行並收到 item.id。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R08-Q008",
+      "skillId": "R08",
+      "difficulty": "beginner",
+      "questionType": "事件傳遞資料",
+      "prompt": "清單中每個按鈕要回報自己對應的商品 id 給父元件。哪種做法恰當？",
+      "codeSnippet": "function ProductRow({ product, onRemove }) {",
+      "choices": [
+        "return <button onClick={() => onRemove(product.id)}>移除</button>;",
+        "return <button onClick={onRemove()}>移除</button>;",
+        "return <button onClick={product.id}>移除</button>;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。click 時呼叫傳入的 callback，並以目前 product.id 作參數。",
+        "這會在 render 時立即執行 onRemove，沒有等待 click。",
+        "事件 prop 需要函式，id 值不是事件處理函式。"
+      ],
+      "explanation": "子元件用 callback prop 回報事件，將自己的商品 id 傳給父層處理。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R08-Q009",
+      "skillId": "R08",
+      "difficulty": "intermediate",
+      "questionType": "不要在 render 觸發副作用",
+      "prompt": "頁面 render 時 API 立刻被呼叫多次，發現程式寫成 onClick 等於 save()。為何會發生？",
+      "codeSnippet": "function sendRequest() {}\nfunction SaveButton() {\n  function save() { sendRequest(); }\n  return <button onClick={save()}>儲存</button>;\n}",
+      "choices": [
+        "JSX render 每次求值 save()，所以呼叫會在 render 階段執行；改傳函式或 callback。",
+        "onClick 屬性會忽略小括號，仍會等點擊才執行。",
+        "React 會把小括號自動轉成事件監聽器。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。小括號會立即執行函式，可能在每次 render 都送出請求。",
+        "小括號已在 JavaScript 求值時執行，不會被忽略。",
+        "React 不會把執行結果自動還原成函式。"
+      ],
+      "explanation": "onClick 應收到函式參照。save() 會立即執行並把回傳值交給 onClick，可能每次 render 都產生副作用。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R08-Q010",
+      "skillId": "R08",
+      "difficulty": "intermediate",
+      "questionType": "表單按鈕型別",
+      "prompt": "表單中有一個只切換說明面板的按鈕，不應觸發表單提交。應明確設定什麼？",
+      "codeSnippet": "function HelpForm() {\n  function toggleHelp() { /* toggle help panel */ }\n  return <form><button onClick={toggleHelp}>說明</button></form>;\n}",
+      "choices": [
+        "type=\"button\"",
+        "type=\"submit\"",
+        "onClick=\"false\""
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。表單內 button 預設可能是 submit，type button 可避免送出表單。",
+        "submit 會觸發表單提交，不符合只切換面板的目的。",
+        "字串事件值不是 React handler，也不能改變按鈕預設型別。"
+      ],
+      "explanation": "在 form 中使用非提交用途的 button 時，設定 type=\"button\"，避免按鈕預設提交表單。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R09-Q006",
+      "skillId": "R09",
+      "difficulty": "beginner",
+      "questionType": "useState setter",
+      "prompt": "按下按鈕後 React 會怎樣處理 count？",
+      "codeSnippet": "function Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count + 1)}>增加 {count}</button>;\n}",
+      "choices": [
+        "點擊會排程 count 加一，接著 React 以新 state 重新 render 按鈕。",
+        "setCount 會直接改寫目前函式中的 count 變數。",
+        "useState 只能在 class component 使用。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。按鈕 handler 呼叫 setter 後，React 會以更新後的 count 重新 render。",
+        "目前 render 中的 count 是該次 render 的快照，不會被 setter 改寫。",
+        "useState 是函式元件使用的 Hook。"
+      ],
+      "explanation": "按鈕點擊時呼叫 setCount，排程將 count 更新為目前值加一。下一次 render 會用新 count 更新按鈕文字。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R09-Q007",
+      "skillId": "R09",
+      "difficulty": "beginner",
+      "questionType": "當前快照",
+      "prompt": "以下事件 handler 呼叫 setCount 後，該次 handler 中 console.log(count) 會讀到什麼？",
+      "codeSnippet": "function Counter() {\n  const [count, setCount] = useState(4);\n  function handleClick() {\n    setCount(count + 1);\n    console.log(count);\n  }\n  return <button onClick={handleClick}>增加</button>;\n}",
+      "choices": [
+        "新值 count + 1，setter 會同步改寫變數。",
+        "該次 render 的舊 count 值。",
+        "undefined，setter 會清空 count。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "setter 不會同步改寫目前 render 閉包中的 count。",
+        "正確。更新後的值會在後續 render 讀取。",
+        "setter 不會把 state 設為 undefined，除非明確傳入該值。"
+      ],
+      "explanation": "state 是每次 render 的快照。呼叫 setter 後，當前 handler 仍讀到舊 render 的 count。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R09-Q008",
+      "skillId": "R09",
+      "difficulty": "beginner",
+      "questionType": "重新 render",
+      "prompt": "更新 state 後，React 重新呼叫函式元件的主要目的為何？",
+      "codeSnippet": "function Counter() {\n  const [count, setCount] = useState(0);\n  function handleClick() { setCount(count + 1); }\n  return <button onClick={handleClick}>{count}</button>;\n}",
+      "choices": [
+        "以新 state 重新計算元件輸出，更新需要改變的 UI。",
+        "重新啟動整個瀏覽器。",
+        "只執行 CSS 檔案，不再執行元件。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。React 重新執行元件取得新 UI 描述，再協調 DOM 更新。",
+        "state 更新不會重新啟動瀏覽器。",
+        "元件 render 仍會執行，不是只有 CSS 被重新載入。"
+      ],
+      "explanation": "state setter 使元件以新 state 重新 render，React 再比對輸出並更新 DOM。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R09-Q009",
+      "skillId": "R09",
+      "difficulty": "intermediate",
+      "questionType": "避免 render 直接更新",
+      "prompt": "以下程式每次 render 都呼叫 setCount，最可能造成什麼問題？",
+      "codeSnippet": "function Counter() {\n  const [count, setCount] = useState(0);\n  setCount(count + 1);\n  return <p>{count}</p>;\n}",
+      "choices": [
+        "render 期間持續排程更新，造成重複 render 或更新迴圈；應在事件或適當的外部同步流程更新。",
+        "只有第一次 render 增加一次，沒有其他影響。",
+        "setter 在元件函式內會自動被 React 忽略。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。每次 render 都排程新的 state 更新，可能造成無限更新錯誤。",
+        "重新 render 後仍會再次執行 setCount。",
+        "React 不會把合法 Hook setter 自動忽略。"
+      ],
+      "explanation": "不要在元件 render 主體無條件呼叫 setter。將使用者操作放在事件 handler，外部同步依需求使用 Effect。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R09-Q010",
+      "skillId": "R09",
+      "difficulty": "intermediate",
+      "questionType": "state 最小化",
+      "prompt": "元件 state 有 items，畫面顯示 items 的數量。是否需要再存一份 itemCount state？",
+      "codeSnippet": "const [items, setItems] = useState([]);",
+      "choices": [
+        "通常不需要，render 時直接計算 items.length，避免兩份狀態不同步。",
+        "需要，否則 React 不會重新 render。",
+        "需要在每次 render 對 itemCount 呼叫 setter。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。可由既有 state 直接推導的值不必另存 state。",
+        "items 更新已會觸發 render，render 可重新計算 length。",
+        "render 期間呼叫 setter 會造成不必要甚至持續更新。"
+      ],
+      "explanation": "itemCount 是 items 的衍生值，直接在 render 中算 items.length，避免維護重複且可能不一致的 state。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

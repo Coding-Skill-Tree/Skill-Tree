@@ -1,0 +1,397 @@
+{
+  "category": "HTML",
+  "batch": "H08-H10",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "H08-Q006",
+      "skillId": "H08",
+      "difficulty": "beginner",
+      "questionType": "相對路徑解析",
+      "prompt": "目前文件網址是 `/courses/html/index.html`。課程頁要連到同層的 `exercise.html`，href 應填什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "`exercise.html`",
+        "`/exercise.html`",
+        "`../../exercise.html`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。相對路徑從目前文件所在的 `/courses/html/` 目錄解析。",
+        "開頭的斜線會從網站根目錄解析到 `/exercise.html`。",
+        "兩個 `..` 會往上離開 html 和 courses 目錄，指向不同位置。"
+      ],
+      "explanation": "目前文件與 exercise.html 位於同一目錄，因此使用 `exercise.html`。相對路徑依目前文件所在位置解析。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H08-Q007",
+      "skillId": "H08",
+      "difficulty": "beginner",
+      "questionType": "網站根目錄路徑",
+      "prompt": "文件位於 `/docs/start/index.html`，logo 檔案位於網站根目錄的 `/assets/logo.svg`。哪個 src 直接指向該檔案？",
+      "codeSnippet": null,
+      "choices": [
+        "`/assets/logo.svg`",
+        "`assets/logo.svg`",
+        "`../../docs/assets/logo.svg`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。以斜線開頭的路徑從網站根目錄解析。",
+        "這會從目前文件目錄 `/docs/start/` 解析。",
+        "此路徑會先回到網站根目錄再進入 docs/assets，與指定位置不同。"
+      ],
+      "explanation": "以 `/` 開頭會從網站根目錄開始尋找，因此 `/assets/logo.svg` 對應指定檔案，不受目前文件所在子目錄影響。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H08-Q008",
+      "skillId": "H08",
+      "difficulty": "beginner",
+      "questionType": "父目錄相對路徑",
+      "prompt": "目前頁面是 `/guide/setup/index.html`，要連到上一層目錄的 `faq.html`。哪個 href 正確？",
+      "codeSnippet": null,
+      "choices": [
+        "`../faq.html`",
+        "`faq.html`",
+        "`/guide/setup/faq.html`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`..` 回到 `/guide/`，再尋找 faq.html。",
+        "此路徑會尋找 `/guide/setup/faq.html`。",
+        "這是目前目錄中的絕對路徑，不是上一層的 faq.html。"
+      ],
+      "explanation": "相對路徑中的 `..` 表示回到一層目錄。從 `/guide/setup/` 回到 `/guide/` 後，連結目標為 faq.html。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H08-Q009",
+      "skillId": "H08",
+      "difficulty": "intermediate",
+      "questionType": "網址解析除錯",
+      "prompt": "部署後 `/courses/html/` 的圖示回傳 404。HTML 使用 `src=\"images/check.svg\"`，實際資源在 `/courses/assets/images/check.svg`。應如何修正這段相對路徑？",
+      "codeSnippet": "<img src=\"images/check.svg\" alt=\"完成\">",
+      "choices": [
+        "改成 `../assets/images/check.svg`。",
+        "保留原值，瀏覽器會自動搜尋整個網站。",
+        "改成 `#assets/images/check.svg`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。從 `/courses/html/` 往上一層，再進入 `assets/images/`。",
+        "相對 URL 會依目前文件 URL 解析，不會全站搜尋相同檔名。",
+        "井字號代表文件片段，不是資源目錄。"
+      ],
+      "explanation": "相對於 `/courses/html/`，`../assets/images/check.svg` 解析為 `/courses/assets/images/check.svg`，正好對應資源位置。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H08-Q010",
+      "skillId": "H08",
+      "difficulty": "intermediate",
+      "questionType": "路徑部署審查",
+      "prompt": "產品文件日後會部署在網站不同的子路徑。頁面和 `icons/` 資料夾會一起搬移，圖示連結應如何設定，才跟著文件位置解析？",
+      "codeSnippet": null,
+      "choices": [
+        "使用相對路徑，例如 `icons/search.svg`。",
+        "一律寫 `/icons/search.svg`，它會自動跟著任何子路徑變更。",
+        "使用 `#icons/search.svg`，片段會搜尋相鄰資料夾。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。相對路徑以目前文件位置為基準，文件與資源一起移動時關係可保留。",
+        "根目錄相對路徑固定從網站根目錄開始，不會跟著文件子路徑解析。",
+        "片段識別碼用來指向文件中的 id，不會搜尋資料夾。"
+      ],
+      "explanation": "相對路徑依文件目前位置解析，適合文件與資源維持相同相對目錄關係的情況。根目錄路徑則固定從網站根目錄開始。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H09-Q006",
+      "skillId": "H09",
+      "difficulty": "beginner",
+      "questionType": "資訊圖片替代文字",
+      "prompt": "文章中的照片是「紅色腳踏車停在樹下」，正文沒有提到車色。哪個 alt 能補足有用資訊？",
+      "codeSnippet": null,
+      "choices": [
+        "`alt=\"紅色腳踏車停在樹下\"`",
+        "`alt=\"圖片\"`",
+        "`alt=\"photo123.jpg\"`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。替代文字描述對理解文章有用、且正文沒有提供的資訊。",
+        "「圖片」沒有說明照片內容。",
+        "檔名不是對圖片資訊的文字替代。"
+      ],
+      "explanation": "alt 應依圖片在文章中的用途描述必要資訊。這張照片補充了正文未提到的車色和位置。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H09-Q007",
+      "skillId": "H09",
+      "difficulty": "beginner",
+      "questionType": "裝飾圖片處理",
+      "prompt": "卡片背景有一條純裝飾波浪線，不傳達內容，也不需要使用者操作。圖片標記應怎麼寫？",
+      "codeSnippet": null,
+      "choices": [
+        "使用 `alt=\"\"`，讓輔助科技略過裝飾圖片。",
+        "使用 `alt=\"波浪線圖片\"`，描述每個裝飾圖形。",
+        "省略 alt，讓瀏覽器讀出圖片檔名。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。純裝飾圖片使用空 alt，避免增加無用朗讀。",
+        "這段文字只說明它是圖片，沒有內容價值，會增加多餘朗讀。",
+        "省略 alt 可能讓輔助科技讀出不適當的檔案資訊。"
+      ],
+      "explanation": "裝飾圖片不增加資訊時，提供空 alt 可讓螢幕閱讀器略過它；資訊圖片才需要描述其重要內容。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H09-Q008",
+      "skillId": "H09",
+      "difficulty": "beginner",
+      "questionType": "音訊操作控制",
+      "prompt": "產品頁提供一段教學音訊，使用者要能自行播放、暫停和調整音量。哪段標記提供原生控制項？",
+      "codeSnippet": null,
+      "choices": [
+        "`<audio controls src=\"/media/intro.mp3\"></audio>`",
+        "`<audio src=\"/media/intro.mp3\"></audio>`",
+        "`<img controls src=\"/media/intro.mp3\" alt=\"教學音訊\">`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。audio 的 controls 屬性顯示瀏覽器原生播放操作。",
+        "沒有 controls 時不會提供這組原生控制介面。",
+        "img 用來呈現圖片，不是音訊播放元素。"
+      ],
+      "explanation": "audio 元素提供音訊播放，controls 讓使用者操作播放、暫停和音量。不能假設所有使用者都能接受自動播放。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H09-Q009",
+      "skillId": "H09",
+      "difficulty": "intermediate",
+      "questionType": "圖表無障礙替代",
+      "prompt": "儀表板以長條圖呈現「完成 12 件、待處理 3 件」。若資訊只存在圖像中，哪種 alt 較能傳達圖表重點？",
+      "codeSnippet": null,
+      "choices": [
+        "`alt=\"本週工作狀態：完成 12 件，待處理 3 件\"`",
+        "`alt=\"長條圖\"`",
+        "`alt=\"dashboard-chart-final-v4.png\"`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。替代文字包含圖表所傳達的主要數據和比較結果。",
+        "只說圖表種類，沒有提供圖表中的關鍵資訊。",
+        "檔名無法替代圖表數據。"
+      ],
+      "explanation": "圖表替代文字要傳達重要趨勢或數據。這裡讀者需要知道完成和待處理的數量，而不是圖片檔名或顏色。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H09-Q010",
+      "skillId": "H09",
+      "difficulty": "intermediate",
+      "questionType": "影片字幕與控制",
+      "prompt": "一段有旁白的產品示範影片需讓聽障使用者取得語音內容，也要能自行控制播放。哪項做法最完整？",
+      "codeSnippet": null,
+      "choices": [
+        "使用 video controls，並提供同步字幕 track。",
+        "使用 autoplay，因為自動播放等於提供字幕。",
+        "只提供影片縮圖的 alt，當作整段旁白逐字稿。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。controls 提供播放操作，字幕軌提供影片中語音內容。",
+        "自動播放不提供語音的文字替代，還可能干擾使用者。",
+        "縮圖 alt 不能取代影片中持續的對話或旁白字幕。"
+      ],
+      "explanation": "影片需提供可操作的控制項；有語音內容時還要提供同步字幕。縮圖的替代文字無法涵蓋整段影片旁白。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H10-Q006",
+      "skillId": "H10",
+      "difficulty": "beginner",
+      "questionType": "文章元素判斷",
+      "prompt": "網站有一篇可獨立分享的使用者評論，包含標題、作者和評論內容。哪個元素適合包住整篇評論？",
+      "codeSnippet": null,
+      "choices": [
+        "article，因為評論可作為獨立內容單位閱讀。",
+        "span，因為所有文字內容都應使用行內容器。",
+        "nav，因為作者名稱可能連到個人頁。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。article 表示可獨立理解或分發的內容。",
+        "span 是一般行內容器，不代表獨立文章。",
+        "nav 用於導覽區域，不能包住整篇評論。"
+      ],
+      "explanation": "使用者評論具有自己的標題、作者和內容，可以獨立閱讀，因此 article 能表達這個內容單位。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H10-Q007",
+      "skillId": "H10",
+      "difficulty": "beginner",
+      "questionType": "內容分段結構",
+      "prompt": "一篇技術文章有開頭、故障原因和修正步驟三個主題章節。每個章節都應使用哪種結構？",
+      "codeSnippet": null,
+      "choices": [
+        "以 section 分組各章節，並為每個區段提供適當標題。",
+        "把整篇文章的每句話都包成 article。",
+        "用 div 取代所有章節元素，因為 section 只適用於導航。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。section 表示主題性內容區段，通常配合標題。",
+        "article 表示可獨立成立的內容單位，不是每句話的容器。",
+        "section 用於主題性內容區段，並不限於導航。"
+      ],
+      "explanation": "故障原因和修正步驟等主題區段可用 section 表示，並提供標題說明各區段內容。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H10-Q008",
+      "skillId": "H10",
+      "difficulty": "beginner",
+      "questionType": "文章日期語意",
+      "prompt": "文章頁需顯示「2026 年 12 月 24 日發布」，並讓機器可讀取日期值。哪段標記較合適？",
+      "codeSnippet": null,
+      "choices": [
+        "`<time datetime=\"2026-12-24\">2026 年 12 月 24 日</time>`",
+        "`<p datetime=\"2026-12-24\">2026 年 12 月 24 日</p>`",
+        "`<title>2026 年 12 月 24 日</title>`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。time 可標記時間資訊，datetime 提供標準化日期值。",
+        "p 不會因 datetime 屬性而變成時間語意元素。",
+        "title 是文件名稱，不標記文章日期。"
+      ],
+      "explanation": "time 的 datetime 屬性提供機器可讀日期，元素內容則以人類易讀格式呈現。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H10-Q009",
+      "skillId": "H10",
+      "difficulty": "intermediate",
+      "questionType": "可獨立內容單位",
+      "prompt": "首頁列出五篇可各自開啟和分享的文章摘要。每篇摘要含標題、日期和連結。哪種結構最能表達每篇卡片的內容角色？",
+      "codeSnippet": null,
+      "choices": [
+        "每篇摘要以 article 包裝，內含標題、日期和通往全文的連結。",
+        "整個五篇清單用一個 article，卡片只用沒有關係的 span。",
+        "每篇都用 nav，因為卡片中有一個連結。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。每篇內容都可獨立分享，適合各自成為 article。",
+        "單一 article 會把多篇獨立內容混成一個單位。",
+        "含連結不代表整張文章卡片就是導覽區域。"
+      ],
+      "explanation": "每篇摘要對應一篇可以獨立開啟和分享的內容，因此各自使用 article。卡片中的連結負責導向全文。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H10-Q010",
+      "skillId": "H10",
+      "difficulty": "intermediate",
+      "questionType": "語意結構與SEO",
+      "prompt": "文章只有一個頁面主題，正文另有「需求」和「實作」兩節。哪種結構同時利於讀者理解和文件語意？",
+      "codeSnippet": null,
+      "choices": [
+        "article 包住文章，以 h1 表主題、h2 表兩個章節，段落用 p。",
+        "把 h1、h2 全改成 div，並只靠字體大小模仿標題。",
+        "每個段落都用 h1，讓搜尋系統看到更多標題。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。article、標題層級和段落共同表達文章內容結構。",
+        "只模仿外觀會失去標題語意和可導覽階層。",
+        "重複 h1 不會增加有用的章節關係，且段落不是標題。"
+      ],
+      "explanation": "article 表示獨立文章，h1 和 h2 表達主題與章節層級，p 表示段落。清楚結構方便使用者和搜尋系統理解內容，但不能保證搜尋排名。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

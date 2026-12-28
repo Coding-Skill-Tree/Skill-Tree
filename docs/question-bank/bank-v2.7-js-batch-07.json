@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J19-J21",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J19-Q006",
+      "skillId": "J19",
+      "difficulty": "beginner",
+      "questionType": "陣列索引",
+      "prompt": "下列程式會印出哪一個值？",
+      "codeSnippet": "const tags = [\"html\", \"css\", \"js\"];\nconsole.log(tags[1]);",
+      "choices": [
+        "html，陣列第一個索引是 1。",
+        "css，陣列索引從 0 開始。",
+        "js，索引 1 代表最後一項。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "索引 0 才是第一項，因此索引 1 取到 css。",
+        "正確。陣列的第一項索引是 0，第二項是 1。",
+        "索引 1 指第二項，並不固定代表最後一項。"
+      ],
+      "explanation": "讀取陣列時先從索引 0 起算，因此 tags[1] 是第二個元素 css。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J19-Q007",
+      "skillId": "J19",
+      "difficulty": "beginner",
+      "questionType": "尾端新增",
+      "prompt": "執行後 items 的內容為何？",
+      "codeSnippet": "const items = [\"pen\"];\nitems.push(\"book\");",
+      "choices": [
+        "[\"pen\"]，push 只回傳新陣列，不修改原陣列。",
+        "[\"book\", \"pen\"]，push 會從開頭加入。",
+        "[\"pen\", \"book\"]，push 將值加到尾端。"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceExplanations": [
+        "push 會修改原陣列，並在尾端加入指定值。",
+        "push 的加入位置是陣列尾端，不是開頭。",
+        "正確。push 修改 items，結果依序為 pen、book。"
+      ],
+      "explanation": "push 會直接改動原陣列並在尾端新增元素。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J19-Q008",
+      "skillId": "J19",
+      "difficulty": "beginner",
+      "questionType": "切片回傳",
+      "prompt": "執行後 original 和 part 分別是什麼？",
+      "codeSnippet": "const original = [10, 20, 30];\nconst part = original.slice(1);",
+      "choices": [
+        "original 是 [10, 20, 30]，part 是 [20, 30]。",
+        "original 和 part 都是 [20, 30]。",
+        "original 是 [10, 20, 30]，part 是 [10, 20]。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。slice 從索引 1 擷取到尾端並回傳新陣列，不改原陣列。",
+        "slice 不會刪除原陣列的項目。",
+        "slice(1) 從索引 1 開始，所以不包含索引 0 的 10。"
+      ],
+      "explanation": "slice(start) 取出 start 位置到陣列尾端的淺層副本，原陣列保持不變。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J19-Q009",
+      "skillId": "J19",
+      "difficulty": "intermediate",
+      "questionType": "splice 修改",
+      "prompt": "此程式執行後，哪個陣列被改動？",
+      "codeSnippet": "const queue = [\"a\", \"b\", \"c\"];\nconst removed = queue.splice(1, 1);",
+      "choices": [
+        "只有 removed 被改成 [\"b\"]，queue 不變。",
+        "queue 變成 [\"a\", \"c\"]，removed 是 [\"b\"]。",
+        "queue 變成 [\"b\"]，removed 是 [\"a\", \"c\"]。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "splice 會就地修改 queue，回傳被移除項目的陣列。",
+        "正確。從索引 1 移除 1 項後，queue 剩 a、c，removed 收到 b。",
+        "splice(1, 1) 的第一個參數是起始索引，第二個是移除數量。"
+      ],
+      "explanation": "splice 會編輯原陣列。這裡從索引 1 移除一項，並把移除項目回傳到 removed。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J19-Q010",
+      "skillId": "J19",
+      "difficulty": "intermediate",
+      "questionType": "不可變更新",
+      "prompt": "購物車目前以 `items` 陣列保存。新增一項時，需要產生新陣列並保留原陣列。哪個寫法符合？",
+      "codeSnippet": "const items = [{ name: \"Mouse\" }];\nconst nextItem = { name: \"Keyboard\" };",
+      "choices": [
+        "`items.push(nextItem);`，直接在原陣列末端加入項目。",
+        "`const nextItems = items.concat(nextItem);`，取得包含新項目的陣列。",
+        "`items.splice(items.length, 0, nextItem);`，在原陣列末端插入項目。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "push 會就地修改 items，沒有保留原陣列內容。",
+        "正確。concat 回傳新陣列，原本的 items 保持不變。",
+        "splice 會就地修改 items，沒有建立獨立的新陣列。"
+      ],
+      "explanation": "需求是保留原本的 `items` 並取得新增後的新陣列。`concat` 回傳新陣列，不會修改原陣列；`push` 和 `splice` 都會直接改動原陣列。",
+      "sourceRefs": [
+        "REACT-DOCS",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J20-Q006",
+      "skillId": "J20",
+      "difficulty": "beginner",
+      "questionType": "for of 取值",
+      "prompt": "迴圈每次輸出的 item 是什麼？",
+      "codeSnippet": "for (const item of [\"A\", \"B\"]) {\n  console.log(item);\n}",
+      "choices": [
+        "陣列元素本身，依序為 A、B。",
+        "元素索引，依序為 0、1。",
+        "整個陣列只輸出一次。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。for...of 逐次提供可迭代物件中的值。",
+        "取得索引通常使用傳統索引迴圈或 entries()。",
+        "迴圈會為每個元素執行一次。"
+      ],
+      "explanation": "for...of 讀取陣列中的值，因此 item 依序是 A 和 B。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J20-Q007",
+      "skillId": "J20",
+      "difficulty": "beginner",
+      "questionType": "forEach 停止條件",
+      "prompt": "想在找到第一個大於 10 的數字後立刻停止迭代，以下哪項正確？",
+      "codeSnippet": "const values = [4, 12, 18];",
+      "choices": [
+        "在 forEach callback 內寫 break。",
+        "改用 for...of，找到後執行 break。",
+        "在 callback 內 return false，forEach 就會停止。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "break 不能直接用來跳出 forEach callback。",
+        "正確。for...of 支援 break，可在找到目標時終止迴圈。",
+        "forEach 不會根據 callback 的回傳值停止。"
+      ],
+      "explanation": "需要提前終止時使用支援 break 的 for...of。forEach 會繼續呼叫後續項目的 callback。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J20-Q008",
+      "skillId": "J20",
+      "difficulty": "beginner",
+      "questionType": "forEach 回傳值",
+      "prompt": "下列程式的 result 是什麼？",
+      "codeSnippet": "const result = [1, 2, 3].forEach((n) => n * 2);",
+      "choices": [
+        "[2, 4, 6]，forEach 會收集 callback 回傳值。",
+        "undefined，forEach 的回傳值不是轉換後陣列。",
+        "6，forEach 回傳最後一次 callback 的結果。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "forEach 不會收集 callback 回傳值，因此不會產生轉換陣列。",
+        "正確。forEach 的回傳值為 undefined。",
+        "callback 回傳值不會成為 forEach 的回傳值。"
+      ],
+      "explanation": "forEach 適合對每項執行副作用。若需要轉換後的新陣列，應使用 map。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J20-Q009",
+      "skillId": "J20",
+      "difficulty": "intermediate",
+      "questionType": "同步順序",
+      "prompt": "依序寫入 log 的內容是什麼？",
+      "codeSnippet": "const log = [];\n[\"a\", \"b\"].forEach((value) => log.push(value.toUpperCase()));\nconsole.log(log.join(\"-\"));",
+      "choices": [
+        "A-B",
+        "B-A",
+        "a-b"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。forEach 依陣列順序執行 callback，每次把大寫字母加到 log。",
+        "沒有反轉陣列的操作，順序仍是 a 再 b。",
+        "callback 明確呼叫 toUpperCase()，加入的是大寫字母。"
+      ],
+      "explanation": "forEach 會依序處理 a、b；toUpperCase() 把各值轉大寫，最後 join 用連字號串起來。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J20-Q010",
+      "skillId": "J20",
+      "difficulty": "intermediate",
+      "questionType": "遍歷更新清單",
+      "prompt": "後端回傳的 notifications 要逐筆送到既有 renderNotification 函式，且不需要新陣列。哪個寫法最符合目的？",
+      "codeSnippet": "// renderNotification(notification) 已定義",
+      "choices": [
+        "const rendered = notifications.map(renderNotification);",
+        "notifications.forEach(renderNotification);",
+        "const rendered = notifications.filter(renderNotification);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "map 會建立新陣列，適合把每個值轉成另一個值。",
+        "正確。forEach 逐筆呼叫函式，適合此處不需要回傳陣列的用途。",
+        "filter 期待 callback 回傳條件布林值，用來選出部分元素。"
+      ],
+      "explanation": "題目只需要對每筆通知執行既有渲染函式，不需要產生映射或篩選結果，因此使用 forEach。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J21-Q006",
+      "skillId": "J21",
+      "difficulty": "beginner",
+      "questionType": "點記法",
+      "prompt": "如何讀取 user 物件的 name 屬性？",
+      "codeSnippet": "const user = { name: \"Mina\" };",
+      "choices": [
+        "user.name",
+        "user[name]（name 未宣告變數）",
+        "user->name"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。固定且合法的屬性名稱可以用點記法讀取。",
+        "中括號內若不加引號，name 會被當成變數。",
+        "箭頭不是 JavaScript 物件屬性存取語法。"
+      ],
+      "explanation": "name 是固定屬性名稱，使用 user.name 可讀取字串 Mina。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J21-Q007",
+      "skillId": "J21",
+      "difficulty": "beginner",
+      "questionType": "動態鍵值",
+      "prompt": "欄位名稱存在 fieldName 變數中，如何讀取對應的 user 屬性？",
+      "codeSnippet": "const fieldName = \"email\";\nconst user = { email: \"a@example.com\" };",
+      "choices": [
+        "user.fieldName",
+        "user[fieldName]",
+        "user.(fieldName)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "點記法會查找名為 fieldName 的字面屬性，不會讀取變數內容。",
+        "正確。中括號記法會先求出 fieldName 的值 email，再存取該屬性。",
+        "這不是有效的屬性存取語法。"
+      ],
+      "explanation": "屬性名稱由變數提供時，使用中括號記法。user[fieldName] 等同讀取 user.email。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J21-Q008",
+      "skillId": "J21",
+      "difficulty": "beginner",
+      "questionType": "屬性更新",
+      "prompt": "執行後 profile.role 的值為何？",
+      "codeSnippet": "const profile = { role: \"viewer\" };\nprofile.role = \"editor\";",
+      "choices": [
+        "viewer，const 物件不能修改屬性。",
+        "editor，const 限制變數重新指派，不會凍結物件。",
+        "undefined，修改屬性會刪除原值。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "const 綁定不可重新指派，但物件內的屬性仍可變更。",
+        "正確。這行將 role 屬性更新為 editor。",
+        "賦值是覆寫屬性值，不會刪除該屬性。"
+      ],
+      "explanation": "const 保護 profile 變數綁定，並不自動讓物件唯讀，所以 profile.role 可被改成 editor。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J21-Q009",
+      "skillId": "J21",
+      "difficulty": "intermediate",
+      "questionType": "缺少屬性",
+      "prompt": "API 回應可能沒有 user 物件，avatarUrl 也可能是 null 或 undefined。如何安全讀取 avatarUrl，並在欄位為 nullish 時使用預設圖片？",
+      "codeSnippet": "const avatar = response.user.avatarUrl || \"/default.png\";",
+      "choices": [
+        "const avatar = response.user?.avatarUrl ?? \"/default.png\";",
+        "const avatar = response.user[avatarUrl] ?? \"/default.png\";",
+        "const avatar = response.user.avatarUrl = \"/default.png\";"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。?. 在 user 缺席時停止屬性存取並回傳 undefined；?? 只在結果為 null 或 undefined 時使用預設路徑。",
+        "avatarUrl 未宣告為變數，且 user 可能不存在時仍會出錯。",
+        "此寫法會把預設值直接指定給屬性，並非單純讀取；user 缺席時也會出錯。"
+      ],
+      "explanation": "response.user?.avatarUrl 會在 user 為 null 或 undefined 時安全回傳 undefined，不會繼續讀取 avatarUrl。接著 ?? 會在 avatarUrl 為 null 或 undefined 時選用 /default.png。若 avatarUrl 是空字串，?? 會保留空字串，這和 || 的行為不同。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J21-Q010",
+      "skillId": "J21",
+      "difficulty": "intermediate",
+      "questionType": "物件查表",
+      "prompt": "要依目前語系 lang 取得文案，lang 的值會是 \"zh\" 或 \"en\"。選哪個寫法？",
+      "codeSnippet": "const labels = { zh: \"儲存\", en: \"Save\" };",
+      "choices": [
+        "labels.lang",
+        "labels[lang]",
+        "labels->lang"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "點記法查找字面名稱 lang，而不是變數的內容。",
+        "正確。中括號記法使用 lang 變數中的 zh 或 en 作為鍵。",
+        "不是 JavaScript 語法。"
+      ],
+      "explanation": "執行時才知道要查找的物件鍵時，用中括號記法。labels[lang] 依目前語系讀取對應文案。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

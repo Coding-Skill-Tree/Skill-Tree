@@ -1,0 +1,423 @@
+{
+  "category": "HTML",
+  "batch": "H06-H07",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "H06-Q009",
+      "skillId": "H06",
+      "difficulty": "beginner",
+      "questionType": "清單語意選擇",
+      "prompt": "課程頁要列出三種可選教材，選項沒有先後順序。哪種標記符合內容關係？",
+      "codeSnippet": null,
+      "choices": [
+        "用 ul 包住三個 li。",
+        "用 ol 包住三個 li，因為所有清單都需要編號。",
+        "用 h1 包住每個教材名稱。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ul 表示項目順序不重要的清單。",
+        "ol 表示順序有意義的項目，不是所有清單都要編號。",
+        "教材選項不是頁面標題。"
+      ],
+      "explanation": "教材選項可以任意調換而不改變意思，因此用 ul 與 li 表達無序清單。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H06-Q010",
+      "skillId": "H06",
+      "difficulty": "beginner",
+      "questionType": "步驟順序判讀",
+      "prompt": "部署說明依序要求先建置、再檢查、最後發布。使用者需要看出步驟順序，哪種元素合適？",
+      "codeSnippet": null,
+      "choices": [
+        "ol，讓項目呈現有意義的順序。",
+        "ul，因為任何操作步驟都不應有先後。",
+        "div，並把 1、2、3 手動寫在每個段落前。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。ol 表示項目次序具有意義，正適合流程步驟。",
+        "這些步驟的先後會影響操作，不能用無序清單表達。",
+        "手寫數字沒有提供清單的結構或原生編號行為。"
+      ],
+      "explanation": "建置、檢查、發布必須依序完成，使用 ol 表示有序步驟，瀏覽器會提供清單結構和項目順序。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H06-Q011",
+      "skillId": "H06",
+      "difficulty": "beginner",
+      "questionType": "巢狀清單結構",
+      "prompt": "設定指南有兩個主步驟，第二步包含兩個子步驟。子清單應放在哪裡？",
+      "codeSnippet": null,
+      "choices": [
+        "放在第二個 li 裡，作為該步驟的子清單。",
+        "放在 ol 外面，依靠縮排讓讀者猜它屬於第二步。",
+        "直接放在第一個 li 和第二個 li 之間。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。子清單應巢狀在所屬的 li 中，關係清楚且結構有效。",
+        "縮排是外觀，無法可靠表示它屬於哪一步。",
+        "這樣子清單不屬於任何一個清單項目。"
+      ],
+      "explanation": "第二個 li 代表主步驟二，將子清單放進該 li，才能在文件結構中明確表示子項目隸屬關係。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H06-Q012",
+      "skillId": "H06",
+      "difficulty": "intermediate",
+      "questionType": "清單項目語意",
+      "prompt": "頁面有一組支援平台標籤，工程師用多個 li 放在 body 中，沒有 ul 或 ol 包住。應如何修正？",
+      "codeSnippet": "<li>Windows</li><li>macOS</li><li>Linux</li>",
+      "choices": [
+        "用 ul 或 ol 作為外層清單，並將每個 li 放在其中。",
+        "把每個 li 改成 h2，清單就不需要外層元素。",
+        "增加更多 li，瀏覽器會自動建立外層清單。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。li 項目應屬於 ul、ol 或 menu 等允許的清單父元素。",
+        "h2 是標題，並不建立清單項目關係。",
+        "增加項目數不會自動提供正確的清單容器。"
+      ],
+      "explanation": "li 表示清單中的一個項目，需放在有效的清單容器中。依項目是否有順序選擇 ul 或 ol。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H06-Q013",
+      "skillId": "H06",
+      "difficulty": "intermediate",
+      "questionType": "重排項目需求",
+      "prompt": "後台允許管理員拖曳改變合作夥伴名單順序，但排序不代表排名或流程。資料結構應使用哪一種清單？",
+      "codeSnippet": null,
+      "choices": [
+        "ul，因為項目順序變動不改變清單意義。",
+        "ol，因為目前畫面剛好從 A 排到 Z。",
+        "以 br 分隔項目，並把排序意義交給 CSS。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。可任意重排且不代表次序的項目適合用 ul。",
+        "字母排序是目前呈現方式，不代表序號或排名有語意。",
+        "br 只換行，不表達項目集合或排序語意。"
+      ],
+      "explanation": "判斷清單元素要看順序是否有意義，不是看畫面暫時如何排序。此名單可以重排而不改變項目意義，因此用 ul。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H06-Q014",
+      "skillId": "H06",
+      "difficulty": "intermediate",
+      "questionType": "列表呈現與資料結構",
+      "prompt": "設計要求步驟以羅馬數字顯示，但步驟仍要保留有序清單語意。哪個做法較好？",
+      "codeSnippet": null,
+      "choices": [
+        "使用 ol 與 li，再以 CSS list-style-type 調整編號外觀。",
+        "改用 ul，並把 i、ii、iii 手動寫進每個項目文字。",
+        "改成一串 p，使用空格對齊羅馬數字。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。HTML 保留步驟順序，CSS 控制標記外觀。",
+        "手動文字不能可靠提供有序清單編號和結構。",
+        "段落和空格沒有清單語意，窄螢幕也可能錯位。"
+      ],
+      "explanation": "步驟順序仍由 ol 表達，編號外觀可以交由 CSS 調整。呈現方式不應改變 HTML 的內容關係。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H06-Q015",
+      "skillId": "H06",
+      "difficulty": "intermediate",
+      "questionType": "清單無障礙驗收",
+      "prompt": "產品分類看起來像一份清單，但原始碼只用 div 和 CSS 圓點排列。螢幕閱讀器使用者無法得知項目數和清單關係。優先修正什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "用 ul/ol 與 li 表達項目集合，再以 CSS 保留設計外觀。",
+        "加大圓點尺寸，輔助科技就會推斷清單關係。",
+        "將每個 div 加上相同 id，讓讀屏器把它們合併。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。清單元素提供項目集合語意，CSS 可繼續控制圓點和間距。",
+        "尺寸是視覺呈現，不能建立清單語意。",
+        "id 應唯一，也不會將一般 div 轉成清單。"
+      ],
+      "explanation": "把分類項目標記為 ul 或 ol 中的 li，輔助科技才能辨識清單結構。CSS 可維持原有視覺樣式。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H06-Q016",
+      "skillId": "H06",
+      "difficulty": "advanced",
+      "questionType": "技術文件審查",
+      "prompt": "部署文件列出「檢查環境、執行建置、核對產物」三步。PR 把它們標成 ul，理由是團隊不想看到預設數字。Review 應建議什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "保留 ol 表達必要順序，再用 CSS 移除或更換預設編號樣式。",
+        "接受 ul，因為是否依序操作只影響視覺。",
+        "把步驟合併成一段 p，使用頓號分隔即可。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。順序有操作意義，應保留 ol 語意，外觀由 CSS 控制。",
+        "步驟先後影響結果，不能把有序流程標成無序項目。",
+        "單一段落失去清單項目結構和逐步辨識性。"
+      ],
+      "explanation": "三項操作具有明確先後，因此 HTML 應使用 ol。團隊若不想顯示預設數字，可以用 CSS 調整標記外觀，不必犧牲順序語意。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H07-Q009",
+      "skillId": "H07",
+      "difficulty": "beginner",
+      "questionType": "連結目的地",
+      "prompt": "課程卡片的「查看課綱」應開啟 `/courses/frontend/syllabus`。哪段標記會建立可操作的連結？",
+      "codeSnippet": null,
+      "choices": [
+        "`<a href=\"/courses/frontend/syllabus\">查看課綱</a>`",
+        "`<p href=\"/courses/frontend/syllabus\">查看課綱</p>`",
+        "`<a src=\"/courses/frontend/syllabus\">查看課綱</a>`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。a 的 href 指定連結目的地，元素內容是連結文字。",
+        "p 的 href 不會建立原生超連結。",
+        "a 使用 href 指定目的地，src 不是其連結屬性。"
+      ],
+      "explanation": "a 元素配合 href 建立超連結。使用者啟用「查看課綱」時，瀏覽器前往 href 指定的路徑。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H07-Q010",
+      "skillId": "H07",
+      "difficulty": "beginner",
+      "questionType": "頁內片段連結",
+      "prompt": "長篇文件要新增「回到安裝步驟」連結，並捲動到 id 為 install 的章節。哪段標記正確？",
+      "codeSnippet": "<h2 id=\"install\">安裝步驟</h2>",
+      "choices": [
+        "`<a href=\"#install\">回到安裝步驟</a>`",
+        "`<a href=\"install\">回到安裝步驟</a>`",
+        "`<a id=\"#install\">回到安裝步驟</a>`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。href 的 #install 指向同一文件中 id 為 install 的元素。",
+        "沒有井字號時通常會解析成相對網址路徑，不是片段識別碼。",
+        "id 是連結元素自身的識別值，不能指定目的地。"
+      ],
+      "explanation": "片段識別碼以 # 加上目標元素 id 組成。點擊 href=\"#install\" 會導向同文件中 id=\"install\" 的章節。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H07-Q011",
+      "skillId": "H07",
+      "difficulty": "beginner",
+      "questionType": "連結與按鈕用途",
+      "prompt": "頁面上的「查看付款政策」會前往另一個 URL。哪個控制項最符合這項導覽行為？",
+      "codeSnippet": null,
+      "choices": [
+        "帶有目的地 href 的 a 元素。",
+        "沒有 href 的 a 元素，並用 CSS 游標假裝可點擊。",
+        "span 元素並加上 role=\"link\"，但不提供鍵盤行為。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。前往 URL 是導覽，a href 提供原生連結行為。",
+        "沒有 href 的 a 不會形成可用目的地的連結。",
+        "只加 role 不會自動提供完整鍵盤操作和導覽目的地。"
+      ],
+      "explanation": "前往另一個 URL 是導覽，應使用帶 href 的 a。button 通常用來觸發頁面內的動作，例如提交或開啟對話框。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H07-Q012",
+      "skillId": "H07",
+      "difficulty": "intermediate",
+      "questionType": "可辨識連結文字",
+      "prompt": "螢幕閱讀器使用者以連結清單瀏覽頁面，清單中出現四個只有「點此」文字的連結。最有效的修正是什麼？",
+      "codeSnippet": null,
+      "choices": [
+        "讓每個連結文字指出目的地，例如「下載報名表」或「閱讀退款規則」。",
+        "把所有連結文字改成「點此」並加粗，維持視覺一致。",
+        "移除連結文字，只保留 href URL。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。可辨識文字能讓使用者在脫離周圍段落時理解連結用途。",
+        "相同文字無法區分不同目的地，加粗也不增加連結名稱資訊。",
+        "裸 URL 通常不如描述性文字易懂，也不一定提供清楚用途。"
+      ],
+      "explanation": "連結文字應描述目的地或操作。這樣使用者在連結清單中也能分辨每個連結要前往哪裡。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H07-Q013",
+      "skillId": "H07",
+      "difficulty": "intermediate",
+      "questionType": "連結與實際目的地",
+      "prompt": "搜尋結果卡片上的「看更多」需要前往課程詳細頁，但目前點擊沒有導覽。程式碼如下，缺少什麼？",
+      "codeSnippet": "<a>看更多</a>",
+      "choices": [
+        "在 a 上提供正確的 href 目的地。",
+        "加上 alt 屬性，讓瀏覽器知道要去哪個頁面。",
+        "將 a 改成 h1，標題會自動連到課程頁。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。沒有 href 的 a 不會有一般連結的導覽目的地。",
+        "alt 是圖片替代文字，不會設定 a 的目的地。",
+        "h1 是標題元素，不會自動導覽。"
+      ],
+      "explanation": "此 a 沒有 href，所以「看更多」沒有指定前往位置。補上課程詳細頁網址後，才成為有目的地的超連結。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H07-Q014",
+      "skillId": "H07",
+      "difficulty": "intermediate",
+      "questionType": "頁面導覽與歷史紀錄",
+      "prompt": "使用者點擊「上一頁」後應回到另一個可分享的 `/docs/setup` 頁面，並可用瀏覽器返回鍵回到目前頁面。應使用哪種方式？",
+      "codeSnippet": null,
+      "choices": [
+        "使用 href 指向 `/docs/setup` 的 a 連結。",
+        "用 JavaScript 只替換目前頁面內的文字，不改網址。",
+        "使用 span 並設定 cursor:pointer。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。a href 會進行文件導覽並更新瀏覽器歷史，目的頁也可直接分享。",
+        "文字替換不是前往文件路徑，也不會建立相同導覽歷史。",
+        "游標樣式只改外觀，不提供原生導覽行為。"
+      ],
+      "explanation": "目標是另一個可獨立存取的 URL，使用 a href 導覽能保留網址和瀏覽器歷史行為。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H07-Q015",
+      "skillId": "H07",
+      "difficulty": "intermediate",
+      "questionType": "外部連結行為",
+      "prompt": "資源頁要提供通往 MDN 的連結。團隊沒有要求新分頁，哪種做法最直接且符合預期？",
+      "codeSnippet": null,
+      "choices": [
+        "用 a href 指向完整 MDN URL，讓使用者依瀏覽器一般方式開啟。",
+        "用 button 並在文字中寫入 MDN 網址。",
+        "用 target=\"_blank\" 取代 href。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。a href 建立外部目的地連結，沒有需要額外指定新分頁。",
+        "button 本身不會建立 URL 導覽，除非另寫行為程式。",
+        "target 只指定瀏覽上下文，不能取代目的地 href。"
+      ],
+      "explanation": "使用完整 href 指向 MDN 即可建立外部連結。只有產品需求明確要求時才指定新分頁行為。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H07-Q016",
+      "skillId": "H07",
+      "difficulty": "advanced",
+      "questionType": "導覽可用性審查",
+      "prompt": "PR 將導航項目做成 `<div onclick=\"location.href='/account'\">帳號</div>`。滑鼠可點擊，但鍵盤使用者無法像連結一樣操作。哪項審查建議最合適？",
+      "codeSnippet": null,
+      "choices": [
+        "改用 `<a href=\"/account\">帳號</a>`，保留原生鍵盤和導覽行為。",
+        "只加 `cursor:pointer`，讓鍵盤焦點自動出現。",
+        "加上 `role=\"link\"` 即可，無需 href 或鍵盤處理。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。a href 原生支援鍵盤啟用、目的地和瀏覽器導覽功能。",
+        "游標樣式不會讓元素進入鍵盤焦點順序。",
+        "role 只提供角色資訊，不會自動補上目的地和互動行為。"
+      ],
+      "explanation": "此介面是頁面導覽，應用 a href。原生連結支援鍵盤操作和瀏覽器導覽功能，避免自行重做互動語意。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

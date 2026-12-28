@@ -1,0 +1,424 @@
+{
+  "category": "HTML",
+  "batch": "H02-H03",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "H02-Q009",
+      "skillId": "H02",
+      "difficulty": "beginner",
+      "questionType": "文件區域判讀",
+      "prompt": "檢查這份 HTML 文件結構，對 head 與 body 的判讀何者正確？",
+      "codeSnippet": "<!doctype html>\n<html lang=\"zh-Hant\">\n  <head><title>課程列表</title></head>\n  <body><h1>本週課程</h1></body>\n</html>",
+      "choices": [
+        "html 是根元素；title 位於 head，h1 是 body 中可見的頁面內容。",
+        "head 是根元素；html 只用來放標題。",
+        "title 和 h1 都是瀏覽器分頁標題，兩者用途相同。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。html 包住整份文件，head 放文件資訊，body 放頁面主要內容。",
+        "html 才是根元素；head 是其中放中繼資料的區域。",
+        "title 命名文件／分頁；h1 是頁面內容中的主標題。"
+      ],
+      "explanation": "瀏覽器將 html 視為文件根元素。title 位於 head，提供文件標題；h1 位於 body，呈現給讀者。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H02-Q010",
+      "skillId": "H02",
+      "difficulty": "beginner",
+      "questionType": "中繼資料用途",
+      "prompt": "使用者反映瀏覽器分頁仍顯示舊名稱，但頁面內的主標題已更新。應先檢查哪裡？",
+      "codeSnippet": "<head><title>舊名稱</title></head>\n<body><h1>前端實作課</h1></body>",
+      "choices": [
+        "把 head 中的 title 改成新分頁名稱。",
+        "把 body 中 h1 改成 meta 元素。",
+        "在 CSS 加上 `title: 前端實作課`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。分頁標題來自 head 裡的 title。",
+        "meta 不取代頁面主標題；h1 應留在 body。",
+        "CSS 沒有設定瀏覽器分頁標題的功能。"
+      ],
+      "explanation": "頁面 h1 與分頁 title 是不同內容。要修正分頁名稱，需更新 head 中的 title，而不是移動 h1。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H02-Q011",
+      "skillId": "H02",
+      "difficulty": "beginner",
+      "questionType": "文件語言與輔助科技",
+      "prompt": "一個繁體中文網站未設定文件語言，螢幕閱讀器可能無法正確選擇發音。應在哪裡補上語言資訊？",
+      "codeSnippet": "<html>\n<head><title>服務說明</title></head>\n<body><h1>服務說明</h1></body>\n</html>",
+      "choices": [
+        "在根元素加入 `lang=\"zh-Hant\"`。",
+        "在 h1 加上 `type=\"zh-Hant\"`。",
+        "用 CSS 設定 `language: zh-Hant`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。html 的 lang 屬性標示主要文件語言。",
+        "h1 的 type 屬性不是文件語言宣告方式。",
+        "CSS 控制呈現，不設定文件語言。"
+      ],
+      "explanation": "在 html 根元素設定 lang，能讓瀏覽器和輔助科技取得文件語言；分頁標題或 CSS 不能替代這項資訊。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H02-Q012",
+      "skillId": "H02",
+      "difficulty": "intermediate",
+      "questionType": "文件編碼除錯",
+      "prompt": "部署後中文在部分瀏覽器顯示亂碼。原始 HTML 缺少字元編碼宣告，應補上哪段？",
+      "codeSnippet": "<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n  <title>活動資訊</title>\n</head>",
+      "choices": [
+        "在 head 前段加入 `<meta charset=\"utf-8\">`。",
+        "在 title 中寫上 `UTF-8`。",
+        "用 CSS `font-family: UTF-8` 宣告編碼。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。meta charset 宣告文件編碼，應放在文件前段。",
+        "title 是標題文字，不是字元編碼設定。",
+        "font-family 選字型，不決定文件如何解碼。"
+      ],
+      "explanation": "瀏覽器需知道如何解讀文件位元組。head 前段的 meta charset=\"utf-8\" 宣告 UTF-8 編碼；字型設定無法修正解碼問題。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H02-Q013",
+      "skillId": "H02",
+      "difficulty": "intermediate",
+      "questionType": "行動版視窗設定",
+      "prompt": "桌面版版面正常，但手機把整個桌面寬度縮小顯示。哪項 head 設定可讓版面依裝置視窗寬度配置？",
+      "codeSnippet": "<head>\n  <meta charset=\"utf-8\">\n  <title>課程平台</title>\n</head>",
+      "choices": [
+        "加入 `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`。",
+        "把 html 的 lang 改成 mobile。",
+        "在 h1 加上 width=device-width。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。viewport 中繼資料告知行動瀏覽器以裝置寬度配置視窗。",
+        "lang 表示文件語言，與視窗寬度無關。",
+        "h1 屬性不負責設定瀏覽器 viewport。"
+      ],
+      "explanation": "name=viewport 的 meta 設定裝置寬度和初始縮放，讓響應式 CSS 以預期視窗尺寸運作；它不負責直接排版元素。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H02-Q014",
+      "skillId": "H02",
+      "difficulty": "intermediate",
+      "questionType": "腳本載入策略",
+      "prompt": "頁面主內容需先被解析，分析用腳本可在文件解析完成後執行。對外部腳本使用哪個屬性最合適？",
+      "codeSnippet": "<script src=\"/assets/metrics.js\"></script>",
+      "choices": [
+        "`defer`，讓外部腳本平行下載並在文件解析後執行。",
+        "`async`，保證腳本一定等所有 HTML 解析完才執行。",
+        "`required`，讓腳本延後到使用者提交表單。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。對外部經典腳本，defer 不阻塞解析，並在文件解析完成後按文件順序執行。",
+        "async 下載完成即可執行，不保證等待文件解析完成。",
+        "required 是表單驗證相關屬性，不是腳本載入策略。"
+      ],
+      "explanation": "defer 適合需等待 DOM 解析完成、又不想阻塞 HTML 解析的外部腳本。async 的執行時機不保證相同。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H02-Q015",
+      "skillId": "H02",
+      "difficulty": "intermediate",
+      "questionType": "解析結果判讀",
+      "prompt": "檢查原始碼時發現作者把可見導覽列放進 head。瀏覽器解析後要讓它成為正常頁面內容，應如何修正？",
+      "codeSnippet": "<html>\n<head><title>工作區</title><nav><a href=\"/tasks\">任務</a></nav></head>\n<body><main>內容</main></body>\n</html>",
+      "choices": [
+        "把 nav 移到 body，讓 head 保留 title 等文件中繼資料。",
+        "把 body 移進 nav，並把 title 移到 footer。",
+        "保留原樣；head 內所有元素都會顯示在頁面。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。nav 是頁面導覽內容，應放在 body 的文件內容中。",
+        "這會破壞文件區域用途，也沒有解決導覽所在位置。",
+        "head 用來放文件資訊，不能用來放一般可見導覽內容。"
+      ],
+      "explanation": "head 放 title 等供瀏覽器或服務使用的文件資訊；nav 是頁面內容地標，應移到 body。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H02-Q016",
+      "skillId": "H02",
+      "difficulty": "advanced",
+      "questionType": "文件骨架審查",
+      "prompt": "審查新頁面時，要求支援中文、手機版並提供可辨識分頁名稱。哪個骨架同時滿足這三項要求？",
+      "codeSnippet": null,
+      "choices": [
+        "doctype；html 設 lang；head 放 charset、viewport 和 title；body 放頁面內容。",
+        "head 放 h1 和主要內容；body 放 charset；html 不設語言。",
+        "只放 title 和 CSS；瀏覽器會自動推斷語言、編碼與 viewport。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。骨架把文件宣告、語言、編碼、視窗、中繼資料和可見內容放在適當位置。",
+        "head/body 職責錯置，且缺少語言宣告。",
+        "瀏覽器推斷不能取代明確文件設定。"
+      ],
+      "explanation": "基本文件骨架應明確宣告 HTML 文件、主要語言、UTF-8 編碼和 viewport；title 放在 head，實際頁面內容放在 body。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H03-Q009",
+      "skillId": "H03",
+      "difficulty": "beginner",
+      "questionType": "元素結構判讀",
+      "prompt": "在 `<a href=\"/help\">使用說明</a>` 中，哪項描述正確？",
+      "codeSnippet": null,
+      "choices": [
+        "a 是元素名稱，href 是屬性，/help 是屬性值，使用說明是內容。",
+        "href 是元素名稱，a 是屬性值。",
+        "/help 是結束標籤，使用說明是屬性。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。元素名稱、屬性和值與元素內容各有不同位置和用途。",
+        "a 是元素名稱；href 是它的屬性。",
+        "此標記沒有在尖括號中寫出結束標籤；/help 是 href 的值。"
+      ],
+      "explanation": "a 元素建立連結，href 指定目的地，元素內容「使用說明」是使用者看到並操作的連結文字。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H03-Q010",
+      "skillId": "H03",
+      "difficulty": "beginner",
+      "questionType": "巢狀標籤診斷",
+      "prompt": "下面標記的元素巢狀順序錯誤。要讓 strong 先結束、再結束 p，應如何改？",
+      "codeSnippet": "<p>請閱讀 <strong>重要說明</p></strong>",
+      "choices": [
+        "改為 `<p>請閱讀 <strong>重要說明</strong></p>`。",
+        "改為 `<strong><p>請閱讀 重要說明</strong></p>`。",
+        "刪除所有結束標籤，瀏覽器就會自動配對。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。內層 strong 先關閉，再關閉外層 p。",
+        "結束順序仍然不符合巢狀結構。",
+        "省略結束標籤可能有特定規則，但不應依賴錯誤順序猜測解析結果。"
+      ],
+      "explanation": "元素應按後進先出的順序關閉。strong 在 p 裡，所以要先寫 `</strong>`，再寫 `</p>`。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H03-Q011",
+      "skillId": "H03",
+      "difficulty": "beginner",
+      "questionType": "屬性值解析",
+      "prompt": "連結目的地包含空格。哪個寫法能讓 href 的完整值保持在同一個屬性中？",
+      "codeSnippet": null,
+      "choices": [
+        "`<a href=\"/course schedule\">課表</a>`",
+        "`<a href=/course schedule>課表</a>`",
+        "`<a>href=\"/course schedule\" 課表</a>`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。引號包住含空格的屬性值，瀏覽器會把完整字串作為 href 值。",
+        "未加引號的值會在空格處結束，後續內容無法成為同一個 href 值。",
+        "href 被放進元素內容，不是 a 的屬性。"
+      ],
+      "explanation": "含空格的屬性值應以引號包住。href 放在起始標籤中，決定連結目的地；連結文字放在元素內容中。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H03-Q012",
+      "skillId": "H03",
+      "difficulty": "beginner",
+      "questionType": "布林屬性判讀",
+      "prompt": "欄位必須填寫才能通過瀏覽器原生驗證。哪個 required 寫法有效？",
+      "codeSnippet": null,
+      "choices": [
+        "`<input name=\"email\" required>`",
+        "`<input name=\"email\" required=\"false\">`",
+        "`<input name=\"email\" require>`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。required 是布林屬性；出現時即表示欄位必填。",
+        "布林屬性不能靠字串 false 關閉；存在就會啟用。",
+        "require 不是 required 屬性，瀏覽器不會因此執行必填驗證。"
+      ],
+      "explanation": "required 是布林屬性。要啟用欄位必填驗證，寫上 required 即可；`required=\"false\"` 仍然是存在該屬性。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H03-Q013",
+      "skillId": "H03",
+      "difficulty": "intermediate",
+      "questionType": "ID 唯一性除錯",
+      "prompt": "頁面有兩個按鈕都使用 `id=\"save\"`，JavaScript 的 `getElementById('save')` 只取得一個。正確修正方式是什麼？",
+      "codeSnippet": "<button id=\"save\">儲存草稿</button>\n<button id=\"save\">發布</button>",
+      "choices": [
+        "讓 id 在文件中唯一；若要選取多個同類控制項，使用 class 或其他查詢方式。",
+        "在每個重複的 id 後加空白，瀏覽器就會當成不同 ID。",
+        "保留重複 id，因為 getElementById 會自動回傳所有項目。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。id 應唯一；多個元素共用樣式或查詢條件可用 class 等方式。",
+        "空白仍屬於 id 值的一部分，且相同值問題沒有解決。",
+        "getElementById 回傳單一元素，不是元素集合。"
+      ],
+      "explanation": "同一文件中 id 應唯一，因此兩個按鈕要用不同 id；若程式需共同選取一組按鈕，可用 class 或明確的選擇器。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H03-Q014",
+      "skillId": "H03",
+      "difficulty": "intermediate",
+      "questionType": "空元素與替代文字",
+      "prompt": "以下圖片標記無法通過 HTML 品質檢查。哪項修正正確？",
+      "codeSnippet": "<img src=\"/team.png\"></img>",
+      "choices": [
+        "依圖片用途提供合適 alt，並移除 img 的結束標籤。",
+        "保留 img 結束標籤，只增加 color 屬性。",
+        "把 src 改成 p，讓圖片成為段落。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。img 是 void element，沒有結束標籤；alt 應依圖片是否傳達資訊決定文字或空字串。",
+        "img 不使用結束標籤；color 也不能提供圖片替代文字。",
+        "src 用來指定資源網址，不能用元素名稱取代。"
+      ],
+      "explanation": "img 是不需要結束標籤的空元素。修正時也要判斷圖片用途：資訊圖片寫出必要替代資訊，純裝飾圖片使用空 alt。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H03-Q015",
+      "skillId": "H03",
+      "difficulty": "intermediate",
+      "questionType": "自訂資料屬性",
+      "prompt": "卡片需要帶有課程代碼供前端程式讀取，但此代碼不應直接顯示給使用者。哪種標記合適？",
+      "codeSnippet": null,
+      "choices": [
+        "在元素上使用 `data-course-id=\"FE101\"`。",
+        "把 `FE101` 寫成自創的 `<course-id>` 標籤。",
+        "把代碼放進 `aria-label`，讓輔助科技把它當成卡片的可存取名稱。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。data-* 可附加自訂資料，程式可從元素資料集讀取。",
+        "自創元素不會自動成為資料屬性，也可能缺少預期語意。",
+        "aria-label 用來提供或覆寫可存取名稱，放入內部課程代碼會讓輔助科技把代碼當名稱讀出，且不能取代資料屬性。"
+      ],
+      "explanation": "data-course-id 是自訂資料屬性，可讓前端程式讀取 FE101；它不會自動把值顯示為頁面文字。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H03-Q016",
+      "skillId": "H03",
+      "difficulty": "advanced",
+      "questionType": "程式審查與資料安全",
+      "prompt": "使用者輸入的留言被插入頁面。下列哪種做法能避免把輸入內容當成 HTML 標記解析？",
+      "codeSnippet": null,
+      "choices": [
+        "建立元素後以 `textContent` 設定留言文字。",
+        "把輸入直接串進 `innerHTML`，讓瀏覽器自動判斷哪些標記可信。",
+        "把輸入字串設成元素的 id，瀏覽器便會安全呈現文字。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。textContent 以文字內容處理輸入，不會把其中字串當成 HTML 標記。",
+        "innerHTML 會解析 HTML；直接插入不可信輸入可能造成注入風險。",
+        "id 是元素識別屬性，不會將任意內容安全地呈現給使用者。"
+      ],
+      "explanation": "要把使用者輸入當成文字顯示，使用 textContent；直接將不可信字串指定給 innerHTML 會讓瀏覽器解析其中的標記，可能形成跨站指令碼風險。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

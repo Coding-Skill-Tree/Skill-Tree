@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J22-J24",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J22-Q006",
+      "skillId": "J22",
+      "difficulty": "beginner",
+      "questionType": "map 轉換",
+      "prompt": "購物車只需判斷是否至少有一件商品缺貨，不需要取得缺貨商品清單。哪個方法最符合？",
+      "codeSnippet": "const cart = [{ stock: 2 }, { stock: 0 }, { stock: 5 }];\nconst hasOutOfStock = cart.some((item) => item.stock === 0);",
+      "choices": [
+        "`some` 回傳 boolean，找到第一個缺貨項目後即可停止檢查。",
+        "`map` 回傳第一個缺貨商品物件。",
+        "`filter` 只回傳 true 或 false，不會建立陣列。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。some 檢查是否至少一項符合，結果為 true，並可在找到符合項目後停止。",
+        "map 會對每個項目轉換並建立新陣列，不會只回傳第一筆符合項目。",
+        "filter 會建立符合條件的項目陣列，不是整體 boolean 結果。"
+      ],
+      "explanation": "題目只需要「是否有缺貨品」的布林答案。`some` 在找到 stock 為 0 的商品後回傳 true；若沒有任何一項符合則回傳 false。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J22-Q007",
+      "skillId": "J22",
+      "difficulty": "beginner",
+      "questionType": "filter 篩選",
+      "prompt": "提交訂單前，所有欄位都必須通過檢查。哪個方法可確認每一筆結果都符合條件？",
+      "codeSnippet": "const checks = [true, true, false];\nconst allValid = checks.every((passed) => passed);",
+      "choices": [
+        "`every` 回傳 false，因為至少有一個檢查未通過。",
+        "`every` 回傳 true，只要第一筆檢查通過即可。",
+        "`every` 回傳 [true, true]，並移除未通過項目。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。every 只有在每一筆 callback 結果都為 true 時才回傳 true。",
+        "every 會檢查所有項目，不是只檢查第一筆。",
+        "every 回傳 boolean，不會回傳篩選後的新陣列。"
+      ],
+      "explanation": "`every` 用來確認所有項目都符合條件。這組檢查值含有 false，因此 `allValid` 是 false。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J22-Q008",
+      "skillId": "J22",
+      "difficulty": "beginner",
+      "questionType": "find 回傳",
+      "prompt": "報表需將所有訂單金額加總成單一數字。以下 reduce 最後會得到多少？",
+      "codeSnippet": "const amounts = [25, 30, 20];\nconst total = amounts.reduce((sum, amount) => sum + amount, 0);",
+      "choices": [
+        "75，累加器從 0 開始，依序加入每筆金額。",
+        "[25, 30, 20]，reduce 會複製原陣列。",
+        "25，reduce 只處理第一筆資料。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。累加器依序變為 25、55、75，最後回傳 75。",
+        "reduce 回傳累積結果，此例是數字，不會複製陣列。",
+        "reduce 會逐項執行 callback，直到處理完陣列項目。"
+      ],
+      "explanation": "第二個參數 `0` 是累加器的初始值。reduce 依序計算 0 + 25、25 + 30、55 + 20，最後的 total 是 75。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J22-Q009",
+      "skillId": "J22",
+      "difficulty": "intermediate",
+      "questionType": "some 判斷",
+      "prompt": "要在除錯紀錄中顯示每個欄位的索引和值，forEach callback 的參數順序是什麼？",
+      "codeSnippet": "const fields = [\"email\", \"password\"];\nfields.forEach((value, index) => console.log(index, value));",
+      "choices": [
+        "先收到元素值，再收到索引，因此輸出 0 email、1 password。",
+        "先收到索引，再收到整個陣列，因此輸出 0 fields、1 fields。",
+        "forEach callback 不會收到索引，只能取得元素值。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Array forEach callback 的前兩個參數依序是目前元素值和索引。",
+        "第二個參數是索引，不是整個陣列。",
+        "callback 可接收索引作為第二個參數。"
+      ],
+      "explanation": "Array 的 `forEach` callback 先收到目前元素，再收到該元素的索引。這裡依序輸出 `0 email` 和 `1 password`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J22-Q010",
+      "skillId": "J22",
+      "difficulty": "intermediate",
+      "questionType": "組合篩選和轉換",
+      "prompt": "部署檢查需確認至少有一個檔案，而且每個檔案都已標記 ready。若 files 可能是空陣列，哪段條件符合需求？",
+      "codeSnippet": "const files = [];",
+      "choices": [
+        "`files.length > 0 && files.every((file) => file.ready)`。",
+        "`files.every((file) => file.ready)`，空陣列會自動回傳 false。",
+        "`files.some((file) => file.ready)`，只要有一筆 ready 就代表全部 ready。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先排除空陣列，再用 every 確認每筆檔案都 ready。",
+        "空陣列呼叫 every 會回傳 true，因此單獨使用無法確保至少有一筆。",
+        "some 只確認至少一筆符合，不能代表全部檔案都 ready。"
+      ],
+      "explanation": "`every` 在空陣列上會回傳 true，因為沒有任何一筆不符合條件。需求還要求至少有一筆檔案，所以先檢查 `files.length > 0`，再用 `every` 確認全部 ready。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J23-Q006",
+      "skillId": "J23",
+      "difficulty": "beginner",
+      "questionType": "物件解構",
+      "prompt": "執行後 title 的值為何？",
+      "codeSnippet": "const task = { title: \"Fix form\", done: false };\nconst { title } = task;",
+      "choices": [
+        "\"Fix form\"",
+        "task.title 的欄位會被刪除",
+        "undefined"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。解構將 task.title 的值指定給 title 變數，不會刪除屬性。",
+        "解構是讀取值，沒有修改 task 物件。",
+        "task 中存在 title 屬性，所以可以讀到該字串。"
+      ],
+      "explanation": "物件解構從 task 讀取同名屬性並建立區域變數 title，其值為 Fix form。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J23-Q007",
+      "skillId": "J23",
+      "difficulty": "beginner",
+      "questionType": "陣列解構",
+      "prompt": "執行後 first 和 second 分別是什麼？",
+      "codeSnippet": "const colors = [\"green\", \"blue\"];\nconst [first, second] = colors;",
+      "choices": [
+        "first 是 blue，second 是 green。",
+        "first 是 green，second 是 blue。",
+        "first 和 second 都是整個 colors 陣列。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "陣列解構依位置由左至右指定變數。",
+        "正確。第一個元素給 first，第二個元素給 second。",
+        "每個變數各自取得對應位置的元素，不會一起指向整個陣列。"
+      ],
+      "explanation": "陣列解構依序讀取索引 0、1，所以 first 是 green，second 是 blue。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J23-Q008",
+      "skillId": "J23",
+      "difficulty": "beginner",
+      "questionType": "spread 淺層複製",
+      "prompt": "執行後 original.name 和 copy.name 各自是什麼？",
+      "codeSnippet": "const original = { name: \"Kai\", role: \"member\" };\nconst copy = { ...original, name: \"Lin\" };",
+      "choices": [
+        "兩者都是 Kai。",
+        "original 是 Kai，copy 是 Lin。",
+        "original 是 Lin，copy 是 Kai。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "copy 建立新物件並以後面的 name 值覆寫複製來的值。",
+        "正確。spread 沒有改動 original，copy 的 name 被新值 Lin 覆寫。",
+        "spread 建立另一個物件，後續賦值不會回寫 original。"
+      ],
+      "explanation": "物件 spread 將 enumerable properties 複製到新物件。後面的 name 屬性優先，因此只有 copy.name 是 Lin。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J23-Q009",
+      "skillId": "J23",
+      "difficulty": "intermediate",
+      "questionType": "rest 收集參數",
+      "prompt": "呼叫後 extra 是什麼？",
+      "codeSnippet": "function summarize(title, ...tags) { return tags; }\nconst extra = summarize(\"HTML\", \"forms\", \"a11y\");",
+      "choices": [
+        "[\"forms\", \"a11y\"]",
+        "\"HTML\"",
+        "只包含最後一項的 \"a11y\""
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。rest 參數收集固定參數之後的所有剩餘引數，形成陣列。",
+        "第一個引數被指派給 title，不屬於 tags。",
+        "rest 會收集所有剩餘引數，不只最後一項。"
+      ],
+      "explanation": "title 取得第一個引數 HTML，rest 參數 tags 收集後續兩個引數成為陣列。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J23-Q010",
+      "skillId": "J23",
+      "difficulty": "intermediate",
+      "questionType": "巢狀淺層複製",
+      "prompt": "執行後 source.settings.theme 與 next.settings.theme 是什麼？",
+      "codeSnippet": "const source = { settings: { theme: \"dark\" } };\nconst next = { ...source };\nnext.settings.theme = \"light\";",
+      "choices": [
+        "source 是 dark，next 是 light，因為 spread 會深層複製。",
+        "兩者都是 light，因為 settings 巢狀物件仍共用參照。",
+        "source 是 light，next 是 dark。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "spread 只複製第一層屬性，巢狀 settings 物件仍是共用參照。",
+        "正確。改動 next.settings 也會改到 source.settings 所指向的同一物件。",
+        "兩個物件的 settings 屬性指向同一個巢狀物件，因此兩邊都讀到 light。"
+      ],
+      "explanation": "物件 spread 是淺層複製。settings 的參照未被複製成新的巢狀物件，所以修改 theme 會同時反映在 source 和 next。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J24-Q006",
+      "skillId": "J24",
+      "difficulty": "beginner",
+      "questionType": "商品篩選",
+      "prompt": "要取得所有價格低於 500 元的商品，應使用哪個陣列方法？",
+      "codeSnippet": "const products = [{ price: 300 }, { price: 800 }];",
+      "choices": [
+        "products.filter((product) => product.price < 500)",
+        "products.map((product) => product.price < 500)",
+        "products.find((product) => product.price < 500)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。filter 會回傳所有符合條件的商品。",
+        "map 會把每個商品轉成 true 或 false，並不回傳商品清單。",
+        "find 只回傳第一筆符合的商品，題意要求所有商品。"
+      ],
+      "explanation": "需求是取得所有符合價格條件的商品，因此使用 filter。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J24-Q007",
+      "skillId": "J24",
+      "difficulty": "beginner",
+      "questionType": "單筆搜尋",
+      "prompt": "使用者輸入 sku 後，要在 products 中找出該商品供編輯表單載入。哪項最適合？",
+      "codeSnippet": "const products = [{ sku: \"A1\" }, { sku: \"B2\" }];\nconst sku = \"B2\";",
+      "choices": [
+        "products.filter((p) => p.sku === sku)",
+        "products.find((p) => p.sku === sku)",
+        "products.some((p) => p.sku === sku)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "filter 回傳陣列，題目需要單筆物件。",
+        "正確。find 回傳第一個符合 sku 的商品物件。",
+        "some 只回答是否存在符合項目，回傳 true 或 false。"
+      ],
+      "explanation": "載入單一商品資料時用 find 取得該筆物件；若不存在，結果會是 undefined，呼叫端需處理。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J24-Q008",
+      "skillId": "J24",
+      "difficulty": "beginner",
+      "questionType": "清單呈現轉換",
+      "prompt": "畫面要將每筆商品物件轉成供清單顯示的字串，例如「鍵盤 $1200」。使用哪個方法？",
+      "codeSnippet": "const products = [{ name: \"鍵盤\", price: 1200 }];",
+      "choices": [
+        "products.filter((p) => `${p.name} $${p.price}`)",
+        "products.map((p) => `${p.name} $${p.price}`)",
+        "products.find((p) => `${p.name} $${p.price}`)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "filter 的 callback 應回傳是否保留項目的條件，不適合做字串轉換。",
+        "正確。map 會將每筆商品轉成顯示字串並回傳新陣列。",
+        "find 的 callback 應判斷項目是否符合條件，並回傳第一個匹配項目。"
+      ],
+      "explanation": "map 適合將清單中的每筆資料轉換成呈現所需的字串，且保留一對一的項目數量。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J24-Q009",
+      "skillId": "J24",
+      "difficulty": "intermediate",
+      "questionType": "搜尋查無處理",
+      "prompt": "刪除操作依 id 找商品；若 id 不存在，不應呼叫 API。哪個流程符合需求？",
+      "codeSnippet": "const target = products.find((product) => product.id === selectedId);",
+      "choices": [
+        "不檢查 target，直接呼叫 deleteProduct(target.id)。",
+        "先確認 target 存在，再呼叫 deleteProduct(target.id)。",
+        "呼叫 products.some(...)，並將回傳的布林值當商品 id 傳入。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "find 找不到時會回傳 undefined，直接讀取 target.id 會出錯。",
+        "正確。先檢查 target，再讀取 id 和執行刪除。",
+        "some 回傳布林值，不能代替商品物件或 id。"
+      ],
+      "explanation": "find 可能回傳 undefined。先確認搜尋結果存在，才可取出其 id 並送出刪除請求。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J24-Q010",
+      "skillId": "J24",
+      "difficulty": "intermediate",
+      "questionType": "搜尋結果整理",
+      "prompt": "搜尋頁需先排除已封存項目，再將符合搜尋字串的商品轉成 id 清單。哪個順序正確？",
+      "codeSnippet": "const query = \"key\";\nconst products = [{ id: 1, name: \"Keyboard\", archived: false }, { id: 2, name: \"Keycap\", archived: true }];",
+      "choices": [
+        "products.filter((p) => !p.archived && p.name.includes(query)).map((p) => p.id)",
+        "products.map((p) => p.id).filter((p) => !p.archived && p.name.includes(query))",
+        "products.find((p) => !p.archived && p.name.includes(query)).id"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。先依商品欄位篩選，再將留下的物件轉成 id。",
+        "map 後只剩數字 id，filter callback 已無法讀取 archived 和 name。",
+        "find 只會處理第一筆符合商品，且題目要的是 id 清單。"
+      ],
+      "explanation": "在仍保有商品欄位時先 filter 掉封存或不符合搜尋字串的項目，再 map 成 id 陣列。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

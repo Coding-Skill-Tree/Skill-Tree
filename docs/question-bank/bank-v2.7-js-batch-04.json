@@ -1,0 +1,412 @@
+{
+  "category": "JavaScript",
+  "batch": "J10-J12",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J10-Q006",
+      "skillId": "J10",
+      "difficulty": "beginner",
+      "questionType": "for 執行次序",
+      "prompt": "以下迴圈會依序輸出哪些數字？",
+      "codeSnippet": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+      "choices": [
+        "1、2、3。",
+        "0、1、2。",
+        "1、2、3、4。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。i 從 1 開始，每輪加 1，條件允許 i 等於 3。",
+        "迴圈初始化從 1 開始，不是 0。",
+        "i 到 3 後更新為 4，條件 i <= 3 為 false，不會輸出 4。"
+      ],
+      "explanation": "for 先設 i 為 1，再檢查 `i <= 3`，執行輸出後才執行 `i++`。因此輸出 1、2、3，當 i 變成 4 時停止。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J10-Q007",
+      "skillId": "J10",
+      "difficulty": "beginner",
+      "questionType": "迴圈停止條件",
+      "prompt": "要檢查陣列中每個索引，從 0 到最後索引，哪個停止條件不會多讀取一個不存在的位置？",
+      "codeSnippet": "const items = ['a', 'b', 'c'];\nfor (let i = 0; /* condition */; i++) {\n  console.log(items[i]);\n}",
+      "choices": [
+        "`i < items.length`。",
+        "`i <= items.length`。",
+        "`i >= items.length`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。索引為 0 到 length - 1，i 小於 length 時會剛好檢查每個位置。",
+        "<= 會讓 i 等於 length 時多執行一輪，items[length] 是 undefined。",
+        "i 初值為 0 時條件為 false，迴圈不會檢查任何項目。"
+      ],
+      "explanation": "陣列 length 為 3，有效索引是 0、1、2。使用 `i < items.length` 會在 i 變成 3 時停止，避免多讀取 `items[3]`。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J10-Q008",
+      "skillId": "J10",
+      "difficulty": "intermediate",
+      "questionType": "迴圈邊界追蹤",
+      "prompt": "迴圈結束後輸出的 `attempts` 是多少？",
+      "codeSnippet": "let attempts = 0;\nfor (let i = 0; i < 4; i++) {\n  attempts++;\n}\nconsole.log(attempts);",
+      "choices": [
+        "4 次。",
+        "3 次。",
+        "5 次。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。i 為 0、1、2、3 時各執行一次，attempts 最後為 4。",
+        "小於 4 包含從 0 開始的四個值，不是三次。",
+        "當 i 到 4 時條件不成立，不會第五次執行。"
+      ],
+      "explanation": "迴圈條件允許 i 取 0、1、2、3，共四輪，每輪將 attempts 加 1。i 更新為 4 後停止，所以最後輸出 4。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J10-Q009",
+      "skillId": "J10",
+      "difficulty": "intermediate",
+      "questionType": "迴圈更新除錯",
+      "prompt": "此迴圈會變成無限迴圈。若需依序檢查 items，應修正哪裡？",
+      "codeSnippet": "const items = ['a', 'b', 'c'];\nfor (let i = 0; i < items.length; ) {\n  console.log(items[i]);\n}",
+      "choices": [
+        "在每輪更新 i，例如把更新式寫成 `i++`，讓條件最終變成 false。",
+        "把條件改成 `i <= items.length`，這樣迴圈會自動停止。",
+        "將 items 改成 const，const 會讓迴圈索引自動遞增。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。i 目前沒有更新，加入遞增後才會逐項前進並在長度條件不成立時停止。",
+        "若 i 沒更新，條件仍一直成立；<= 還會讓邊界更不正確。",
+        "const 保護 items 綁定，與 i 的更新無關。"
+      ],
+      "explanation": "i 初始化為 0，但每輪都保持 0，`i < items.length` 永遠為 true。加入 `i++` 作為更新式，才會檢查下一項並在 i 等於 length 時結束。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J10-Q010",
+      "skillId": "J10",
+      "difficulty": "advanced",
+      "questionType": "迴圈呼叫次數審查",
+      "prompt": "假設 `records` 至少有 5 筆資料，以下迴圈最多會處理哪些索引？",
+      "codeSnippet": "for (let index = 0; index < 5; index++) {\n  process(records[index]);\n}",
+      "choices": [
+        "0 到 4，共 5 筆。",
+        "0 到 5，共 6 筆。",
+        "1 到 5，共 5 筆。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。初值為 0，條件小於 5，因此包含 0、1、2、3、4。",
+        "index 等於 5 時條件不成立，不會處理 records[5]。",
+        "迴圈從 0 開始，不會跳過索引 0。"
+      ],
+      "explanation": "迴圈從 index 0 開始，當 index 為 0 至 4 時條件成立。更新到 5 後停止，因此最多呼叫 process 五次。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J11-Q006",
+      "skillId": "J11",
+      "difficulty": "beginner",
+      "questionType": "while 停止條件",
+      "prompt": "程式需要在 `remaining` 大於 0 時逐筆扣除。以下 while 迴圈最後的 remaining 是多少？",
+      "codeSnippet": "let remaining = 3;\nwhile (remaining > 0) {\n  remaining--;\n}",
+      "choices": [
+        "0，條件在每次扣除後重新檢查，直到不再大於 0。",
+        "3，while 不會執行區塊內容。",
+        "-1，條件不會在每輪後重新檢查。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。remaining 依序變成 2、1、0，條件為 false 時停止。",
+        "初始 3 > 0，第一輪條件成立。",
+        "當 remaining 為 0 時條件已 false，不會再扣成 -1。"
+      ],
+      "explanation": "while 每次進入前檢查條件。remaining 從 3 扣到 2、1、0；到 0 時 `remaining > 0` 為 false，迴圈結束。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J11-Q007",
+      "skillId": "J11",
+      "difficulty": "beginner",
+      "questionType": "break 行為",
+      "prompt": "找到第一筆符合條件的課程後要停止搜尋。這段迴圈最後會輸出什麼？",
+      "codeSnippet": "const courses = ['HTML', 'CSS', 'React'];\nfor (const course of courses) {\n  console.log(course);\n  if (course === 'CSS') break;\n}",
+      "choices": [
+        "HTML 和 CSS，break 在輸出 CSS 後離開迴圈。",
+        "HTML、CSS 和 React，break 只跳過當前項目。",
+        "HTML 和 React，break 會跳過符合條件的項目。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。每輪先輸出 course，等於 CSS 時執行 break，React 不會處理。",
+        "continue 才會跳過當前輪並繼續，break 會結束整個迴圈。",
+        "判斷 break 前已先輸出 CSS，所以它也會出現在主控台。"
+      ],
+      "explanation": "迴圈先輸出 HTML，再輸出 CSS。條件成立後 `break` 結束整個迴圈，因此不會進入 React 那一輪。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J11-Q008",
+      "skillId": "J11",
+      "difficulty": "intermediate",
+      "questionType": "continue 行為",
+      "prompt": "批次處理需略過停用使用者，但繼續處理後面的啟用帳號。此迴圈會呼叫 process 幾次？",
+      "codeSnippet": "const users = [\n  { active: true },\n  { active: false },\n  { active: true }\n];\nfor (const user of users) {\n  if (!user.active) continue;\n  process(user);\n}",
+      "choices": [
+        "2 次，停用使用者那輪跳到下一輪，兩位啟用者都會處理。",
+        "1 次，continue 結束整個迴圈。",
+        "3 次，continue 不會影響後面的 process。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。第一和第三位通過條件並呼叫 process；第二位 continue 後跳過本輪。",
+        "continue 只跳過目前迭代，不會終止整個迴圈。",
+        "停用使用者在 continue 後不會執行 process(user)。"
+      ],
+      "explanation": "第一和第三筆 active 為 true，會呼叫 process。第二筆為 false，`continue` 跳到下一輪，因此總共處理兩位使用者。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J11-Q009",
+      "skillId": "J11",
+      "difficulty": "intermediate",
+      "questionType": "while 無限迴圈除錯",
+      "prompt": "載入佇列未清空，while 迴圈一直印出同一筆工作。最可能缺少什麼？",
+      "codeSnippet": "while (queue.length > 0) {\n  const job = queue[0];\n  process(job);\n}",
+      "choices": [
+        "每輪處理後移除或標記 queue[0]，讓 queue.length 最終降到 0。",
+        "把條件改成 queue.length >= 0，讓程式保證停止。",
+        "把 process 放到 while 外面，仍保留相同條件和佇列。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。迴圈內容沒有改變 queue，條件一直為 true；消耗工作項目才能達到停止條件。",
+        "非負陣列長度通常一直符合 >=0，這會使停止條件更無法成立。",
+        "不改變佇列的 while 仍會無限執行。"
+      ],
+      "explanation": "每輪只讀取 `queue[0]`，沒有移除或標記工作，因此 queue.length 不變，while 條件持續成立。處理後需更新佇列，讓長度逐步降到 0。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J11-Q010",
+      "skillId": "J11",
+      "difficulty": "advanced",
+      "questionType": "break 與 continue 取捨",
+      "prompt": "搜尋檔案時要忽略隱藏檔，但找到第一個符合副檔名的檔案後就停止。兩種控制流程應如何分工？",
+      "codeSnippet": "for (const file of files) {\n  // 判斷 file.hidden 和副檔名\n}",
+      "choices": [
+        "隱藏檔用 continue 跳過目前一輪；找到目標檔後用 break 結束整個迴圈。",
+        "隱藏檔用 break 跳過一輪；找到目標後用 continue 停止迴圈。",
+        "兩種情況都用 break，因為 break 只跳過目前一輪。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。continue 略過目前迭代但繼續搜尋，break 則終止整個迴圈。",
+        "break 和 continue 的作用正好寫反。",
+        "break 結束整個迴圈，不是只跳過一輪。"
+      ],
+      "explanation": "隱藏檔不需處理但仍要繼續搜尋，所以用 continue。符合副檔名的第一個檔案找到後不必再檢查其他項目，用 break 離開迴圈。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J12-Q006",
+      "skillId": "J12",
+      "difficulty": "beginner",
+      "questionType": "累加器追蹤",
+      "prompt": "以下程式會算出幾筆訂單的總金額？",
+      "codeSnippet": "const amounts = [40, 60, 20];\nlet total = 0;\nfor (const amount of amounts) {\n  total += amount;\n}",
+      "choices": [
+        "120。",
+        "60。",
+        "40、60、20 字串串接成 406020。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。累加器依序得到 40、100、120。",
+        "60 是第二筆金額，不是全部金額總和。",
+        "amounts 的元素是 number，+= 進行數值加法。"
+      ],
+      "explanation": "total 從 0 開始，每輪把 amount 加上去：0 + 40 = 40，40 + 60 = 100，100 + 20 = 120。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J12-Q007",
+      "skillId": "J12",
+      "difficulty": "beginner",
+      "questionType": "累計初始化",
+      "prompt": "累加 orders 金額時，為什麼總額應在迴圈前初始化為 0？",
+      "codeSnippet": "let total = 0;\nfor (const order of orders) {\n  total += order.amount;\n}",
+      "choices": [
+        "0 是加法累計的起始值，確保每筆金額都從已定義的數字狀態加入。",
+        "0 會告訴迴圈只處理第一筆訂單。",
+        "0 代表 JavaScript 會自動排序訂單。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。從 0 開始累加可得到所有 amount 的總和。",
+        "迴圈會依 orders 的元素逐筆執行，不由 total 初值決定筆數。",
+        "數值初始值與陣列排序無關。"
+      ],
+      "explanation": "累加器要先有明確的起始數值。從 0 開始後，每一輪把目前 order.amount 加到 total，最後得到整個集合的總和。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J12-Q008",
+      "skillId": "J12",
+      "difficulty": "intermediate",
+      "questionType": "累計型別錯誤",
+      "prompt": "報表總額變成字串 `01020`，輸入金額都是數字字串。根因最可能是什麼？",
+      "codeSnippet": "const values = ['10', '20'];\nlet total = '0';\nfor (const value of values) {\n  total += value;\n}",
+      "choices": [
+        "累計值和每筆資料都是字串，+= 執行串接；應先驗證並轉成數字。",
+        "陣列順序錯誤，排序後加總就會變成 number。",
+        "迴圈重複執行兩次，所以數字前面多出 0。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。字串 '0' 加上 '10'、'20' 會依序串接成 '01020'。",
+        "排序不會改變字串串接的型別行為。",
+        "兩筆資料各處理一次，前導 0 來自字串累計初值。"
+      ],
+      "explanation": "total 初始為字串 `'0'`，values 也提供字串，`+=` 因而串接。先確認輸入可轉為有效數值，再以 number 0 初始化 total 並加總。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J12-Q009",
+      "skillId": "J12",
+      "difficulty": "intermediate",
+      "questionType": "停止條件累計",
+      "prompt": "需要在累計金額達到 100 元後停止讀取交易。下列程式會在哪個值停止？",
+      "codeSnippet": "const transactions = [30, 40, 50, 60];\nlet total = 0;\nfor (const amount of transactions) {\n  total += amount;\n  if (total >= 100) break;\n}",
+      "choices": [
+        "120，第三筆交易後累計達 120，接著 break。",
+        "100，程式會自動把最後一筆截斷到剛好達標。",
+        "180，break 不會停止 for...of。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。前兩筆累計 70，再加 50 得 120，條件成立後結束。",
+        "程式沒有截斷金額，會完整加入第三筆 50。",
+        "break 會終止整個迴圈。"
+      ],
+      "explanation": "累計依序為 30、70、120。第三筆加入後條件 `total >= 100` 成立，break 立即停止，因此不會加入第四筆 60。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J12-Q010",
+      "skillId": "J12",
+      "difficulty": "advanced",
+      "questionType": "累計需求審查",
+      "prompt": "PR 需要計算所有通過驗證的訂單金額。以下寫法會漏掉什麼資料？",
+      "codeSnippet": "let total = 0;\nfor (const order of orders) {\n  if (!order.valid) continue;\n  total += order.amount;\n  break;\n}",
+      "choices": [
+        "break 會在第一筆有效訂單累加後停止，後續有效訂單都不會計入。",
+        "continue 會停止整個迴圈，所以第一筆訂單也不會計入。",
+        "break 會跳到下一筆，continue 才會停止整個迴圈。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。第一筆有效訂單加總後立刻 break，整個迴圈終止，無法累計後續有效訂單。",
+        "continue 只略過目前無效訂單那輪，不會結束整個迴圈。",
+        "兩者作用顛倒：break 終止迴圈，continue 跳到下一輪。"
+      ],
+      "explanation": "continue 可略過無效訂單，但有效訂單累加後的 break 會立即結束迴圈。要計算所有有效訂單，應移除這個 break，除非需求本來就是只找第一筆。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

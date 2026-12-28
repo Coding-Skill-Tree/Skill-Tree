@@ -1,0 +1,397 @@
+{
+  "category": "React",
+  "batch": "R16-R18",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R16-Q006",
+      "skillId": "R16",
+      "difficulty": "beginner",
+      "questionType": "衍生資料與 Effect",
+      "prompt": "visibleItems 只依 items 和 query 計算，沒有同步外部系統。通常應如何取得？",
+      "codeSnippet": "const [items, setItems] = useState([]);\nconst [query, setQuery] = useState(\"\");",
+      "choices": [
+        "在 render 中直接用 items.filter(...) 計算。",
+        "用 useEffect 計算後再 setVisibleItems state。",
+        "每次 render 都 setVisibleItems(items)。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。這是 render 可直接推導的值，不需額外 state 或 Effect。",
+        "多一份 state 會增加同步成本，也造成額外 render。",
+        "在 render 中呼叫 setter 會引發不必要或持續更新。"
+      ],
+      "explanation": "visibleItems 是既有 state 的純計算結果。直接在 render 中 filter，避免額外 Effect 和同步狀態。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R16-Q007",
+      "skillId": "R16",
+      "difficulty": "beginner",
+      "questionType": "Effect 外部同步",
+      "prompt": "元件要在畫面提交後把目前頁面標題同步到瀏覽器 document.title。哪個工具適合？",
+      "codeSnippet": "document.title = title;",
+      "choices": [
+        "在 useEffect 中依 title 更新 document.title。",
+        "在 render 函式中無條件改 document.title。",
+        "新增一份 pageTitle state 並每次 render 再設定。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。document.title 是 React 外部系統，可由 Effect 同步。",
+        "render 應保持純粹；直接改外部狀態會在 render 階段產生副作用。",
+        "多存一份狀態造成不必要重複資料。"
+      ],
+      "explanation": "useEffect 可在 React commit 後同步外部系統。title 改變時 Effect 更新 document.title。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R16-Q008",
+      "skillId": "R16",
+      "difficulty": "beginner",
+      "questionType": "事件與 Effect",
+      "prompt": "使用者按下「購買」才要送出建立訂單請求。通常應把請求放在哪裡？",
+      "codeSnippet": "function handlePurchase() {}",
+      "choices": [
+        "放在購買按鈕的事件 handler，因為請求是由明確使用者操作觸發。",
+        "放在 useEffect，並讓每次 render 都送單。",
+        "放在 JSX 表達式中立即呼叫。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。特定使用者操作應由其事件 handler 直接處理。",
+        "Effect 不是點擊處理器，且依賴設定不當可能重複送單。",
+        "JSX render 時求值，會在呈現階段立即執行。"
+      ],
+      "explanation": "購買請求由明確 click 操作觸發，放在事件 handler 可將副作用與使用者意圖直接對應。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R16-Q009",
+      "skillId": "R16",
+      "difficulty": "intermediate",
+      "questionType": "移除冗餘 Effect",
+      "prompt": "以下程式用 Effect 根據 firstName 和 lastName 計算 fullName。較簡潔且正確的方向是什麼？",
+      "codeSnippet": "useEffect(() => { setFullName(firstName + \" \" + lastName); }, [firstName, lastName]);",
+      "choices": [
+        "移除 fullName state 和 Effect，在 render 中組合 firstName 與 lastName。",
+        "保留 state，並把依賴清單改成空陣列。",
+        "每次 render 呼叫 setFullName，確保同步。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fullName 完全由既有 state 推導，不需另存和同步。",
+        "空依賴會讓 fullName 只在初次 render 後計算，後續資料變化不更新。",
+        "render 中呼叫 setter 可能觸發更新迴圈。"
+      ],
+      "explanation": "若值只由當前 props 或 state 計算，直接在 render 推導即可，避免額外 Effect、state 和一次額外 render。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R16-Q010",
+      "skillId": "R16",
+      "difficulty": "intermediate",
+      "questionType": "Effect 使用時機",
+      "prompt": "外部地圖 SDK 需要依 zoomLevel prop 更新地圖縮放。為何這是 Effect 的合理用途？",
+      "codeSnippet": "function MapView({ zoomLevel }) {\n  const map = mapRef.current; // instance created by a third-party map SDK\n  // keep the SDK zoom in sync with zoomLevel\n}",
+      "choices": [
+        "這是在 React 外部系統上同步由 React 提供的 zoomLevel。",
+        "用 useMemo 計算 zoomLevel，React 就會自動把值套用到地圖 SDK。",
+        "Effect 能避免所有重複 render。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Effect 用來與外部系統如地圖 SDK 同步。",
+        "useMemo 用於計算值，不會自動呼叫第三方 SDK 的 setZoom。",
+        "Effect 不會阻止一般 render。"
+      ],
+      "explanation": "地圖 SDK 不由 React 管理。Effect 可在 zoomLevel 變更後呼叫 SDK API，同步外部地圖狀態。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R17-Q006",
+      "skillId": "R17",
+      "difficulty": "beginner",
+      "questionType": "依賴包含 reactive 值",
+      "prompt": "Effect 讀取 roomId 並連線。roomId 改變時要重新連線，依賴清單應如何設定？",
+      "codeSnippet": "useEffect(() => {\n  const connection = createConnection(roomId);\n  connection.connect();\n  return () => connection.disconnect();\n}, [roomId]);",
+      "choices": [
+        "[]，讓連線只在 mount 建立。",
+        "[roomId]，讓 React 依 roomId 變化重新執行並先清理舊連線。",
+        "不需要 cleanup，舊連線會自動消失。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "空陣列不會依 roomId 改變而重連，閉包可能持有舊 id。",
+        "正確。依賴包含 Effect 使用的 reactive roomId，並回傳 cleanup。",
+        "外部連線需明確清理，否則可能留下多條連線。"
+      ],
+      "explanation": "roomId 是 reactive 值，需列入依賴。roomId 改變時 React 先清理舊連線，再執行新連線 Effect。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R17-Q007",
+      "skillId": "R17",
+      "difficulty": "beginner",
+      "questionType": "cleanup 時機",
+      "prompt": "連線 Effect 依 serverUrl 重新執行時，cleanup 會在何時發生？",
+      "codeSnippet": "useEffect(() => {\n  const connection = createConnection(serverUrl);\n  connection.connect();\n  return () => connection.disconnect();\n}, [serverUrl]);",
+      "choices": [
+        "舊 Effect cleanup 先執行，再建立新連線；卸載時也會 cleanup。",
+        "只有元件 mount 時執行 cleanup。",
+        "cleanup 只在新連線失敗時執行。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。依賴變更時先清理上一輪，再執行下一輪 setup，卸載時也清理。",
+        "首次 setup 後不會立即 cleanup，除非後續依賴變更或卸載。",
+        "cleanup 用於清理前一輪同步，不只處理失敗。"
+      ],
+      "explanation": "Effect cleanup 對應前一輪 setup。依賴改變或元件卸載時執行，避免舊連線殘留。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R17-Q008",
+      "skillId": "R17",
+      "difficulty": "beginner",
+      "questionType": "物件依賴",
+      "prompt": "每次 render 都建立 options 物件，並把它放入 Effect dependencies。即使欄位值相同，Effect 仍重跑的常見原因是什麼？",
+      "codeSnippet": "const options = { roomId };\nuseEffect(() => {\n  const connection = createConnection(options);\n  connection.connect();\n  return () => connection.disconnect();\n}, [options]);",
+      "choices": [
+        "每次 render 都是新的物件參照，Object.is 比較不相等。",
+        "React 會深度比較所有物件欄位。",
+        "物件不能放進依賴清單。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。新建物件即使欄位相同，也有不同參照。",
+        "React 依 Object.is 比較依賴，不會自動深度比較。",
+        "物件可以作為依賴，但需考慮參照每次改變。"
+      ],
+      "explanation": "React 以 Object.is 比較 Effect dependencies。每次 render 新建 options 物件會造成參照改變，可將建立物件放在 Effect 內並依賴 roomId。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R17-Q009",
+      "skillId": "R17",
+      "difficulty": "intermediate",
+      "questionType": "依賴規則",
+      "prompt": "Effect 內讀取 props.userId 但 dependencies 寫空陣列，lint 提示缺少依賴。較正確的處理是什麼？",
+      "codeSnippet": "useEffect(() => { loadUser(userId); }, []);",
+      "choices": [
+        "把 userId 加入依賴，並視情境用 cleanup 或忽略過期結果。",
+        "關閉 exhaustive-deps 規則，讓程式不再提醒。",
+        "把所有依賴都加成空字串。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。userId 是 reactive 值，加入依賴使 Effect 跟著輸入改變同步。",
+        "關閉規則會掩蓋 stale closure 和同步錯誤。",
+        "空字串不是依賴值，也不會解決資料同步。"
+      ],
+      "explanation": "依賴清單應包含 Effect 使用的 reactive 值。若 userId 變更，Effect 需使用新 id，並處理舊請求結果。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R17-Q010",
+      "skillId": "R17",
+      "difficulty": "intermediate",
+      "questionType": "移除不必要依賴",
+      "prompt": "Effect 要用固定的 theme 名稱建立連線，但 theme 字串只在 Effect 內使用，且不隨 props/state 改變。如何降低依賴變動？",
+      "codeSnippet": "const options = { theme: \"dark\", roomId };\nuseEffect(() => {\n  const connection = createConnection(options);\n  connection.connect();\n  return () => connection.disconnect();\n}, [options]);",
+      "choices": [
+        "將固定的 options 物件放在 Effect 內，並只依賴會變動的 roomId。",
+        "在每次 render 建立 options，再把整個物件加入依賴。",
+        "移除所有依賴，即使 roomId 會改變。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Effect 內建立非 reactive 的物件，只需依賴 roomId。",
+        "每次 render 都建立新物件會令 Object.is 判斷參照改變。",
+        "缺少 roomId 會令連線保留舊值。"
+      ],
+      "explanation": "把僅供 Effect 內使用的固定物件建立在 Effect 內，依賴清單保留真正會改變連線的 roomId。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R18-Q006",
+      "skillId": "R18",
+      "difficulty": "beginner",
+      "questionType": "Effect 載入資料",
+      "prompt": "元件 mount 後要載入該 userId 的資料。Effect 中呼叫 fetch 後，成功回應需做什麼？",
+      "codeSnippet": "useEffect(() => {\n  async function loadUser() {\n    const response = await fetch(\"/api/users/\" + userId);\n    // validate response, parse data, and update state\n  }\n  loadUser();\n}, [userId]);",
+      "choices": [
+        "檢查 response.ok，解析 JSON，並更新對應 state。",
+        "把 fetch Promise 直接設為使用者資料。",
+        "因為 fetch 成功就代表 body 一定是 JSON。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。需驗證 HTTP 狀態、讀取 body 並更新 UI state。",
+        "Promise 尚未完成，不能作為資料物件顯示。",
+        "API body 格式需依契約判斷，不能假設任何回應都是 JSON。"
+      ],
+      "explanation": "Effect 載入流程需等待 fetch，檢查 response.ok，呼叫 response.json，再以 setter 更新 state。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R18-Q007",
+      "skillId": "R18",
+      "difficulty": "beginner",
+      "questionType": "HTTP 錯誤處理",
+      "prompt": "fetch 回傳 404 Response 時，哪個說法正確？",
+      "codeSnippet": "const response = await fetch(url);",
+      "choices": [
+        "fetch 通常仍 resolve；需檢查 response.ok/status 才知道 HTTP 請求是否成功。",
+        "fetch 一定 reject，所以不需檢查狀態。",
+        "404 表示 JSON 解析成功。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fetch Promise 通常在收到 HTTP response 時 resolve，即使狀態是 404。",
+        "4xx/5xx 通常不會使 fetch 自動 reject。",
+        "狀態碼與 body 是否可解析是不同問題。"
+      ],
+      "explanation": "fetch 的 rejection 通常代表網路或請求層錯誤。收到 404 等狀態仍需檢查 ok/status，並以適當訊息更新 error state。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R18-Q008",
+      "skillId": "R18",
+      "difficulty": "beginner",
+      "questionType": "非同步 Effect 函式",
+      "prompt": "哪個完整寫法可在 url 改變時載入 JSON，並避免讓 useEffect callback 本身回傳 Promise？",
+      "codeSnippet": "const url = \"/api/items\";\nconst [data, setData] = useState(null);",
+      "choices": [
+        "useEffect(() => { async function load() { const response = await fetch(url); const json = await response.json(); setData(json); } load(); }, [url]);",
+        "useEffect(async () => { const response = await fetch(url); setData(await response.json()); }, [url]);",
+        "useEffect(() => fetch(url).then((response) => response.json()).then(setData), [url]);"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Effect callback 本身回傳 undefined，內部 async 函式完成 fetch、解析 JSON 並更新 state。",
+        "useEffect callback 應回傳 undefined 或 cleanup 函式，不應回傳 Promise。",
+        "箭頭函式隱含回傳 fetch Promise，React 預期 callback 回傳 undefined 或 cleanup 函式。"
+      ],
+      "explanation": "useEffect 的 callback 不能直接 async，因為它需回傳 cleanup 或 undefined。可在內部建立 async 函式執行請求。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R18-Q009",
+      "skillId": "R18",
+      "difficulty": "intermediate",
+      "questionType": "過期回應",
+      "prompt": "userId 從 1 快速切到 2，第一個請求較晚完成。如何避免使用者看到 id 1 的舊資料？",
+      "codeSnippet": "useEffect(() => {\n  let ignore = false;\n  fetchUser(userId).then((user) => { if (!ignore) setUser(user); });\n  return () => { ignore = true; };\n}, [userId]);",
+      "choices": [
+        "cleanup 設 ignore，舊 Effect 的回應完成時不更新 state。",
+        "每次 userId 改變都讓舊結果優先顯示。",
+        "把 userId 從 dependencies 移除。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。cleanup 標記前一輪失效，避免其非同步結果覆蓋新資料。",
+        "舊回應不應覆蓋目前選取 id 的結果。",
+        "移除依賴會使 Effect 只使用初始 userId。"
+      ],
+      "explanation": "依賴改變時 cleanup 先將舊請求標記為過期。舊 Promise 完成後忽略資料，避免回應順序不同造成畫面錯誤。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R18-Q010",
+      "skillId": "R18",
+      "difficulty": "intermediate",
+      "questionType": "取消請求",
+      "prompt": "除了忽略過期結果，如何取消尚未完成的 fetch？",
+      "codeSnippet": "useEffect(() => {\n  const controller = new AbortController();\n  const request = fetch(url);\n  // cleanup should cancel this request\n}, [url]);",
+      "choices": [
+        "把 controller.signal 傳入 fetch，並在 cleanup 呼叫 controller.abort()。",
+        "在 cleanup 呼叫 controller.signal.abort()。",
+        "只把 controller 存在變數中，不傳給 fetch。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fetch 接受 AbortSignal，cleanup 可中止該請求。",
+        "abort() 是 AbortController 的方法，不是 signal 的方法。",
+        "未傳 signal 時，controller 無法控制此 fetch。"
+      ],
+      "explanation": "建立 AbortController，將 signal 傳給 fetch，Effect cleanup 時呼叫 abort。catch 中可將 AbortError 視為預期取消。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

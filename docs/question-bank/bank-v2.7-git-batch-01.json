@@ -1,0 +1,402 @@
+{
+  "category": "Git",
+  "batch": "G01-G03",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "G01-Q006",
+      "skillId": "G01",
+      "difficulty": "beginner",
+      "questionType": "clone 與 ZIP 差異",
+      "prompt": "前端同事從 GitHub 下載 ZIP 後執行 `git log`，終端機回報不是 Git repository。若他要取得專案既有提交歷史並用 Git 協作，應怎麼做？",
+      "codeSnippet": "# 在解壓縮的資料夾執行\ngit log --oneline\n# fatal: not a git repository",
+      "choices": [
+        "改用 git clone 複製遠端 repository，取得 Git metadata 和可用的提交歷史。",
+        "在 ZIP 資料夾執行 git init，就會自動補回 GitHub 上的舊提交歷史。",
+        "安裝 GitHub Desktop 後，ZIP 會自動轉成原本的 clone 歷史。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。clone 會建立 Git repository 副本並取得遠端提交歷史；ZIP 下載只提供檔案快照。",
+        "git init 只建立新的本機歷史起點，不會還原遠端既有提交。",
+        "桌面客戶端不能從 ZIP 重建未隨檔案下載的提交物件和 refs。"
+      ],
+      "explanation": "ZIP 只包含檔案快照，沒有 `.git` 目錄中的 refs 和 commit objects。從遠端 repository 執行 `git clone` 才能取得 Git 歷史供後續檢視與同步。",
+      "sourceRefs": [
+        "GITHUB-DOWNLOAD-CLONE",
+        "GIT-CLONE"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G01-Q007",
+      "skillId": "G01",
+      "difficulty": "intermediate",
+      "questionType": "遠端更新同步",
+      "prompt": "組員已把更新推到 `origin/main`，你的本機 `main` 和工作目錄仍是舊版。沒有本機未提交變更，也沒有分歧提交時，哪個命令會取得並整合遠端更新？",
+      "codeSnippet": "# main 追蹤 origin/main；本機無未提交修改\n# 組員剛推送更新，本機工作目錄仍是舊版",
+      "choices": [
+        "執行 git pull，依目前分支設定從遠端取得並整合更新。",
+        "執行 git push，把本機舊版覆蓋到遠端。",
+        "重跑 git status，Git 就會自動下載並更新檔案。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。git pull 會先取得遠端變更，再依分支設定整合到目前分支和工作目錄。",
+        "push 會把本機提交傳到遠端，方向與此需求相反。",
+        "status 只報告差異，不會自行連線、下載或改寫工作目錄。"
+      ],
+      "explanation": "每個 clone 都是獨立的 repository，不會因遠端分支更新而自動改動。`git pull` 取得遠端提交並依目前分支的設定整合到本機；若要分開檢查和整合，可改用 fetch 再自行選擇 merge 或 rebase。",
+      "sourceRefs": [
+        "GIT-PULL"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G01-Q008",
+      "skillId": "G01",
+      "difficulty": "beginner",
+      "questionType": "遠端協作",
+      "prompt": "工程師已在本機建立 `Fix mobile menu` commit，但 GitHub 上的分支頁面沒有這筆變更。哪個操作會把該本機提交傳到遠端分支？",
+      "codeSnippet": "git commit -m \"Fix mobile menu\"\ngit log -1 --oneline\n# commit 存在於目前 clone",
+      "choices": [
+        "git push 將本機提交傳到遠端 repository。",
+        "git status 將檔案傳到 GitHub。",
+        "git diff 自動建立 Pull Request。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。commit 記錄本機版本，push 才將提交傳到遠端。",
+        "status 只顯示狀態，不會上傳提交。",
+        "diff 顯示差異，不會建立 PR。"
+      ],
+      "explanation": "commit 先在本機建立提交。要讓遠端和組員取得該提交，需將它 push 到遠端分支。",
+      "sourceRefs": [
+        "GIT-PUSH"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G01-Q009",
+      "skillId": "G01",
+      "difficulty": "intermediate",
+      "questionType": "公開 repository 權限",
+      "prompt": "新手沒有 GitHub 帳號，但要查看公開的 React 範例 repository。以下哪項說明最準確？",
+      "codeSnippet": "git clone https://github.com/example/react-demo.git\n# repository is public",
+      "choices": [
+        "可在不登入 GitHub 的情況下 clone 公開 repository 並查看程式和提交歷史；要 push 回上游仍須有寫入權限。",
+        "公開 repository 只能在登入 GitHub 後用網頁下載，Git clone 不可使用。",
+        "只要 clone 成功，就自動取得對上游 repository 的寫入權限。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。公開讀取和遠端寫入是不同權限，clone 不會授予 push 權限。",
+        "公開 repository 可透過 Git over HTTPS clone，無需先登入才能讀取。",
+        "clone 只複製 repository，不會變更 GitHub 帳號或權限。"
+      ],
+      "explanation": "公開 repository 通常可匿名讀取並 clone。Push 會修改遠端內容，因此需要該 repository 的寫入權限；沒有權限時，開源貢獻者通常會 fork 到自己的空間再提 PR。",
+      "sourceRefs": [
+        "GITHUB-REMOTE-REPOS",
+        "GIT-PUSH"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G01-Q010",
+      "skillId": "G01",
+      "difficulty": "advanced",
+      "questionType": "fetch 後檢查遠端更新",
+      "prompt": "組員剛推送更新，但你想先查看遠端有哪些新提交，再決定何時整合進目前分支。哪個流程能先更新遠端追蹤資訊並檢查差異，且不立即合併到工作分支？",
+      "codeSnippet": "# 目前在 main，工作目錄乾淨\n# origin/main 可能已有組員的新提交",
+      "choices": [
+        "執行 git fetch origin，再用 git log main..origin/main 查看遠端多出的提交。",
+        "執行 git pull origin main，因為 pull 只下載資訊而不會整合分支。",
+        "執行 git status，因為它會連線更新 origin/main 的追蹤資訊。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。fetch 更新本機的遠端追蹤分支，但不會把提交整合到目前分支；`main..origin/main` 可列出 origin/main 有、main 尚無的提交。",
+        "pull 會 fetch 後再依分支設定整合更新，這與「先檢查、暫不整合」的要求不同。",
+        "status 顯示本機已知的分支與檔案狀態，不會主動連線更新遠端追蹤資訊。"
+      ],
+      "explanation": "`git fetch origin` 取得 origin 的最新 refs 與提交物件，更新 `origin/main`，但不改目前的 `main` 或工作目錄。接著比較 `main..origin/main`，可先檢查遠端新增提交，再另行決定 merge 或 rebase。",
+      "sourceRefs": [
+        "GIT-FETCH",
+        "GIT-LOG"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G02-Q006",
+      "skillId": "G02",
+      "difficulty": "beginner",
+      "questionType": "初始化 repository",
+      "prompt": "團隊已有一個本機 React 專案資料夾，裡面有程式檔但還沒有 `.git`。要開始在這個資料夾追蹤版本，且不從遠端複製，應執行什麼？",
+      "codeSnippet": "cd storefront\nls -a\n# 沒有 .git 目錄",
+      "choices": [
+        "git init",
+        "git clone",
+        "git commit"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。git init 在目前目錄建立 repository metadata。",
+        "clone 用於複製既有遠端 repository。",
+        "commit 需在已初始化 repository 且有暫存內容時建立提交。"
+      ],
+      "explanation": "在專案目錄執行 git init，Git 會建立本機 repository。若遠端已有 repository，通常改用 git clone。",
+      "sourceRefs": [
+        "GIT-INIT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G02-Q007",
+      "skillId": "G02",
+      "difficulty": "beginner",
+      "questionType": "初始化後確認",
+      "prompt": "某新手把 `git config user.email` 設成公司 email，以為這會登入 GitHub。這個設定實際負責什麼？",
+      "codeSnippet": "git config --global user.email \"dev@company.example\"\ngit config user.email",
+      "choices": [
+        "設定新 commit 的作者 email。它不會替 GitHub 網站或遠端操作完成登入。",
+        "把這個 email 設為 GitHub 密碼，之後 push 就不需驗證。",
+        "將目前 repository 的 commits 全部改寫成這個 email。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。user.email 會記入之後建立的 commit 身分資料，不是遠端認證憑證。",
+        "Git author email 和 GitHub 登入／遠端認證是不同設定。",
+        "更新 config 不會修改已建立的 commit。"
+      ],
+      "explanation": "`user.email` 是 Git commit 的作者欄位之一。它不會登入 GitHub、配置 SSH key 或替 HTTPS push 提供憑證；已存在的 commit 也不會因為修改設定而自動改寫。",
+      "sourceRefs": [
+        "GIT-CONFIG"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G02-Q008",
+      "skillId": "G02",
+      "difficulty": "intermediate",
+      "questionType": "global 身分設定",
+      "prompt": "新電腦的提交作者名稱和 email 不正確。要針對所有使用者專案設定身分，命令應使用哪個範圍？",
+      "codeSnippet": "# 在多個專案使用相同的預設提交身分\ngit config --global user.name \"Alex Chen\"\ngit config --global user.email \"alex@example.com\"",
+      "choices": [
+        "git config --global user.name \"Alex Chen\" 和 git config --global user.email \"alex@example.com\"。",
+        "git config --local user.name \"Alex Chen\" 可自動套用至所有 repository。",
+        "git add user.name user.email。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。--global 將設定寫入使用者層級，適用多個 repository。",
+        "--local 只套用目前 repository。",
+        "git add 暫存檔案，不是設定 Git 身分。"
+      ],
+      "explanation": "`--global` 將 user.name 和 user.email 寫入使用者層級設定，讓該帳號下多個 repository 共用預設作者資料。若某專案要用不同身分，再於該 repository 設定 `--local` 覆寫。",
+      "sourceRefs": [
+        "GIT-CONFIG"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G02-Q009",
+      "skillId": "G02",
+      "difficulty": "intermediate",
+      "questionType": "設定值來源追查",
+      "prompt": "使用者執行 git config user.email 後，想確認目前 repository 實際採用的 email。這個查詢會優先顯示什麼？",
+      "codeSnippet": "# 檢查此 repository 實際採用的 email 與設定來源\ngit config user.email\ngit config --show-origin --get user.email",
+      "choices": [
+        "套用設定優先序後的有效值；也可用 git config --show-origin --get user.email 找設定來源。",
+        "Git 會忽略本機設定，並直接讀取目前瀏覽器登入的 GitHub 帳號 email。",
+        "git config 會建立一筆提交後才顯示 email。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。設定查詢可顯示目前有效值，--show-origin 可確認來源檔。",
+        "Git config 不會查詢瀏覽器登入狀態；commit 作者 email 由 Git 設定值提供。",
+        "查詢設定不會建立 commit。"
+      ],
+      "explanation": "`git config user.email` 顯示套用設定優先序後的有效值。若值與預期不同，`--show-origin` 會一併指出它來自哪個設定檔，方便分辨 global 預設或 repository local 覆寫。",
+      "sourceRefs": [
+        "GIT-CONFIG"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "G02-Q010",
+      "skillId": "G02",
+      "difficulty": "advanced",
+      "questionType": "單一 repository 身分覆寫與排查",
+      "prompt": "你在 `client-portal` 專案執行 `git config user.email`，結果顯示公司 email；其他個人專案仍應使用個人 email。檢查後發現公司 email 來自目前 repo 的 `.git/config`。要只修正這個專案，應怎麼做？",
+      "codeSnippet": "# 在 client-portal repository\ngit config --show-origin --get user.email\n# file:.git/config  work@company.example",
+      "choices": [
+        "在此 repository 執行 `git config --local user.email \"alex@example.com\"`，再查一次有效值。",
+        "執行 `git config --global user.email \"alex@example.com\"`，因為 global 會覆蓋目前 repository 的 local 值。",
+        "只在 GitHub 網站修改個人帳號 email，Git 就會自動改掉 `.git/config`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。local 值來自 `.git/config`，在此 repository 改 local user.email 可修正此專案的有效作者 email，不影響其他 repository。",
+        "錯誤。repository local 設定的優先序高於 global，所以只改 global 不會消除目前 `.git/config` 的覆寫。",
+        "GitHub 帳號資料和本機 Git config 是不同來源；修改網站 email 不會自動改寫 `.git/config`。"
+      ],
+      "explanation": "`--show-origin` 顯示錯誤值來自 repository 的 `.git/config`，表示 local 設定覆蓋 global 預設。只在 `client-portal` 執行 `git config --local user.email \"alex@example.com\"`，再以 `git config user.email` 確認有效值。這不會修改其他專案或既有 commit。",
+      "sourceRefs": [
+        "GIT-CONFIG"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G03-Q006",
+      "skillId": "G03",
+      "difficulty": "beginner",
+      "questionType": "status 與 add",
+      "prompt": "在 repository 根目錄準備的前端 PR，要納入新增的 `src/Toast.jsx`、修改的 `src/App.jsx`，以及刪除的 `src/LegacyToast.jsx`。確認工作目錄只有這些預期變更後，哪個命令會一併更新暫存區？",
+      "codeSnippet": "# git status --short\n M src/App.jsx\n D src/LegacyToast.jsx\n?? src/Toast.jsx",
+      "choices": [
+        "git add -A",
+        "git add -u",
+        "git commit -a"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。從 repository 根目錄執行 `git add -A`，會把新增、修改和刪除都更新到 index。",
+        "只更新已追蹤檔案，會漏掉新建的 `src/Toast.jsx`。",
+        "`git commit -a` 會自動納入已追蹤檔案的修改與刪除，但不會納入新檔案，且會直接建立 commit，不符合先整理並檢查暫存區的流程。"
+      ],
+      "explanation": "這次明確要納入新增、修改和刪除三種變更，所以 `git add -A` 可同步更新 index 中的檔案狀態。執行後仍應檢查 staged diff，避免把其他不預期的變更一起提交。",
+      "sourceRefs": [
+        "GIT-ADD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "G03-Q007",
+      "skillId": "G03",
+      "difficulty": "intermediate",
+      "questionType": "指定暫存檔案",
+      "prompt": "在 repository 根目錄準備提交已追蹤檔案的修改和刪除，但 `coverage.html` 是未追蹤的本機產物，這次不要加入。哪個選項會只更新已追蹤路徑的暫存內容？",
+      "codeSnippet": "# 已追蹤：src/App.jsx（修改）、src/old.css（刪除）\n# 未追蹤：coverage.html",
+      "choices": [
+        "git add -u",
+        "git add -A",
+        "git commit -a"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`git add -u` 更新已追蹤檔案的修改和刪除，不會加入 `coverage.html` 這類未追蹤檔案。",
+        "`-A` 也會把未追蹤的新檔加入 index，超出本次需求。",
+        "`commit -a` 雖會略過未追蹤檔案，但會直接建立 commit，無法先檢查並整理暫存內容。"
+      ],
+      "explanation": "`git add -u` 依 index 中已追蹤的路徑更新修改和刪除，不會新加入未追蹤的 `coverage.html`。它只準備 index，尚未建立 commit。提交前可用 `git diff --staged` 確認內容。",
+      "sourceRefs": [
+        "GIT-ADD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "G03-Q008",
+      "skillId": "G03",
+      "difficulty": "intermediate",
+      "questionType": "檢查下一次提交內容",
+      "prompt": "`src/Button.jsx` 已執行 `git add`，而且之後沒有再修改檔案。你要在 commit 前檢查 index 相較上一個 commit 的實際差異，應執行哪個命令？",
+      "codeSnippet": "git add src/Button.jsx\ngit diff\n# 沒有輸出，因為工作目錄與 index 相同",
+      "choices": [
+        "git diff --staged",
+        "git diff",
+        "git status --short"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。`--staged` 比較 index 與 HEAD，顯示下一次一般 commit 會記錄的差異。",
+        "一般 `git diff` 比較工作目錄與 index；題目已說兩者沒有差異，因此不會列出已暫存內容。",
+        "`status --short` 以精簡狀態標記檔案，不會顯示逐行程式差異。"
+      ],
+      "explanation": "`git diff --staged` 顯示 index 與目前 HEAD 之間的差異，也就是一般 commit 預計收錄的內容。檢查後若需要修改檔案，需再次 add 才會更新 index。",
+      "sourceRefs": [
+        "GIT-DIFF",
+        "GIT-ADD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "G03-Q009",
+      "skillId": "G03",
+      "difficulty": "advanced",
+      "questionType": "部分檔案暫存",
+      "prompt": "`src/App.jsx` 同時包含修正手機選單關閉行為和尚未完成的 debug log，兩者都已出現在工作目錄差異中。這次只想暫存 bug 修正，可以怎麼做？",
+      "codeSnippet": "diff --git a/src/App.jsx b/src/App.jsx\n@@ -20,3 +20,4 @@ function Header() {\n+  // 修正手機選單送出後未關閉\n+  setOpen(false);\n }\n@@ -42,1 +43,2 @@ function Header() {\n+console.log(\"debug menu state\", open);",
+      "choices": [
+        "用 `git add -p src/App.jsx` 逐段選擇要放入 index 的差異，再檢查 staged diff。",
+        "用 `git add src/App.jsx` 後直接 commit，因為 Git 會自動排除 debug log。",
+        "刪除整個 app.js 後重新建立。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。互動式 add 可逐 hunk 選擇暫存內容，完成後用 `git diff --staged` 確認只有 bug 修正。",
+        "`git add` 會把該檔案當時的全部變更放進 index，包含 debug log，不會自動判斷哪些內容應排除。",
+        "刪除重建會增加風險且不是選擇性暫存的必要手段。"
+      ],
+      "explanation": "同一檔案同時有要提交和暫緩的修改時，`git add -p src/App.jsx` 可逐 hunk 選擇加入 index。執行後查看 `git diff --staged`，確認 bug 修正已暫存、debug log 尚未暫存。",
+      "sourceRefs": [
+        "GIT-ADD",
+        "GIT-DIFF"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "G03-Q010",
+      "skillId": "G03",
+      "difficulty": "intermediate",
+      "questionType": "暫存後再修改",
+      "prompt": "app.js 已執行 git add。之後又在工作目錄修改同一檔案，下一個 commit 會記錄哪個版本？",
+      "codeSnippet": "# index 目前已包含 git add 當時的 App.jsx\n# 之後又在工作目錄新增另一個修改，尚未再次 git add",
+      "choices": [
+        "記錄 index 中已暫存的版本；後來的未暫存修改仍留在工作目錄。",
+        "自動記錄檔案最新全部內容。",
+        "兩種修改都會自動推送到 GitHub。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。commit 以 index 暫存區快照為內容，不會自動包含後續未 add 的修改。",
+        "最新工作目錄內容不一定已在 index 中。",
+        "commit 不會自動 push，工作目錄修改也不會自動同步。"
+      ],
+      "explanation": "git add 將當時內容寫入 index。若之後又改檔，需再次 add 才把新差異納入下一個 commit，並用 staged diff 確認。",
+      "sourceRefs": [
+        "GIT-ADD"
+      ],
+      "progressionLevel": 4
+    }
+  ]
+}
