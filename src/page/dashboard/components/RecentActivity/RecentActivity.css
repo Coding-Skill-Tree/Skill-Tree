@@ -73,6 +73,14 @@
   padding: 15px 0;
   color: var(--color-text-muted);
 }
+.activity-list .activity-empty {
+  grid-template-columns: 1fr;
+}
+
+.activity-empty img {
+  width: 80px;
+  height: 80px;
+}
 
 /* Keep the activity status readable on narrow screens. */
 @media (max-width: 639px) {

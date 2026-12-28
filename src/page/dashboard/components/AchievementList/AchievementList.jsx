@@ -1,21 +1,34 @@
 import { useEffect, useState } from "react";
 import { ApiRequestError } from "../../../../services/api.js";
 import { getMemberAchievements } from "../../service/achievementService.js";
+import firstSteps from "../../../../assets/初次啟程.png";
+import learningBeginner from "../../../../assets/404.png";
+import steadyGrowth from "../../../../assets/穩定成長.png";
+import keepImproving from "../../../../assets/持續精進.png";
+import skillExplorer from "../../../../assets/404.png";
+import learningMilestone from "../../../../assets/學習有成.png";
+import steadyPractice from "../../../../assets/日積月累.png";
+import skilledPractitioner from "../../../../assets/熟能生巧.png";
+import frontendExpert from "../../../../assets/前端專家.png";
+import skillTreeComplete from "../../../../assets/技能樹全通關.png";
+import explorationStart from "../../../../assets/探索起步.png";
+import skillAdventurer from "../../../../assets/技能探索家.png";
+import Notfound from "../../../../assets/404.png";
 import "./AchievementList.css";
 
 const ACHIEVEMENT_ICONS = Object.freeze({
-  "first-steps": "✦",
-  "learning-beginner": "↗",
-  "steady-growth": "⌁",
-  "keep-improving": "✦",
-  "skill-explorer": "✦",
-  "exploration-start": "↗",
-  "skill-adventurer": "⚑",
-  "learning-milestone": "✦",
-  "steady-practice": "⌁",
-  "skilled-practitioner": "★",
-  "frontend-expert": "★",
-  "skill-tree-complete": "⚑",
+  "first-steps": firstSteps,
+  "steady-growth": steadyGrowth,
+  "learning-beginner": learningBeginner,
+  "skill-explorer": skillExplorer,
+  "keep-improving": keepImproving,
+  "exploration-start": explorationStart,
+  "skill-adventurer": skillAdventurer,
+  "learning-milestone": learningMilestone,
+  "steady-practice": steadyPractice,
+  "skilled-practitioner": skilledPractitioner,
+  "frontend-expert": frontendExpert,
+  "skill-tree-complete": skillTreeComplete,
 });
 
 function formatEarnedDate(value) {
@@ -124,7 +137,10 @@ const AchievementList = ({ onUnauthorized }) => {
                 key={item.id}
               >
                 <span className="achievement-icon" aria-hidden="true">
-                  {ACHIEVEMENT_ICONS[item.id] ?? "✦"}
+                  <img
+                    src={ACHIEVEMENT_ICONS[item.id] ?? Notfound}
+                    alt={item.name ?? `Notfond`}
+                  />
                 </span>
                 <div>
                   <strong>{item.name}</strong>
