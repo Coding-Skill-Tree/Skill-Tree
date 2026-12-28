@@ -2,6 +2,7 @@
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "skill-tree-production-api",
   "account_id": "7a338122bf7e8d95e1b4d7d7cfa98aef",
+  "workers_dev": true,
   "main": "deploy/cloudflare-worker.js",
   "compatibility_date": "2026-12-16",
   "compatibility_flags": ["nodejs_compat"],
