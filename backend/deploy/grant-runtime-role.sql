@@ -73,7 +73,7 @@ GRANT INSERT (
 GRANT UPDATE (status, correct_count, passed, completed_at)
   ON TABLE quiz_attempts TO skill_tree_runtime;
 GRANT INSERT (
-  attempt_id, question_id, ordinal, prompt_snapshot, choices_snapshot,
+  attempt_id, question_id, ordinal, prompt_snapshot, code_snippet_snapshot, choices_snapshot,
   correct_choice_snapshot, explanation_snapshot, answer_mode_snapshot,
   correct_choices_snapshot, choice_explanations_snapshot
 ) ON TABLE quiz_attempt_questions TO skill_tree_runtime;
@@ -82,7 +82,7 @@ GRANT UPDATE (selected_choice, selected_choices, answered_at)
 GRANT INSERT (user_id, skill_id, first_passed_attempt_id) ON TABLE user_skill_completions TO skill_tree_runtime;
 GRANT INSERT (user_id, revision, updated_at) ON TABLE user_progress_revisions TO skill_tree_runtime;
 GRANT UPDATE (revision, updated_at) ON TABLE user_progress_revisions TO skill_tree_runtime;
-GRANT SELECT (event_id, user_id, source_type, source_id, event_type, amount, payload), INSERT
+GRANT SELECT (event_id, user_id, status, source_type, source_id, event_type, amount, payload), INSERT
   (event_id, user_id, source_type, source_id, event_type, amount, payload)
   ON TABLE xp_outbox TO skill_tree_runtime;
 
@@ -95,14 +95,20 @@ GRANT UPDATE (
 GRANT SELECT ON TABLE xp_ledger TO skill_tree_xp_worker;
 GRANT INSERT (event_id, user_id, amount, reason) ON TABLE xp_ledger TO skill_tree_xp_worker;
 GRANT SELECT ON TABLE skill_catalog_node_types TO skill_tree_xp_worker;
+-- XP posting also keeps the member's cached level synchronized with its ledger balance.
+GRANT SELECT (user_id) ON TABLE member_profiles TO skill_tree_xp_worker;
+GRANT INSERT (user_id, level, updated_at) ON TABLE member_profiles TO skill_tree_xp_worker;
+GRANT UPDATE (level, updated_at) ON TABLE member_profiles TO skill_tree_xp_worker;
+GRANT SELECT (id, active) ON TABLE skill_categories TO skill_tree_xp_worker;
+GRANT SELECT (id, category_id, active, node_type) ON TABLE skills TO skill_tree_xp_worker;
 GRANT SELECT ON TABLE user_learning_activity_history TO skill_tree_runtime;
 -- The development workbench exposes only migration names/timestamps, never checksums or SQL.
 GRANT SELECT (name, applied_at) ON TABLE schema_migrations TO skill_tree_runtime;
 
 -- Achievement evaluation and member achievement lookup.
-GRANT SELECT (id, criterion_type, threshold, rule_version)
+GRANT SELECT (id, active, criterion_type, threshold, rule_version)
   ON TABLE public.achievements TO skill_tree_xp_worker;
-GRANT SELECT (id, name, description, criterion_type, threshold, display_order, rule_version)
+GRANT SELECT (id, name, description, criterion_type, threshold, display_order, rule_version, active)
   ON TABLE public.achievements TO skill_tree_runtime;
 GRANT SELECT (user_id, achievement_id, earned_at),
       INSERT (user_id, achievement_id, source_type, source_id, rule_version)
