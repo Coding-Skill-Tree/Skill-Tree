@@ -17,11 +17,11 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "REPLACE_WITH_PRODUCTION_RUNTIME_HYPERDRIVE_ID"
+      "id": "03a276b3cad14357b3a2480b6122ac5d"
     },
     {
       "binding": "XP_HYPERDRIVE",
-      "id": "REPLACE_WITH_PRODUCTION_XP_HYPERDRIVE_ID"
+      "id": "6fac8794eda94ff7bab6b02537861ccc"
     }
   ],
   "triggers": {
