@@ -24,6 +24,12 @@
       "id": "6fac8794eda94ff7bab6b02537861ccc"
     }
   ],
+  "routes": [
+    {
+      "pattern": "skill-tree.cc/api/*",
+      "zone_name": "skill-tree.cc"
+    }
+  ],
   "triggers": {
     "crons": ["* * * * *"]
   }
