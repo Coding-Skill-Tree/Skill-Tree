@@ -47,7 +47,7 @@ function validate(values) {
   if (!values.explanation.trim()) errors.explanation = "請補上整題解析。";
   if (Array.from(values.explanation).length > 1200) errors.explanation = "整題解析最多 1200 個字。";
   if (values.status === "published" && (values.answerMode !== "single" || values.options.length !== 3)) {
-    errors.status = "已發布單選題需設定 3 個選項；其他題型請先儲存為草稿。";
+    errors.status = "已發布題目必須是三選一單選，並設定 3 個選項；其他題型請先儲存為草稿。";
   }
   return errors;
 }
