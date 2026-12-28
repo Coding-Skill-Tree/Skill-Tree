@@ -25,6 +25,8 @@ test("validateEmail：不合法回傳訊息，合法（含大小寫與空白）�
   assert.equal(validateEmail("not-an-email"), "請輸入有效的 Email");
   assert.equal(validateEmail(""), "請輸入有效的 Email");
   assert.equal(validateEmail("a@b"), "請輸入有效的 Email");
+  assert.equal(validateEmail("test@23.23"), "請輸入有效的 Email");
+  assert.equal(validateEmail("a@-bad.example"), "請輸入有效的 Email");
   assert.equal(validateEmail(`${"a".repeat(100)}@b.co`), "請輸入有效的 Email");
   assert.equal(validateEmail("  A@b.co "), "");
 });

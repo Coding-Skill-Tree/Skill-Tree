@@ -12,8 +12,9 @@ export function normalizeEmail(value) {
   return value.trim().toLowerCase();
 }
 
-// 有效格式：local@domain，網域至少一個點、不含空白、最多 100 個字
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// 網域標籤不可用連字號開頭／結尾，最末標籤需是有效字母 TLD 或 punycode。
+// 這會在送出前擋下像 test@23.23 這種明顯無效的地址。
+const EMAIL_PATTERN = /^[^\s@]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/i;
 
 export function validateEmail(value) {
   const email = normalizeEmail(value);

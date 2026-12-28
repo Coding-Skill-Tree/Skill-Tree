@@ -5,7 +5,8 @@ export function normalizeEmail(value) {
 }
 
 export function isValidEmail(value) {
-  return value.length <= 100 && /^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$/u.test(value);
+  return value.length <= 100
+    && /^[^@\s]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/iu.test(value);
 }
 
 export function isValidPassword(value) {

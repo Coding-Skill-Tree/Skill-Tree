@@ -111,7 +111,7 @@ test('email and password format rules', () => {
   for (const invalid of ['abcde12', `a1${'b'.repeat(24)}`, 'abcdefgh', '12345678', 'abcdef1!']) {
     assert.throws(() => validateRegistration('member@example.test', invalid), { status: 400 });
   }
-  for (const invalid of ['', 'abc', 'a@b', 'a b@example.test']) {
+  for (const invalid of ['', 'abc', 'a@b', 'test@23.23', 'a@-bad.example', 'a b@example.test']) {
     assert.throws(() => validateRegistration(invalid, password), { status: 400 });
   }
 });
