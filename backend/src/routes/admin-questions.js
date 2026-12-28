@@ -101,7 +101,7 @@ function parseQuestionBody(body) {
   if (!difficulty || !DIFFICULTIES.has(difficulty)) fields.difficulty = '請選擇有效的題目難度';
   if (!status || !STATUSES.has(status)) fields.status = '請選擇有效的題目狀態';
   if (status === 'published' && (answerMode !== 'single' || choices.length !== 3)) {
-    fields.status = '已發布單選題需設定 3 個選項；其他題型請先儲存為草稿。';
+    fields.status = '已發布題目必須是三選一單選，並設定 3 個選項；其他題型請先儲存為草稿。';
   }
   if (Object.keys(fields).length) throw validationError(fields);
 

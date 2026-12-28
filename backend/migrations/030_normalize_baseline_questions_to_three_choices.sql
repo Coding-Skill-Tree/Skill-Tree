@@ -14,8 +14,8 @@ BEGIN
   IF (SELECT COUNT(*) FROM questions WHERE question_bank_code IS NOT NULL) <> 1362 THEN
     RAISE EXCEPTION 'Expected 1362 coded rows before baseline normalization';
   END IF;
-  IF (SELECT COUNT(*) FROM questions WHERE question_bank_code IS NOT NULL AND jsonb_array_length(choices) <> 3) <> 560 THEN
-    RAISE EXCEPTION 'Expected 560 legacy questions to normalize';
+  IF (SELECT COUNT(*) FROM questions WHERE question_bank_code IS NOT NULL AND jsonb_array_length(choices) <> 3) <> 681 THEN
+    RAISE EXCEPTION 'Expected 681 legacy questions to normalize';
   END IF;
   IF EXISTS (
     SELECT 1 FROM skill_tree_question_bank_v25_three_choices b

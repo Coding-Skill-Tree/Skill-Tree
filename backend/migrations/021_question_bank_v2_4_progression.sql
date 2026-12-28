@@ -5,6 +5,9 @@ ALTER TABLE questions
   ADD COLUMN IF NOT EXISTS progression_level SMALLINT,
   ADD COLUMN IF NOT EXISTS code_snippet TEXT;
 
+-- Reviewed provenance values are longer than the legacy varchar(20) column.
+ALTER TABLE questions ALTER COLUMN authorship TYPE TEXT;
+
 ALTER TABLE quiz_attempt_questions
   ADD COLUMN IF NOT EXISTS code_snippet_snapshot TEXT;
 
