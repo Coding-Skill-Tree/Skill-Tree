@@ -106,7 +106,7 @@ export const LEVEL_PREVIEW = {
     { number: "04", title: "標題與文字段落", status: "locked", note: "完成上一關後解鎖" },
     { number: "05", title: "單元基礎挑戰", status: "locked", note: "單元結算 Boss 關卡", isBoss: true, desktopOnly: true },
   ],
-  statusText: { done: "已完成", current: "可查看", locked: "尚未解鎖" },
+  statusText: { done: "已完成", current: "可挑戰", locked: "尚未解鎖" },
 };
 
 export const REWARDS = {
