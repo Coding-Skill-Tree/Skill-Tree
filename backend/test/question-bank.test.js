@@ -38,6 +38,7 @@ test('quiz availability opens only when the member has prerequisites and enough 
   assert.ok(database.calls[2].sql.includes("q.status = 'published'"));
   assert.ok(database.calls[2].sql.includes('q.is_demo = false'));
   assert.ok(database.calls[2].sql.includes("q.answer_mode = 'single'"));
+  assert.match(database.calls[2].sql, /jsonb_array_length\(q\.choices\) = 3/u);
 });
 
 test('quiz availability reports missing prerequisites before question shortage', async () => {
