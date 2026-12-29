@@ -6,7 +6,7 @@ function Brand({ compact = false }) {
     </a>);
 }
 export default function AdminLayout({ children, activePage, breadcrumb, questionCount, admin, onLogout }) {
-    const canManageQuestions = admin?.role === "owner" || admin?.role === "writer";
+    const canManageQuestions = admin?.role === "owner" || admin?.role === "admin" || admin?.role === "writer";
     const canManageMembers = admin?.role === "owner" || admin?.role === "admin";
     const canManageTeamInvites = canManageMembers;
     const roleLabel = admin?.role === "writer" ? "作家" : "管理員";

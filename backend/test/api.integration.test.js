@@ -1646,10 +1646,12 @@ test('Skill Tree API integration contract', async (t) => {
 
     const adminMembers = await api('/api/admin/members?keyword=it-', { cookie: editorCookie });
     assert.equal(adminMembers.status, 200);
+    const adminQuestionList = await api('/api/admin/questions?pageSize=1', { cookie: editorCookie });
+    assert.equal(adminQuestionList.status, 200);
     const adminQuestionWrite = await api('/api/admin/questions', {
       method: 'POST', cookie: editorCookie, origin: appOrigin, body: {},
     });
-    assert.equal(adminQuestionWrite.status, 403);
+    assert.equal(adminQuestionWrite.status, 400);
     const adminInviteWriter = await api('/api/admin/team/invites', {
       method: 'POST', cookie: editorCookie, origin: appOrigin,
       body: { email: `writer-by-admin-${tag}@example.test`, role: 'writer' },
