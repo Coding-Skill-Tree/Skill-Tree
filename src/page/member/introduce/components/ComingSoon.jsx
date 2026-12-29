@@ -1,7 +1,6 @@
 import { COMING_SOON, ROUTES } from "../data/welcomeContent.js";
 import Adaptive from "./Adaptive.jsx";
 
-// 頁面最後一個區塊：敬請期待，附「開始挑戰」行動按鈕。
 function ComingSoon() {
   return (
     <section className="welcome-section" aria-labelledby="coming-soon-title">

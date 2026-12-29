@@ -2,6 +2,16 @@ import { REWARDS } from "../data/welcomeContent.js";
 import Adaptive from "./Adaptive.jsx";
 import Icon from "./Icons.jsx";
 import SectionHeading from "./SectionHeading.jsx";
+import firstSteps from "../../../../assets/初次啟程.png";
+import explorationStart from "../../../../assets/探索起步.png";
+import steadyGrowth from "../../../../assets/穩定成長.png";
+
+// 和學習儀錶板的成就（AchievementList.jsx）用同一批圖
+const ACHIEVEMENT_ICONS = {
+  "first-steps": firstSteps,
+  "exploration-start": explorationStart,
+  "steady-growth": steadyGrowth,
+};
 
 function RewardSection() {
   const { xp, level } = REWARDS;
@@ -24,7 +34,6 @@ function RewardSection() {
                 <p className="reward-note">
                   <Adaptive text={xp.note} />
                 </p>
-                <p className="reward-chip only-desktop">{xp.total}</p>
               </div>
             </div>
             <div className="reward-detail only-desktop">
@@ -49,12 +58,11 @@ function RewardSection() {
               </div>
             </div>
             <div className="reward-detail only-desktop">
-              <h3>{level.title}</h3>
               <ul className="reward-achievements">
                 {level.achievements.map((item) => (
                   <li key={item.name} className="reward-achievement">
                     <span className="reward-achievement-icon" aria-hidden="true">
-                      {item.icon}
+                      <img src={ACHIEVEMENT_ICONS[item.id]} alt="" width="30" height="30" />
                     </span>
                     <div>
                       <strong>{item.name}</strong>

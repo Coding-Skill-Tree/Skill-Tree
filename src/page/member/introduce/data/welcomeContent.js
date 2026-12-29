@@ -10,7 +10,7 @@ export const ROUTES = {
   register: "/register",
 };
 
-// 頁首錨點導覽（寬螢幕才顯示），id 要和各區塊一致
+// 頁首錨點導覽（寬螢幕才顯示）
 export const NAV_LINKS = [
   { id: "skills", label: "學習技能" },
   { id: "features", label: "平台特色" },
@@ -29,13 +29,13 @@ export const BANNER = {
   ctaLabel: "開始學習",
   // 數字列只在桌機顯示
   stats: [
-    { value: "5 大技能", label: "完整前端核心路線", tone: "primary" },
+    { value: "5 大路線", label: "完整前端核心路線", tone: "primary" },
     { value: "100+ 關卡", label: "循序漸進實作任務", tone: "accent" },
     { value: "即時驗收", label: "測驗回饋立即升級", tone: "info" },
   ],
 };
 
-// 技能卡（純展示，不可點擊）。icon 對應 skill-map 頁 Icon 元件的圖示名稱。
+// 技能卡
 export const SKILLS = [
   { id: "html", name: "HTML", icon: "html", description: { mobile: "網頁結構與基礎", desktop: "網頁結構與語意基礎" } },
   { id: "css", name: "CSS", icon: "css", description: { mobile: "樣式設計與排版", desktop: "樣式設計與響應式排版" } },
@@ -106,14 +106,13 @@ export const LEVEL_PREVIEW = {
     { number: "04", title: "標題與文字段落", status: "locked", note: "完成上一關後解鎖" },
     { number: "05", title: "單元基礎挑戰", status: "locked", note: "單元結算 Boss 關卡", isBoss: true, desktopOnly: true },
   ],
-  statusText: { done: "已完成", current: "可查看", locked: "尚未解鎖" },
+  statusText: { done: "已完成", current: "可挑戰", locked: "尚未解鎖" },
 };
 
 export const REWARDS = {
   xp: {
     value: "+100 XP",
     note: { mobile: "通過關卡即可累積 XP 經驗值", desktop: "通過「標籤結構」關卡" },
-    total: "170 XP 總獲得經驗",
     title: "XP 經驗值",
     description: "通過關卡能獲得 XP，累積你的前端戰力。",
   },
@@ -121,11 +120,10 @@ export const REWARDS = {
     value: "Lv. 3",
     note: { mobile: "累積 XP 自動升級與解鎖徽章", desktop: "距離 Lv.4 還差 50%" },
     percent: 50,
-    title: "等級與成就徽章",
     achievements: [
-      { name: "初次啟程", description: "累積獲得 100 XP", icon: "✦" },
-      { name: "探索起步", description: "累積獲得 300 XP，達到 Lv. 3", icon: "↗" },
-      { name: "穩定成長", description: "完成 5 個技能", icon: "⌁" },
+      { name: "初次啟程", description: "累積獲得 100 XP", id: "first-steps" },
+      { name: "探索起步", description: "累積獲得 300 XP，達到 Lv. 3", id: "exploration-start" },
+      { name: "穩定成長", description: "完成 5 個技能", id: "steady-growth" },
     ],
   },
 };
