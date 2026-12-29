@@ -203,6 +203,6 @@ erDiagram
 ## 常見問題
 
 - `DATABASE_UNAVAILABLE`：確認 PostgreSQL 正在執行、`DATABASE_URL` 的主機／連接埠／資料庫／帳密正確，並重跑 `npm run db:migrate`。
-- `ADMIN_UNAUTHENTICATED`：先用本機管理員帳號登入 `/admin`；若尚未建立最高管理者，執行 `npm run admin:create -- <你的帳號> owner`。
+- `ADMIN_UNAUTHENTICATED`：先用本機管理員帳號登入 `/admin`；若尚未建立管理員帳號，執行 `npm run admin:create -- <你的帳號> owner`。
 - `ORIGIN_NOT_ALLOWED`：將瀏覽器實際使用的前端網址加入 `APP_ORIGINS`，再重啟 API。
 - Node 套件錯誤：根目錄和 `backend` 各有一份 lockfile，兩邊都要分別執行 `npm ci`。

@@ -13,6 +13,8 @@
 .team-invite-link small { display: block; margin-top: 7px; color: var(--color-text-subtle); font-size: 12px; }
 .team-role-help { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-top: 16px; color: var(--color-text-subtle); font-size: 12px; line-height: 1.6; }
 .team-role-help strong { color: var(--color-text); }
+.team-role-select { min-height: 36px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-surface); color: var(--color-text); font: inherit; }
+.team-role-owner { color: var(--color-primary); font-weight: 700; }
 .team-pending-panel { margin-top: 18px; overflow: hidden; }
 .team-table-wrap { overflow-x: auto; }
 .team-table { width: 100%; border-collapse: collapse; text-align: left; }

@@ -27,7 +27,7 @@ try {
     const currentOwner = ownerResult.rows[0] || null;
     if (currentOwner && String(currentOwner.id) === String(target.id)) {
       await client.query('COMMIT');
-      console.log(`${username} 已是目前的最高管理者。`);
+      console.log(`${username} 已是目前具完整權限的管理員。`);
     } else {
       if (currentOwner) {
         await client.query(

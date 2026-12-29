@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { createHash, randomBytes } from 'node:crypto';
 import { pool } from '../db/pool.js';
-import { requireAdmin, requireOwner } from '../middleware/require-admin.js';
+import { requireAdmin, requireMemberManager, requireOwner } from '../middleware/require-admin.js';
 import { HttpError, validationError } from '../lib/http-error.js';
 import { sendSuccess } from '../lib/api-response.js';
 import { hashPassword, verifyPassword } from '../lib/password.js';
@@ -117,8 +117,8 @@ adminRouter.post('/team/invites/accept', async (request, response, next) => {
 
     const inserted = await client.query(
       `INSERT INTO admin_accounts(username, email_normalized, password_hash, role)
-       VALUES ($1, $2, $3, 'admin') RETURNING id::text AS id, username, role`,
-      [username, invite.email, passwordHash],
+       VALUES ($1, $2, $3, $4) RETURNING id::text AS id, username, role`,
+      [username, invite.email, passwordHash, invite.role],
     );
     const account = inserted.rows[0];
     await client.query(
@@ -128,7 +128,7 @@ adminRouter.post('/team/invites/accept', async (request, response, next) => {
     await client.query(
       `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
        VALUES ($1, 'admin.invite.accept', 'admin_account', $2, $3::jsonb)`,
-      [account.id, account.id, JSON.stringify({ email: invite.email, role: 'admin' })],
+      [account.id, account.id, JSON.stringify({ email: invite.email, role: invite.role })],
     );
     await client.query('COMMIT');
     sendSuccess(response, { adminId: account.id, username: account.username, role: account.role }, 201);
@@ -148,14 +148,16 @@ adminRouter.use(requireAdmin);
 const MEMBERS_PAGE_SIZE = 20;
 const MAX_BIGINT = 9223372036854775807n;
 
-adminRouter.get('/team/invites', requireOwner, async (_request, response, next) => {
+adminRouter.get('/team/invites', requireMemberManager, async (request, response, next) => {
   try {
     const result = await pool.query(
       `SELECT id::text AS id, email_normalized AS email, role,
               created_at AS "createdAt", expires_at AS "expiresAt"
        FROM admin_invites
        WHERE accepted_at IS NULL AND revoked_at IS NULL AND expires_at > now()
+         AND ($1 = 'owner' OR created_by = $2)
        ORDER BY created_at DESC`,
+      [request.admin.role, request.admin.id],
     );
     sendSuccess(response, result.rows.map((invite) => ({
       ...invite,
@@ -167,12 +169,14 @@ adminRouter.get('/team/invites', requireOwner, async (_request, response, next) 
   }
 });
 
-adminRouter.post('/team/invites', requireOwner, async (request, response, next) => {
+adminRouter.post('/team/invites', requireMemberManager, async (request, response, next) => {
   const email = normalizeEmail(request.body?.email);
-  const role = request.body?.role ?? 'admin';
+  const role = request.body?.role;
   const fields = {};
   if (!isValidEmail(email)) fields.email = '請輸入有效的 Email';
-  if (role !== 'admin') fields.role = '目前僅支援邀請管理員';
+  if (!['admin', 'writer'].includes(role) || (request.admin.role === 'admin' && role !== 'writer')) {
+    fields.role = request.admin.role === 'admin' ? '管理員只能邀請作家' : '角色只能選擇管理員或作家';
+  }
   if (Object.keys(fields).length) return next(validationError(fields));
 
   const token = randomBytes(32).toString('hex');
@@ -195,15 +199,15 @@ adminRouter.post('/team/invites', requireOwner, async (request, response, next) 
     );
     const inserted = await client.query(
       `INSERT INTO admin_invites(email_normalized, role, token_hash, created_by, expires_at)
-       VALUES ($1, 'admin', $2, $3, now() + interval '72 hours')
+       VALUES ($1, $2, $3, $4, now() + interval '72 hours')
        RETURNING id::text AS id, email_normalized AS email, role, expires_at AS "expiresAt"`,
-      [email, tokenHash, request.admin.id],
+      [email, role, tokenHash, request.admin.id],
     );
     invite = inserted.rows[0];
     await client.query(
       `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
        VALUES ($1, 'admin.invite.create', 'admin_invite', $2, $3::jsonb)`,
-      [request.admin.id, invite.id, JSON.stringify({ email, role: 'admin' })],
+      [request.admin.id, invite.id, JSON.stringify({ email, role })],
     );
     await client.query('COMMIT');
   } catch (error) {
@@ -217,7 +221,7 @@ adminRouter.post('/team/invites', requireOwner, async (request, response, next) 
   const inviteUrl = adminInviteUrl(token);
   let emailSent = true;
   try {
-    await sendAdminInviteEmail({ to: email, inviteUrl, role: 'admin' });
+    await sendAdminInviteEmail({ to: email, inviteUrl, role });
   } catch (error) {
     emailSent = false;
     console.error('Admin invitation email delivery failed:', error.message);
@@ -232,7 +236,7 @@ adminRouter.post('/team/invites', requireOwner, async (request, response, next) 
   }, 201);
 });
 
-adminRouter.post('/team/invites/:id/revoke', requireOwner, async (request, response, next) => {
+adminRouter.post('/team/invites/:id/revoke', requireMemberManager, async (request, response, next) => {
   const inviteId = request.params.id;
   if (!/^[1-9][0-9]*$/u.test(inviteId) || BigInt(inviteId) > MAX_BIGINT) {
     return next(new HttpError(404, 'ADMIN_INVITE_NOT_FOUND', '找不到這位邀請'));
@@ -241,8 +245,9 @@ adminRouter.post('/team/invites/:id/revoke', requireOwner, async (request, respo
     const result = await pool.query(
       `UPDATE admin_invites SET revoked_at = now()
        WHERE id = $1 AND accepted_at IS NULL AND revoked_at IS NULL
+         AND ($2 = 'owner' OR created_by = $3)
        RETURNING id::text AS id, email_normalized AS email, role`,
-      [inviteId],
+      [inviteId, request.admin.role, request.admin.id],
     );
     if (!result.rows[0]) throw new HttpError(404, 'ADMIN_INVITE_NOT_FOUND', '找不到有效的邀請');
     await pool.query(
@@ -279,7 +284,8 @@ function parseTeamAccountChanges(body) {
     if (!['role', 'disabled'].includes(key)) fields[key] = '不支援此欄位';
   }
   if (Object.hasOwn(body, 'role')) {
-    fields.role = '角色調整需由可信任管理主機執行';
+    if (!['admin', 'writer'].includes(body.role)) fields.role = '組員角色只能設定為管理員或作家';
+    else changes.role = body.role;
   }
   if (Object.hasOwn(body, 'disabled')) {
     if (typeof body.disabled !== 'boolean') fields.disabled = '停用狀態必須是布林值';
@@ -326,30 +332,49 @@ adminRouter.patch('/team/:id', requireOwner, async (request, response, next) => 
     const current = currentResult.rows[0];
     if (!current) throw new HttpError(404, 'TEAM_ACCOUNT_NOT_FOUND', '找不到這位組員');
     if (current.id === String(request.admin.id)) {
-      throw validationError({ account: '最高管理者不能透過此操作修改或停用自己的帳號' });
+      throw validationError({ account: '目前登入的管理員不能透過此操作修改或停用自己的帳號' });
     }
     if (current.role === 'owner') {
-      throw validationError({ account: '不能透過組員管理修改最高管理者' });
+      throw validationError({ account: '不能透過組員管理修改目前登入的管理員帳號' });
     }
 
     const nextDisabled = changes.disabled ?? Boolean(current.disabledAt);
-    const updated = await client.query(
-      `UPDATE admin_accounts
-       SET disabled_at = CASE WHEN $1 THEN COALESCE(disabled_at, now()) ELSE NULL END, updated_at = now()
-       WHERE id = $2
-       RETURNING id::text AS id, username, role, disabled_at AS "disabledAt", created_at AS "createdAt"`,
-      [nextDisabled, accountId],
-    );
+    const updated = changes.role
+      ? await client.query(
+        `UPDATE admin_accounts
+         SET role = $1,
+             disabled_at = CASE WHEN $2 THEN COALESCE(disabled_at, now()) ELSE NULL END,
+             updated_at = now()
+         WHERE id = $3
+         RETURNING id::text AS id, username, role, disabled_at AS "disabledAt", created_at AS "createdAt"`,
+        [changes.role, nextDisabled, accountId],
+      )
+      : await client.query(
+        `UPDATE admin_accounts
+         SET disabled_at = CASE WHEN $1 THEN COALESCE(disabled_at, now()) ELSE NULL END,
+             updated_at = now()
+         WHERE id = $2
+         RETURNING id::text AS id, username, role, disabled_at AS "disabledAt", created_at AS "createdAt"`,
+        [nextDisabled, accountId],
+      );
 
     if (changes.disabled === true) {
       await client.query('DELETE FROM admin_sessions WHERE admin_id = $1', [accountId]);
     }
-    const auditAction = changes.disabled ? 'admin.disable' : 'admin.enable';
-    await client.query(
-      `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
-       VALUES ($1, $2, 'admin_account', $3, $4::jsonb)`,
-      [request.admin.id, auditAction, accountId, JSON.stringify({ role: current.role, disabled: nextDisabled })],
-    );
+    if (changes.role && changes.role !== current.role) {
+      await client.query(
+        `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
+         VALUES ($1, 'admin.role.change', 'admin_account', $2, $3::jsonb)`,
+        [request.admin.id, accountId, JSON.stringify({ from: current.role, to: changes.role })],
+      );
+    }
+    if (Object.hasOwn(changes, 'disabled') && nextDisabled !== Boolean(current.disabledAt)) {
+      await client.query(
+        `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
+         VALUES ($1, $2, 'admin_account', $3, $4::jsonb)`,
+        [request.admin.id, nextDisabled ? 'admin.disable' : 'admin.enable', accountId, JSON.stringify({ role: changes.role ?? current.role, disabled: nextDisabled })],
+      );
+    }
     await client.query('COMMIT');
     const account = updated.rows[0];
     sendSuccess(response, {
@@ -451,7 +476,7 @@ async function readMemberDetails(database, memberId) {
   };
 }
 
-adminRouter.get('/members', async (request, response, next) => {
+adminRouter.get('/members', requireMemberManager, async (request, response, next) => {
   const client = await pool.connect();
   try {
     const { keyword, page: requestedPage } = parseMembersQuery(request.query);
@@ -502,7 +527,7 @@ adminRouter.get('/members', async (request, response, next) => {
   }
 });
 
-adminRouter.get('/members/:id', async (request, response, next) => {
+adminRouter.get('/members/:id', requireMemberManager, async (request, response, next) => {
   const client = await pool.connect();
   try {
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
@@ -554,5 +579,5 @@ async function setMemberSuspension(request, response, next, suspend) {
   }
 }
 
-adminRouter.post('/members/:id/suspend', (request, response, next) => setMemberSuspension(request, response, next, true));
-adminRouter.post('/members/:id/restore', (request, response, next) => setMemberSuspension(request, response, next, false));
+adminRouter.post('/members/:id/suspend', requireMemberManager, (request, response, next) => setMemberSuspension(request, response, next, true));
+adminRouter.post('/members/:id/restore', requireMemberManager, (request, response, next) => setMemberSuspension(request, response, next, false));

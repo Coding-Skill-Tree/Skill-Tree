@@ -1575,7 +1575,7 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal((await api('/api/me', { cookie: memberCookie })).status, 401);
   });
 
-  await t.test('owner can revoke a team account but cannot change its role through the runtime API', async () => {
+  await t.test('admin and writer permissions are enforced for invitations, members, and questions', async () => {
     const editorLogin = await api('/api/admin/auth/login', {
       method: 'POST', origin: appOrigin,
       body: { username: admin.username, password },
@@ -1593,6 +1593,25 @@ test('Skill Tree API integration contract', async (t) => {
     const teamData = (await team.json()).data;
     assert.ok(teamData.some((account) => account.id === fixtures.adminId && account.role === 'admin'));
     assert.equal(JSON.stringify(teamData).includes('passwordHash'), false);
+
+    const ascendingQuestions = await api('/api/admin/questions?sortOrder=asc&pageSize=1', { cookie: ownerCookie });
+    const descendingQuestions = await api('/api/admin/questions?sortOrder=desc&pageSize=1', { cookie: ownerCookie });
+    assert.equal(ascendingQuestions.status, 200);
+    assert.equal(descendingQuestions.status, 200);
+    const ascendingData = (await ascendingQuestions.json()).data;
+    const descendingData = (await descendingQuestions.json()).data;
+    assert.equal(ascendingData.pageSize, 1);
+    assert.equal(descendingData.pageSize, 1);
+    assert.notEqual(ascendingData.items[0]?.id, descendingData.items[0]?.id);
+    const filteredQuestions = await api(
+      `/api/admin/questions?categoryId=${encodeURIComponent(fixtures.categoryId)}&status=published&sortOrder=asc&pageSize=100`,
+      { cookie: ownerCookie },
+    );
+    assert.equal(filteredQuestions.status, 200);
+    assert.ok((await filteredQuestions.json()).data.items.every((question) => (
+      question.categoryId === fixtures.categoryId && question.status === 'published'
+    )));
+    assert.equal((await api('/api/admin/questions?pageSize=101', { cookie: ownerCookie })).status, 400);
 
     const inviteEmail = `invite-${tag}@example.test`;
     const createdInvite = await api('/api/admin/team/invites', {
@@ -1625,6 +1644,42 @@ test('Skill Tree API integration contract', async (t) => {
     fixtures.inviteAdminIds.push(acceptedAdmin.adminId);
     assert.equal((await api(`/api/admin/team/invites/accept?token=${encodeURIComponent(inviteToken)}`)).status, 410);
 
+    const adminMembers = await api('/api/admin/members?keyword=it-', { cookie: editorCookie });
+    assert.equal(adminMembers.status, 200);
+    const adminQuestionWrite = await api('/api/admin/questions', {
+      method: 'POST', cookie: editorCookie, origin: appOrigin, body: {},
+    });
+    assert.equal(adminQuestionWrite.status, 403);
+    const adminInviteWriter = await api('/api/admin/team/invites', {
+      method: 'POST', cookie: editorCookie, origin: appOrigin,
+      body: { email: `writer-by-admin-${tag}@example.test`, role: 'writer' },
+    });
+    assert.equal(adminInviteWriter.status, 201);
+    fixtures.adminInviteIds.push((await adminInviteWriter.json()).data.id);
+    const adminInviteAdmin = await api('/api/admin/team/invites', {
+      method: 'POST', cookie: editorCookie, origin: appOrigin,
+      body: { email: `admin-by-admin-${tag}@example.test`, role: 'admin' },
+    });
+    assert.equal(adminInviteAdmin.status, 400);
+
+    const roleChange = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { role: 'writer' },
+    });
+    assert.equal(roleChange.status, 200);
+    assert.equal((await roleChange.json()).data.role, 'writer');
+    const writerLogin = await api('/api/admin/auth/login', {
+      method: 'POST', origin: appOrigin,
+      body: { username: `invited_${tag}`, password: 'SkillTree2026' },
+    });
+    const writerCookie = cookieFrom(writerLogin, 'admin_sid');
+    assert.equal((await api('/api/admin/questions', { cookie: writerCookie })).status, 200);
+    const writerQuestionWrite = await api('/api/admin/questions', {
+      method: 'POST', cookie: writerCookie, origin: appOrigin, body: {},
+    });
+    assert.equal(writerQuestionWrite.status, 400);
+    assert.equal((await api('/api/admin/members', { cookie: writerCookie })).status, 403);
+    assert.equal((await api('/api/admin/team/invites', { cookie: writerCookie })).status, 403);
+
     const revokeEmail = `revoke-${tag}@example.test`;
     const revocable = await api('/api/admin/team/invites', {
       method: 'POST', cookie: ownerCookie, origin: appOrigin,
@@ -1640,10 +1695,10 @@ test('Skill Tree API integration contract', async (t) => {
     const revokeToken = new URL(revokeData.inviteUrl).searchParams.get('token');
     assert.equal((await api(`/api/admin/team/invites/accept?token=${encodeURIComponent(revokeToken)}`)).status, 410);
 
-    const roleChange = await api(`/api/admin/team/${fixtures.adminId}`, {
+    const invalidRoleChange = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
       method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { role: 'owner' },
     });
-    assert.equal(roleChange.status, 400);
+    assert.equal(invalidRoleChange.status, 400);
 
     const disabled = await api(`/api/admin/team/${fixtures.adminId}`, {
       method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { disabled: true },

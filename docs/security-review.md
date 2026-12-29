@@ -5,12 +5,12 @@
 ## 本次已加入的防護
 
 - 會員和管理員各自使用隨機伺服器端 session token；資料庫只存 SHA-256 摘要。Cookie 設定 `HttpOnly`、`SameSite=Lax`、host-only，正式環境使用 `Secure`。
-- 管理員分為 `owner` 和 `admin`。migration 025 將既有 editor 調整為 admin，且新帳號預設為 admin。資料庫只允許一位啟用中的 owner，沒有公開管理員註冊。owner 可透過有期限的一次性邀請建立管理員、查看組員並停用／恢復帳號；停用會撤銷該帳號的現有 session。owner 邀請以外的初始帳號建立和移交 owner 權限仍使用可信任主機上的 migration credential。
+- 管理員角色為內部 `owner`、`admin`、`writer`。migration 025 支援三種角色；owner 可使用全部功能並管理組員，admin 可管理會員和邀請 writer，writer 可編輯題庫。owner 和 admin 在介面都顯示為「管理員」。沒有公開管理員註冊；有效的一次性邀請決定新帳號角色，停用會撤銷該帳號的現有 session。
 - `/demo` 是匿名唯讀展示頁，只載入包在前端的示範技能圖，不載入帳號、不保存進度，也不呼叫寫入 API。匿名 API 僅開放安全的公開路由，例如技能目錄；會員和管理資料仍需各自的 session。
 - API 加入每個 Node 程序自己的頻率限制：一般 API 每個來源位址每分鐘 300 次；登入與密碼重設每分鐘 20 次。既有資料庫登入失敗冷卻仍保留。超限回應 `429` 和 `Retry-After`，記憶體中的計數器有上限。
 - API 回應設為 `no-store`；加入 API／文件 CSP、`nosniff`、禁止 iframe、`no-referrer`、Permissions Policy，以及正式環境 HSTS。JSON request body 上限為 64 KiB。
 - 正式環境拒絕 `DATABASE_SSL=false`。資料庫 migration 和初始管理員建立使用 `DATABASE_MIGRATION_URL`；API 使用獨立的 `DATABASE_URL`。
-- `backend/deploy/grant-runtime-role.sql` 建立非資料庫 owner 的 `skill_tree_runtime`，只授予目前 API 查詢所需的資料表及欄位權限。它可依有效的一次性邀請建立 `admin` 帳號，無法建立 owner、改變既有管理員角色、執行 DDL、修改 migration 紀錄、清空資料表，或存取未明確授權的新資料表。
+- `backend/deploy/grant-runtime-role.sql` 建立非資料庫 owner 的 `skill_tree_runtime`，只授予目前 API 查詢所需的資料表及欄位權限。它可依有效的一次性邀請建立 `admin` 或 `writer` 帳號，以及更新非 owner 組員角色；無法建立或改變 owner、執行 DDL、修改 migration 紀錄、清空資料表，或存取未明確授權的新資料表。
 - 正式 SMTP 若使用 STARTTLS 連線，會強制升級為 TLS；若 SMTP 未支援 TLS，寄信會失敗，不會以明文傳送憑證或密碼重設碼。
 - 密碼重設使用 6 位數、10 分鐘有效的一次性碼；資料庫只存 `EMAIL_CODE_SECRET` HMAC 摘要，錯誤最多 5 次。production secret store 必須提供至少 32 字元的 `EMAIL_CODE_SECRET`。開發環境未設定 SMTP 時，驗證碼只會顯示在本機 API 終端機。
 - 依目前小組驗證流程，新註冊會直接把 `email_verified_at` 設為建立時間並建立 session，不寄驗證信；這表示系統沒有確認註冊者實際控制該信箱。此行為是本 PR 的明確需求，若要存放真實會員資料或公開招生，必須先恢復信箱所有權驗證或採用等效措施。
@@ -21,7 +21,8 @@
 | 身份 | 權限 |
 | --- | --- |
 | 專案負責人／應用程式 owner | GitHub 管理權限與唯一的應用程式 `owner` 帳號 |
-| 專案組員 | GitHub `Write` 與應用程式 `admin`；可查看會員資料和編輯題庫，不能管理組員存取權 |
+| 管理員 | 可管理玩家會員和邀請作家，不能管理其他組員 |
+| 作家 | 可檢視和編輯題庫，不能管理會員或組員 |
 | 新加入的公開訪客 | 可查看公開原始碼與公開網站，沒有 GitHub 寫入權、會員資料或管理 API 權限 |
 | 老師／展示訪客 | 匿名查看 `/demo` 的本機靜態範例；無須登入或共用密碼，無法看到會員資料或寫入伺服器 |
 | 註冊會員 | 只能透過已驗證的會員 session 存取自己的會員資料和進度 |
@@ -33,7 +34,7 @@
 ## 程式碼檢查結果
 
 - **身份驗證：** 新註冊帳號建立後可登入並收到歡迎信；未知帳號登入會執行 dummy password hash；登入失敗依雜湊帳號識別碼節流。密碼重設碼具短期限、單次使用與錯誤次數上限；重設密碼後撤銷會員 session。
-- **權限控管：** 會員 API 從 session 推導 user ID；管理 API 使用獨立管理員 session；帳號與題庫變更有欄位驗證，SQL 使用參數化查詢。owner/admin 權限由 API 強制檢查，不依賴 React 隱藏按鈕。管理員邀請 token 以 SHA-256 摘要儲存，72 小時後失效，接受或撤銷後無法重複使用。
+- **權限控管：** 會員 API 從 session 推導 user ID；管理 API 使用獨立管理員 session；帳號與題庫變更有欄位驗證，SQL 使用參數化查詢。owner/admin/writer 權限由 API 強制檢查，不依賴 React 隱藏按鈕。管理員邀請 token 以 SHA-256 摘要儲存，72 小時後失效，接受或撤銷後無法重複使用。
 - **輸入驗證：** 設有 JSON 大小上限、路由層型別／長度／範圍驗證、參數化 SQL、固定排序欄位和有界分頁。未發現由使用者輸入組合動態 SQL 的程式。
 - **前端風險：** 目前主應用的 React 畫面以 React 預設文字跳脫輸出；未找到 `dangerouslySetInnerHTML`、`eval` 或瀏覽器端資料庫憑證。API Explorer 使用 `innerHTML`，但插入前會跳脫動態文字，且正式環境不提供該文件路由。
 - **部署設定：** 正式 API 不提供 OpenAPI／API 文件；`.env` 已由 Git 和 Docker 忽略；正式環境的 `APP_ORIGINS` 必須使用 HTTPS，郵件連結的 `PUBLIC_APP_URL` 也必須使用 HTTPS。
