@@ -1,7 +1,11 @@
+.skill-map-page .has-catalog-tree .catalog-learning-map {
+  gap: 12px;
+}
+
 .skill-map-page .catalog-learning-map .catalog-tree-viewport {
   container-type: inline-size;
   min-height: 0;
-  height: clamp(430px, 70dvh, 800px);
+  height: clamp(500px, 80dvh, 900px);
 }
 
 .skill-map-page .catalog-tree {
@@ -112,12 +116,12 @@
 
 .skill-map-page .catalog-tree .catalog-category-heading {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 
 .skill-map-page .catalog-tree .catalog-category-heading h3 {
   font-size: clamp(17px, 8cqi, 20px);
-  line-height: 24px;
+  line-height: 1.15;
   letter-spacing: clamp(-0.35px, 0.5cqi - 1.4px, 0px);
   white-space: nowrap;
 }
@@ -129,6 +133,10 @@
 
 .skill-map-page .catalog-tree :is(.catalog-category-count, .catalog-unit-count, .catalog-category-label, .catalog-unit-label) {
   font-size: 11px;
+}
+
+.skill-map-page .catalog-tree :is(.catalog-category-label, .catalog-unit-label) {
+  letter-spacing: 0.02em;
 }
 
 .skill-map-page .catalog-tree .catalog-category-header + .catalog-route-unit {
@@ -144,6 +152,7 @@
 
 .skill-map-page .catalog-tree .catalog-unit-heading h4 {
   font-size: 14px;
+  line-height: 1.25;
 }
 
 .skill-map-page .catalog-tree .catalog-route-nodes {
@@ -185,7 +194,7 @@
   grid-template-columns: 50px minmax(0, 1fr);
   grid-template-rows: 1fr 1fr;
   column-gap: 10px;
-  row-gap: 4px;
+  row-gap: 2px;
 }
 
 .skill-map-page .catalog-tree .catalog-route-node .node-icon {

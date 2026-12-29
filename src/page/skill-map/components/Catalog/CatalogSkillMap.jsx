@@ -157,11 +157,12 @@ export default function CatalogSkillMap({
     };
   });
   const populatedGroups = groups.filter((group) => group.nodes.length > 0);
+  const routeCount = populatedGroups.length;
   const totalProgress = getCatalogProgress(nodes, completedSkillIds);
   const allSkillsCard = {
     id: null,
     name: "全部技能",
-    description: `${populatedGroups.length} 個分類`,
+    description: `${routeCount}大路線`,
     iconName: "map",
     ...getCatalogCardSummary(totalProgress),
   };
@@ -183,7 +184,7 @@ export default function CatalogSkillMap({
   const categoryName = activeGroup.category.name;
   const mapTitle = showAllSkills ? "全部技能" : `${categoryName} 學習地圖`;
   const mapDescription = showAllSkills
-    ? `${visibleGroups.length} 個分類 · ${visibleProgress.total} 個關卡`
+    ? `${routeCount} 大路線 · ${visibleProgress.total} 個關卡`
     : activeGroup.category.goal?.trim() ||
       activeGroup.category.description?.trim() ||
       `探索${categoryName}的學習內容。`;
@@ -222,7 +223,7 @@ export default function CatalogSkillMap({
 
   return (
     <>
-      <section className="catalog-hero" aria-labelledby="catalog-hero-title">
+      <section className="catalog-hero" data-track={mapIcon} aria-labelledby="catalog-hero-title">
         <div className="catalog-hero-content">
           <h2 id="catalog-hero-title">
             {showAllSkills ? mapTitle : categoryName}
