@@ -35,7 +35,7 @@ export default function AdminLoginPage({ onLogin }) {
   return (
     <main className="admin-auth-page">
       <section className="admin-auth-card">
-        <a className="admin-brand" href="/admin-583104" aria-label="Skill Tree 管理後台">
+        <a className="admin-brand" href="/admin" aria-label="Skill Tree 管理後台">
           <span className="admin-brand-mark" aria-hidden="true"><span /><span /><span /></span>
           <span className="admin-brand-copy">Skill Tree<small>ADMIN CONSOLE</small></span>
         </a>

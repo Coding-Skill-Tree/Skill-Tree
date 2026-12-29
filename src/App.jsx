@@ -87,8 +87,7 @@ function App() {
             </RequireMember>
           }
         />
-        <Route path="/admin-583104/*" element={<AdminApp />} />
-        <Route path="/admin/invite" element={<Navigate to={`/admin-583104/invite${window.location.search}`} replace />} />
+        <Route path="/admin/*" element={<AdminApp />} />
         {import.meta.env.DEV && (
           <Route path="/acceptance" element={<AcceptanceLab />} />
         )}

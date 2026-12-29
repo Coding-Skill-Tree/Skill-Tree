@@ -66,7 +66,7 @@ function readInviteToken(value) {
 
 function adminInviteUrl(token) {
   const baseUrl = process.env.PUBLIC_APP_URL || 'http://localhost:5173';
-  const url = new URL('/admin-583104/invite', baseUrl);
+  const url = new URL('/admin/invite', baseUrl);
   url.searchParams.set('token', token);
   return url.toString();
 }

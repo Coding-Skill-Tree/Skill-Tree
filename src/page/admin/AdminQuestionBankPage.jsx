@@ -169,7 +169,7 @@ export default function AdminQuestionBankPage({ admin, onLogout }) {
       <main className="admin-content question-bank-content">
         <section className="admin-page-heading">
           <div><span className="page-eyebrow">QUESTION LIBRARY</span><h1>題庫管理</h1><p>搜尋題目、瀏覽分類，並整理題庫內容。</p></div>
-          <a className="admin-primary-button" href={`/admin-583104/questions/new${window.location.search}`}><AdminIcon name="plus" size={17}/>新增題目</a>
+          <a className="admin-primary-button" href={`/admin/questions/new${window.location.search}`}><AdminIcon name="plus" size={17}/>新增題目</a>
         </section>
 
         {error && <div className="admin-inline-error" role="alert"><span>{error}</span><button className="admin-secondary-button" type="button" onClick={() => { setError(""); setReloadKey((key) => key + 1); }}>重試</button></div>}
@@ -220,7 +220,7 @@ export default function AdminQuestionBankPage({ admin, onLogout }) {
                 <span className="question-empty-icon"><AdminIcon name={hasFilters ? "search" : "book"} size={22}/></span>
                 <h3>{hasFilters ? "找不到符合條件的題目" : "題庫目前還沒有題目"}</h3>
                 <p>{hasFilters ? "調整搜尋文字或篩選條件，再試一次。" : "建立第一道題目，開始整理技能學習內容。"}</p>
-                {hasFilters ? <button className="admin-secondary-button" type="button" onClick={resetFilters}>清除搜尋條件</button> : <a className="admin-primary-button" href={`/admin-583104/questions/new${window.location.search}`}><AdminIcon name="plus" size={16}/>新增題目</a>}
+                {hasFilters ? <button className="admin-secondary-button" type="button" onClick={resetFilters}>清除搜尋條件</button> : <a className="admin-primary-button" href={`/admin/questions/new${window.location.search}`}><AdminIcon name="plus" size={16}/>新增題目</a>}
               </div>
             ) : (
               <table className="question-table">
@@ -229,12 +229,12 @@ export default function AdminQuestionBankPage({ admin, onLogout }) {
                   {questions.map((question) => (
                     <tr key={question.id}>
                       <td data-label="題目編號"><span className="question-id">{question.id}</span></td>
-                      <td data-label="題目內容"><a className="question-prompt-link" href={`/admin-583104/questions/${encodeURIComponent(question.id)}${window.location.search}`}>{question.prompt}</a></td>
+                      <td data-label="題目內容"><a className="question-prompt-link" href={`/admin/questions/${encodeURIComponent(question.id)}${window.location.search}`}>{question.prompt}</a></td>
                       <td data-label="技能分類"><span className="question-category">{question.category}</span></td>
                       <td data-label="狀態"><Status value={question.status}/></td>
                       <td data-label="更新時間"><span className="question-updated">{formatDate(question.updatedAt)}</span></td>
                       <td data-label="操作"><div className="question-row-actions">
-                        <a className="question-action-button" href={`/admin-583104/questions/${encodeURIComponent(question.id)}/edit${window.location.search}`} aria-label={`編輯 ${question.id}`} title="編輯題目"><AdminIcon name="edit" size={16}/></a>
+                        <a className="question-action-button" href={`/admin/questions/${encodeURIComponent(question.id)}/edit${window.location.search}`} aria-label={`編輯 ${question.id}`} title="編輯題目"><AdminIcon name="edit" size={16}/></a>
                         <button className="question-action-button is-danger" type="button" onClick={() => handleDelete(question)} aria-label={`刪除 ${question.id}`} title="刪除題目"><AdminIcon name="trash" size={16}/></button>
                       </div></td>
                     </tr>
