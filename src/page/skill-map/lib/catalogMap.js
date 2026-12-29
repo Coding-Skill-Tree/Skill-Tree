@@ -12,7 +12,7 @@ export const CATEGORY_ICONS = {
 };
 export const CATALOG_STATUS_TEXT = {
   locked: "尚未解鎖",
-  available: "可查看",
+  available: "可挑戰",
   "in-progress": "進行中",
   completed: "已完成",
 };

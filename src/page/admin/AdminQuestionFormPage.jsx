@@ -4,7 +4,7 @@ import { clearAdminQuestionListCache } from "../../services/adminQuestionBankCac
 import AdminIcon from "./AdminIcon";
 import AdminLayout from "./AdminLayout";
 
-const MIN_OPTIONS = 4;
+const MIN_OPTIONS = 2;
 const MAX_OPTIONS = 10;
 const difficultyLabels = { beginner: "初級", intermediate: "中級", advanced: "進階" };
 const emptyOption = () => ({ text: "", explanation: "" });

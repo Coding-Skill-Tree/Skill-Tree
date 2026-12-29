@@ -4,7 +4,7 @@ import { requireMember } from '../middleware/require-member.js';
 import { sendSuccess } from '../lib/api-response.js';
 import { validationError } from '../lib/http-error.js';
 import { readActiveCatalogVersion } from '../services/progress-service.js';
-import { listMemberAchievements } from '../services/achievement-service.js';
+import { getMemberAchievementState } from '../services/achievement-service.js';
 
 const DEFAULT_HISTORY_LIMIT = 20;
 const MAX_HISTORY_LIMIT = 50;
@@ -88,8 +88,8 @@ export const progressRouter = Router();
 
 progressRouter.get('/progress/achievements', requireMember, async (request, response, next) => {
   try {
-    const items = await listMemberAchievements(pool, request.member.id);
-    return sendSuccess(response, { items });
+    const state = await getMemberAchievementState(pool, request.member.id);
+    return sendSuccess(response, state);
   } catch (error) {
     return next(error);
   }

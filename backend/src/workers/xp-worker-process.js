@@ -6,6 +6,7 @@ import { runtimeConfig } from '../lib/runtime-config.js';
 import { runXpOutboxBatch, XP_WORKER_CONFIG } from '../services/xp-worker.js';
 
 const { Pool } = pg;
+const EXPIRED_LEASE_RECOVERY_INTERVAL_MS = 60_000;
 const DEFAULT_POLL_INTERVAL_MS = 1_000;
 const MIN_POLL_INTERVAL_MS = 100;
 const MAX_POLL_INTERVAL_MS = 300_000;
@@ -62,12 +63,16 @@ export function startXpWorkerProcess(options = {}) {
   let activeBatch = null;
   let shutdownPromise = null;
   let intervalHandle = null;
+  let nextRecoveryAt = 0;
 
   const runBatchOnce = () => {
     if (stopping || activeBatch) return activeBatch;
     activeBatch = (async () => {
       try {
-        const results = await runBatch(pool);
+        const pollStartedAt = Date.now();
+        const recoverExpired = pollStartedAt >= nextRecoveryAt;
+        const results = await runBatch(pool, null, { recoverExpired });
+        if (recoverExpired) nextRecoveryAt = pollStartedAt + EXPIRED_LEASE_RECOVERY_INTERVAL_MS;
         if (Array.isArray(results) && results.length > 0) {
           logger.info('XP Worker batch completed.', {
             count: results.length,

@@ -100,6 +100,8 @@
   --accent-ink: #10130f;
   --accent-soft: #26331c;
   --accent-border: var(--color-primary-strong);
+  --available-accent: #f6cd65;
+  --available-surface: #352b16;
   --shadow: #100d15;
   --radius: 14px;
   --display-font: "SkillMap Chakra Petch", "SkillMap Silkscreen", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -129,10 +131,25 @@
   background-color: #1e251c;
   background-image:
     linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.78) 32%, rgba(0, 0, 0, 0.53) 66%, rgba(0, 0, 0, 0.42) 100%),
-    url("./skill-map-hero.png");
-  background-position: center;
+    var(--catalog-hero-image, url("./skill-map-hero.png"));
+  background-position: center 45%;
   background-size: cover;
   image-rendering: pixelated;
+}
+.skill-map-page .catalog-hero[data-track="html"] {
+  --catalog-hero-image: url("./banners/html.jpeg");
+}
+.skill-map-page .catalog-hero[data-track="css"] {
+  --catalog-hero-image: url("./banners/css.jpeg");
+}
+.skill-map-page .catalog-hero[data-track="javascript"] {
+  --catalog-hero-image: url("./banners/javascript.jpeg");
+}
+.skill-map-page .catalog-hero[data-track="react"] {
+  --catalog-hero-image: url("./banners/react.jpeg");
+}
+.skill-map-page .catalog-hero[data-track="git"] {
+  --catalog-hero-image: url("./banners/git.jpeg");
 }
 .skill-map-page .catalog-hero-content {
   width: 100%;
@@ -244,7 +261,7 @@
 .skill-map-page .learning-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
-  align-items: start;
+  align-items: stretch;
   gap: 24px;
 }
 .skill-map-page .learning-maps {
@@ -526,6 +543,9 @@
   width: 11px;
   height: 11px;
 }
+.skill-map-page .is-available .node-icon {
+  --accent: var(--available-accent);
+}
 .skill-map-page .is-available .node-icon,
 .skill-map-page .is-completed .node-icon {
   background: var(--accent);
@@ -533,7 +553,6 @@
   color: var(--accent-ink);
   box-shadow: 0 3px 0 #0f1312;
 }
-.skill-map-page .is-available .node-status,
 .skill-map-page .is-completed .node-status,
 .skill-map-page .is-in-progress .node-status {
   background: var(--accent-soft);
@@ -672,11 +691,16 @@
   color: var(--muted);
   background: var(--surface);
 }
-.skill-map-page .task-tags .task-status.is-completed,
-.skill-map-page .task-tags .task-status.is-available {
+.skill-map-page .task-tags .task-status.is-completed {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
+}
+.skill-map-page .is-available .node-status,
+.skill-map-page .task-tags .task-status.is-available {
+  background: var(--available-surface);
+  color: var(--available-accent);
+  border-color: currentColor;
 }
 .skill-map-page .task-meta {
   padding: 12px 0;
@@ -995,6 +1019,9 @@
 .skill-map-page .node-button:hover .node-title {
   color: var(--accent);
 }
+.skill-map-page .is-available .node-button:hover :is(.node-title, .node-stars) {
+  color: var(--available-accent);
+}
 .skill-map-page .map-list .node-list {
   padding: 10px 0;
   display: grid;
@@ -1042,6 +1069,14 @@
 .skill-map-page .map-list .node-button[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
+.skill-map-page .map-list .is-available .node-button:is(:hover, [aria-pressed="true"]) {
+  --accent: var(--available-accent);
+  border-color: var(--accent);
+  background: #493919;
+}
+.skill-map-page .map-list .is-available .node-button[aria-pressed="true"] :is(.node-title, .node-stars) {
+  color: var(--accent);
 }
 .skill-map-page .map-list .node-button[aria-pressed="true"] .node-icon {
   outline: none;
@@ -1223,12 +1258,8 @@
   color: inherit;
 }
 
-/* 桌機版：學習地圖可獨立展開，右側任務面板靠頂對齊 */
+/* 桌機版：學習地圖的捲動區可隨卡片伸展 */
 @media (min-width: 851px) {
-  .skill-map-page .learning-layout {
-    align-items: start;
-  }
-
   .skill-map-page .learning-maps {
     display: flex;
   }
@@ -1492,14 +1523,17 @@
 }
 .skill-map-page .catalog-task-column {
   display: grid;
+  grid-template-rows: 1fr auto;
   min-width: 0;
   gap: 16px;
   position: sticky;
   top: 22px;
-  align-self: start;
 }
 .skill-map-page .catalog-task-panel {
   position: static;
+}
+.skill-map-page .catalog-task-footer {
+  margin-top: auto;
 }
 .skill-map-page .catalog-daily-tip {
   display: grid;
@@ -1508,7 +1542,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel);
-  box-shadow: 0 3px 0 var(--shadow);
+  box-shadow: 0 4px 0 var(--shadow);
   overflow-wrap: anywhere;
 }
 .skill-map-page .catalog-daily-tip header {
@@ -1558,7 +1592,7 @@
   .skill-map-page .catalog-hero {
     min-height: 180px;
     padding-block: 24px;
-    background-position: 62% center;
+    background-position: 62% 45%;
   }
   .skill-map-page .catalog-map-progress {
     grid-template-columns: minmax(0, 1fr) auto;
