@@ -1,0 +1,398 @@
+{
+  "category": "React",
+  "batch": "R04-R06",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R04-Q006",
+      "skillId": "R04",
+      "difficulty": "beginner",
+      "questionType": "props 傳值",
+      "prompt": "父元件將 name 傳給 Greeting，子元件要如何讀取？",
+      "codeSnippet": "function App() { return <Greeting name=\"Mina\" />; }\nfunction Greeting(props) {",
+      "choices": [
+        "return <p>{props.name}</p>;",
+        "return <p>{name}</p>;",
+        "return <p>{Greeting.name}</p>;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。函式元件收到 props 物件，name 是其屬性。",
+        "name 未在此函式中宣告，直接使用會造成 ReferenceError。",
+        "Greeting.name 讀取函式物件屬性，不是父元件傳入的 prop。"
+      ],
+      "explanation": "父元件以 name 屬性傳值，Greeting 透過 props.name 讀取並呈現。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R04-Q007",
+      "skillId": "R04",
+      "difficulty": "beginner",
+      "questionType": "children",
+      "prompt": "App 被 React 呈現時，Panel 內會包含什麼內容？",
+      "codeSnippet": "function Panel(props) { return <section>{props.children}</section>; }\nfunction App() {\n  return <Panel><strong>通知</strong></Panel>;\n}",
+      "choices": [
+        "Panel 內的 section 會包含粗體文字「通知」。",
+        "props.children 為 undefined，因為未傳一般 prop。",
+        "會建立一個名為 children 的 HTML 標籤。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。元件標籤之間的內容會作為 children prop 傳入。",
+        "巢狀內容已提供，因此 children 會有 React 元素值。",
+        "children 是 props 慣用屬性名稱，不是 HTML 標籤。"
+      ],
+      "explanation": "App 把 strong 元素放在 Panel 標籤內。React 將這段巢狀 JSX 傳入 props.children，Panel 再把它放進 section 呈現。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R04-Q008",
+      "skillId": "R04",
+      "difficulty": "beginner",
+      "questionType": "唯讀 props",
+      "prompt": "子元件需要把 title 顯示成大寫，但不能改動父元件資料。哪種做法恰當？",
+      "codeSnippet": "function Heading(props) {\n  const { title } = props;",
+      "choices": [
+        "const label = title.toUpperCase(); return <h2>{label}</h2>;",
+        "props.title = props.title.toUpperCase(); return <h2>{props.title}</h2>;",
+        "delete props.title; return <h2 />;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。轉換解構出的區域值，不會改寫 props 物件。",
+        "這會直接改寫 props.title；props 應視為唯讀輸入。",
+        "這會從 props 物件刪除 title，破壞輸入資料並讓標題消失。"
+      ],
+      "explanation": "title 是 props 中的字串值。將它轉成區域變數 label 再呈現，可產生大寫標題而不修改父元件傳入的 props。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R04-Q009",
+      "skillId": "R04",
+      "difficulty": "intermediate",
+      "questionType": "callback prop",
+      "prompt": "子元件的「加入收藏」按鈕要通知父元件更新收藏清單。props 設計應如何做？",
+      "codeSnippet": "function FavoriteButton({ item, items, onToggle }) {\n  return <button>加入收藏</button>;\n}",
+      "choices": [
+        "items.push(item);",
+        "onToggle(item.id);",
+        "setFavorites([...favorites, item]);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "直接修改父元件傳入的 items 陣列，違反 props 唯讀原則。",
+        "正確。呼叫父元件提供的 callback 回報目標 id，由擁有 state 的父元件更新收藏清單。",
+        "此元件沒有 favorites 或 setFavorites；也不應直接操作父層未傳入的狀態。"
+      ],
+      "explanation": "父元件持有收藏 state，將操作 callback 傳給子元件。子元件回報 id，父元件再更新 state。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R04-Q010",
+      "skillId": "R04",
+      "difficulty": "intermediate",
+      "questionType": "props 預設值",
+      "prompt": "使用者暱稱 prop 可能未提供，畫面要顯示 Guest 作為預設值。以下哪種寫法正確？",
+      "codeSnippet": "function Greeting({ name }) {",
+      "choices": [
+        "const label = name ?? \"Guest\"; return <p>{label}</p>;",
+        "const label = props.name || \"Guest\"; return <p>{label}</p>;",
+        "const label = name = \"Guest\"; return <p>{label}</p>;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。解構出 name 後，可用 nullish coalescing 對 null 或 undefined 提供預設值。",
+        "函式參數未命名 props，且這段無法讀取 props.name。",
+        "這會無條件把區域參數 name 改成 Guest，即使父元件已傳入暱稱也會被覆蓋。"
+      ],
+      "explanation": "解構參數中可用 name = \"Guest\" 設定 undefined 時的預設值，也可在函式內用 ?? 產生顯示用的預設文字。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R05-Q006",
+      "skillId": "R05",
+      "difficulty": "beginner",
+      "questionType": "可重用卡片",
+      "prompt": "產品卡片需顯示不同產品名稱。哪種設計能重用同一個元件？",
+      "codeSnippet": "function ProductCard({ product }) {",
+      "choices": [
+        "return <article><h2>{product}</h2></article>;",
+        "return <article><h2>{product.name}</h2></article>;",
+        "return <ProductCard product={product} />;"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "product 是商品物件，React 不能把一般物件直接當子節點呈現；應選取可呈現的欄位，例如 product.name。",
+        "正確。元件讀取傳入商品資料，使用一份結構呈現不同內容。",
+        "這會讓 ProductCard 無限呼叫自身，沒有呈現實際卡片。"
+      ],
+      "explanation": "將商品資料當成 prop 傳入元件，在 JSX 中讀取名稱。呼叫端可用同一結構呈現不同產品。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R05-Q007",
+      "skillId": "R05",
+      "difficulty": "beginner",
+      "questionType": "傳入不同資料",
+      "prompt": "同一個 UserCard 要顯示 Ana 和 Bo。哪段呼叫讓兩張卡片讀取不同 user？",
+      "codeSnippet": "const ana = { name: \"Ana\" };\nconst bo = { name: \"Bo\" };\nfunction UserCard({ user }) { return <p>{user.name}</p>; }",
+      "choices": [
+        "<UserCard user={ana} /><UserCard user={bo} />",
+        "<UserCard /><UserCard />",
+        "<UserCard user=\"ana\" /><UserCard user=\"bo\" />"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。兩次呼叫傳入不同 user 物件，元件會呈現各自的 name。",
+        "沒有 user prop 時讀取 user.name 會出錯。",
+        "字串沒有 name 屬性，和元件預期的 user 物件形狀不符。"
+      ],
+      "explanation": "同一元件可由不同 props 呈現不同資料。呼叫端需提供符合元件預期形狀的 user 物件。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R05-Q008",
+      "skillId": "R05",
+      "difficulty": "beginner",
+      "questionType": "空值防護",
+      "prompt": "API 資料可缺少 description，卡片不得顯示 undefined。哪段處理合適？",
+      "codeSnippet": "function ProductCard({ product }) {",
+      "choices": [
+        "return <p>{product.description ?? \"暫無商品介紹\"}</p>;",
+        "return <p>{product.description.toUpperCase()}</p>;",
+        "return <p>{product.description || product}</p>;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。缺少 description 時顯示明確預設文案。",
+        "description 缺少時會是 undefined，呼叫 toUpperCase 會拋出錯誤。",
+        "description 為空字串時會回傳整個 product 物件；一般物件不能直接作為 React 子節點，會造成呈現錯誤。"
+      ],
+      "explanation": "用 nullish coalescing 處理 null 或 undefined 的 description，避免畫面出現 undefined 並提供可理解的空值文案。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R05-Q009",
+      "skillId": "R05",
+      "difficulty": "intermediate",
+      "questionType": "元件邊界",
+      "prompt": "產品卡片在列表與推薦區都使用相同視覺，但推薦區需顯示「推薦」徽章。怎樣擴充較合適？",
+      "codeSnippet": "function ProductCard({ product }) {",
+      "choices": [
+        "在 ProductCard 內依 window.location 判斷頁面網址，決定徽章。",
+        "增加明確的 showFeatured prop，由呼叫端決定是否呈現徽章。",
+        "複製 ProductCard 成 RecommendedProductCard，兩份程式分開維護。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "元件隱含依賴網址，降低可重用性並使測試更複雜。",
+        "正確。明確 prop 呈現變化條件，呼叫端容易理解與驗證。",
+        "複製元件造成重複程式和日後不一致。"
+      ],
+      "explanation": "以 showFeatured prop 明確表達推薦區的呈現差異，保留卡片共用結構並避免依賴隱含的全域網址狀態。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R05-Q010",
+      "skillId": "R05",
+      "difficulty": "intermediate",
+      "questionType": "資料格式與元件",
+      "prompt": "API 傳回的 product.price 是數字，畫面需顯示新台幣格式，同時保留數值供排序與計算。哪段呈現程式較合適？",
+      "codeSnippet": "const product = { price: 1250 };\nconst formatter = new Intl.NumberFormat(\"zh-TW\", { style: \"currency\", currency: \"TWD\" });",
+      "choices": [
+        "const label = formatter.format(product.price); return <p>{label}</p>;",
+        "product.price = formatter.format(product.price); return <p>{product.price}</p>;",
+        "return <p>{\"NT$\" + product.price}</p>;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。格式化只產生呈現用字串，product.price 仍保留數字型別。",
+        "這會把格式化後的字串寫回原資料，後續排序或數值計算不再使用原本的數字。",
+        "固定拼接符號無法處理 locale/currency 格式，而且不使用已提供的 formatter。"
+      ],
+      "explanation": "以 Intl.NumberFormat 產生呈現用字串，將原始數字保留在 product.price。這樣 UI 可顯示地區化貨幣，其他邏輯仍能用數字排序或計算。",
+      "sourceRefs": [
+        "REACT-DOCS",
+        "ECMASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R06-Q006",
+      "skillId": "R06",
+      "difficulty": "beginner",
+      "questionType": "條件呈現",
+      "prompt": "只有 isAdmin 為 true 時才顯示管理連結。哪種 JSX 適合條件式呈現？",
+      "codeSnippet": "const isAdmin = false;",
+      "choices": [
+        "{isAdmin && <a href=\"/admin\">管理</a>}",
+        "{isAdmin = <a href=\"/admin\">管理</a>}",
+        "{if (isAdmin) <a href=\"/admin\">管理</a>}"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。&& 會在條件為 true 時呈現右側 JSX。",
+        "這是賦值而非條件判斷，也不是適當 JSX 表達式。",
+        "if statement 不能直接放在 JSX 表達式位置。"
+      ],
+      "explanation": "條件為 false 時，&& 表達式不會呈現右側連結；條件為 true 才呈現管理連結。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R06-Q007",
+      "skillId": "R06",
+      "difficulty": "beginner",
+      "questionType": "三元呈現",
+      "prompt": "isOnline 為 true 顯示「線上」，false 顯示「離線」。哪段可直接放在 JSX 中？",
+      "codeSnippet": "const isOnline = true;",
+      "choices": [
+        "{isOnline ? \"線上\" : \"離線\"}",
+        "{if (isOnline) \"線上\" else \"離線\"}",
+        "{isOnline && \"線上\" && \"離線\"}"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。三元運算式依布林值回傳其中一個文字。",
+        "if/else 是陳述式，不能像此處當作 JSX 表達式值。",
+        "&& 鏈結會在條件為真時得到最後一個字串，不能表達互斥兩種結果。"
+      ],
+      "explanation": "三元運算式為 true 和 false 分別提供結果，適合 JSX 內的二選一呈現。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R06-Q008",
+      "skillId": "R06",
+      "difficulty": "beginner",
+      "questionType": "避免 0 誤呈現",
+      "prompt": "unreadCount 為 0 時，不應在畫面出現數字 0；有未讀訊息時顯示徽章。哪個寫法符合需求？",
+      "codeSnippet": "const unreadCount = 0;",
+      "choices": [
+        "{unreadCount && <Badge>{unreadCount}</Badge>}",
+        "{unreadCount > 0 && <Badge>{unreadCount}</Badge>}",
+        "{unreadCount ? <Badge /> : 0}"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "數字 0 在 JSX 中可能被呈現為文字 0。",
+        "正確。明確比較大於 0，零時條件為 false，不顯示徽章。",
+        "此寫法在 false 分支明確回傳 0，仍可能顯示數字。"
+      ],
+      "explanation": "在 JSX 使用數字作為 && 左側時，0 會成為表達式結果並可能顯示。先比較 unreadCount > 0 可避免空狀態出現 0。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R06-Q009",
+      "skillId": "R06",
+      "difficulty": "intermediate",
+      "questionType": "優先狀態判斷",
+      "prompt": "載入、錯誤和成功是互斥狀態。載入時顯示 spinner，失敗時顯示錯誤，成功時顯示資料；哪段流程最清楚？",
+      "codeSnippet": "function Results({ loading, error, data }) {",
+      "choices": [
+        "if (loading) return <Spinner />; if (error) return <ErrorMessage />; return <ResultList items={data} />;",
+        "return <><ResultList items={data} />{error && <ErrorMessage />}</>;",
+        "if (!data) return <ResultList items={[]} />; return <ResultList items={data} />;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。互斥狀態依序分支，載入、錯誤和成功各自回傳對應介面。",
+        "會在錯誤時仍呈現舊資料，與題目要求的互斥狀態不符。",
+        "沒有區分載入中與失敗，兩種情況都被當成空清單。"
+      ],
+      "explanation": "先回傳 loading UI，再處理 error，最後才呈現成功資料。由於題目設定狀態互斥，使用這個順序不會讓錯誤時顯示舊資料。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R06-Q010",
+      "skillId": "R06",
+      "difficulty": "intermediate",
+      "questionType": "空值與條件",
+      "prompt": "user 可能是 null；有 user 才顯示歡迎文案，否則顯示登入提示。哪個寫法清楚處理兩個狀態？",
+      "codeSnippet": "const user = null;",
+      "choices": [
+        "{user ? <p>歡迎 {user.name}</p> : <a href=\"/login\">登入</a>}",
+        "{user && <p>歡迎 {user.name}</p>}",
+        "{user.name ? <p>歡迎</p> : <a href=\"/login\">登入</a>}"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。三元運算式在 user 存在時讀取 name，否則顯示登入連結。",
+        "null 時不顯示任何提示，不符合需呈現登入入口的需求。",
+        "user 為 null 時讀取 user.name 會拋出錯誤。"
+      ],
+      "explanation": "三元條件同時處理 user 存在和缺席狀態，避免對 null 讀取屬性並提供正確的替代介面。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

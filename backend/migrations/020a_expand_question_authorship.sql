@@ -1,0 +1,1 @@
+ALTER TABLE questions ALTER COLUMN authorship TYPE TEXT;

@@ -1,0 +1,404 @@
+{
+  "category": "React",
+  "batch": "R01-R03",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "R01-Q006",
+      "skillId": "R01",
+      "difficulty": "beginner",
+      "questionType": "專案工具職責",
+      "prompt": "新專案以 Vite 建立 React 專案後，哪項工具職責描述正確？",
+      "codeSnippet": "// package.json scripts\n\"dev\": \"vite\",\n\"build\": \"vite build\"",
+      "choices": [
+        "React 只負責 JSX 語法；Vite 會建立並更新 React 元件的狀態。",
+        "React 提供 UI 元件模型；Vite 提供開發伺服器與建置工具。",
+        "npm 在瀏覽器中執行 React 元件；Vite 只負責安裝 npm 套件。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "JSX 是可搭配 React 使用的語法擴充；Vite 負責開發與建置流程，不會管理 React 元件狀態。",
+        "正確。React 用於建立介面，Vite 提供開發和建置能力。",
+        "npm 是套件管理器與指令執行工具，不是瀏覽器 runtime；Vite 也不負責安裝 npm 套件。"
+      ],
+      "explanation": "React 用元件描述介面，Vite 提供本機開發伺服器與正式建置流程。npm 負責安裝套件及執行 package.json scripts。",
+      "sourceRefs": [
+        "REACT-DOCS",
+        "VITE-GUIDE",
+        "NPM-CLI"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R01-Q007",
+      "skillId": "R01",
+      "difficulty": "beginner",
+      "questionType": "npm scripts",
+      "prompt": "在專案目錄看到 package.json 中 dev script 是 vite。要啟動開發伺服器，通常要執行哪個指令？",
+      "codeSnippet": "// package.json\n{ \"scripts\": { \"dev\": \"vite\" } }",
+      "choices": [
+        "npm run dev",
+        "npm run build",
+        "node src/main.jsx"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。npm run dev 執行 package.json 的 dev script，也就是此處的 vite。",
+        "build script 會產生正式建置輸出，不是啟動 dev script 指定的開發伺服器。",
+        "這不是執行 package.json 中 dev script 的方式，而且一般 JSX 原始碼不能直接當成一般 Node.js JavaScript 檔執行。"
+      ],
+      "explanation": "npm run dev 會讀取目前專案 package.json 的 dev script，並執行其中的 vite。",
+      "sourceRefs": [
+        "VITE-GUIDE",
+        "NPM-CLI"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R01-Q008",
+      "skillId": "R01",
+      "difficulty": "beginner",
+      "questionType": "正式建置",
+      "prompt": "開發者要在提交前檢查 Vite 專案是否能產出正式部署檔案。通常應執行什麼？",
+      "codeSnippet": "// package.json\n{ \"scripts\": { \"build\": \"vite build\" } }",
+      "choices": [
+        "npm run build",
+        "npm run dev",
+        "vite preview"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。npm run build 執行專案設定的正式建置 script。",
+        "dev 啟動本機開發伺服器，不是正式建置檢查。",
+        "vite preview 用來本機預覽已建置的產物，不能代替 vite build 產生正式檔案。"
+      ],
+      "explanation": "npm run build 執行 package.json 的 build script，讓 Vite 產生 production build 並提早發現整合問題。",
+      "sourceRefs": [
+        "VITE-DOCS",
+        "NPM-CLI"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R01-Q009",
+      "skillId": "R01",
+      "difficulty": "intermediate",
+      "questionType": "缺少依賴診斷",
+      "prompt": "clone 專案後執行 npm run dev，終端顯示找不到 vite 指令。專案已提交 package-lock.json，package.json 也有 dev script。先做哪一步較合理？",
+      "codeSnippet": "// package.json\n{ \"devDependencies\": { \"vite\": \"^6.0.0\" }, \"scripts\": { \"dev\": \"vite\" } }",
+      "choices": [
+        "在專案目錄依 lockfile 執行 npm ci，再重試 dev script。",
+        "刪除 package.json，直接在瀏覽器開啟 JSX。",
+        "把 scripts 的 dev 值改成 node_modules。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。npm ci 依 lockfile 安裝專案依賴，讓本機可找到 Vite 執行檔。",
+        "JSX 專案需要工具轉譯，不能直接以瀏覽器開檔取代依賴安裝。",
+        "node_modules 是依賴資料夾，不是可執行的開發伺服器指令。"
+      ],
+      "explanation": "clone 後通常需先安裝鎖定版本的依賴。npm ci 可依 lockfile 建置 node_modules，再執行 npm run dev。",
+      "sourceRefs": [
+        "VITE-GUIDE",
+        "NPM-CI"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R01-Q010",
+      "skillId": "R01",
+      "difficulty": "intermediate",
+      "questionType": "工作流程辨識",
+      "prompt": "同事回報本機畫面正常，但 PR 的 CI build 失敗。哪個判斷最合理？",
+      "codeSnippet": "// local: npm run dev works\n// CI: npm run build fails",
+      "choices": [
+        "開發伺服器正常就代表正式建置一定成功，不必檢查。",
+        "dev 和 build 是不同流程；應先重現並修正 build 錯誤，再確認本機與 CI 使用一致的指令和依賴。",
+        "把 CI build 步驟刪除即可避免錯誤。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "開發模式成功不能保證 production build 沒有編譯或整合錯誤。",
+        "正確。build 需獨立驗證，並檢查環境、依賴和輸出錯誤。",
+        "移除檢查只會隱藏問題，無法確保部署產物有效。"
+      ],
+      "explanation": "Vite dev server 與 production build 的處理路徑不同。CI build 失敗時應取得具體錯誤並在等效環境重現，不應以刪除檢查掩蓋問題。",
+      "sourceRefs": [
+        "VITE-GUIDE",
+        "VITE-DOCS",
+        "NPM-CLI"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R02-Q006",
+      "skillId": "R02",
+      "difficulty": "beginner",
+      "questionType": "JSX 表達式",
+      "prompt": "React 呈現 Summary 元件時，段落中的文字會是什麼？",
+      "codeSnippet": "function Summary() {\n  const count = 3;\n  return <p>目前有 {count} 項</p>;\n}",
+      "choices": [
+        "目前有 count 項",
+        "目前有 3 項",
+        "目前有 {count} 項"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "大括號內是 JavaScript 表達式，不會顯示變數名稱。",
+        "正確。count 的值是 3，因此畫面顯示 3。",
+        "JSX 的大括號在此用來插入表達式結果，花括號本身不會呈現。"
+      ],
+      "explanation": "JSX 的 {count} 會求值為變數內容。Summary 回傳的段落因此呈現「目前有 3 項」。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R02-Q007",
+      "skillId": "R02",
+      "difficulty": "beginner",
+      "questionType": "className",
+      "prompt": "變數 className 已存放 CSS 類別名稱。哪段 JSX 會把變數值指定給 section 的 className？",
+      "codeSnippet": "const className = \"profile-card\";",
+      "choices": [
+        "<section class=\"profile-card\">Profile</section>",
+        "<section className={className}>Profile</section>",
+        "<section className=\"className\">Profile</section>"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "這是 HTML 的 class 屬性寫法；JSX 對應的屬性名稱是 className。",
+        "正確。大括號會讀取 className 變數的值，並將 profile-card 指定為類別名稱。",
+        "引號內是字面文字 className，不會取用同名變數的值。"
+      ],
+      "explanation": "在 JSX 屬性值中，大括號代表 JavaScript 表達式。className={className} 會讀取變數內容；引號包住的 className 則只是字面字串。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R02-Q008",
+      "skillId": "R02",
+      "difficulty": "beginner",
+      "questionType": "JSX 動態屬性",
+      "prompt": "變數 imageUrl 含有圖片路徑。哪段 JSX 會把變數值指定給 src？",
+      "codeSnippet": "const imageUrl = \"/avatar.png\";",
+      "choices": [
+        "<img src=\"imageUrl\" alt=\"使用者頭像\" />",
+        "<img src={imageUrl} alt=\"使用者頭像\" />",
+        "<img src=(imageUrl) alt=\"使用者頭像\" />"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "引號內是字面字串 imageUrl，不會讀取變數。",
+        "正確。大括號讓 JSX 屬性值使用 JavaScript 表達式。",
+        "括號不是 JSX 插入 JavaScript 表達式的標記。"
+      ],
+      "explanation": "JSX 屬性要使用 JavaScript 變數值時以大括號包住，因此 src={imageUrl} 會取到 /avatar.png。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R02-Q009",
+      "skillId": "R02",
+      "difficulty": "intermediate",
+      "questionType": "Fragment",
+      "prompt": "元件需要回傳兩個同層 h1 和 p，但不希望多一層 DOM 容器。哪種寫法符合需求？",
+      "codeSnippet": "function Intro() {",
+      "choices": [
+        "return (<><h1>Skill Tree</h1><p>開始學習</p></>);",
+        "return (<div><h1>Skill Tree</h1><p>開始學習</p></div>);",
+        "return (<h1>Skill Tree</h1><p>開始學習</p>);"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Fragment 群組同層 JSX 而不新增 DOM 容器。",
+        "div 也能符合 JSX 單一根元素要求，但會新增一個 DOM 節點。",
+        "相鄰 JSX 元素不能直接作為同一個未包裝的 return 值。"
+      ],
+      "explanation": "Fragment 解決 JSX 同層元素需有共同回傳根節點的需求，同時不在 DOM 中增加 div。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R02-Q010",
+      "skillId": "R02",
+      "difficulty": "intermediate",
+      "questionType": "JSX 條件表達式",
+      "prompt": "loading 為 true 時顯示「載入中」，否則顯示「完成」。哪段 JSX 正確？",
+      "codeSnippet": "const loading = true;",
+      "choices": [
+        "<p>{loading ? \"載入中\" : \"完成\"}</p>",
+        "<p>{if (loading) \"載入中\"; else \"完成\"}</p>",
+        "<p>loading ? 載入中 : 完成</p>"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。三元運算式可在 JSX 大括號中產生要呈現的值。",
+        "if statement 不是可直接放入 JSX 表達式位置的值。",
+        "沒有大括號時整段會作為普通文字呈現。"
+      ],
+      "explanation": "JSX 大括號接受 JavaScript 表達式。三元運算式依 loading 值選擇並呈現其中一段文字。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "R03-Q006",
+      "skillId": "R03",
+      "difficulty": "beginner",
+      "questionType": "元件命名",
+      "prompt": "哪個函式名稱可依 React 慣例作為自訂元件並用 Welcome 元件標籤呈現？",
+      "codeSnippet": "",
+      "choices": [
+        "function welcome() { return <h1>Hi</h1>; }",
+        "function Welcome() { return <h1>Hi</h1>; }",
+        "function WELCOME() { return <h1>Hi</h1>; }"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "小寫開頭名稱在 JSX 中會被視為內建 HTML 標籤，而非自訂元件。",
+        "正確。自訂元件使用大寫開頭，JSX 才會以變數元件解析。",
+        "WELCOME 是另一個合法的大寫元件識別名稱，但它不等於 JSX 中要求的 Welcome；名稱須與使用的識別字一致。"
+      ],
+      "explanation": "以大寫開頭命名元件，並在 JSX 中使用相同識別名稱。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "R03-Q007",
+      "skillId": "R03",
+      "difficulty": "beginner",
+      "questionType": "元件回傳",
+      "prompt": "這個元件被呈現時會產生什麼？",
+      "codeSnippet": "function Badge() {\n  return <span>New</span>;\n}",
+      "choices": [
+        "一個文字為 New 的 span 元素。",
+        "一個名為 Badge 的 HTML 標籤。",
+        "不會呈現，因為函式沒有參數。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。元件回傳 JSX，React 會把它呈現為 span。",
+        "Badge 是 React 元件名稱，不會成為自訂 HTML 標籤。",
+        "沒有 props 的函式元件仍可以回傳固定 JSX。"
+      ],
+      "explanation": "函式元件透過 return 回傳要呈現的 JSX。此處會產生文字為 New 的 span。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "R03-Q008",
+      "skillId": "R03",
+      "difficulty": "beginner",
+      "questionType": "元件組合",
+      "prompt": "要讓 React 以元件節點呈現 Avatar，保留元件邊界，並支援它日後使用 Hooks，哪種寫法正確？",
+      "codeSnippet": "function Avatar() { return <img src=\"/a.png\" alt=\"A\" />; }\nfunction Profile() {",
+      "choices": [
+        "return <Avatar />;",
+        "return Avatar();",
+        "return <avatar />;"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。JSX 以元件名稱建立 React 元件元素。",
+        "直接呼叫會在 Profile 執行時執行函式，沒有建立 Avatar 元件節點；若函式內加入 Hooks，也會破壞 Hooks 的呼叫規則。",
+        "小寫名稱在 JSX 中被解析為原生標籤 avatar。"
+      ],
+      "explanation": "在元件樹中使用 Avatar 元件標籤，由 React 呼叫並管理元件的 render。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "R03-Q009",
+      "skillId": "R03",
+      "difficulty": "intermediate",
+      "questionType": "缺少 return",
+      "prompt": "下面 Card 元件為何沒有回傳卡片內容？",
+      "codeSnippet": "function Card() {\n  <article>方案內容</article>;\n}",
+      "choices": [
+        "函式本體使用大括號，但沒有 return，因此回傳 undefined。",
+        "article 不是 React 支援的元素。",
+        "函式元件只能回傳字串，不能回傳 JSX。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。使用區塊函式時需明確 return JSX。",
+        "article 是有效 HTML 元素，可用於 JSX。",
+        "函式元件可以回傳 JSX 描述的介面。"
+      ],
+      "explanation": "區塊函式的 JSX 表達式不會自動回傳。加上 return，或改用隱含回傳的括號寫法。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "R03-Q010",
+      "skillId": "R03",
+      "difficulty": "intermediate",
+      "questionType": "分離元件責任",
+      "prompt": "價格標籤目前在三個頁面重複撰寫，之後要統一修改樣式與文案，且價格資料各自不同。哪種改法較合適？",
+      "codeSnippet": "// 三個頁面都呈現同樣結構的價格標籤，只有價格不同。",
+      "choices": [
+        "function PriceBadge() { return <span className=\"price\">$9</span>; }\n// 三個頁面各自複製一份",
+        "function PriceBadge({ price }) { return <span className=\"price\">{price}</span>; }\n<PriceBadge price={monthlyPrice} />",
+        "function PriceBadge() { return <span className=\"price\">{price}</span>; }\n<PriceBadge />"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "即使包成函式，仍需在三個頁面複製元件，樣式或標記仍要多處同步。",
+        "正確。共用標記只維護一份，各頁用 price prop 傳入自己的值。",
+        "元件沒有接收 price prop，函式內的 price 也未定義，無法呈現各頁傳入的價格。"
+      ],
+      "explanation": "PriceBadge 以 price prop 接收每個頁面不同的價格，並在共用的 span 中呈現。樣式和標記可以集中維護，不需要複製三份。",
+      "sourceRefs": [
+        "REACT-DOCS"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

@@ -33,10 +33,11 @@ export async function grantEligibleAchievements(database, { userId, sourceType, 
   return result.rows;
 }
 
-export async function listMemberAchievements(database, userId) {
+export async function getMemberAchievementState(database, userId) {
   validateMemberId(userId);
   const result = await database.query(
-    `SELECT achievement.id, achievement.name, achievement.description,
+    `WITH items AS (
+       SELECT achievement.id, achievement.name, achievement.description, achievement.display_order,
             achievement.criterion_type AS "criterionType",
             achievement.threshold::integer AS "threshold",
             CASE WHEN member_award.user_id IS NULL THEN 'locked' ELSE 'earned' END AS status,
@@ -45,11 +46,21 @@ export async function listMemberAchievements(database, userId) {
      LEFT JOIN member_achievements AS member_award
        ON member_award.achievement_id = achievement.id AND member_award.user_id = $1
      WHERE achievement.active OR member_award.user_id IS NOT NULL
-     ORDER BY achievement.display_order, achievement.id`,
+     )
+     SELECT items.*, pending.has_pending_xp AS "hasPendingXp"
+     FROM (
+       SELECT EXISTS (
+         SELECT 1 FROM xp_outbox
+         WHERE user_id = $1 AND event_type = 'skill.first_pass'
+           AND terminal_at IS NULL AND status IN ('pending', 'processing', 'failed')
+       ) AS has_pending_xp
+     ) AS pending
+     LEFT JOIN items ON true
+     ORDER BY items.display_order, items.id`,
     [userId],
   );
 
-  return result.rows.map((row) => ({
+  const items = result.rows.filter((row) => row.id !== null).map((row) => ({
     id: row.id,
     name: row.name,
     description: row.description,
@@ -57,4 +68,9 @@ export async function listMemberAchievements(database, userId) {
     status: row.status,
     earnedAt: row.earnedAt?.toISOString() ?? null,
   }));
+  return { items, hasPendingXp: result.rows[0].hasPendingXp };
+}
+
+export async function listMemberAchievements(database, userId) {
+  return (await getMemberAchievementState(database, userId)).items;
 }

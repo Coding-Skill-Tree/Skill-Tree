@@ -12,6 +12,7 @@ import {
 } from "../services/progress-service.js";
 import { getQuizAvailability } from "../services/question-bank.js";
 import { enqueueSkillFirstPassXpEvent } from "../services/xp-outbox.js";
+import { runXpOutboxBatch } from "../services/xp-worker.js";
 import { getQuizAttemptXpStatus } from "../services/xp-service.js";
 
 export const quizzesRouter = Router();
@@ -369,11 +370,11 @@ quizzesRouter.get(
           const isSelectedValid =
             Array.isArray(question.selectedChoices) &&
             question.selectedChoices.length === 1 &&
-            Number.isInteger(question.selectedChoices[0]) && question.selectedChoices[0] >= 0 && question.selectedChoices[0] < question.choices.length;
+            [0, 1, 2].includes(question.selectedChoices[0]);
           const isCorrectValid =
             Array.isArray(question.correctChoices) &&
             question.correctChoices.length === 1 &&
-            Number.isInteger(question.correctChoices[0]) && question.correctChoices[0] >= 0 && question.correctChoices[0] < question.choices.length;
+            [0, 1, 2].includes(question.correctChoices[0]);
           if (!isSelectedValid || !isCorrectValid) {
             throw new HttpError(500, "INTERNAL_ERROR", "暫時無法取得測驗資料");
           }
@@ -457,10 +458,10 @@ quizzesRouter.post(
       if (
         !Array.isArray(selectedChoices) ||
         selectedChoices.length !== 1 ||
-        !Number.isInteger(selectedChoices[0]) || selectedChoices[0] < 0 || selectedChoices[0] > 4
+        ![0, 1, 2].includes(selectedChoices[0])
       ) {
         throw validationError({
-          selectedChoices: "必須包含一個 0~4 的整數索引",
+          selectedChoices: "必須包含一個 0~2 的整數索引",
         });
       }
       client = await pool.connect();
@@ -525,10 +526,10 @@ quizzesRouter.post(
       if (
         question.answerMode !== "single" ||
         !Array.isArray(question.choices) ||
-        (question.choices.length < 4 || question.choices.length > 5) ||
+        question.choices.length !== 3 ||
         !Array.isArray(question.correctChoices) ||
         question.correctChoices.length !== 1 ||
-        !Number.isInteger(question.correctChoices[0]) || question.correctChoices[0] < 0 || question.correctChoices[0] >= question.choices.length
+        ![0, 1, 2].includes(question.correctChoices[0])
       ) {
         throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
       }
@@ -701,10 +702,10 @@ quizzesRouter.post(
           question.ordinal !== expectedOrdinal ||
           question.answerMode !== "single" ||
           !Array.isArray(question.choices) ||
-          (question.choices.length < 4 || question.choices.length > 5) ||
+          question.choices.length !== 3 ||
           !Array.isArray(question.correctChoices) ||
           question.correctChoices.length !== 1 ||
-          !Number.isInteger(question.correctChoices[0]) || question.correctChoices[0] < 0 || question.correctChoices[0] >= question.choices.length
+          ![0, 1, 2].includes(question.correctChoices[0])
         ) {
           throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
         }
@@ -730,7 +731,7 @@ quizzesRouter.post(
           !Number.isFinite(question.answeredAt.getTime()) ||
           !Array.isArray(question.selectedChoices) ||
           question.selectedChoices.length !== 1 ||
-          !Number.isInteger(question.selectedChoices[0]) || question.selectedChoices[0] < 0 || question.selectedChoices[0] >= question.choices.length
+          ![0, 1, 2].includes(question.selectedChoices[0])
         ) {
           throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
         }
@@ -772,6 +773,7 @@ quizzesRouter.post(
         throw new HttpError(500, "INTERNAL_ERROR", "測驗成績更新失敗");
       }
       let newlyUnlockedSkills = [];
+      let xpEventId;
       if (passed) {
         const completion = await recordSkillCompletion(client, {
           userId,
@@ -783,16 +785,30 @@ quizzesRouter.post(
             userId,
             skillId: completedAttempt.skillId,
           });
-          await enqueueSkillFirstPassXpEvent(client, {
+          const event = await enqueueSkillFirstPassXpEvent(client, {
             userId,
             skillId: completedAttempt.skillId,
             attemptId: completedAttempt.attemptId,
           });
+          xpEventId = event.eventId;
         }
       }
 
       await client.query("COMMIT");
       transactionStarted = false;
+      client.release();
+      client = undefined;
+
+      if (xpEventId) {
+        try {
+          const [result] = await runXpOutboxBatch(pool, xpEventId);
+          if (result?.status === "failure_report_error") {
+            console.error("Immediate quiz XP failure could not be recorded:", result.errorCode);
+          }
+        } catch (error) {
+          console.error("Immediate quiz XP claim failed:", error?.code ?? "UNKNOWN");
+        }
+      }
 
       return sendSuccess(response, {
         attemptId: completedAttempt.attemptId,
@@ -914,7 +930,7 @@ quizzesRouter.get(
           question.prompt.trim() === "" ||
           question.answerMode !== "single" ||
           !Array.isArray(question.choices) ||
-          (question.choices.length < 4 || question.choices.length > 5) ||
+          question.choices.length !== 3 ||
           !question.choices.every(
             (choice) => typeof choice === "string" && choice.trim() !== "",
           )

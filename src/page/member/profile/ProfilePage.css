@@ -19,12 +19,19 @@
 }
 
 .profile-main {
+  --profile-gutter: clamp(16px, 2vw, 30px);
+  --page-header-gutter: var(--profile-gutter);
+  --page-header-bleed: var(--profile-gutter);
+  --page-header-gap: 8px;
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 16px;
   min-width: 0;
-  padding: 24px clamp(16px, 2vw, 30px) 40px;
+  padding: 0 var(--profile-gutter) 40px;
+  align-self: stretch;
+  background-image: radial-gradient(#394641 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* 儀錶板的 Dashboard.css、ProfileInfo.css 也有 .profile-card（padding、height），所以這裡用 .profile-main > 提高權重並明確設定 padding、height。 */
@@ -112,15 +119,17 @@
   align-items: center;
   gap: 8px;
   color: var(--color-primary);
+  font-family: var(--font-pixel);
   font-size: 20px;
   font-weight: 700;
+  font-synthesis: none;
 }
 
 
 @media (max-width: 600px) {
   .profile-main {
-    padding-top: 20px;
-    padding-inline: 13px;
+    --profile-gutter: 13px;
+    --page-header-gap: 0px;
   }
 }
 

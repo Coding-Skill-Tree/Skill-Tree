@@ -1,0 +1,424 @@
+{
+  "category": "HTML",
+  "batch": "H04-H05",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "H04-Q009",
+      "skillId": "H04",
+      "difficulty": "beginner",
+      "questionType": "標題層級",
+      "prompt": "課程介紹頁已有主標題，接下來要分成「課程內容」和「報名方式」兩個同層級章節。哪種標記最能保留文件大綱？",
+      "codeSnippet": null,
+      "choices": [
+        "主標題使用 h1，兩個章節標題都使用 h2。",
+        "三個標題都使用 h1，再用 CSS 調整大小。",
+        "主標題使用 h3，章節標題使用 h1。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。章節是主標題下一層，應以 h2 表示同層級關係。",
+        "CSS 字級不會改變標題在文件大綱中的語意層級。",
+        "子章節不應跳到比主標題更高的層級。"
+      ],
+      "explanation": "以 h1 表達頁面主題，再用 h2 表達其下的同層級章節。這讓讀者和輔助科技能從文件結構理解內容關係。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H04-Q010",
+      "skillId": "H04",
+      "difficulty": "beginner",
+      "questionType": "重要性語意",
+      "prompt": "安全公告中的「請立即更改密碼」是不可忽略的警告。哪種標記能表達文字的重要性？",
+      "codeSnippet": null,
+      "choices": [
+        "`<strong>請立即更改密碼</strong>`。",
+        "`<em>請立即更改密碼</em>`，因為所有強調都代表重要性。",
+        "`<b>請立即更改密碼</b>`，它會自動通知螢幕閱讀器這是警告。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。strong 表示內容具有高度重要性或緊急性。",
+        "em 表示語氣上的強調，不等同重要程度。",
+        "b 會引起注意但不表示重要性；外觀也不會自動成為警告語意。"
+      ],
+      "explanation": "strong 表達文字的重要性，適合這句不可忽略的安全警告。em 表達語氣或重音，b 則是引起注意而不附加同樣的重要性語意。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H04-Q011",
+      "skillId": "H04",
+      "difficulty": "beginner",
+      "questionType": "語氣強調",
+      "prompt": "句子「這項設定只影響預覽環境」中的「只」需要表達語氣上的重點，但不是警告。哪種元素較合適？",
+      "codeSnippet": null,
+      "choices": [
+        "用 em 包住「只」。",
+        "用 strong 包住整段，表示任何重音都代表內容最重要。",
+        "用 h2 包住「只」，建立一個新章節。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。em 表示語氣上的強調，可標出句中重讀的「只」。",
+        "strong 表示較高的重要性，與單純語氣重點不同。",
+        "h2 是章節標題，不適合包住句中單字。"
+      ],
+      "explanation": "em 會標示語氣或重音上的強調。這裡要突出句中「只」的語氣，沒有把整句升格成警告的需求。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H04-Q012",
+      "skillId": "H04",
+      "difficulty": "intermediate",
+      "questionType": "段落與換行",
+      "prompt": "聯絡資訊要在同一個地址中分行顯示街道和城市，內容仍屬同一段地址。哪種標記較適合？",
+      "codeSnippet": null,
+      "choices": [
+        "在地址文字的行間使用 br，保留同一段地址內容。",
+        "只用空格排版，並假設每種螢幕都會在相同位置換行。",
+        "用 h1 和 h2 分別標記街道與城市。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。br 可表示同一內容中有意義的換行，例如地址。",
+        "空格不能可靠控制不同視窗尺寸下的換行。",
+        "地址各行不是頁面標題或章節。"
+      ],
+      "explanation": "地址的街道和城市可用 br 表示同一地址中的換行。若內容是不同段落，才應分別使用 p。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H04-Q013",
+      "skillId": "H04",
+      "difficulty": "intermediate",
+      "questionType": "標題與樣式分工",
+      "prompt": "設計稿要求次要章節標題看起來比主標題小。哪種實作同時保留正確內容層級和設計需求？",
+      "codeSnippet": null,
+      "choices": [
+        "依文件層級用 h2 標記章節，再用 CSS 調整字級。",
+        "把章節標題改成 p，只因 p 預設字比較小。",
+        "用 strong 取代章節標題，並把字重設為 normal。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。HTML 表達標題層級，CSS 控制視覺大小。",
+        "p 是段落，不能因預設外觀而取代標題語意。",
+        "strong 表示重要性，不能取代章節標題。"
+      ],
+      "explanation": "章節層級由 h2 等標題元素表達，字級則由 CSS 控制。樣式可以改變外觀，不能代替文件結構。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H04-Q014",
+      "skillId": "H04",
+      "difficulty": "intermediate",
+      "questionType": "輔助科技大綱",
+      "prompt": "長篇教學頁把每節標題都標成一般段落，再以 CSS 放大字體。使用螢幕閱讀器的讀者難以快速瀏覽章節，優先修正什麼？",
+      "codeSnippet": "<p class=\"section-title\">表單驗證</p>",
+      "choices": [
+        "把真正的章節標題改成適當層級的 heading 元素，並以 CSS 保留需要的外觀。",
+        "增加字級到 40px，讓輔助科技能推斷這是標題。",
+        "在 class 名稱加上 heading，元素本身保持 p。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。heading 元素提供可導覽的標題語意，CSS 可再控制外觀。",
+        "字級只改變視覺呈現，不會建立標題語意。",
+        "class 名稱供程式或樣式使用，不能改變 p 的語意。"
+      ],
+      "explanation": "把章節標題標記為適當層級的 h2 或 h3，螢幕閱讀器才能將它納入標題導覽。CSS 仍可讓它維持原設計的視覺樣式。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H04-Q015",
+      "skillId": "H04",
+      "difficulty": "advanced",
+      "questionType": "搜尋摘要與文件結構",
+      "prompt": "文章有一個主題標題、三個章節和多段內文。為了讓讀者與搜尋系統較容易理解內容結構，哪種做法合理？",
+      "codeSnippet": null,
+      "choices": [
+        "使用 h1 表達文章主題、依階層使用 h2/h3 表達章節，內文以 p 分段。",
+        "所有文字都使用 h1，並只靠字體顏色區分哪些是章節。",
+        "每個章節依想要的字體大小任意選 h1 到 h6。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。標題階層和段落結構提供可理解的文件大綱，也有助使用者與系統判讀內容。",
+        "相同層級會失去章節關係，顏色不能代替結構。",
+        "heading 等級應反映內容階層，不能只按外觀挑選。"
+      ],
+      "explanation": "用 heading 層級表示文章和章節關係，並用 p 表示段落，能建立清楚文件大綱。這有助讀者和搜尋系統理解內容，不能保證特定排名。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H04-Q016",
+      "skillId": "H04",
+      "difficulty": "advanced",
+      "questionType": "內容編輯審查",
+      "prompt": "編輯要求把「請勿分享密碼」加粗，工程師提議用 strong。若需求只指定視覺加粗，且這句並非比周圍內容更重要，哪個審查結論最精確？",
+      "codeSnippet": null,
+      "choices": [
+        "用 CSS 設定字重較符合純視覺需求；strong 會另外表達重要性。",
+        "必須用 strong，因為任何粗體文字都具有重要性語意。",
+        "用 h1 最好，因為警告文字應成為文件主標題。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。若沒有重要性語意，只需以 CSS 控制視覺字重。",
+        "strong 不只是粗體樣式，也表達內容的重要性。",
+        "警告句不會因此成為頁面主題。"
+      ],
+      "explanation": "HTML 元素應反映內容意義。純粹需要粗體外觀時用 CSS；當文字確有高度重要性時才用 strong。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "H05-Q009",
+      "skillId": "H05",
+      "difficulty": "beginner",
+      "questionType": "巢狀順序修正",
+      "prompt": "下方片段中的 strong 和 p 結束順序錯誤。哪項修改能保留原本的元素關係？",
+      "codeSnippet": "<p>先看 <strong>提交差異</p></strong>",
+      "choices": [
+        "改成 `<p>先看 <strong>提交差異</strong></p>`。",
+        "把 `</strong>` 放在 p 起始標籤前。",
+        "把 strong 改成 img，結尾標籤照舊。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。內層 strong 先結束，外層 p 再結束。",
+        "元素尚未開始就結束，結構更不正確。",
+        "img 是 void element，不能用來包住文字或保留該結尾。"
+      ],
+      "explanation": "巢狀元素依照後開先關閉的順序配對。strong 位於 p 裡，因此先關 strong，再關 p。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H05-Q010",
+      "skillId": "H05",
+      "difficulty": "beginner",
+      "questionType": "空元素語法",
+      "prompt": "部署檢查發現 HTML 驗證器指出圖片標記的結束寫法不正確。應怎麼修正？",
+      "codeSnippet": "<img src=\"/assets/team.jpg\" alt=\"團隊合照\"></img>",
+      "choices": [
+        "移除 `</img>`，img 是不使用結束標籤的空元素。",
+        "改成 `<img>團隊合照</img>`，讓 alt 文字成為內容。",
+        "把 `</img>` 改成 `</image>`。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。img 是 void element，提供 src 和 alt 後不需要結束標籤。",
+        "img 沒有一般元素內容區，alt 是屬性值。",
+        "HTML 沒有用 image 作為這個元素的結束標籤。"
+      ],
+      "explanation": "img 是空元素，不使用 `</img>`。src 指定圖片檔案，alt 提供替代文字。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "H05-Q011",
+      "skillId": "H05",
+      "difficulty": "beginner",
+      "questionType": "屬性引號與空格",
+      "prompt": "表單欄位的 placeholder 包含空格。哪段標記能把完整文字當成同一個屬性值？",
+      "codeSnippet": null,
+      "choices": [
+        "`<input placeholder=\"輸入電子郵件地址\">`",
+        "`<input placeholder=輸入電子郵件地址>`",
+        "`<input>placeholder=\"輸入電子郵件地址\"</input>`"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。引號包住包含空格的完整 placeholder 值。",
+        "未加引號的值會在空格處結束，後續字詞被解析成其他屬性。",
+        "placeholder 被放在內容區，而 input 是空元素。"
+      ],
+      "explanation": "屬性值包含空格時應使用引號。input 是空元素，placeholder 要放在起始標籤的屬性位置。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H05-Q012",
+      "skillId": "H05",
+      "difficulty": "intermediate",
+      "questionType": "瀏覽器錯誤修復",
+      "prompt": "以下標記把 block div 放進 p。瀏覽器畫面看似正常，但 DOM 和原始碼不一致。應如何修正來源？",
+      "codeSnippet": "<p>登入狀態：<div>已登入</div></p>",
+      "choices": [
+        "將文字段落和 div 分成同層結構，避免 p 包住 div。",
+        "加更多 `</p>`，讓 p 可以合法包住任意區塊元素。",
+        "把 div 改成 span，但保留它內部需要區塊版面的內容。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。p 不可包含一般區塊元素，應調整來源的巢狀關係。",
+        "增加結束標籤不會改變 p 的內容模型限制。",
+        "span 是行內容器，不能當作可包含區塊內容的替代容器。"
+      ],
+      "explanation": "p 只能包含 phrasing content，不能包住一般 div。HTML parser 可能在遇到 div 時自動結束 p，造成 DOM 和作者預期不同；應直接修正來源結構。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "H05-Q013",
+      "skillId": "H05",
+      "difficulty": "intermediate",
+      "questionType": "註解與可見內容",
+      "prompt": "工程師把尚未公開的 API key 放進 HTML 註解，認為使用者看不到就安全。哪個審查結論正確？",
+      "codeSnippet": "<!-- API key: abc123 -->",
+      "choices": [
+        "註解不會正常顯示在頁面，但會送到瀏覽器原始碼，不能用來保護秘密。",
+        "註解由瀏覽器加密，只有作者能查看。",
+        "註解會自動刪除其中的敏感文字再回傳。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。HTML 註解屬於傳送到用戶端的文件原始碼，使用者可檢視。",
+        "HTML 註解沒有加密或存取控制功能。",
+        "瀏覽器不會替作者自動清除註解中的秘密。"
+      ],
+      "explanation": "HTML 註解通常不呈現在頁面內容，但仍會出現在傳給瀏覽器的原始碼中。API key 應存放在安全的伺服器端設定，不能放進用戶端 HTML。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H05-Q014",
+      "skillId": "H05",
+      "difficulty": "intermediate",
+      "questionType": "巢狀表單除錯",
+      "prompt": "設計稿要在主表單旁顯示說明文字，開發者把第二個 form 巢狀放進第一個 form。應如何處理？",
+      "codeSnippet": "<form action=\"/register\">\n  <input name=\"email\">\n  <form action=\"/help\"><button>查看說明</button></form>\n</form>",
+      "choices": [
+        "移除巢狀 form，將說明操作改成連結或移到主表單之外。",
+        "在內層 form 加上 id，HTML 就會支援巢狀提交。",
+        "把外層 form 改成 div，仍保留兩個 form 巢狀。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。form 不能巢狀；說明連結可放在表單外或以其他合適控制項呈現。",
+        "id 只識別元素，不會改變 form 的內容模型。",
+        "內層 form 仍然位於另一個 form 裡，結構問題未解決。"
+      ],
+      "explanation": "HTML 不允許 form 元素巢狀。保留註冊表單，再將說明連結移到表單外，避免瀏覽器解析造成提交範圍不明。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "H05-Q015",
+      "skillId": "H05",
+      "difficulty": "intermediate",
+      "questionType": "原始碼與 DOM 比對",
+      "prompt": "Elements 面板顯示的 DOM 與 HTML 原始碼不同。遇到不合法的巢狀標記時，工程師應先做什麼？",
+      "codeSnippet": "<p>下載項目<div>PDF</div></p>",
+      "choices": [
+        "檢查 parser 對不合法結構的錯誤修復，並把原始碼改成符合內容模型的結構。",
+        "以 Elements 面板中的修復結果為準，永遠不必改原始碼。",
+        "增加 JavaScript 把所有 DOM 元素移回原始碼順序。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。瀏覽器會依 HTML parsing 規則修復部分錯誤，應先修正來源使其結構明確。",
+        "依賴錯誤修復會讓不同情境下的文件結構難以維護。",
+        "JavaScript 操作 DOM 會增加修補，仍未修正原始 HTML。"
+      ],
+      "explanation": "p 不能包含 div。HTML parser 遇到這種標記會依規則調整 DOM，因此 Elements 面板可能不同於原始碼；要從來源修正巢狀結構。",
+      "sourceRefs": [
+        "HTML-STD"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "H05-Q016",
+      "skillId": "H05",
+      "difficulty": "advanced",
+      "questionType": "效能與結構取捨",
+      "prompt": "一個頁面透過 JavaScript 字串反覆拼接大量巢狀 HTML，再以 innerHTML 重設整個清單。清單只需新增一筆資料時，哪個改法較妥當？",
+      "codeSnippet": null,
+      "choices": [
+        "建立並插入新項目節點，保留現有 DOM，並以文字 API 處理使用者資料。",
+        "每次新增都重寫整個 body，避免使用 append。",
+        "移除所有結束標籤，讓瀏覽器用更少字元建構頁面。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。只更新新增項目能避免重建整份清單，也可使用 textContent 避免將輸入當 HTML 解析。",
+        "重設 body 會移除並重建更多內容，也可能丟失狀態與事件關聯。",
+        "依賴省略標籤不會解決整份 DOM 重建或不可信字串解析問題。"
+      ],
+      "explanation": "當只新增一筆資料時，建立並插入對應節點可避免重建整份清單。使用者提供的文字以 textContent 設定，能降低 HTML 注入風險。",
+      "sourceRefs": [
+        "HTML-STD",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

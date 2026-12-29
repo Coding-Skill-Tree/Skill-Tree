@@ -281,6 +281,34 @@ test('two independent PostgreSQL transactions cannot claim the same event', asyn
   assert.equal((await eventRow(fixture.eventId)).attempts, 1);
 });
 
+test('immediate API processing and Worker polling post a single award', async () => {
+  const fixture = await createFixture();
+  const results = (await Promise.all([
+    runXpOutboxBatch(pool, fixture.eventId),
+    runXpOutboxBatch(pool),
+  ])).flat().filter((result) => result.eventId === fixture.eventId);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].status, 'completed');
+  assert.equal((await eventRow(fixture.eventId)).attempts, 1);
+  const ledger = await pool.query('SELECT amount FROM xp_ledger WHERE event_id = $1', [fixture.eventId]);
+  assert.equal(ledger.rowCount, 1);
+});
+
+test('Worker retries an award after immediate API processing fails', async () => {
+  const fixture = await createFixture();
+  await setFailpoint(fixture.eventId, 'ledger_insert');
+  const [immediate] = await runXpOutboxBatch(pool, fixture.eventId);
+  assert.equal(immediate.status, 'retry_scheduled');
+  assert.deepEqual(await ledgerRows(fixture.eventId), []);
+  await removeFailpoint(fixture.eventId);
+  await pool.query('UPDATE xp_outbox SET available_at = now() WHERE event_id = $1', [fixture.eventId]);
+  const [worker] = await runXpOutboxBatch(pool);
+  assert.equal(worker.eventId, fixture.eventId);
+  assert.equal(worker.status, 'completed');
+  assert.equal((await eventRow(fixture.eventId)).attempts, 2);
+  assert.equal((await ledgerRows(fixture.eventId)).length, 1);
+});
+
 test('expired lease can be reclaimed and the old token is fenced from XP writes', async () => {
   const fixture = await createFixture();
   const [oldLease] = await claimXpOutboxEvents(pool);

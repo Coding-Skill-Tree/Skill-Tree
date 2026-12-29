@@ -21,10 +21,11 @@ class XpEventError extends Error {
   }
 }
 
-async function inTransaction(pool, operation, beginStatement = 'BEGIN') {
+async function inTransaction(pool, operation, beginStatement = 'BEGIN', immediate = false) {
   const client = await pool.connect();
   try {
     await client.query(beginStatement);
+    if (immediate) await client.query("SET LOCAL statement_timeout = '1s'");
     const result = await operation(client);
     await client.query('COMMIT');
     return result;
@@ -40,22 +41,20 @@ async function inTransaction(pool, operation, beginStatement = 'BEGIN') {
   }
 }
 
-// 每次只領一筆，避免逐筆處理時批次尾端事件尚未開始就耗盡 60 秒 Lease。
-// 同一交易先將達上限的過期 Lease 收斂為 terminal failed，再用 SKIP LOCKED 領取可重試事件。
-export async function claimXpOutboxEvents(pool) {
-  return inTransaction(pool, async (client) => {
-    await client.query(
-      `UPDATE xp_outbox
-       SET status = 'failed', terminal_at = now(), last_failed_at = now(),
-           last_error_code = 'MAX_ATTEMPTS_LEASE_EXPIRED',
-           last_error = 'Lease expired on the final allowed attempt',
-           lease_token = NULL, lease_expires_at = NULL
-       WHERE status = 'processing' AND attempts >= $1
-         AND (lease_expires_at IS NULL OR lease_expires_at <= now())`,
-      [XP_WORKER_CONFIG.maxAttempts],
-    );
-    const result = await client.query(
-      `WITH candidates AS (
+// Claim and exhausted-lease recovery share one statement and update disjoint rows.
+export async function claimXpOutboxEvents(pool, eventId = null, recoverExpired = true) {
+  async function claim(database) {
+    const result = await database.query(
+      `WITH expired AS (
+         UPDATE xp_outbox
+         SET status = 'failed', terminal_at = now(), last_failed_at = now(),
+             last_error_code = 'MAX_ATTEMPTS_LEASE_EXPIRED',
+             last_error = 'Lease expired on the final allowed attempt',
+             lease_token = NULL, lease_expires_at = NULL
+         WHERE $5::boolean AND status = 'processing' AND attempts >= $1
+           AND ($4::uuid IS NULL OR event_id = $4)
+           AND (lease_expires_at IS NULL OR lease_expires_at <= now())
+       ), candidates AS (
          SELECT event_id
          FROM xp_outbox
          WHERE (
@@ -63,6 +62,7 @@ export async function claimXpOutboxEvents(pool) {
            OR (status = 'processing' AND (lease_expires_at IS NULL OR lease_expires_at <= now()))
          )
            AND attempts < $1
+           AND ($4::uuid IS NULL OR event_id = $4)
          ORDER BY available_at, created_at, event_id
          LIMIT $2
          FOR UPDATE SKIP LOCKED
@@ -84,10 +84,13 @@ export async function claimXpOutboxEvents(pool) {
                  event.attempts,
                  event.lease_token::text AS "leaseToken",
                  event.lease_expires_at AS "leaseExpiresAt"`,
-      [XP_WORKER_CONFIG.maxAttempts, XP_WORKER_CONFIG.batchLimit, XP_WORKER_CONFIG.leaseSeconds],
+      [XP_WORKER_CONFIG.maxAttempts, XP_WORKER_CONFIG.batchLimit, XP_WORKER_CONFIG.leaseSeconds, eventId, recoverExpired],
     );
     return result.rows;
-  });
+  }
+
+  if (eventId !== null) return inTransaction(pool, claim, 'BEGIN', true);
+  return claim(pool);
 }
 
 function validateEnvelope(event) {
@@ -113,7 +116,7 @@ function validateEnvelope(event) {
 }
 
 // 鎖住事件並重新驗證 lease，再依資料庫 node_type 計算金額；Ledger 與 completed 同交易提交。
-export async function processXpOutboxEvent(pool, event) {
+export async function processXpOutboxEvent(pool, event, { immediate = false } = {}) {
   validateEnvelope(event);
   return inTransaction(pool, async (client) => {
     // 負數 advisory key 保留給同會員的 XP 入帳，與 migration 的正數鎖區隔。
@@ -223,7 +226,7 @@ export async function processXpOutboxEvent(pool, event) {
       throw new XpEventError('LEASE_LOST_DURING_PROCESSING', 'Lease expired before event acknowledgement');
     }
     return { status: 'completed', amount };
-  }, 'BEGIN ISOLATION LEVEL READ COMMITTED');
+  }, 'BEGIN ISOLATION LEVEL READ COMMITTED', immediate);
 }
 
 function isPermanentFailure(error) {
@@ -270,12 +273,12 @@ export async function failXpOutboxEvent(pool, event, error) {
 }
 
 // 單筆失敗會記錄狀態並繼續；失敗回報若也失敗，下一輪 claim 會復原過期 Lease。
-export async function runXpOutboxBatch(pool) {
-  const events = await claimXpOutboxEvents(pool);
+export async function runXpOutboxBatch(pool, eventId = null, { recoverExpired = true } = {}) {
+  const events = await claimXpOutboxEvents(pool, eventId, recoverExpired);
   const results = [];
   for (const event of events) {
     try {
-      results.push({ eventId: event.eventId, ...(await processXpOutboxEvent(pool, event)) });
+      results.push({ eventId: event.eventId, ...(await processXpOutboxEvent(pool, event, { immediate: eventId !== null })) });
     } catch (error) {
       try {
         const terminal = isPermanentFailure(error) || event.attempts >= XP_WORKER_CONFIG.maxAttempts;

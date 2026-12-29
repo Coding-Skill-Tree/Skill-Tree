@@ -1,0 +1,408 @@
+{
+  "category": "JavaScript",
+  "batch": "J25-J27",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "J25-Q006",
+      "skillId": "J25",
+      "difficulty": "beginner",
+      "questionType": "querySelector",
+      "prompt": "頁面有兩個 class 為 card 的元素。下列程式會取到哪一個？",
+      "codeSnippet": "const firstCard = document.querySelector(\".card\");",
+      "choices": [
+        "第一個符合 .card 的元素。",
+        "所有符合 .card 的元素組成的陣列。",
+        "若有多個就回傳 null。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。querySelector 只回傳文件順序中第一個符合的元素。",
+        "querySelectorAll 才會回傳所有符合元素的 NodeList。",
+        "有匹配元素時會回傳第一個，不會因為多個匹配而回傳 null。"
+      ],
+      "explanation": "querySelector 取得第一個匹配元素。若程式需要操作所有卡片，應改用 querySelectorAll。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J25-Q007",
+      "skillId": "J25",
+      "difficulty": "beginner",
+      "questionType": "無匹配元素",
+      "prompt": "頁面沒有 id 為 status 的元素。執行後 statusElement 是什麼？",
+      "codeSnippet": "const statusElement = document.querySelector(\"#status\");",
+      "choices": [
+        "空字串",
+        "undefined",
+        "null"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceExplanations": [
+        "DOM 查找失敗不會以空字串表示。",
+        "querySelector 在找不到元素時回傳 null。",
+        "正確。找不到匹配元素時，querySelector 回傳 null。"
+      ],
+      "explanation": "querySelector 找不到符合選擇器的元素時回傳 null，因此後續操作前要先檢查。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J25-Q008",
+      "skillId": "J25",
+      "difficulty": "beginner",
+      "questionType": "querySelectorAll",
+      "prompt": "下列程式的 buttons 是哪種結果？",
+      "codeSnippet": "const buttons = document.querySelectorAll(\"button\");",
+      "choices": [
+        "靜態 NodeList，包含查詢當下符合的按鈕。",
+        "會自動反映之後所有 DOM 變化的活陣列。",
+        "只包含第一個按鈕的 Element。"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。querySelectorAll 回傳靜態 NodeList。",
+        "NodeList 不會隨之後新增的元素自動更新。",
+        "querySelectorAll 回傳所有符合元素，不只第一個。"
+      ],
+      "explanation": "querySelectorAll 回傳查詢當下符合的靜態 NodeList；之後新增的按鈕不會自動加入此結果。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J25-Q009",
+      "skillId": "J25",
+      "difficulty": "intermediate",
+      "questionType": "空集合迭代",
+      "prompt": "沒有任何 .error-message 元素時，以下程式會發生什麼？",
+      "codeSnippet": "document.querySelectorAll(\".error-message\").forEach((node) => node.remove());",
+      "choices": [
+        "因為集合為空而呼叫 remove 產生錯誤。",
+        "callback 不會執行，程式不會因空集合而出錯。",
+        "querySelectorAll 會回傳 null，因此 forEach 失敗。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "空 NodeList 不會執行 callback，也沒有 node.remove() 呼叫。",
+        "正確。空 NodeList 仍可呼叫 forEach，只是 callback 執行 0 次。",
+        "querySelectorAll 找不到元素會回傳空 NodeList，不是 null。"
+      ],
+      "explanation": "querySelectorAll 即使找不到元素也回傳 NodeList。空集合執行 forEach 時 callback 次數為 0。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J25-Q010",
+      "skillId": "J25",
+      "difficulty": "intermediate",
+      "questionType": "查詢範圍",
+      "prompt": "頁面有多個表單，而且每個表單都有 name=\"email\" 欄位。已確認 signupForm 是頁面上的註冊表單；要只取得它裡面的欄位，哪個寫法較精確？",
+      "codeSnippet": "const signupForm = document.querySelector(\"#signup\");",
+      "choices": [
+        "document.querySelector(\"[name=email]\")",
+        "signupForm.querySelector(\"[name=email]\")",
+        "document.querySelectorAll(\"[name=email]\")[0]"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "全文件查詢可能取得另一個表單中的欄位。",
+        "正確。以表單元素為查詢範圍，避免誤取其他表單欄位。",
+        "索引 0 只代表文件中第一個匹配欄位，不保證屬於 signupForm。"
+      ],
+      "explanation": "在 signupForm 上呼叫 querySelector，查詢範圍會限制在這個表單的後代元素，因此不會誤取其他表單中的 email 欄位。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J26-Q006",
+      "skillId": "J26",
+      "difficulty": "beginner",
+      "questionType": "textContent",
+      "prompt": "執行後 heading 顯示什麼文字？",
+      "codeSnippet": "const heading = document.querySelector(\"h1\");\nheading.textContent = \"設定\";",
+      "choices": [
+        "設定",
+        "<h1>設定</h1>",
+        "不會更新文字，只會加入 CSS 類別"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。textContent 設定元素的文字內容。",
+        "瀏覽器不會把這段字串當作 HTML 標籤呈現。",
+        "classList 才用來操作 CSS 類別。"
+      ],
+      "explanation": "textContent 將元素文字內容設定為設定。字串中的標記語法也會當作文字，而不是 HTML 解析。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J26-Q007",
+      "skillId": "J26",
+      "difficulty": "beginner",
+      "questionType": "表單 value",
+      "prompt": "要讀取使用者在文字輸入欄輸入的 email，應讀哪個屬性？",
+      "codeSnippet": "const emailInput = document.querySelector(\"input[name=email]\");",
+      "choices": [
+        "emailInput.textContent",
+        "emailInput.value",
+        "emailInput.classList"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "input 的輸入值不會以 textContent 取得。",
+        "正確。表單欄位目前輸入內容存在 value 屬性。",
+        "classList 管理 CSS 類別，與欄位輸入值不同。"
+      ],
+      "explanation": "讀取文字欄位目前內容使用 value。textContent 讀取元素文字，classList 用來操作類別。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J26-Q008",
+      "skillId": "J26",
+      "difficulty": "beginner",
+      "questionType": "classList toggle",
+      "prompt": "當表單驗證失敗時，要切換欄位的 error 類別，以下哪個寫法正確？",
+      "codeSnippet": "const input = document.querySelector(\"#email\");",
+      "choices": [
+        "input.classList.toggle(\"error\", !input.checkValidity());",
+        "input.value.toggle(\"error\");",
+        "input.classList = \"error\";"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。toggle 的第二個參數可指定類別應加入或移除。",
+        "value 是字串，不提供 classList 的 toggle 方法。",
+        "classList 是唯讀的 DOMTokenList，不應直接指定字串替換。"
+      ],
+      "explanation": "toggle(className, force) 會依 force 加入或移除 error 類別，讓驗證狀態與樣式同步。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J26-Q009",
+      "skillId": "J26",
+      "difficulty": "intermediate",
+      "questionType": "安全顯示輸入",
+      "prompt": "留言內容由使用者提供，頁面只需顯示文字。哪個更新方式會將內容當純文字？",
+      "codeSnippet": "const preview = document.querySelector(\"#preview\");\nconst message = \"<img src=x onerror=alert(1)>\";",
+      "choices": [
+        "preview.innerHTML = message;",
+        "preview.textContent = message;",
+        "preview.classList.add(message);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "innerHTML 會把字串當 HTML 解析，使用者內容可能被解讀成標記。",
+        "正確。textContent 將字串當純文字顯示，不把其中的標記當 HTML 執行。",
+        "classList 是設定 CSS 類別的介面，不適合放留言內容。"
+      ],
+      "explanation": "用 textContent 呈現不可信的純文字內容，瀏覽器不會把字串中的標籤解析成 DOM。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J26-Q010",
+      "skillId": "J26",
+      "difficulty": "intermediate",
+      "questionType": "同步驗證顯示",
+      "prompt": "使用者提交 email 表單時，欄位未通過原生驗證就要顯示錯誤樣式與文字；通過時則清除錯誤。哪段程式會依目前驗證結果同步更新兩者？",
+      "codeSnippet": "const input = document.querySelector(\"#email\");\nconst error = document.querySelector(\"#email-error\");",
+      "choices": [
+        "input.classList.toggle(\"invalid\", !input.validity.valid); error.textContent = input.validity.valid ? \"\" : \"請輸入有效的 Email\";",
+        "input.value = input.validity.valid ? \"\" : \"invalid\"; error.classList.add(input.value);",
+        "input.classList.toggle(\"invalid\", !input.validity.valid); error.textContent = \"請輸入有效的 Email\";"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。validity.valid 為 false 時加入 invalid 類別並顯示訊息，為 true 時移除類別並清空訊息。",
+        "這會覆寫使用者輸入的 email，並把輸入值當成錯誤元素的 CSS 類別。",
+        "欄位通過驗證後仍會保留錯誤文案，沒有依狀態清除提示。"
+      ],
+      "explanation": "validity.valid 反映欄位目前是否符合原生約束。將它同時用於 classList.toggle 的 force 參數和錯誤文字判斷，才能在失敗時顯示提示、通過時移除提示。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT",
+        "WCAG-COLOR"
+      ],
+      "progressionLevel": 5
+    },
+    {
+      "id": "J27-Q006",
+      "skillId": "J27",
+      "difficulty": "beginner",
+      "questionType": "createElement",
+      "prompt": "這段程式執行到 append 前，item 是否已顯示在頁面上？",
+      "codeSnippet": "const item = document.createElement(\"li\");\nitem.textContent = \"文件\";",
+      "choices": [
+        "是，createElement 會直接插入 body。",
+        "否，元素已建立但尚未掛入文件 DOM。",
+        "否，createElement 只會回傳字串。"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "createElement 不會自動將元素加入頁面。",
+        "正確。元素建立後需 append 到文件中的父元素才會顯示。",
+        "createElement 回傳 Element 物件，不是字串。"
+      ],
+      "explanation": "createElement 建立 DOM 元素但不會自動插入文件。要讓它顯示，必須 append 到已連結的父元素。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 1
+    },
+    {
+      "id": "J27-Q007",
+      "skillId": "J27",
+      "difficulty": "beginner",
+      "questionType": "append 子節點",
+      "prompt": "要把 li 加進 ul，應呼叫哪個方法？",
+      "codeSnippet": "const list = document.querySelector(\"ul\");\nconst item = document.createElement(\"li\");",
+      "choices": [
+        "item.append(list);",
+        "list.append(item);",
+        "document.appendChild(item);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "這會把 ul 加到 li 裡，方向相反。",
+        "正確。對 ul 呼叫 append，將 li 加成子節點。",
+        "document 不是此處欲新增項目的父元素，且通常應操作指定容器。"
+      ],
+      "explanation": "append 在被呼叫的父元素內加入指定節點，因此應由 list.append(item) 將 li 加入 ul。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 2
+    },
+    {
+      "id": "J27-Q008",
+      "skillId": "J27",
+      "difficulty": "beginner",
+      "questionType": "remove 節點",
+      "prompt": "已確認 hint 是頁面中存在的提示元素。要將它從文件中移除，應呼叫哪個方法？",
+      "codeSnippet": "const hint = document.querySelector(\".hint\");",
+      "choices": [
+        "hint.remove();",
+        "hint.append();",
+        "document.createElement(hint);"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceExplanations": [
+        "正確。Element.remove() 將元素從其父節點移除。",
+        "append 用於加入子節點，不是刪除元素。",
+        "createElement 需要標籤名稱字串，且不會移除既有元素。"
+      ],
+      "explanation": "Element.remove() 會把 hint 從父元素移除，因此它不再屬於文件中的 DOM 樹。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 3
+    },
+    {
+      "id": "J27-Q009",
+      "skillId": "J27",
+      "difficulty": "intermediate",
+      "questionType": "空容器與覆寫",
+      "prompt": "目前 list 已有數筆 li。要在保留原項目的前提下新增一筆，哪個做法符合需求？",
+      "codeSnippet": "const list = document.querySelector(\"#topics\"); // 目前含有數筆 li\nconst newItem = document.createElement(\"li\");\nnewItem.textContent = \"CSS\";",
+      "choices": [
+        "list.innerHTML = \"<li>CSS</li>\";",
+        "list.append(newItem);",
+        "list.remove(); list.append(newItem);"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "指定 innerHTML 會替換容器內容，原有項目會被清除。",
+        "正確。append 在既有子項目後新增節點。",
+        "先移除 list 會刪掉整個清單及其內容。"
+      ],
+      "explanation": "list.append(newItem) 會在清單既有子項目後加入新 li，保留原項目。指定 list.innerHTML 則會重設該容器的子內容。",
+      "sourceRefs": [
+        "ECMASCRIPT",
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 4
+    },
+    {
+      "id": "J27-Q010",
+      "skillId": "J27",
+      "difficulty": "intermediate",
+      "questionType": "動態列表安全",
+      "prompt": "使用 API 回傳的名稱建立 li。名稱必須顯示為文字，而且不能解析成 HTML，哪段正確？",
+      "codeSnippet": "const list = document.querySelector(\"#topics\"); // 保留清單中既有項目\nconst apiResult = { name: \"<img src=x onerror=alert(1)>\" };\nconst item = document.createElement(\"li\");\nconst name = apiResult.name;",
+      "choices": [
+        "item.innerHTML = name; list.append(item);",
+        "item.textContent = name; list.append(item);",
+        "list.textContent = name;"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceExplanations": [
+        "innerHTML 會解析內容字串中的標記。",
+        "正確。textContent 將名稱作為純文字放入 li，再 append 到清單。",
+        "這會用 name 覆寫整個清單容器內容，並移除原有項目。"
+      ],
+      "explanation": "把 API 名稱寫入 item.textContent，瀏覽器會將它當文字，而不解析其中的標記；再用 list.append(item) 新增這筆資料並保留其他項目。",
+      "sourceRefs": [
+        "MDN-JAVASCRIPT"
+      ],
+      "progressionLevel": 5
+    }
+  ]
+}

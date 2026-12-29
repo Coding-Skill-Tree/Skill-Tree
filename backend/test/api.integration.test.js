@@ -13,7 +13,6 @@ import { digestEmailCode } from '../src/services/email-code.js';
 import { listPublishedQuestionsForSkill, getPublishedQuestionCoverage } from '../src/services/question-bank.js';
 import { recordSkillCompletion } from '../src/services/progress-service.js';
 import { enqueueSkillFirstPassXpEvent } from '../src/services/xp-outbox.js';
-import { processXpOutboxEvent } from '../src/services/xp-worker.js';
 
 const tag = randomUUID().replaceAll('-', '').slice(0, 16);
 const password = 'SkillTree9';
@@ -1343,6 +1342,7 @@ test('Skill Tree API integration contract', async (t) => {
     const snapshotQuestions = (await snapshot.json()).data.questions;
     assert.equal(snapshotQuestions.length, 5);
     for (const question of snapshotQuestions) {
+      assert.equal(question.choices.length, 3);
       assert.ok(publishedH01Questions.some((published) => published.prompt === question.prompt));
     }
     await answerAllCorrect(attempt.attemptId);
@@ -1357,6 +1357,15 @@ test('Skill Tree API integration contract', async (t) => {
     assert.deepEqual(firstPass.newlyUnlockedSkills.map((skill) => skill.skillId).sort(), ['C01', 'H02']);
     assert.ok(firstPass.newlyUnlockedSkills[0].title);
 
+    const anonymousResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result');
+    assert.equal(anonymousResult.status, 401);
+    const postedResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result', { cookie: quizCookie });
+    assert.equal(postedResult.status, 200);
+    const postedData = (await postedResult.json()).data;
+    assert.equal(postedData.xpStatus, 'completed');
+    assert.equal(postedData.xpAmount, 100);
+    assert.equal(postedData.questions.length, 5);
+    assert.ok(postedData.questions.every((question) => question.choiceExplanations.length === 3));
     const repeatedCompletion = await api('/api/quizzes/attempts/' + attempt.attemptId + '/complete', {
       method: 'POST',
       cookie: quizCookie,
@@ -1365,43 +1374,14 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(repeatedCompletion.status, 200);
     assert.deepEqual((await repeatedCompletion.json()).data.newlyUnlockedSkills, []);
 
-    const anonymousResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result');
-    assert.equal(anonymousResult.status, 401);
-    const pendingResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result', { cookie: quizCookie });
-    assert.equal(pendingResult.status, 200);
-    const pendingData = (await pendingResult.json()).data;
-    assert.equal(pendingData.xpStatus, 'pending');
-    assert.equal(pendingData.xpAmount, null);
-    assert.equal(pendingData.questions.length, 5);
-    assert.ok(pendingData.questions.every((question) => question.choiceExplanations.length === 3));
-
-    const event = await pool.query(
-      'SELECT event_id AS "eventId", user_id AS "userId" '
-        + "FROM xp_outbox WHERE source_type = 'quiz_attempt' AND source_id = $1",
-      [attempt.attemptId],
+    const firstPassLedger = await pool.query(
+      `SELECT ledger.amount, event.attempts
+       FROM xp_ledger AS ledger
+       JOIN xp_outbox AS event USING (event_id)
+       WHERE event.user_id = $1 AND event.source_type = 'quiz_attempt' AND event.source_id = $2`,
+      [quizMemberId, attempt.attemptId],
     );
-    assert.equal(event.rowCount, 1);
-    const claimed = await pool.query(
-      `UPDATE xp_outbox
-       SET status = 'processing', attempts = attempts + 1, lease_token = gen_random_uuid(),
-           lease_expires_at = now() + interval '60 seconds'
-       WHERE event_id = $1
-       RETURNING event_id::text AS "eventId", user_id::text AS "userId",
-                 source_type AS "sourceType", source_id AS "sourceId",
-                 event_type AS "eventType", payload, attempts,
-                 lease_token::text AS "leaseToken", lease_expires_at AS "leaseExpiresAt"`,
-      [event.rows[0].eventId],
-    );
-    assert.equal(claimed.rowCount, 1);
-    assert.deepEqual(
-      await processXpOutboxEvent(pool, claimed.rows[0]),
-      { status: 'completed', amount: 100 },
-    );
-    const postedResult = await api('/api/quizzes/attempts/' + attempt.attemptId + '/result', { cookie: quizCookie });
-    assert.equal(postedResult.status, 200);
-    const postedData = (await postedResult.json()).data;
-    assert.equal(postedData.xpStatus, 'completed');
-    assert.equal(postedData.xpAmount, 100);
+    assert.deepEqual(firstPassLedger.rows, [{ amount: 100, attempts: 1 }]);
     const h01Level = await pool.query('SELECT level FROM member_profiles WHERE user_id = $1', [quizMemberId]);
     assert.equal(h01Level.rows[0].level, 2);
 
@@ -1444,25 +1424,6 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal(unlockedH03.status, 200);
     assert.equal((await unlockedH03.json()).data.available, true);
 
-    const h02XpEvent = await pool.query(
-      `SELECT event_id AS "eventId"
-       FROM xp_outbox WHERE source_type = 'quiz_attempt' AND source_id = $1`,
-      [h02Attempt.attemptId],
-    );
-    assert.equal(h02XpEvent.rowCount, 1);
-    const h02Claim = await pool.query(
-      `UPDATE xp_outbox
-       SET status = 'processing', attempts = attempts + 1, lease_token = gen_random_uuid(),
-           lease_expires_at = now() + interval '60 seconds'
-       WHERE event_id = $1
-       RETURNING event_id::text AS "eventId", user_id::text AS "userId",
-                 source_type AS "sourceType", source_id AS "sourceId",
-                 event_type AS "eventType", payload, attempts,
-                 lease_token::text AS "leaseToken", lease_expires_at AS "leaseExpiresAt"`,
-      [h02XpEvent.rows[0].eventId],
-    );
-    assert.equal(h02Claim.rowCount, 1);
-    assert.deepEqual(await processXpOutboxEvent(pool, h02Claim.rows[0]), { status: 'completed', amount: 100 });
     const memberXp = await api('/api/me/xp', { cookie: quizCookie });
     assert.deepEqual((await memberXp.json()).data, { totalXp: '200' });
     const h02Level = await pool.query('SELECT level FROM member_profiles WHERE user_id = $1', [quizMemberId]);
@@ -1666,6 +1627,11 @@ test('quiz drafts can be revised without feedback and lock only at final complet
       return data;
     };
     assert.equal((await save(1, 1, strangerCookie)).status, 404);
+    for (const invalidIndex of [3, 4]) {
+      const invalid = await save(1, invalidIndex);
+      assert.equal(invalid.status, 400);
+      assert.equal((await invalid.json()).error.fields.selectedChoices, '必須包含一個 0~2 的整數索引');
+    }
     // Non-contiguous saves and repeated edits are valid, and reveal no correctness.
     assert.deepEqual((await (await save(3, 1)).json()).data, { ordinal: 3, answer: { selectedChoices: [1] } });
     assert.equal((await readSnapshot()).answeredCount, 1);

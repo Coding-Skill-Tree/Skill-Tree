@@ -1,0 +1,724 @@
+{
+  "sources": [
+    {
+      "id": "WAI-ARIA-BUTTON",
+      "title": "Button Pattern - WAI-ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+      "usedFor": [
+        "R10-Q010"
+      ],
+      "notes": "用於核對 toggle button 的 aria-pressed 狀態、可存取名稱及切換時名稱維持不變的建議。"
+    },
+    {
+      "id": "MDN-STRING-INCLUDES",
+      "title": "String.prototype.includes() - MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "usedFor": [
+        "R15-Q006",
+        "R15-Q007",
+        "R15-Q008"
+      ],
+      "notes": "用於核對 includes 的大小寫敏感搜尋行為，以及搜尋字串為空字串時回傳 true。"
+    },
+    {
+      "id": "WCAG-22",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2, Success Criterion 1.4.3 Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "usedFor": [
+        "C06-Q009"
+      ],
+      "notes": "用於核對一般文字與大型文字的最低對比要求。這是 W3C WAI 對 WCAG 2.2 成功準則的說明文件。"
+    },
+    {
+      "id": "WCAG-FOCUS",
+      "title": "Understanding Success Criterion 2.4.7: Focus Visible",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "usedFor": [
+        "C27-Q006",
+        "C27-Q009",
+        "J26-Q010",
+        "J29-Q010"
+      ],
+      "notes": "W3C WAI 說明鍵盤可操作介面需有可見的焦點指示。"
+    },
+    {
+      "id": "WCAG-COLOR",
+      "title": "Understanding Success Criterion 1.4.1: Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usedFor": [
+        "C27-Q006",
+        "C27-Q009",
+        "J26-Q010",
+        "J29-Q010"
+      ],
+      "notes": "W3C WAI 說明資訊不應只以顏色作為唯一視覺傳達方式。"
+    },
+    {
+      "id": "WCAG-MOTION",
+      "title": "Understanding Success Criterion 2.3.3: Animation from Interactions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions",
+      "usedFor": [
+        "C27-Q008",
+        "C27-Q010"
+      ],
+      "notes": "W3C WAI 說明互動觸發動畫的減少動態考量。"
+    },
+    {
+      "id": "MDN-REDUCED-MOTION",
+      "title": "prefers-reduced-motion CSS media feature",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "usedFor": [
+        "C27-Q008",
+        "C27-Q010"
+      ],
+      "notes": "MDN 對 CSS prefers-reduced-motion 媒體特性的說明。"
+    },
+    {
+      "id": "MDN-CONSOLE",
+      "title": "console: The Console object",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console",
+      "usedFor": [
+        "J01-Q006",
+        "J01-Q008",
+        "J01-Q009",
+        "J01-Q010"
+      ],
+      "notes": "MDN Web API 文件，用於核對 console 方法的主控台輸出行為。"
+    },
+    {
+      "id": "OWASP-LOGGING",
+      "title": "Logging - OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "usedFor": [
+        "J01-Q010",
+        "J35-Q008"
+      ],
+      "notes": "OWASP 日誌指引，用於避免在紀錄中暴露 access token 和敏感個人資料。"
+    },
+    {
+      "id": "MDN-DEVTOOLS",
+      "title": "Debug JavaScript",
+      "url": "https://developer.chrome.com/docs/devtools/javascript/",
+      "usedFor": [
+        "J17-Q009"
+      ],
+      "notes": "Chrome DevTools 官方文件，用於核對以錯誤堆疊與來源位置追查 JavaScript 執行問題的做法。"
+    },
+    {
+      "id": "OWASP-STORAGE",
+      "title": "HTML5 Security Cheat Sheet: Local Storage",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "usedFor": [
+        "J32-Q005",
+        "J32-Q010"
+      ],
+      "notes": "OWASP 指出 localStorage 可被同源 JavaScript 讀取，不應作為敏感資訊或 session token 的安全儲存位置。"
+    },
+    {
+      "id": "REACT-ROUTER",
+      "title": "React Router Documentation",
+      "url": "https://reactrouter.com/start/declarative/routing",
+      "usedFor": [
+        "R21-Q001",
+        "R21-Q002",
+        "R21-Q003",
+        "R21-Q004",
+        "R21-Q005",
+        "R21-Q006",
+        "R21-Q007",
+        "R21-Q008",
+        "R21-Q009",
+        "R21-Q010",
+        "R22-Q001",
+        "R22-Q002",
+        "R22-Q003",
+        "R22-Q004",
+        "R22-Q005",
+        "R22-Q006",
+        "R22-Q007",
+        "R22-Q008",
+        "R22-Q009",
+        "R22-Q010",
+        "R24-Q001",
+        "R24-Q002",
+        "R24-Q003",
+        "R24-Q004",
+        "R24-Q005",
+        "R24-Q006",
+        "R24-Q007",
+        "R24-Q008",
+        "R24-Q009",
+        "R24-Q010"
+      ],
+      "notes": "React Router 官方路由文件與 BrowserRouter、Routes、Route、深層路徑匹配概念。"
+    },
+    {
+      "id": "REACT-CONTEXT",
+      "title": "Passing Data Deeply with Context - React Learn",
+      "url": "https://react.dev/learn/passing-data-deeply-with-context",
+      "usedFor": [
+        "R23-Q006",
+        "R23-Q007",
+        "R23-Q008",
+        "R23-Q009",
+        "R23-Q010"
+      ],
+      "notes": "React 官方 Context 文件，用於核對建立 context、Provider 範圍、default value、更新傳遞及是否適合用 Context。"
+    },
+    {
+      "id": "REACT-SHARING-STATE",
+      "title": "Sharing State Between Components - React Learn",
+      "url": "https://react.dev/learn/sharing-state-between-components",
+      "usedFor": [
+        "R28-Q006",
+        "R28-Q007",
+        "R28-Q008",
+        "R28-Q009",
+        "R28-Q010"
+      ],
+      "notes": "React 官方狀態提升與共同父層資料來源文件，用於核對共用元件介面、單一收藏來源和跨元件更新。"
+    },
+    {
+      "id": "REACT-REFS",
+      "title": "React useRef Reference",
+      "url": "https://react.dev/reference/react/useRef",
+      "usedFor": [
+        "R25-Q001",
+        "R25-Q002",
+        "R25-Q003",
+        "R25-Q004",
+        "R25-Q005",
+        "R25-Q006",
+        "R25-Q007",
+        "R25-Q008",
+        "R25-Q009",
+        "R25-Q010"
+      ],
+      "notes": "React 官方 useRef 文件，用於跨 render 保存 current 值、DOM ref 和不觸發 render 的行為。"
+    },
+    {
+      "id": "REACT-HOOKS",
+      "title": "React Rules of Hooks",
+      "url": "https://react.dev/reference/rules/rules-of-hooks",
+      "usedFor": [
+        "R26-Q001",
+        "R26-Q002",
+        "R26-Q003",
+        "R26-Q004",
+        "R26-Q005",
+        "R26-Q006",
+        "R26-Q007",
+        "R26-Q008",
+        "R26-Q009",
+        "R26-Q010"
+      ],
+      "notes": "React 官方 Hooks 規則，用於核對自訂 Hook 命名和頂層呼叫限制。"
+    },
+    {
+      "id": "REACT-DEVTOOLS",
+      "title": "React Developer Tools",
+      "url": "https://react.dev/learn/react-developer-tools",
+      "usedFor": [
+        "R27-Q001",
+        "R27-Q002",
+        "R27-Q003",
+        "R27-Q004",
+        "R27-Q005",
+        "R27-Q006",
+        "R27-Q007",
+        "R27-Q009",
+        "R27-Q010"
+      ],
+      "notes": "React 官方開發工具文件，用於元件樹與 Profiler 的用途。"
+    },
+    {
+      "id": "CHROME-DEVTOOLS-NETWORK",
+      "title": "Inspect network activity - Chrome DevTools",
+      "url": "https://developer.chrome.com/docs/devtools/network/",
+      "usedFor": [
+        "R27-Q010"
+      ],
+      "notes": "Chrome 官方 Network 面板文件，用於檢查請求、HTTP 狀態、標頭和回應內容。"
+    },
+    {
+      "id": "VITE-DOCS",
+      "title": "Vite Guide: Building for Production",
+      "url": "https://vite.dev/guide/build",
+      "usedFor": [
+        "R01-Q008",
+        "R01-Q010",
+        "R27-Q003",
+        "R27-Q008"
+      ],
+      "notes": "Vite 官方建置文件，用於 production build 流程。"
+    },
+    {
+      "id": "NPM-CLI",
+      "title": "npm CLI documentation: npm run and npm ci",
+      "url": "https://docs.npmjs.com/cli/npm-run/",
+      "usedFor": [
+        "R01-Q006",
+        "R01-Q007",
+        "R01-Q008",
+        "R01-Q010"
+      ],
+      "notes": "核對 npm run 執行 package.json scripts，以及 npm ci 依 package-lock.json 進行乾淨安裝的用途。"
+    },
+    {
+      "id": "NPM-CI",
+      "title": "npm ci | npm Docs",
+      "url": "https://docs.npmjs.com/cli/npm-ci/",
+      "usedFor": [
+        "R01-Q009"
+      ],
+      "notes": "核對 npm ci 需有 lockfile、以鎖定依賴乾淨安裝的用途。"
+    },
+    {
+      "id": "VITE-GUIDE",
+      "title": "Getting Started | Vite",
+      "url": "https://vite.dev/guide/",
+      "usedFor": [
+        "R01-Q006",
+        "R01-Q007",
+        "R01-Q009",
+        "R01-Q010"
+      ],
+      "notes": "Vite 官方入門文件，用於核對 dev server 啟動方式、CLI 與 package scripts。"
+    },
+    {
+      "id": "GITHUB-DOWNLOAD-CLONE",
+      "title": "Downloading files from GitHub - GitHub Docs",
+      "url": "https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github",
+      "usedFor": [
+        "G01-Q006"
+      ],
+      "notes": "用於區分下載原始碼 ZIP 快照與 clone repository 歷史。"
+    },
+    {
+      "id": "GIT-CLONE",
+      "title": "git-clone Documentation",
+      "url": "https://git-scm.com/docs/git-clone",
+      "usedFor": [
+        "G01-Q006",
+        "G16-Q008"
+      ],
+      "notes": "核對 clone 建立本機 repository 副本和取得歷史。"
+    },
+    {
+      "id": "GIT-PULL",
+      "title": "git-pull Documentation",
+      "url": "https://git-scm.com/docs/git-pull",
+      "usedFor": [
+        "G01-Q007",
+        "G18-Q007",
+        "G18-Q009"
+      ],
+      "notes": "核對 pull 先取得遠端更新，再依設定整合到目前分支。"
+    },
+    {
+      "id": "GIT-PUSH",
+      "title": "git-push Documentation",
+      "url": "https://git-scm.com/docs/git-push",
+      "usedFor": [
+        "G01-Q008",
+        "G01-Q009",
+        "G17-Q006",
+        "G17-Q007",
+        "G17-Q008",
+        "G17-Q009",
+        "G17-Q010"
+      ],
+      "notes": "核對 push 傳送提交、upstream 設定與拒絕推送後的處理。"
+    },
+    {
+      "id": "GITHUB-REMOTE-REPOS",
+      "title": "About remote repositories - GitHub Docs",
+      "url": "https://docs.github.com/en/get-started/git-basics/about-remote-repositories",
+      "usedFor": [
+        "G01-Q009",
+        "G16-Q009"
+      ],
+      "notes": "核對遠端 repository 與公開讀取、遠端寫入權限概念。"
+    },
+    {
+      "id": "GIT-FETCH",
+      "title": "git-fetch Documentation",
+      "url": "https://git-scm.com/docs/git-fetch",
+      "usedFor": [
+        "G01-Q010",
+        "G15-Q008",
+        "G17-Q009",
+        "G18-Q006",
+        "G18-Q008",
+        "G18-Q010"
+      ],
+      "notes": "核對 fetch 更新遠端追蹤參照但不整合至目前分支。"
+    },
+    {
+      "id": "GIT-LOG",
+      "title": "git-log Documentation",
+      "url": "https://git-scm.com/docs/git-log",
+      "usedFor": [
+        "G01-Q010",
+        "G04-Q007",
+        "G09-Q009",
+        "G10-Q009",
+        "G17-Q009",
+        "G18-Q008"
+      ],
+      "notes": "核對提交歷史列表、格式及 revision range 檢視。"
+    },
+    {
+      "id": "GIT-INIT",
+      "title": "git-init Documentation",
+      "url": "https://git-scm.com/docs/git-init",
+      "usedFor": [
+        "G02-Q006"
+      ],
+      "notes": "核對 git init 在指定目錄初始化本機 repository。"
+    },
+    {
+      "id": "GIT-CONFIG",
+      "title": "git-config Documentation",
+      "url": "https://git-scm.com/docs/git-config",
+      "usedFor": [
+        "G02-Q007",
+        "G02-Q008",
+        "G02-Q009",
+        "G02-Q010"
+      ],
+      "notes": "核對 user.name/user.email、設定範圍、有效值和設定來源。"
+    },
+    {
+      "id": "GIT-ADD",
+      "title": "git-add Documentation",
+      "url": "https://git-scm.com/docs/git-add",
+      "usedFor": [
+        "G03-Q006",
+        "G03-Q007",
+        "G03-Q008",
+        "G03-Q009",
+        "G03-Q010",
+        "G04-Q006",
+        "G05-Q006",
+        "G05-Q008",
+        "G05-Q009",
+        "G05-Q010",
+        "G06-Q007",
+        "G10-Q010",
+        "G14-Q007",
+        "G14-Q008",
+        "G17-Q008"
+      ],
+      "notes": "核對 add 將解決的衝突檔更新到 index。"
+    },
+    {
+      "id": "GIT-DIFF",
+      "title": "git-diff Documentation",
+      "url": "https://git-scm.com/docs/git-diff",
+      "usedFor": [
+        "G03-Q008",
+        "G03-Q009",
+        "G04-Q009",
+        "G05-Q007",
+        "G05-Q010",
+        "G06-Q006",
+        "G06-Q007",
+        "G06-Q009",
+        "G06-Q010",
+        "G07-Q009",
+        "G08-Q010",
+        "G10-Q007",
+        "G14-Q008",
+        "G15-Q009",
+        "G16-Q009",
+        "G17-Q010",
+        "G18-Q008",
+        "G18-Q009"
+      ],
+      "notes": "核對 staged patch 檢視與 PR 差異檢查。"
+    },
+    {
+      "id": "GIT-COMMIT",
+      "title": "git-commit Documentation",
+      "url": "https://git-scm.com/docs/git-commit",
+      "usedFor": [
+        "G04-Q006",
+        "G04-Q008",
+        "G04-Q010",
+        "G05-Q006",
+        "G05-Q008",
+        "G05-Q009",
+        "G10-Q006",
+        "G10-Q007",
+        "G10-Q010",
+        "G11-Q010",
+        "G14-Q008",
+        "G17-Q006",
+        "G17-Q008"
+      ],
+      "notes": "核對 amend、提交訊息與 merge/revert 完成提交。"
+    },
+    {
+      "id": "GIT-SHOW",
+      "title": "git-show Documentation",
+      "url": "https://git-scm.com/docs/git-show",
+      "usedFor": [
+        "G04-Q009",
+        "G06-Q008"
+      ],
+      "notes": "核對指定 commit 的提交資訊和 patch 檢視方式。"
+    },
+    {
+      "id": "GIT-STATUS",
+      "title": "git-status Documentation",
+      "url": "https://git-scm.com/docs/git-status",
+      "usedFor": [
+        "G04-Q008",
+        "G05-Q006",
+        "G05-Q008",
+        "G05-Q009",
+        "G05-Q010",
+        "G06-Q006",
+        "G06-Q009",
+        "G07-Q006",
+        "G07-Q007",
+        "G07-Q010",
+        "G08-Q010",
+        "G10-Q008",
+        "G11-Q007",
+        "G11-Q010",
+        "G12-Q008",
+        "G12-Q010",
+        "G13-Q006",
+        "G17-Q008",
+        "G18-Q009"
+      ],
+      "notes": "核對工作目錄、index、未追蹤與 staged 狀態的呈現。"
+    },
+    {
+      "id": "GIT-RESTORE",
+      "title": "git-restore Documentation",
+      "url": "https://git-scm.com/docs/git-restore",
+      "usedFor": [
+        "G05-Q007",
+        "G07-Q006",
+        "G07-Q007",
+        "G07-Q008",
+        "G07-Q009",
+        "G07-Q010",
+        "G10-Q007"
+      ],
+      "notes": "核對 restore --staged 從 HEAD 還原 index 並保留工作目錄檔案的行為。"
+    },
+    {
+      "id": "GITIGNORE",
+      "title": "gitignore Documentation",
+      "url": "https://git-scm.com/docs/gitignore",
+      "usedFor": [
+        "G05-Q007",
+        "G05-Q010",
+        "G09-Q006",
+        "G09-Q007",
+        "G09-Q008",
+        "G09-Q009",
+        "G10-Q007"
+      ],
+      "notes": "核對 ignore 規則對未追蹤檔案的作用與已追蹤檔案的差異。"
+    },
+    {
+      "id": "GIT-RESET",
+      "title": "git-reset Documentation",
+      "url": "https://git-scm.com/docs/git-reset",
+      "usedFor": [
+        "G08-Q007",
+        "G08-Q008",
+        "G08-Q010",
+        "G10-Q008",
+        "G10-Q009",
+        "G13-Q009"
+      ],
+      "notes": "核對 reset 對分支、index 與工作目錄的更新及 --hard 風險。"
+    },
+    {
+      "id": "GIT-REVERT",
+      "title": "git-revert Documentation",
+      "url": "https://git-scm.com/docs/git-revert",
+      "usedFor": [
+        "G08-Q006",
+        "G08-Q008",
+        "G08-Q009",
+        "G10-Q010"
+      ],
+      "notes": "核對 revert 以新提交反向套用既有提交變更。"
+    },
+    {
+      "id": "GIT-RM",
+      "title": "git-rm Documentation",
+      "url": "https://git-scm.com/docs/git-rm",
+      "usedFor": [
+        "G09-Q007",
+        "G09-Q008",
+        "G10-Q007"
+      ],
+      "notes": "核對 git rm --cached 從 index 移除追蹤並保留工作目錄副本。"
+    },
+    {
+      "id": "GIT-CHECK-IGNORE",
+      "title": "git-check-ignore Documentation",
+      "url": "https://git-scm.com/docs/git-check-ignore",
+      "usedFor": [
+        "G09-Q010"
+      ],
+      "notes": "核對 -v 回報命中的 ignore 規則來源、行號與 pattern。"
+    },
+    {
+      "id": "GITHUB-REMOVE-SECRETS",
+      "title": "Removing sensitive data from a repository - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+      "usedFor": [
+        "G09-Q009"
+      ],
+      "notes": "核對已曝光憑證先撤銷或輪替，以及歷史與協作者副本清理需協調。"
+    },
+    {
+      "id": "GIT-REFLOG",
+      "title": "git-reflog Documentation",
+      "url": "https://git-scm.com/docs/git-reflog",
+      "usedFor": [
+        "G10-Q009"
+      ],
+      "notes": "核對 reflog 記錄本機 HEAD 與分支參照移動的功能。"
+    },
+    {
+      "id": "GIT-BRANCH",
+      "title": "git-branch Documentation",
+      "url": "https://git-scm.com/docs/git-branch",
+      "usedFor": [
+        "G11-Q006",
+        "G11-Q008",
+        "G11-Q009",
+        "G11-Q010",
+        "G12-Q007",
+        "G12-Q010",
+        "G13-Q006",
+        "G13-Q010",
+        "G15-Q006",
+        "G17-Q010"
+      ],
+      "notes": "核對分支參照、列表和目前分支狀態。"
+    },
+    {
+      "id": "GIT-SYMBOLIC-REF",
+      "title": "git-symbolic-ref Documentation",
+      "url": "https://git-scm.com/docs/git-symbolic-ref",
+      "usedFor": [
+        "G11-Q007"
+      ],
+      "notes": "核對附著狀態下讀取 HEAD symbolic ref 目標分支。"
+    },
+    {
+      "id": "GIT-MERGE",
+      "title": "git-merge Documentation",
+      "url": "https://git-scm.com/docs/git-merge",
+      "usedFor": [
+        "G11-Q010",
+        "G13-Q006",
+        "G13-Q007",
+        "G13-Q008",
+        "G13-Q009",
+        "G13-Q010",
+        "G14-Q006",
+        "G14-Q007",
+        "G14-Q008",
+        "G14-Q009",
+        "G14-Q010",
+        "G15-Q008"
+      ],
+      "notes": "核對 merge 方向、fast-forward 策略、衝突處理與完成／中止流程。"
+    },
+    {
+      "id": "GIT-SWITCH",
+      "title": "git-switch Documentation",
+      "url": "https://git-scm.com/docs/git-switch",
+      "usedFor": [
+        "G11-Q009",
+        "G12-Q006",
+        "G12-Q007",
+        "G12-Q008",
+        "G12-Q009",
+        "G15-Q006"
+      ],
+      "notes": "核對建立新分支、切換既有分支和 detached HEAD。"
+    },
+    {
+      "id": "NPM-PACKAGE-LOCK",
+      "title": "package-lock.json - npm Docs",
+      "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json",
+      "usedFor": [
+        "G14-Q007"
+      ],
+      "notes": "核對 lockfile 記錄依賴樹並配合 package.json 維持可重現安裝。"
+    },
+    {
+      "id": "GITHUB-PULL-REQUESTS",
+      "title": "About pull requests - GitHub Docs",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+      "usedFor": [
+        "G15-Q007",
+        "G15-Q009",
+        "G15-Q010",
+        "G19-Q006",
+        "G19-Q007",
+        "G19-Q008",
+        "G19-Q009",
+        "G19-Q010"
+      ],
+      "notes": "核對以 PR 提出變更、檢視差異、討論和整合的協作流程。"
+    },
+    {
+      "id": "GITHUB-ACTIONS-JS",
+      "title": "Building and testing Node.js - GitHub Docs",
+      "url": "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs",
+      "usedFor": [
+        "G15-Q010",
+        "G20-Q008"
+      ],
+      "notes": "核對以 CI 執行 Node.js 專案 build/test，依結果做 PR 驗收。"
+    },
+    {
+      "id": "GIT-REMOTE",
+      "title": "git-remote Documentation",
+      "url": "https://git-scm.com/docs/git-remote",
+      "usedFor": [
+        "G16-Q006",
+        "G16-Q007",
+        "G16-Q008",
+        "G16-Q009",
+        "G16-Q010"
+      ],
+      "notes": "核對 remote 名稱、fetch/push URL 和新增遠端的操作。"
+    },
+    {
+      "id": "GITHUB-PAGES-ACTIONS",
+      "title": "Configuring a publishing source for your GitHub Pages site - GitHub Docs",
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site",
+      "usedFor": [
+        "G20-Q006",
+        "G20-Q008",
+        "G20-Q009",
+        "G20-Q010"
+      ],
+      "notes": "核對 Pages 的 Actions 部署來源與 branch publishing source 設定。"
+    },
+    {
+      "id": "GITHUB-PAGES-BRANCH",
+      "title": "Creating a GitHub Pages site - GitHub Docs",
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+      "usedFor": [
+        "G20-Q007"
+      ],
+      "notes": "核對從指定 branch 和資料夾發布 Pages 網站的路徑要求。"
+    }
+  ]
+}

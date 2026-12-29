@@ -80,10 +80,13 @@
   min-height: 100dvh;
 }
 .skill-map-page .main-content {
+  --page-header-gutter: var(--space);
+  --page-header-bleed: var(--space);
+  --page-header-gap: 0px;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 24px var(--space) 28px;
+  padding: 0 var(--space) 28px;
 }
 .skill-map-page .skill-map-content {
   --bg: var(--color-bg);
@@ -863,9 +866,6 @@
   }
   .skill-map-page.app-layout {
     display: block;
-  }
-  .skill-map-page .main-content {
-    padding-top: 20px;
   }
   .skill-map-page .skill-selector {
     margin-bottom: 16px;
