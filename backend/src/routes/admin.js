@@ -1,13 +1,14 @@
 import { Router } from 'express';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { pool } from '../db/pool.js';
 import { requireAdmin, requireOwner } from '../middleware/require-admin.js';
 import { HttpError, validationError } from '../lib/http-error.js';
 import { sendSuccess } from '../lib/api-response.js';
 import { hashPassword, verifyPassword } from '../lib/password.js';
-import { validateLogin } from '../lib/validation.js';
+import { isValidEmail, normalizeEmail, validateAdminPassword, validateLogin } from '../lib/validation.js';
 import { assertLoginNotBlocked, clearLoginFailures, hashRateLimitSubject, recordLoginFailure } from '../services/auth-rate-limit.js';
 import { createAdminSession, revokeAdminSession } from '../services/session-service.js';
+import { sendAdminInviteEmail } from '../services/email-service.js';
 
 export const adminRouter = Router();
 
@@ -56,10 +57,204 @@ adminRouter.post('/auth/logout', async (request, response, next) => {
   }
 });
 
+function readInviteToken(value) {
+  if (typeof value !== 'string' || !/^[a-f0-9]{64}$/u.test(value)) {
+    throw new HttpError(404, 'ADMIN_INVITE_NOT_FOUND', '邀請連結無效或已失效');
+  }
+  return value;
+}
+
+function adminInviteUrl(token) {
+  const baseUrl = process.env.PUBLIC_APP_URL || 'http://localhost:5173';
+  const url = new URL('/admin/invite', baseUrl);
+  url.searchParams.set('token', token);
+  return url.toString();
+}
+
+adminRouter.get('/team/invites/accept', async (request, response, next) => {
+  try {
+    const tokenHash = createHash('sha256').update(readInviteToken(request.query.token)).digest('hex');
+    const result = await pool.query(
+      `SELECT email_normalized AS email, role, expires_at AS "expiresAt"
+       FROM admin_invites
+       WHERE token_hash = $1 AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > now()`,
+      [tokenHash],
+    );
+    const invite = result.rows[0];
+    if (!invite) throw new HttpError(410, 'ADMIN_INVITE_EXPIRED', '邀請連結已到期或已使用，請管理員重新邀請');
+    sendSuccess(response, { ...invite, expiresAt: new Date(invite.expiresAt).toISOString() });
+  } catch (error) {
+    next(error);
+  }
+});
+
+adminRouter.post('/team/invites/accept', async (request, response, next) => {
+  let tokenHash;
+  let username;
+  let passwordHash;
+  try {
+    tokenHash = createHash('sha256').update(readInviteToken(request.body?.token)).digest('hex');
+    username = typeof request.body?.username === 'string' ? request.body.username.trim().toLowerCase() : '';
+    validateLogin(username, request.body?.password, true);
+    validateAdminPassword(request.body?.password);
+    passwordHash = await hashPassword(request.body.password);
+  } catch (error) {
+    return next(error);
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const inviteResult = await client.query(
+      `SELECT id, email_normalized AS email, role
+       FROM admin_invites
+       WHERE token_hash = $1 AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > now()
+       FOR UPDATE`,
+      [tokenHash],
+    );
+    const invite = inviteResult.rows[0];
+    if (!invite) throw new HttpError(410, 'ADMIN_INVITE_EXPIRED', '邀請連結已到期或已使用，請管理員重新邀請');
+
+    const inserted = await client.query(
+      `INSERT INTO admin_accounts(username, email_normalized, password_hash, role)
+       VALUES ($1, $2, $3, 'admin') RETURNING id::text AS id, username, role`,
+      [username, invite.email, passwordHash],
+    );
+    const account = inserted.rows[0];
+    await client.query(
+      `UPDATE admin_invites SET accepted_at = now(), accepted_admin_id = $1 WHERE id = $2`,
+      [account.id, invite.id],
+    );
+    await client.query(
+      `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
+       VALUES ($1, 'admin.invite.accept', 'admin_account', $2, $3::jsonb)`,
+      [account.id, account.id, JSON.stringify({ email: invite.email, role: 'admin' })],
+    );
+    await client.query('COMMIT');
+    sendSuccess(response, { adminId: account.id, username: account.username, role: account.role }, 201);
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') {
+      return next(new HttpError(409, 'ADMIN_INVITE_CONFLICT', '帳號名稱或 Email 已被其他管理員使用'));
+    }
+    next(error);
+  } finally {
+    client.release();
+  }
+});
+
 adminRouter.use(requireAdmin);
 
 const MEMBERS_PAGE_SIZE = 20;
 const MAX_BIGINT = 9223372036854775807n;
+
+adminRouter.get('/team/invites', requireOwner, async (_request, response, next) => {
+  try {
+    const result = await pool.query(
+      `SELECT id::text AS id, email_normalized AS email, role,
+              created_at AS "createdAt", expires_at AS "expiresAt"
+       FROM admin_invites
+       WHERE accepted_at IS NULL AND revoked_at IS NULL AND expires_at > now()
+       ORDER BY created_at DESC`,
+    );
+    sendSuccess(response, result.rows.map((invite) => ({
+      ...invite,
+      createdAt: new Date(invite.createdAt).toISOString(),
+      expiresAt: new Date(invite.expiresAt).toISOString(),
+    })));
+  } catch (error) {
+    next(error);
+  }
+});
+
+adminRouter.post('/team/invites', requireOwner, async (request, response, next) => {
+  const email = normalizeEmail(request.body?.email);
+  const role = request.body?.role ?? 'admin';
+  const fields = {};
+  if (!isValidEmail(email)) fields.email = '請輸入有效的 Email';
+  if (role !== 'admin') fields.role = '目前僅支援邀請管理員';
+  if (Object.keys(fields).length) return next(validationError(fields));
+
+  const token = randomBytes(32).toString('hex');
+  const tokenHash = createHash('sha256').update(token).digest('hex');
+  const client = await pool.connect();
+  let invite;
+  try {
+    await client.query('BEGIN');
+    const existingAccount = await client.query(
+      'SELECT id FROM admin_accounts WHERE email_normalized = $1',
+      [email],
+    );
+    if (existingAccount.rowCount) {
+      throw new HttpError(409, 'ADMIN_EMAIL_ALREADY_USED', '此 Email 已連結到管理員帳號');
+    }
+    await client.query(
+      `UPDATE admin_invites SET revoked_at = now()
+       WHERE email_normalized = $1 AND accepted_at IS NULL AND revoked_at IS NULL`,
+      [email],
+    );
+    const inserted = await client.query(
+      `INSERT INTO admin_invites(email_normalized, role, token_hash, created_by, expires_at)
+       VALUES ($1, 'admin', $2, $3, now() + interval '72 hours')
+       RETURNING id::text AS id, email_normalized AS email, role, expires_at AS "expiresAt"`,
+      [email, tokenHash, request.admin.id],
+    );
+    invite = inserted.rows[0];
+    await client.query(
+      `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
+       VALUES ($1, 'admin.invite.create', 'admin_invite', $2, $3::jsonb)`,
+      [request.admin.id, invite.id, JSON.stringify({ email, role: 'admin' })],
+    );
+    await client.query('COMMIT');
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(error);
+    return;
+  } finally {
+    client.release();
+  }
+
+  const inviteUrl = adminInviteUrl(token);
+  let emailSent = true;
+  try {
+    await sendAdminInviteEmail({ to: email, inviteUrl, role: 'admin' });
+  } catch (error) {
+    emailSent = false;
+    console.error('Admin invitation email delivery failed:', error.message);
+  }
+  sendSuccess(response, {
+    id: invite.id,
+    email: invite.email,
+    role: invite.role,
+    expiresAt: new Date(invite.expiresAt).toISOString(),
+    inviteUrl,
+    emailSent,
+  }, 201);
+});
+
+adminRouter.post('/team/invites/:id/revoke', requireOwner, async (request, response, next) => {
+  const inviteId = request.params.id;
+  if (!/^[1-9][0-9]*$/u.test(inviteId) || BigInt(inviteId) > MAX_BIGINT) {
+    return next(new HttpError(404, 'ADMIN_INVITE_NOT_FOUND', '找不到這位邀請'));
+  }
+  try {
+    const result = await pool.query(
+      `UPDATE admin_invites SET revoked_at = now()
+       WHERE id = $1 AND accepted_at IS NULL AND revoked_at IS NULL
+       RETURNING id::text AS id, email_normalized AS email, role`,
+      [inviteId],
+    );
+    if (!result.rows[0]) throw new HttpError(404, 'ADMIN_INVITE_NOT_FOUND', '找不到有效的邀請');
+    await pool.query(
+      `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
+       VALUES ($1, 'admin.invite.revoke', 'admin_invite', $2, $3::jsonb)`,
+      [request.admin.id, inviteId, JSON.stringify({ email: result.rows[0].email, role: result.rows[0].role })],
+    );
+    sendSuccess(response, { revoked: true, id: inviteId });
+  } catch (error) {
+    next(error);
+  }
+});
 
 function parseTeamAccountId(value) {
   if (typeof value !== 'string' || !/^[1-9][0-9]*$/u.test(value)) {
@@ -98,7 +293,8 @@ function parseTeamAccountChanges(body) {
 adminRouter.get('/team', requireOwner, async (_request, response, next) => {
   try {
     const result = await pool.query(
-      `SELECT id::text AS id, username, role, disabled_at AS "disabledAt", created_at AS "createdAt"
+      `SELECT id::text AS id, username, email_normalized AS email, role,
+              disabled_at AS "disabledAt", created_at AS "createdAt"
        FROM admin_accounts ORDER BY created_at, id`,
     );
     sendSuccess(response, result.rows.map((account) => ({

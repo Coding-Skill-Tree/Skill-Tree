@@ -5,12 +5,12 @@
 ## 本次已加入的防護
 
 - 會員和管理員各自使用隨機伺服器端 session token；資料庫只存 SHA-256 摘要。Cookie 設定 `HttpOnly`、`SameSite=Lax`、host-only，正式環境使用 `Secure`。
-- 管理員分為 `owner` 和 `editor`。既有帳號遷移後預設為 `editor`，資料庫只允許一位啟用中的 owner，沒有公開管理員註冊。owner 可查看組員並停用／恢復 editor；停用會撤銷該帳號的現有 session。建立帳號和移交 owner 權限需在可信任主機使用 migration credential，不經 API runtime credential。
+- 管理員分為 `owner` 和 `admin`。migration 025 將既有 editor 調整為 admin，且新帳號預設為 admin。資料庫只允許一位啟用中的 owner，沒有公開管理員註冊。owner 可透過有期限的一次性邀請建立管理員、查看組員並停用／恢復帳號；停用會撤銷該帳號的現有 session。owner 邀請以外的初始帳號建立和移交 owner 權限仍使用可信任主機上的 migration credential。
 - `/demo` 是匿名唯讀展示頁，只載入包在前端的示範技能圖，不載入帳號、不保存進度，也不呼叫寫入 API。匿名 API 僅開放安全的公開路由，例如技能目錄；會員和管理資料仍需各自的 session。
 - API 加入每個 Node 程序自己的頻率限制：一般 API 每個來源位址每分鐘 300 次；登入與密碼重設每分鐘 20 次。既有資料庫登入失敗冷卻仍保留。超限回應 `429` 和 `Retry-After`，記憶體中的計數器有上限。
 - API 回應設為 `no-store`；加入 API／文件 CSP、`nosniff`、禁止 iframe、`no-referrer`、Permissions Policy，以及正式環境 HSTS。JSON request body 上限為 64 KiB。
 - 正式環境拒絕 `DATABASE_SSL=false`。資料庫 migration 和初始管理員建立使用 `DATABASE_MIGRATION_URL`；API 使用獨立的 `DATABASE_URL`。
-- `backend/deploy/grant-runtime-role.sql` 建立非資料庫 owner 的 `skill_tree_runtime`，只授予目前 API 查詢所需的資料表及欄位權限；不可執行 DDL、修改 migration 紀錄、建立管理員、變更管理員角色、清空資料表，或存取未明確授權的新資料表。
+- `backend/deploy/grant-runtime-role.sql` 建立非資料庫 owner 的 `skill_tree_runtime`，只授予目前 API 查詢所需的資料表及欄位權限。它可依有效的一次性邀請建立 `admin` 帳號，無法建立 owner、改變既有管理員角色、執行 DDL、修改 migration 紀錄、清空資料表，或存取未明確授權的新資料表。
 - 正式 SMTP 若使用 STARTTLS 連線，會強制升級為 TLS；若 SMTP 未支援 TLS，寄信會失敗，不會以明文傳送憑證或密碼重設碼。
 - 密碼重設使用 6 位數、10 分鐘有效的一次性碼；資料庫只存 `EMAIL_CODE_SECRET` HMAC 摘要，錯誤最多 5 次。production secret store 必須提供至少 32 字元的 `EMAIL_CODE_SECRET`。開發環境未設定 SMTP 時，驗證碼只會顯示在本機 API 終端機。
 - 依目前小組驗證流程，新註冊會直接把 `email_verified_at` 設為建立時間並建立 session，不寄驗證信；這表示系統沒有確認註冊者實際控制該信箱。此行為是本 PR 的明確需求，若要存放真實會員資料或公開招生，必須先恢復信箱所有權驗證或採用等效措施。
@@ -21,19 +21,19 @@
 | 身份 | 權限 |
 | --- | --- |
 | 專案負責人／應用程式 owner | GitHub 管理權限與唯一的應用程式 `owner` 帳號 |
-| 專案組員 | GitHub `Write` 與應用程式 `editor`；可查看會員資料和編輯題庫，不能管理組員存取權 |
+| 專案組員 | GitHub `Write` 與應用程式 `admin`；可查看會員資料和編輯題庫，不能管理組員存取權 |
 | 新加入的公開訪客 | 可查看公開原始碼與公開網站，沒有 GitHub 寫入權、會員資料或管理 API 權限 |
 | 老師／展示訪客 | 匿名查看 `/demo` 的本機靜態範例；無須登入或共用密碼，無法看到會員資料或寫入伺服器 |
 | 註冊會員 | 只能透過已驗證的會員 session 存取自己的會員資料和進度 |
 
-只在可信任主機使用 migration credential 建立組員帳號：`npm run admin:create -- <username> editor`。建立第一位 owner：`npm run admin:create -- <your_username> owner`。migration 011 套用後，如需移交最高管理權，執行 `npm run admin:transfer-owner -- <username>`，並使用具權限的 `DATABASE_MIGRATION_URL`。不要把所有管理員都提升為 owner。唯一啟用 owner 的索引會拒絕第二位 owner。絕不可把 `DATABASE_MIGRATION_URL` 放進 API 執行環境或瀏覽器建置檔。
+在可信任主機使用 migration credential 建立組員帳號：`npm run admin:create -- <username> admin`。建立第一位 owner：`npm run admin:create -- <your_username> owner`。owner 也可在後台「組員權限」寄送一次性邀請，讓其他管理員自行設定帳號和密碼。migration 025 套用後，如需移交最高管理權，執行 `npm run admin:transfer-owner -- <username>`，並使用具權限的 `DATABASE_MIGRATION_URL`。不要把所有管理員都提升為 owner。唯一啟用 owner 的索引會拒絕第二位 owner。絕不可把 `DATABASE_MIGRATION_URL` 放進 API 執行環境或瀏覽器建置檔。
 
 正式資料庫先使用 `DATABASE_MIGRATION_URL` 套用 migration，再由具有 `CREATEROLE` 權限的資料庫管理員執行：`psql "$DATABASE_MIGRATION_URL" -v ON_ERROR_STOP=1 -f backend/deploy/grant-runtime-role.sql`。接著在隱藏輸入的 `psql` 提示中設定 runtime 密碼；把密碼存於託管平台的 secret store，並讓 API 的 `DATABASE_URL` 使用 runtime role。新增資料表或新 API 寫入流程時，要審查並更新最小權限清單。不可把資料庫 owner 或 migration 權限交給 API runtime role。
 
 ## 程式碼檢查結果
 
 - **身份驗證：** 新註冊帳號建立後可登入並收到歡迎信；未知帳號登入會執行 dummy password hash；登入失敗依雜湊帳號識別碼節流。密碼重設碼具短期限、單次使用與錯誤次數上限；重設密碼後撤銷會員 session。
-- **權限控管：** 會員 API 從 session 推導 user ID；管理 API 使用獨立管理員 session；帳號與題庫變更有欄位驗證，SQL 使用參數化查詢。owner/editor 權限由 API 強制檢查，不依賴 React 隱藏按鈕。
+- **權限控管：** 會員 API 從 session 推導 user ID；管理 API 使用獨立管理員 session；帳號與題庫變更有欄位驗證，SQL 使用參數化查詢。owner/admin 權限由 API 強制檢查，不依賴 React 隱藏按鈕。管理員邀請 token 以 SHA-256 摘要儲存，72 小時後失效，接受或撤銷後無法重複使用。
 - **輸入驗證：** 設有 JSON 大小上限、路由層型別／長度／範圍驗證、參數化 SQL、固定排序欄位和有界分頁。未發現由使用者輸入組合動態 SQL 的程式。
 - **前端風險：** 目前主應用的 React 畫面以 React 預設文字跳脫輸出；未找到 `dangerouslySetInnerHTML`、`eval` 或瀏覽器端資料庫憑證。API Explorer 使用 `innerHTML`，但插入前會跳脫動態文字，且正式環境不提供該文件路由。
 - **部署設定：** 正式 API 不提供 OpenAPI／API 文件；`.env` 已由 Git 和 Docker 忽略；正式環境的 `APP_ORIGINS` 必須使用 HTTPS，郵件連結的 `PUBLIC_APP_URL` 也必須使用 HTTPS。
@@ -41,7 +41,7 @@
 ## 正式網站上線前必須完成
 
 1. 設定 `NODE_ENV=production`、`DATABASE_SSL=true`、只含 HTTPS 網址的 `APP_ORIGINS`、HTTPS `PUBLIC_APP_URL` 和 SMTP secrets。只有 API 確認只能經過指定可信任 proxy chain 存取時，才設定非零 `TRUST_PROXY_HOPS`。runtime 與 migration 資料庫帳密必須分開。
-2. 套用到 migration 012、建立或移交唯一 owner、逐一建立 editor，並以資料庫管理員執行 runtime role SQL。確認只有部署工作持有 migration credential，web 程序沒有該憑證。C routes 合併前再次核對 attempt/snapshot 欄位 grants；D worker 上線前另設專用 worker role 和最小權限。
+2. 套用 migration 025、建立或移交唯一 owner，並以資料庫管理員執行 runtime role SQL。確認只有部署工作持有 migration credential，web 程序沒有該憑證。C routes 合併前再次核對 attempt/snapshot 欄位 grants；D worker 上線前另設專用 worker role 和最小權限。
 3. 在 CDN 或反向代理另設跨程序／跨主機共用的頻率限制。程式內計數器只保護單一 Node 程序；多個副本不共用計數。proxy 應涵蓋全部 `/api/*`，並對 `/api/auth/*` 和 `/api/admin/auth/*` 設更嚴格限制。
 4. 在 GitHub repository settings 確認公開庫只給負責人 `Admin`、可信任組員 `Write`，其他人不給寫入權。保護 `main`：使用 PR、至少一人核准、必要 CI 檢查、禁止強推／刪除，並避免例行 bypass。請直接檢查 rulesets 與協作者名單；目前 GitHub connector 只提供 repository metadata，無法讀取這些設定。
 5. 啟用 dependency graph、Dependabot alerts／updates、secret scanning 與 push protection、code scanning。這次沒有執行依賴套件安全公告掃描，因為需要外部公告資料；上線前請檢查 GitHub alerts。若發現已提交的真實憑證，先撤銷／輪替，單純刪檔或改寫歷史不會讓憑證失效。

@@ -20,6 +20,19 @@ export function validateNewPassword(password, field = 'newPassword') {
   throw validationError({ [field]: PASSWORD_MESSAGE });
 }
 
+export function isValidAdminPassword(password) {
+  return typeof password === 'string'
+    && password.length >= 12
+    && password.length <= 72
+    && /[A-Za-z]/u.test(password)
+    && /[0-9]/u.test(password);
+}
+
+export function validateAdminPassword(password, field = 'newPassword') {
+  if (isValidAdminPassword(password)) return;
+  throw validationError({ [field]: '管理員密碼需為 12 到 72 個字，且包含英文字母與數字' });
+}
+
 export function validateRegistration(email, password) {
   const fields = {};
   if (!isValidEmail(email)) fields.email = '請輸入有效的 Email';

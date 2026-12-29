@@ -5,7 +5,7 @@ const username = String(process.argv[2] || '').trim().toLowerCase();
 
 try {
   if (!/^[a-z0-9_]{3,32}$/u.test(username)) {
-    throw new Error('Usage: npm run admin:transfer-owner -- <active-editor-username>');
+    throw new Error('Usage: npm run admin:transfer-owner -- <active-admin-username>');
   }
 
   const client = await migrationPool.connect();
@@ -31,7 +31,7 @@ try {
     } else {
       if (currentOwner) {
         await client.query(
-          `UPDATE admin_accounts SET role = 'editor', updated_at = now() WHERE id = $1`,
+          `UPDATE admin_accounts SET role = 'admin', updated_at = now() WHERE id = $1`,
           [currentOwner.id],
         );
       }

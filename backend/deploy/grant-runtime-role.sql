@@ -47,8 +47,14 @@ GRANT DELETE ON TABLE member_sessions TO skill_tree_runtime;
 GRANT SELECT (id, user_id, token_hash, purpose, created_at, expires_at, used_at, attempt_count) ON TABLE email_tokens TO skill_tree_runtime;
 GRANT INSERT (user_id, token_hash, purpose, expires_at) ON TABLE email_tokens TO skill_tree_runtime;
 GRANT UPDATE (used_at, attempt_count) ON TABLE email_tokens TO skill_tree_runtime;
-GRANT SELECT (id, username, role, password_hash, disabled_at, created_at) ON TABLE admin_accounts TO skill_tree_runtime;
+GRANT SELECT (id, username, email_normalized, role, password_hash, disabled_at, created_at) ON TABLE admin_accounts TO skill_tree_runtime;
+GRANT INSERT (username, email_normalized, password_hash, role) ON TABLE admin_accounts TO skill_tree_runtime;
 GRANT UPDATE (disabled_at, updated_at) ON TABLE admin_accounts TO skill_tree_runtime;
+GRANT SELECT (id, email_normalized, role, token_hash, created_by, accepted_admin_id, created_at, expires_at, accepted_at, revoked_at)
+  ON TABLE admin_invites TO skill_tree_runtime;
+GRANT INSERT (email_normalized, role, token_hash, created_by, expires_at)
+  ON TABLE admin_invites TO skill_tree_runtime;
+GRANT UPDATE (accepted_admin_id, accepted_at, revoked_at) ON TABLE admin_invites TO skill_tree_runtime;
 GRANT SELECT (admin_id, token_hash, expires_at) ON TABLE admin_sessions TO skill_tree_runtime;
 GRANT INSERT (admin_id, token_hash, expires_at) ON TABLE admin_sessions TO skill_tree_runtime;
 GRANT DELETE ON TABLE admin_sessions TO skill_tree_runtime;
@@ -110,9 +116,10 @@ GRANT SELECT (user_id, achievement_id, earned_at),
 GRANT SELECT (user_id, skill_id)
   ON TABLE public.user_skill_completions TO skill_tree_xp_worker;
 
--- Identity sequences needed by the runtime. Admin account creation stays on the migration credential.
+-- Identity sequences needed by the runtime, including single-use admin invitations.
 GRANT USAGE, SELECT ON SEQUENCE users_id_seq, member_sessions_id_seq, email_tokens_id_seq,
-  admin_sessions_id_seq, admin_audit_log_id_seq, questions_id_seq TO skill_tree_runtime;
+  admin_accounts_id_seq, admin_invites_id_seq, admin_sessions_id_seq,
+  admin_audit_log_id_seq, questions_id_seq TO skill_tree_runtime;
 GRANT USAGE, SELECT ON SEQUENCE xp_ledger_id_seq TO skill_tree_xp_worker;
 
 -- Deliberately do not grant schema_migrations checksums, DDL, TRUNCATE, or future tables here.
