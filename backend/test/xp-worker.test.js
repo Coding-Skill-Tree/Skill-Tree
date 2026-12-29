@@ -56,7 +56,7 @@ test('claim uses one transaction, recovers exhausted leases, and applies adopted
   assert.equal(pool.calls[0].sql, 'BEGIN');
   assert.match(pool.calls[1].sql, /attempts >= \$1/u);
   assert.match(pool.calls[2].sql, /FOR UPDATE SKIP LOCKED/u);
-  assert.deepEqual(pool.calls[2].values, [5, 1, 60]);
+  assert.deepEqual(pool.calls[2].values, [5, 1, 60, null]);
   assert.equal(pool.calls.at(-2).sql, 'COMMIT');
   assert.deepEqual(XP_WORKER_CONFIG, {
     maxAttempts: 5,
