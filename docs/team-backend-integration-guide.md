@@ -239,7 +239,7 @@ API 預設監聽 `http://127.0.0.1:3000`。此終端機保持開啟；若環境�
 npm run dev
 ```
 
-使用 Vite 終端機顯示的 `Local` 網址，通常是 `http://localhost:5173/`。管理後台路徑是 `/admin-583104`；互動式 API 文件是 `/api/docs`；本機驗收頁是 `/acceptance`。Vite 會把 `/api` 代理到 Express `3000` port，所以前端和 API 都必須保持啟動。
+使用 Vite 終端機顯示的 `Local` 網址，通常是 `http://localhost:5173/`。管理後台路徑是 `/admin`；互動式 API 文件是 `/api/docs`；本機驗收頁是 `/acceptance`。Vite 會把 `/api` 代理到 Express `3000` port，所以前端和 API 都必須保持啟動。
 
 若 port 被占用，Vite 會顯示新 port。此時將該網址加入 `backend/.env` 的 `APP_ORIGINS`，並同步更新 `PUBLIC_APP_URL`，再重啟 API。
 
@@ -262,7 +262,7 @@ curl.exe -i http://127.0.0.1:3000/api/health
 成功條件：HTTP `200`，JSON 顯示 API 狀態 `ok` 和資料庫 `connected`。接著瀏覽器依序開啟：
 
 1. `http://localhost:5173/api/docs`：API Explorer。
-2. `http://localhost:5173/admin-583104`：後台登入與題庫／會員管理。
+2. `http://localhost:5173/admin`：後台登入與題庫／會員管理。
 3. `http://localhost:5173/acceptance`：本機版逐步驗收頁；此頁只在 Vite 開發模式存在。
 
 瀏覽器如果使用不同的 Vite port，請以終端機顯示的網址替換 `5173`。
@@ -498,7 +498,7 @@ git diff --check
 | migration 說 checksum 不一致 | 不要改 `schema_migrations` 或重寫舊 migration；檢查分支是否混用，再以新的 migration 修正。 |
 | `/api/health` 200 但前端不能呼叫 API | 前端和 API 是否都啟動；網址是否是 Vite 顯示的 port；`APP_ORIGINS` 是否包含該 origin。 |
 | `ORIGIN_NOT_ALLOWED` | 在 `APP_ORIGINS` 加入瀏覽器實際網址後重啟 API；測試時優先用 Vite proxy／API Explorer。 |
-| `ADMIN_UNAUTHENTICATED` | 以自己的 `admin:create` 帳號登入 `/admin-583104`，確認是 API Explorer 使用的同一個瀏覽器 origin。 |
+| `ADMIN_UNAUTHENTICATED` | 以自己的 `admin:create` 帳號登入 `/admin`，確認是 API Explorer 使用的同一個瀏覽器 origin。 |
 | 會員登入回 `INVALID_CREDENTIALS` | 確認帳號存在、未停權且密碼正確；新註冊不需要 Email 驗證步驟。 |
 | progress API 回 401 | 先完成會員登入並保留該瀏覽器的 session cookie。 |
 | `/api/progress/history` 為空 | C 還沒建立／結算真實測驗，或 DB 沒有已完成 attempt；demo seed 不會產生會員歷史。 |

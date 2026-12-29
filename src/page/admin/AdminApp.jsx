@@ -30,13 +30,13 @@ function AdminConnectionError({ onRetry }) {
 }
 
 export default function AdminApp() {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/admin-583104";
+  const path = window.location.pathname.replace(/\/+$/, "") || "/admin";
   const [admin, setAdmin] = useState(null);
   const [sessionState, setSessionState] = useState("loading");
   const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
-    if (path === "/admin-583104/invite") return undefined;
+    if (path === "/admin/invite") return undefined;
     let active = true;
     getCurrentAdmin()
       .then((currentAdmin) => {
@@ -71,7 +71,7 @@ export default function AdminApp() {
     setSessionState("authenticated");
   }
 
-  if (path === "/admin-583104/invite") return <AdminInviteAcceptPage />;
+  if (path === "/admin/invite") return <AdminInviteAcceptPage />;
   if (sessionState === "loading") return <AdminLoading />;
   if (sessionState === "unavailable") {
     return <AdminConnectionError onRetry={() => { setSessionState("loading"); setRetryKey((key) => key + 1); }} />;
@@ -81,26 +81,26 @@ export default function AdminApp() {
   const sharedProps = { admin, onLogout: handleLogout };
   const canManageQuestions = admin.role === "owner" || admin.role === "writer";
   const canManageMembers = admin.role === "owner" || admin.role === "admin";
-  if (path.startsWith("/admin-583104/questions") && !canManageQuestions) {
-    return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有題庫編輯權限</h1><p>只有管理員或作家可以檢視和編輯題庫內容。</p><a className="admin-primary-button" href="/admin-583104">返回後台</a></section></main>;
+  if (path.startsWith("/admin/questions") && !canManageQuestions) {
+    return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有題庫編輯權限</h1><p>只有管理員或作家可以檢視和編輯題庫內容。</p><a className="admin-primary-button" href="/admin">返回後台</a></section></main>;
   }
-  if (path.startsWith("/admin-583104/members") && !canManageMembers) {
-    return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有會員管理權限</h1><p>目前帳號沒有查看或管理玩家會員的權限。</p><a className="admin-primary-button" href="/admin-583104">返回後台</a></section></main>;
+  if (path.startsWith("/admin/members") && !canManageMembers) {
+    return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有會員管理權限</h1><p>目前帳號沒有查看或管理玩家會員的權限。</p><a className="admin-primary-button" href="/admin">返回後台</a></section></main>;
   }
-  if (path === "/admin-583104/team") {
+  if (path === "/admin/team") {
     if (admin.role !== "owner" && admin.role !== "admin") {
-      return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有組員管理權限</h1><p>目前帳號沒有邀請組員或管理帳號的權限。</p><a className="admin-primary-button" href="/admin-583104">返回後台</a></section></main>;
+      return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有組員管理權限</h1><p>目前帳號沒有邀請組員或管理帳號的權限。</p><a className="admin-primary-button" href="/admin">返回後台</a></section></main>;
     }
     return <AdminTeamPage {...sharedProps} />;
   }
-  if (path === "/admin-583104" || path === "/admin-583104/login") return <AdminDashboard {...sharedProps} />;
-  if (path === "/admin-583104/members") return <AdminMembersPage {...sharedProps} />;
-  if (/^\/admin-583104\/members\/[^/]+$/.test(path)) return <AdminMemberDetailPage {...sharedProps} />;
-  if (path === "/admin-583104/questions") return <AdminQuestionBankPage {...sharedProps} />;
-  if (path === "/admin-583104/questions/new" || /^\/admin-583104\/questions\/[^/]+\/edit$/.test(path)) {
+  if (path === "/admin" || path === "/admin/login") return <AdminDashboard {...sharedProps} />;
+  if (path === "/admin/members") return <AdminMembersPage {...sharedProps} />;
+  if (/^\/admin\/members\/[^/]+$/.test(path)) return <AdminMemberDetailPage {...sharedProps} />;
+  if (path === "/admin/questions") return <AdminQuestionBankPage {...sharedProps} />;
+  if (path === "/admin/questions/new" || /^\/admin\/questions\/[^/]+\/edit$/.test(path)) {
     return <AdminQuestionFormPage {...sharedProps} />;
   }
-  if (/^\/admin-583104\/questions\/[^/]+$/.test(path)) return <AdminQuestionDetailPage {...sharedProps} />;
+  if (/^\/admin\/questions\/[^/]+$/.test(path)) return <AdminQuestionDetailPage {...sharedProps} />;
 
   return <AdminPlaceholderPage {...sharedProps} path={path} />;
 }
