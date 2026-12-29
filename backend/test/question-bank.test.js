@@ -40,6 +40,7 @@ test('quiz availability opens only when the member has prerequisites and enough 
   assert.ok(database.calls[2].sql.includes("q.answer_mode = 'single'"));
   assert.match(C_QUIZ_QUESTION_FILTER, /jsonb_array_length\(q\.choices\) = 3/u);
   assert.doesNotMatch(C_QUIZ_QUESTION_FILTER, /BETWEEN 4 AND 5/u);
+  assert.match(database.calls[2].sql, /jsonb_array_length\(q\.choices\) = 3/u);
 });
 
 test('quiz availability reports missing prerequisites before question shortage', async () => {

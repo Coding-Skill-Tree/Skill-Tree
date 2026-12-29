@@ -1771,6 +1771,11 @@ test('quiz drafts can be revised without feedback and lock only at final complet
       return data;
     };
     assert.equal((await save(1, 1, strangerCookie)).status, 404);
+    for (const invalidIndex of [3, 4]) {
+      const invalid = await save(1, invalidIndex);
+      assert.equal(invalid.status, 400);
+      assert.equal((await invalid.json()).error.fields.selectedChoices, '必須包含一個 0~2 的整數索引');
+    }
     // Non-contiguous saves and repeated edits are valid, and reveal no correctness.
     assert.deepEqual((await (await save(3, 1)).json()).data, { ordinal: 3, answer: { selectedChoices: [1] } });
     assert.equal((await readSnapshot()).answeredCount, 1);

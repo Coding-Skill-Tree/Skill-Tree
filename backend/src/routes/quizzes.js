@@ -369,11 +369,11 @@ quizzesRouter.get(
           const isSelectedValid =
             Array.isArray(question.selectedChoices) &&
             question.selectedChoices.length === 1 &&
-            Number.isInteger(question.selectedChoices[0]) && question.selectedChoices[0] >= 0 && question.selectedChoices[0] < question.choices.length;
+            [0, 1, 2].includes(question.selectedChoices[0]);
           const isCorrectValid =
             Array.isArray(question.correctChoices) &&
             question.correctChoices.length === 1 &&
-            Number.isInteger(question.correctChoices[0]) && question.correctChoices[0] >= 0 && question.correctChoices[0] < question.choices.length;
+            [0, 1, 2].includes(question.correctChoices[0]);
           if (!isSelectedValid || !isCorrectValid) {
             throw new HttpError(500, "INTERNAL_ERROR", "暫時無法取得測驗資料");
           }
@@ -457,10 +457,10 @@ quizzesRouter.post(
       if (
         !Array.isArray(selectedChoices) ||
         selectedChoices.length !== 1 ||
-        !Number.isInteger(selectedChoices[0]) || selectedChoices[0] < 0 || selectedChoices[0] > 4
+        ![0, 1, 2].includes(selectedChoices[0])
       ) {
         throw validationError({
-          selectedChoices: "必須包含一個 0~4 的整數索引",
+          selectedChoices: "必須包含一個 0~2 的整數索引",
         });
       }
       client = await pool.connect();
@@ -528,7 +528,7 @@ quizzesRouter.post(
         question.choices.length !== 3 ||
         !Array.isArray(question.correctChoices) ||
         question.correctChoices.length !== 1 ||
-        !Number.isInteger(question.correctChoices[0]) || question.correctChoices[0] < 0 || question.correctChoices[0] >= question.choices.length
+        ![0, 1, 2].includes(question.correctChoices[0])
       ) {
         throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
       }
@@ -704,7 +704,7 @@ quizzesRouter.post(
           question.choices.length !== 3 ||
           !Array.isArray(question.correctChoices) ||
           question.correctChoices.length !== 1 ||
-          !Number.isInteger(question.correctChoices[0]) || question.correctChoices[0] < 0 || question.correctChoices[0] >= question.choices.length
+          ![0, 1, 2].includes(question.correctChoices[0])
         ) {
           throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
         }
@@ -730,7 +730,7 @@ quizzesRouter.post(
           !Number.isFinite(question.answeredAt.getTime()) ||
           !Array.isArray(question.selectedChoices) ||
           question.selectedChoices.length !== 1 ||
-          !Number.isInteger(question.selectedChoices[0]) || question.selectedChoices[0] < 0 || question.selectedChoices[0] >= question.choices.length
+          ![0, 1, 2].includes(question.selectedChoices[0])
         ) {
           throw new HttpError(500, "INTERNAL_ERROR", "測驗題目資料異常");
         }
