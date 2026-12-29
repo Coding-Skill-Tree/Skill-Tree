@@ -16,7 +16,6 @@ const PAGE_DESCRIPTION = "Skill Tree：用遊戲化的技能樹，一關一關�
 
 // 歡迎頁面：頁首、Banner、技能、網站介紹、關卡示意、獎勵機制、敬請期待、頁尾，依序由上到下。
 function WelcomePage() {
-  // 和其他頁共用 index.html，進入時換上介紹頁的標題與描述，離開時還原
   useEffect(() => {
     const previousTitle = document.title;
     const meta = document.querySelector('meta[name="description"]');

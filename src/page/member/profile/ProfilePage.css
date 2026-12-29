@@ -29,6 +29,9 @@
   gap: 16px;
   min-width: 0;
   padding: 0 var(--profile-gutter) 40px;
+  align-self: stretch;
+  background-image: radial-gradient(#394641 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* 儀錶板的 Dashboard.css、ProfileInfo.css 也有 .profile-card（padding、height），所以這裡用 .profile-main > 提高權重並明確設定 padding、height。 */
@@ -116,8 +119,10 @@
   align-items: center;
   gap: 8px;
   color: var(--color-primary);
+  font-family: var(--font-pixel);
   font-size: 20px;
   font-weight: 700;
+  font-synthesis: none;
 }
 
 

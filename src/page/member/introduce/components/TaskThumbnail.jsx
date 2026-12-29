@@ -1,4 +1,4 @@
-// 「闖關學習」卡片的示意圖：一張任務卡（語言標籤、關卡編號、標題、說明、標籤），內容是固定的示範資料。
+// 「闖關學習」卡片的示意圖
 function TaskThumbnail({ label }) {
   return (
     <div className="feature-thumbnail" role="img" aria-label={label}>
