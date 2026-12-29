@@ -241,7 +241,7 @@
 .skill-map-page .learning-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
-  align-items: start;
+  align-items: stretch;
   gap: 24px;
 }
 .skill-map-page .learning-maps {
@@ -1223,12 +1223,8 @@
   color: inherit;
 }
 
-/* 桌機版：學習地圖可獨立展開，右側任務面板靠頂對齊 */
+/* 桌機版：學習地圖的捲動區可隨卡片伸展 */
 @media (min-width: 851px) {
-  .skill-map-page .learning-layout {
-    align-items: start;
-  }
-
   .skill-map-page .learning-maps {
     display: flex;
   }
@@ -1492,14 +1488,17 @@
 }
 .skill-map-page .catalog-task-column {
   display: grid;
+  grid-template-rows: 1fr auto;
   min-width: 0;
   gap: 16px;
   position: sticky;
   top: 22px;
-  align-self: start;
 }
 .skill-map-page .catalog-task-panel {
   position: static;
+}
+.skill-map-page .catalog-task-footer {
+  margin-top: auto;
 }
 .skill-map-page .catalog-daily-tip {
   display: grid;
@@ -1508,7 +1507,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel);
-  box-shadow: 0 3px 0 var(--shadow);
+  box-shadow: 0 4px 0 var(--shadow);
   overflow-wrap: anywhere;
 }
 .skill-map-page .catalog-daily-tip header {
