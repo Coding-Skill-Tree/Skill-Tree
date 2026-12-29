@@ -217,7 +217,7 @@ npm run admin:create -- your_name owner
 
 1. `db:migrate` 依序套用未執行的 SQL migration。重跑時會略過已套用且 checksum 相同的檔案；不要修改已套用的 migration，schema 變更要新增下一個序號。
 2. `db:seed` 載入本機展示分類、技能和示範題。示範題有 `is_demo=true`，不算正式題目覆蓋率；不要把展示資料當成正式課程內容。
-3. `admin:create` 的 `your_name` 是本機最高管理者帳號；組員帳號另執行 `npm run admin:create -- <組員帳號> editor`。命令會要求輸入密碼，密碼不會顯示；需 12–72 字並同時包含英文字母和數字。正式服務的帳號建立需由可信任管理者使用 `DATABASE_MIGRATION_URL` 執行。
+3. `admin:create` 的 `your_name` 是本機完整權限管理員帳號；組員帳號可由管理員後台邀請建立。命令會要求輸入密碼，密碼不會顯示；需 12–72 字並同時包含英文字母和數字。正式服務的帳號建立需由可信任管理者使用 `DATABASE_MIGRATION_URL` 執行。
 
 若指令回報資料庫連線錯誤，先確認 PostgreSQL 正在執行及本機 `backend/.env` 的主機、連接埠、資料庫名稱和帳密，再重跑 migration。**不要在共享／正式資料庫試跑 `db:seed`；正式管理員帳號只能由授權管理者依安全部署流程建立。**
 

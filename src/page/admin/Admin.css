@@ -301,13 +301,13 @@
 .question-total { padding: 6px 10px; border: 1px solid #35402e; border-radius: 999px; background: #1d241a; color: #a6ae9d; font-size: 11px; }
 .question-total strong { color: #dce8cb; font-size: 12px; font-variant-numeric: tabular-nums; }
 
-.question-toolbar { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(150px, 190px) minmax(130px, 155px) auto; align-items: center; gap: 10px; padding: 15px 21px; border-top: 1px solid #2a3227; border-bottom: 1px solid #2a3227; background: #191e17; }
+.question-toolbar { display: grid; grid-template-columns: minmax(190px, 1.25fr) repeat(4, minmax(125px, .8fr)) auto; align-items: center; gap: 10px; padding: 15px 21px; border-top: 1px solid #2a3227; border-bottom: 1px solid #2a3227; background: #191e17; }
 .question-search-field,.question-filter-select { position: relative; display: flex; min-width: 0; min-height: 44px; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid #394334; border-radius: 8px; background: #131811; color: #87927e; }
 .question-search-field:focus-within,.question-filter-select:focus-within { border-color: #82995b; box-shadow: 0 0 0 2px rgb(198 243 106 / 10%); }
 .question-search-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--color-text); font-size: 13px; }
 .question-search-field input::placeholder { color: #818c77; opacity: 1; }
 .question-search-field input::-webkit-search-cancel-button { cursor: pointer; }
-.question-filter-select select { width: 100%; min-width: 0; height: 40px; border: 0; outline: 0; background: transparent; color: #cbd3c1; font-size: 12px; }
+.question-filter-select select { width: 100%; min-width: 0; height: 40px; overflow: hidden; border: 0; outline: 0; background: transparent; color: #cbd3c1; font-size: 12px; text-overflow: ellipsis; }
 .question-filter-select option { background: #171c16; color: #e7ebdf; }
 .filter-reset-button { min-height: 44px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #bdcbab; font-size: 12px; cursor: pointer; }
 .filter-reset-button:hover:not(:disabled) { border-color: #394334; background: #20271d; color: var(--color-primary); }
@@ -461,9 +461,9 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
 .question-detail-actions > * { width: 100%; }
 .question-detail-actions .admin-primary-button { cursor: pointer; }
 
-.question-pagination { display: flex; flex-wrap: wrap; min-height: 62px; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 21px; border-top: 1px solid #2a3227; background: #191e17; }
-.question-results-range { flex: none; color: #a6ae9d; font-size: 12px; white-space: nowrap; }
-.pagination-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; margin-left: auto; }
+.question-pagination { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 62px; align-items: center; gap: 14px; padding: 10px 21px; border-top: 1px solid #2a3227; background: #191e17; }
+.question-results-range { min-width: 0; color: #a6ae9d; font-size: 12px; white-space: nowrap; }
+.pagination-controls { display: flex; flex: 0 0 auto; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 4px; margin-left: auto; }
 .pagination-ellipsis { display: grid; min-width: 28px; height: 44px; place-items: center; color: #626b5c; font-size: 12px; }
 .pagination-controls button { display: grid; min-width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #aab49e; font-size: 12px; cursor: pointer; }
 .pagination-controls button:hover:not(:disabled) { border-color: #3b4634; background: #22291f; color: var(--color-text); }
@@ -512,7 +512,8 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
   .question-detail-layout { grid-template-columns: minmax(0, 1fr) 260px; }
   .question-editor-form { grid-template-columns: minmax(0, 1fr) 270px; }
   .category-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-  .question-toolbar { grid-template-columns: minmax(190px, 1fr) minmax(145px, 1fr) minmax(125px, .8fr) auto; gap: 8px; padding-inline: 16px; }
+  .question-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-inline: 16px; }
+  .question-search-field { grid-column: span 2; }
   .question-list-heading { padding-inline: 16px; }
   .question-pagination { padding-inline: 16px; }
   .question-table th:first-child,.question-table td:first-child { padding-left: 16px; }
@@ -707,9 +708,9 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
   .question-prompt-link { max-width: none; overflow: visible; font-size: 13px; text-overflow: unset; white-space: normal; }
   .question-category { max-width: 190px; }
   .question-updated { font-size: 14px; }
-  .question-pagination { align-items: flex-start; flex-direction: column; gap: 9px; padding: 13px 14px; }
-  .pagination-controls { width: 100%; justify-content: flex-end; }
-  .question-results-range { font-size: 14px; }
+  .question-pagination { grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 13px 14px; }
+  .pagination-controls { width: 100%; justify-content: space-between; }
+  .question-results-range { font-size: 12px; white-space: normal; }
 }
 @media (max-width: 639px) {
   .admin-topbar { height: 60px; padding-inline: 16px; }
@@ -793,13 +794,15 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
   .question-prompt-link { max-width: none; overflow: visible; font-size: 13px; text-overflow: unset; white-space: normal; }
   .question-category { max-width: 190px; }
   .question-updated { font-size: 14px; }
-  .question-pagination { align-items: flex-start; flex-direction: column; gap: 9px; padding: 13px 14px; }
-  .pagination-controls { width: 100%; justify-content: flex-end; }
-  .question-results-range { font-size: 14px; }
-  /* 手機只留第一頁、最後一頁和目前頁，避免分頁斷成兩行 */
+  .question-pagination { grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 13px 14px; }
+  .pagination-controls { width: 100%; justify-content: space-between; }
+  .question-results-range { font-size: 12px; white-space: normal; }
+  /* 手機縮小頁碼按鈕，前後頁控制固定在列首與列尾 */
+  .pagination-controls button { min-width: 36px; height: 40px; }
+  .pagination-controls button.pagination-arrow { min-width: 40px; }
   .pagination-controls { gap: 2px; }
   .pagination-ellipsis { min-width: 16px; }
-  .pagination-number.is-near { display: none; }
+  .pagination-number.is-near:not(.is-current) { display: none; }
   .question-empty-state { min-height: 240px; }
   .admin-placeholder-card { padding: 23px; }
 }

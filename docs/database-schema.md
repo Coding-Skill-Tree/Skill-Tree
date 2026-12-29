@@ -21,7 +21,7 @@
 | `008_question_multiple_choice.sql` | 多選答案、選項解析與測驗快照欄位 |
 | `009_question_answer_index_integrity.sql` | 舊完成資料 revision 回填、JSONB 答案索引值域／唯一性 constraints 和正式題庫查詢索引 |
 | `010_learning_history_and_idempotency.sql` | 測驗建立冪等鍵、技能名稱快照、學習歷史唯讀 view、XP Outbox worker lease |
-| `011_admin_roles.sql` | 管理員 `owner`／`editor` 角色及唯一啟用最高管理者限制 |
+| `011_admin_roles.sql` | 管理員 `owner`／`editor` 角色及唯一啟用 `owner` 限制 |
 | `012_email_reset_codes.sql` | 密碼重設碼失敗次數欄位，限制單一驗證碼最多 5 次錯誤輸入 |
 | `013_skill_map_curriculum.sql` | 正式技能目錄與 `skills.node_type` 課程分類 |
 | `014_skill_catalog_history.sql` | 不可覆寫的技能分類版本快照與目錄發布函式 |
@@ -39,7 +39,7 @@
 | `member_sessions` | session token 雜湊、會員及到期時間 | token 只保存雜湊；停權或登出撤銷 session |
 | `email_tokens` | 舊 Email 驗證／密碼重設碼用途、HMAC 雜湊、到期、失敗次數與使用時間 | 不保存原始驗證碼；重設碼 10 分鐘有效、一次性使用，錯誤 5 次後失效 |
 | `member_auth_identities` | Google provider subject 與會員關聯 | `POST /api/auth/google` 首次登入或綁定時寫入 |
-| `admin_accounts`, `admin_sessions` | 獨立後台帳號與 session | `owner` 為唯一最高管理者；`editor` 為組員角色；管理員身份不與會員 session 混用 |
+| `admin_accounts`, `admin_sessions` | 獨立後台帳號與 session | `owner` 是具完整管理權限的帳號；`admin` 與 `writer` 是受限組員角色；管理員身份不與會員 session 混用 |
 | `admin_audit_log` | 管理員動作、目標及 metadata | 會員停權／恢復及題目維護操作留存稽核紀錄 |
 | `auth_rate_limits` | scope、雜湊 subject、失敗數、冷卻與寄送節流 | 不以 Email 明文作 rate-limit key |
 | `skill_categories` | 技能分類名稱、排序、啟用狀態 | B 確認正式分類及排序 |

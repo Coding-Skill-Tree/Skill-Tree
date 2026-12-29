@@ -25,3 +25,10 @@ export function setAdminTeamDisabled(accountId, disabled) {
     body: JSON.stringify({ disabled }),
   });
 }
+
+export function setAdminTeamRole(accountId, role) {
+  return apiRequest(`/admin/team/${encodeURIComponent(accountId)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ role }),
+  });
+}

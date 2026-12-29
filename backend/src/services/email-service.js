@@ -76,6 +76,19 @@ Skill Tree 團隊`;
   await getTransporter().sendMail({ from: SMTP_FROM, to, subject, text });
 }
 
+export async function sendAdminInviteEmail({ to, inviteUrl, role }) {
+  const roleLabel = role === 'writer' ? '題庫作家' : '題庫與會員管理員';
+  const subject = 'Skill Tree 後台管理邀請';
+  const text = `你收到 Skill Tree 後台邀請，角色為「${roleLabel}」。\n\n請在 72 小時內開啟以下連結，設定你的後台帳號和密碼：\n${inviteUrl}\n\n如果你沒有預期收到這封信，請忽略即可。`;
+
+  const { SMTP_HOST, SMTP_FROM } = smtpValues();
+  if (!SMTP_HOST && process.env.NODE_ENV !== 'production') {
+    console.info('[DEV EMAIL]', JSON.stringify({ to, subject, text }));
+    return;
+  }
+  await getTransporter().sendMail({ from: SMTP_FROM, to, subject, text });
+}
+
 export async function sendPasswordResetCodeEmail({ to, code }) {
   const resetUrl = new URL(
     "/reset-password",

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { pool } from '../db/pool.js';
-import { requireAdmin } from '../middleware/require-admin.js';
+import { requireAdmin, requireQuestionWriter } from '../middleware/require-admin.js';
 import { HttpError, validationError } from '../lib/http-error.js';
 import { sendSuccess } from '../lib/api-response.js';
 
@@ -46,6 +46,7 @@ function parseListQuery(query) {
   const keyword = typeof query.keyword === 'string' ? query.keyword.trim() : '';
   const categoryId = typeof query.categoryId === 'string' ? query.categoryId.trim() : '';
   const statusValue = typeof query.status === 'string' ? query.status.trim() : '';
+  const sortOrderValue = typeof query.sortOrder === 'string' ? query.sortOrder.trim().toLowerCase() : 'desc';
   const rawPage = query.page === undefined ? '1' : String(query.page);
   const rawPageSize = query.pageSize === undefined ? String(DEFAULT_PAGE_SIZE) : String(query.pageSize);
 
@@ -53,13 +54,14 @@ function parseListQuery(query) {
   if (Array.from(keyword).length > 100) fields.keyword = '關鍵字最多 100 個字';
   if (query.categoryId !== undefined && (typeof query.categoryId !== 'string' || categoryId.length > 64)) fields.categoryId = '技能分類格式錯誤';
   if (query.status !== undefined && (typeof query.status !== 'string' || (statusValue && !STATUSES.has(statusValue)))) fields.status = '狀態格式錯誤';
+  if (query.sortOrder !== undefined && (typeof query.sortOrder !== 'string' || !['asc', 'desc'].includes(sortOrderValue))) fields.sortOrder = '排序方向格式錯誤';
   if (!/^\d+$/u.test(rawPage) || !Number.isSafeInteger(Number(rawPage)) || Number(rawPage) < 1) fields.page = '頁碼必須是正整數';
   if (!/^\d+$/u.test(rawPageSize) || !Number.isSafeInteger(Number(rawPageSize)) || Number(rawPageSize) < 1 || Number(rawPageSize) > MAX_PAGE_SIZE) {
     fields.pageSize = `每頁筆數須介於 1 到 ${MAX_PAGE_SIZE}`;
   }
   if (Object.keys(fields).length) throw validationError(fields);
 
-  return { keyword, categoryId, status: statusValue, page: Number(rawPage), pageSize: Number(rawPageSize) };
+  return { keyword, categoryId, status: statusValue, sortOrder: sortOrderValue, page: Number(rawPage), pageSize: Number(rawPageSize) };
 }
 
 function parseQuestionBody(body) {
@@ -238,7 +240,7 @@ adminQuestionsRouter.get('/options', async (_request, response, next) => {
 adminQuestionsRouter.get('/', async (request, response, next) => {
   const client = await pool.connect();
   try {
-    const { keyword, categoryId, status, page, pageSize } = parseListQuery(request.query);
+    const { keyword, categoryId, status, sortOrder, page, pageSize } = parseListQuery(request.query);
     const offset = (BigInt(page) - 1n) * BigInt(pageSize);
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
     const where = `q.deleted_at IS NULL
@@ -261,7 +263,7 @@ adminQuestionsRouter.get('/', async (request, response, next) => {
        FROM questions q JOIN skills s ON s.id = q.skill_id
        JOIN skill_categories c ON c.id = s.category_id
        WHERE ${where}
-       ORDER BY q.updated_at DESC, q.id DESC
+       ORDER BY q.id ${sortOrder.toUpperCase()}, q.updated_at DESC
        LIMIT $4 OFFSET $5`,
       [keyword, categoryId, status, pageSize, offset.toString()],
     );
@@ -293,7 +295,7 @@ adminQuestionsRouter.get('/:id', async (request, response, next) => {
   }
 });
 
-adminQuestionsRouter.post('/', async (request, response, next) => {
+adminQuestionsRouter.post('/', requireQuestionWriter, async (request, response, next) => {
   const question = parseQuestionBody(request.body);
   const client = await pool.connect();
   try {
@@ -321,7 +323,7 @@ adminQuestionsRouter.post('/', async (request, response, next) => {
   }
 });
 
-adminQuestionsRouter.put('/:id', async (request, response, next) => {
+adminQuestionsRouter.put('/:id', requireQuestionWriter, async (request, response, next) => {
   const questionId = parseQuestionId(request.params.id);
   const question = parseQuestionBody(request.body);
   const client = await pool.connect();
@@ -355,7 +357,7 @@ adminQuestionsRouter.put('/:id', async (request, response, next) => {
   }
 });
 
-adminQuestionsRouter.delete('/:id', async (request, response, next) => {
+adminQuestionsRouter.delete('/:id', requireQuestionWriter, async (request, response, next) => {
   const questionId = parseQuestionId(request.params.id);
   const client = await pool.connect();
   try {

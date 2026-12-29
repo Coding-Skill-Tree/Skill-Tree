@@ -83,12 +83,12 @@ XP worker 入帳時會依 `shared/levelConfig.js` 的門檻，在 ledger 交易�
 | POST   | `/api/admin/auth/login`  | 無                   | `{username,password}`；成功建立 `admin_sid`，回傳 `role`          |
 | GET    | `/api/admin/me`          | 管理員               | 讀取目前管理員與 `role`                                           |
 | POST   | `/api/admin/auth/logout` | `admin_sid` 可有可無 | 撤銷管理員 session，回 `204`                                      |
-| GET    | `/api/admin/team`        | `owner`              | 列出管理員帳號；不回傳密碼雜湊或會員資料                          |
-| PATCH  | `/api/admin/team/{id}`   | `owner`              | `{disabled}` 停用／恢復組員；更改管理員角色只允許在可信任主機執行 |
+| GET    | `/api/admin/team`        | `owner`              | 列出組員帳號；不回傳密碼雜湊或會員資料                            |
+| PATCH  | `/api/admin/team/{id}`   | `owner`              | `{role}` 設為 `admin`／`writer`，或用 `{disabled}` 停用／恢復組員  |
 
-管理員角色只有 `owner` 和 `editor`。唯一的 `owner` 是專案最高管理者；`editor` 組員可瀏覽會員和編輯題庫，但不能管理組員帳號。新管理員不提供公開註冊，需在可信任主機執行 `admin:create`。登入失敗使用一致訊息並套用帳號節流；管理員 session 與會員 session 分開保存與驗證。
+系統提供兩種組員角色。`admin` 可管理玩家會員、邀請作家，不能管理其他組員；`writer` 可檢視與編輯題庫，不能管理玩家會員或組員。內部 `owner` 帳號保有完整管理權限，介面顯示為「管理員」。新管理員不提供公開註冊，可由管理員邀請建立。登入失敗使用一致訊息並套用帳號節流；管理員 session 與會員 session 分開保存與驗證。
 
-登入成功與 `GET /api/admin/me` 都回傳 `{ "adminId": "1", "username": "site_admin", "role": "editor" }`。管理員 ID 也是十進位字串。
+登入成功與 `GET /api/admin/me` 都回傳 `{ "adminId": "1", "username": "site_admin", "role": "admin" }`。管理員 ID 也是十進位字串。
 
 ### A-09 會員列表（已實作並由共用管理後台整合）
 
@@ -178,6 +178,8 @@ B×C 在 [整合討論 #1](https://github.com/Coding-Skill-Tree/Skill-Tree/issue
 ## C：題庫與測驗資料界線
 
 管理員題庫 CRUD 位於 `/api/admin/questions`，需管理員 session。題目資料使用 `skillId`、`answerMode`（`single`／`multiple`）、`choices`、`choiceExplanations`、`correctChoices`、`explanation`、`difficulty`、`status`。正解索引從 0 開始且不重複；單選一個、多選至少兩個；選項數量為 2–10。
+
+題庫列表支援 `keyword`、`categoryId`、`status` 篩選，`sortOrder=asc|desc` 依題號排序，`page` 與 `pageSize` 控制分頁。`pageSize` 介於 1 到 100。
 
 管理員題庫端點會回傳正解，只能由管理員 session 呼叫。不得把管理端點改成公開端點，也不得讓瀏覽器在作答前取得正解。C 負責測驗開始、抽題、答案判定、計分與歷史；E 提供 backend-only `listPublishedQuestionsForSkill(database, skillId)`，只回傳已發布、啟用、未刪除、非展示題及其答案給可信任的伺服器程式。C 的 HTTP route 不得將正解欄位回傳給瀏覽器。
 

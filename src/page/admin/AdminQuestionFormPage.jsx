@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createAdminQuestion, getAdminQuestion, getAdminQuestionOptions, updateAdminQuestion } from "../../services/adminQuestions";
+import { clearAdminQuestionListCache } from "../../services/adminQuestionBankCache";
 import AdminIcon from "./AdminIcon";
 import AdminLayout from "./AdminLayout";
 
@@ -62,6 +63,7 @@ function QuestionFormLoading({ admin, onLogout }) {
 
 export default function AdminQuestionFormPage({ admin, onLogout }) {
   const path = window.location.pathname;
+  const questionListHref = `/admin/questions${window.location.search}`;
   const editId = path.match(/^\/admin\/questions\/([^/]+)\/edit$/)?.[1];
   const isEdit = Boolean(editId);
   const [values, setValues] = useState(defaultValues);
@@ -207,7 +209,8 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
       const savedQuestion = isEdit
         ? await updateAdminQuestion(decodeURIComponent(editId), payload)
         : await createAdminQuestion(payload);
-      window.location.assign(`/admin/questions/${encodeURIComponent(savedQuestion.id)}`);
+      clearAdminQuestionListCache();
+      window.location.assign(`/admin/questions/${encodeURIComponent(savedQuestion.id)}${window.location.search}`);
     } catch (requestError) {
       const fieldErrors = requestError.fields;
       if (fieldErrors) {
@@ -234,14 +237,14 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
 
   if (loading) return <QuestionFormLoading admin={admin} onLogout={onLogout}/>;
   if (loadError) {
-    return <AdminLayout activePage="questions" breadcrumb={isEdit ? "編輯題目" : "新增題目"} admin={admin} onLogout={onLogout}><main className="admin-content"><section className="admin-panel question-form-not-found"><span className="page-eyebrow">QUESTION EDITOR</span><h1>{loadNotFound ? "找不到這道題目" : "無法載入題目資料"}</h1><p>{loadError}</p><a className="admin-primary-button" href="/admin/questions">返回題庫列表</a></section></main></AdminLayout>;
+    return <AdminLayout activePage="questions" breadcrumb={isEdit ? "編輯題目" : "新增題目"} admin={admin} onLogout={onLogout}><main className="admin-content"><section className="admin-panel question-form-not-found"><span className="page-eyebrow">QUESTION EDITOR</span><h1>{loadNotFound ? "找不到這道題目" : "無法載入題目資料"}</h1><p>{loadError}</p><a className="admin-primary-button" href={questionListHref}>返回題庫列表</a></section></main></AdminLayout>;
   }
 
   return (
     <AdminLayout activePage="questions" breadcrumb={isEdit ? "編輯題目" : "新增題目"} admin={admin} onLogout={onLogout}>
       <main className="admin-content question-editor-content">
         <div className="question-editor-back-row">
-          <a className="question-editor-back" href="/admin/questions"><AdminIcon name="chevron-left" size={16}/>返回題庫列表</a>
+          <a className="question-editor-back" href={questionListHref}><AdminIcon name="chevron-left" size={16}/>返回題庫列表</a>
           {existingQuestion && <span className="question-id">#{existingQuestion.id}</span>}
         </div>
 

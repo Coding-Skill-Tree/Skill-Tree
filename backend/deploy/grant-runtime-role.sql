@@ -49,7 +49,7 @@ GRANT INSERT (user_id, token_hash, purpose, expires_at) ON TABLE email_tokens TO
 GRANT UPDATE (used_at, attempt_count) ON TABLE email_tokens TO skill_tree_runtime;
 GRANT SELECT (id, username, email_normalized, role, password_hash, disabled_at, created_at) ON TABLE admin_accounts TO skill_tree_runtime;
 GRANT INSERT (username, email_normalized, password_hash, role) ON TABLE admin_accounts TO skill_tree_runtime;
-GRANT UPDATE (disabled_at, updated_at) ON TABLE admin_accounts TO skill_tree_runtime;
+GRANT UPDATE (role, disabled_at, updated_at) ON TABLE admin_accounts TO skill_tree_runtime;
 GRANT SELECT (id, email_normalized, role, token_hash, created_by, accepted_admin_id, created_at, expires_at, accepted_at, revoked_at)
   ON TABLE admin_invites TO skill_tree_runtime;
 GRANT INSERT (email_normalized, role, token_hash, created_by, expires_at)
