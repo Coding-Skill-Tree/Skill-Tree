@@ -317,12 +317,14 @@ authRouter.post('/auth/forgot-password', async (request, response, next) => {
     }
 
     if (resetCode) {
-      void sendPasswordResetCodeEmail({ to: email, code: resetCode }).catch((error) => {
+      try {
+        await sendPasswordResetCodeEmail({ to: email, code: resetCode });
+      } catch (error) {
         console.error('Password reset code email delivery failed', {
           requestId: response.locals.requestId,
           message: error.message,
         });
-      });
+      }
     }
     sendSuccess(response, { accepted: true });
   } catch (error) {
