@@ -88,7 +88,7 @@ npm run dev:api
 npm run dev
 ```
 
-前端會透過 Vite 將 `/api` 轉送到 `http://127.0.0.1:3000`。瀏覽器使用 Vite 顯示的網址開啟 `/admin`；預設常見網址是 `http://localhost:5173/admin`。若連接埠被占用，Vite 會改用其他連接埠。使用非預設連接埠時，請確認 `backend/.env` 的 `APP_ORIGINS` 包含實際前端網址。
+前端會透過 Vite 將 `/api` 轉送到 `http://127.0.0.1:3000`。瀏覽器使用 Vite 顯示的網址開啟 `/admin-583104`；預設常見網址是 `http://localhost:5173/admin-583104`。若連接埠被占用，Vite 會改用其他連接埠。使用非預設連接埠時，請確認 `backend/.env` 的 `APP_ORIGINS` 包含實際前端網址。
 
 確認 API 和資料庫都在線：
 
@@ -96,7 +96,7 @@ npm run dev
 curl -i http://127.0.0.1:3000/api/health
 ```
 
-成功回應為 HTTP 200，內容包含 `"status":"ok"` 和 `"database":"connected"`。接著登入 `/admin`，使用剛才在本機建立的管理員帳號。
+成功回應為 HTTP 200，內容包含 `"status":"ok"` 和 `"database":"connected"`。接著登入 `/admin-583104`，使用剛才在本機建立的管理員帳號。
 
 ## 4. 驗收管理後台與共用服務
 
@@ -203,6 +203,6 @@ erDiagram
 ## 常見問題
 
 - `DATABASE_UNAVAILABLE`：確認 PostgreSQL 正在執行、`DATABASE_URL` 的主機／連接埠／資料庫／帳密正確，並重跑 `npm run db:migrate`。
-- `ADMIN_UNAUTHENTICATED`：先用本機管理員帳號登入 `/admin`；若尚未建立管理員帳號，執行 `npm run admin:create -- <你的帳號> owner`。
+- `ADMIN_UNAUTHENTICATED`：先用本機管理員帳號登入 `/admin-583104`；若尚未建立管理員帳號，執行 `npm run admin:create -- <你的帳號> owner`。
 - `ORIGIN_NOT_ALLOWED`：將瀏覽器實際使用的前端網址加入 `APP_ORIGINS`，再重啟 API。
 - Node 套件錯誤：根目錄和 `backend` 各有一份 lockfile，兩邊都要分別執行 `npm ci`。

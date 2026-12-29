@@ -22,7 +22,7 @@ function CategoryPanel({ categories, total }) {
     <section className="admin-panel category-panel" aria-labelledby="category-heading">
       <div className="panel-heading">
         <div><span className="panel-kicker">QUESTION LIBRARY</span><h2 id="category-heading">分類題目分布</h2></div>
-        <a className="panel-link" href="/admin/questions">查看題庫<AdminIcon name="chevron-right" size={15}/></a>
+        <a className="panel-link" href="/admin-583104/questions">查看題庫<AdminIcon name="chevron-right" size={15}/></a>
       </div>
       {categories.length === 0 ? <div className="admin-panel-empty">目前沒有啟用中的技能分類。</div> : (
         <div className="category-list">
@@ -50,7 +50,7 @@ function RecentQuestionsPanel({ questions }) {
     <section className="admin-panel recent-panel" aria-labelledby="recent-heading">
       <div className="panel-heading">
         <div><span className="panel-kicker">LATEST UPDATES</span><h2 id="recent-heading">最近新增題目</h2></div>
-        <a className="panel-link" href="/admin/questions">全部題目<AdminIcon name="chevron-right" size={15}/></a>
+        <a className="panel-link" href="/admin-583104/questions">全部題目<AdminIcon name="chevron-right" size={15}/></a>
       </div>
       {questions.length === 0 ? <div className="admin-panel-empty">目前還沒有題目，新增後會顯示在這裡。</div> : (
         <ul className="recent-list">
