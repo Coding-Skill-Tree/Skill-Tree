@@ -13,7 +13,7 @@ function makeMembersHref(keyword, page = 1) {
   if (keyword) query.set("keyword", keyword);
   if (page > 1) query.set("page", String(page));
   const suffix = query.toString();
-  return `/admin/members${suffix ? `?${suffix}` : ""}`;
+  return `/admin-583104/members${suffix ? `?${suffix}` : ""}`;
 }
 
 function MemberStatus({ suspended }) {
@@ -79,7 +79,7 @@ export default function AdminMembersPage({ admin, onLogout }) {
           <div className="admin-inline-error" role="alert">
             <span>{list.error?.status === 401 ? "管理員登入已逾時，請重新登入。" : list.error?.message || "目前無法載入會員列表。"}</span>
             {list.error?.status === 401
-              ? <a className="admin-secondary-button" href="/admin/login">重新登入</a>
+              ? <a className="admin-secondary-button" href="/admin-583104/login">重新登入</a>
               : <button className="admin-secondary-button" type="button" onClick={retryList}>重試</button>}
           </div>
         )}
@@ -117,7 +117,7 @@ export default function AdminMembersPage({ admin, onLogout }) {
                     if (keyword) query.set("keyword", keyword);
                     if (pageValue > 1) query.set("page", String(pageValue));
                     const from = query.toString();
-                    const href = `/admin/members/${encodeURIComponent(member.userId)}${from ? `?from=${encodeURIComponent(`?${from}`)}` : ""}`;
+                    const href = `/admin-583104/members/${encodeURIComponent(member.userId)}${from ? `?from=${encodeURIComponent(`?${from}`)}` : ""}`;
                     return (
                       <tr key={member.userId}>
                         <td data-label="會員"><a className="member-name-link" href={href}><span className="member-initial" aria-hidden="true">{(member.username || "? ").slice(0, 1)}</span><span><strong>{member.username || "（尚未設定暱稱）"}</strong><small>ID {member.userId}</small></span></a></td>

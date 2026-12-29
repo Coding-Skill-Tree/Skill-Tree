@@ -63,8 +63,8 @@ function QuestionFormLoading({ admin, onLogout }) {
 
 export default function AdminQuestionFormPage({ admin, onLogout }) {
   const path = window.location.pathname;
-  const questionListHref = `/admin/questions${window.location.search}`;
-  const editId = path.match(/^\/admin\/questions\/([^/]+)\/edit$/)?.[1];
+  const questionListHref = `/admin-583104/questions${window.location.search}`;
+  const editId = path.match(/^\/admin-583104\/questions\/([^/]+)\/edit$/)?.[1];
   const isEdit = Boolean(editId);
   const [values, setValues] = useState(defaultValues);
   const [categories, setCategories] = useState([]);
@@ -210,7 +210,7 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
         ? await updateAdminQuestion(decodeURIComponent(editId), payload)
         : await createAdminQuestion(payload);
       clearAdminQuestionListCache();
-      window.location.assign(`/admin/questions/${encodeURIComponent(savedQuestion.id)}${window.location.search}`);
+      window.location.assign(`/admin-583104/questions/${encodeURIComponent(savedQuestion.id)}${window.location.search}`);
     } catch (requestError) {
       const fieldErrors = requestError.fields;
       if (fieldErrors) {
@@ -321,7 +321,7 @@ export default function AdminQuestionFormPage({ admin, onLogout }) {
               <label className="question-form-field" htmlFor="question-explanation"><span className="question-form-label">解析內容 <b>*</b></span><textarea id="question-explanation" className={fieldClass(Boolean(errors.explanation))} rows={4} maxLength={1200} placeholder="說明整題的核心觀念或解題步驟。" value={values.explanation} onChange={(event) => update("explanation", event.target.value)} aria-invalid={Boolean(errors.explanation)} aria-describedby={errors.explanation ? "question-explanation-error" : "question-explanation-hint"}/><span className="question-field-meta">{errors.explanation ? <span className="question-field-error" id="question-explanation-error" role="alert">{errors.explanation}</span> : <span id="question-explanation-hint">儲存時需填寫整題解析。</span>}<span>{values.explanation.length}/1200</span></span></label>
             </section>
 
-            <div className="question-form-actions"><a className="admin-secondary-button question-cancel-button" href="/admin/questions">取消</a><button className="admin-primary-button" type="submit" disabled={saving}><AdminIcon name="check" size={17}/>{saving ? "儲存中…" : "儲存題目"}</button></div>
+            <div className="question-form-actions"><a className="admin-secondary-button question-cancel-button" href="/admin-583104/questions">取消</a><button className="admin-primary-button" type="submit" disabled={saving}><AdminIcon name="check" size={17}/>{saving ? "儲存中…" : "儲存題目"}</button></div>
             {saveMessage && <p className="question-save-message" role="alert">{saveMessage}</p>}
           </div>
 

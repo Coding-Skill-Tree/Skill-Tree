@@ -44,7 +44,7 @@ export default function AdminMemberDetailPage({ admin, onLogout }) {
   const userId = readMemberIdFromPath();
   const query = new URLSearchParams(window.location.search);
   const from = query.get("from") || "";
-  const backHref = from.startsWith("?") ? `/admin/members${from}` : "/admin/members";
+  const backHref = from.startsWith("?") ? `/admin-583104/members${from}` : "/admin-583104/members";
   const [state, setState] = useState({ status: "loading", member: null, error: null });
   const [reloadKey, setReloadKey] = useState(0);
   const [action, setAction] = useState(null);
@@ -110,10 +110,10 @@ export default function AdminMemberDetailPage({ admin, onLogout }) {
       <main className="admin-content member-detail-content">
         <a className="question-editor-back member-detail-back" href={backHref}><AdminIcon name="chevron-left" size={16}/>回到會員列表</a>
 
-        {notice && <div className={`member-notice is-${notice.type}`} role={notice.type === "error" ? "alert" : "status"}><span>{notice.text}</span>{notice.text.includes("重新登入") && <a href="/admin/login">重新登入</a>}</div>}
+        {notice && <div className={`member-notice is-${notice.type}`} role={notice.type === "error" ? "alert" : "status"}><span>{notice.text}</span>{notice.text.includes("重新登入") && <a href="/admin-583104/login">重新登入</a>}</div>}
 
         {state.status === "loading" && <section className="admin-panel member-detail-state" role="status"><span className="member-state-indicator"/>正在載入會員資料…</section>}
-        {state.status === "error" && <section className="admin-panel member-detail-state"><span className="page-eyebrow">MEMBER PROFILE</span><h1>無法載入會員資料</h1><p>{state.error?.status === 401 ? "管理員登入已逾時，請重新登入。" : state.error?.message || "請檢查後端連線後重試。"}</p><button className="admin-secondary-button" type="button" onClick={retryLoad}>重試</button>{state.error?.status === 401 && <a className="admin-secondary-button" href="/admin/login">重新登入</a>}</section>}
+        {state.status === "error" && <section className="admin-panel member-detail-state"><span className="page-eyebrow">MEMBER PROFILE</span><h1>無法載入會員資料</h1><p>{state.error?.status === 401 ? "管理員登入已逾時，請重新登入。" : state.error?.message || "請檢查後端連線後重試。"}</p><button className="admin-secondary-button" type="button" onClick={retryLoad}>重試</button>{state.error?.status === 401 && <a className="admin-secondary-button" href="/admin-583104/login">重新登入</a>}</section>}
         {state.status === "not-found" && <section className="admin-panel member-detail-state"><span className="page-eyebrow">MEMBER PROFILE</span><h1>找不到這位會員</h1><p>會員可能已不存在，或網址中的會員編號有誤。</p><a className="admin-primary-button" href={backHref}>返回會員列表</a></section>}
 
         {state.status === "ready" && member && <>

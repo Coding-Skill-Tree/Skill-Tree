@@ -41,14 +41,14 @@ export default function AdminInviteAcceptPage() {
   return (
     <main className="admin-auth-page">
       <section className="admin-auth-card">
-        <a className="admin-brand" href="/admin" aria-label="Skill Tree 管理後台">
+        <a className="admin-brand" href="/admin-583104" aria-label="Skill Tree 管理後台">
           <span className="admin-brand-mark" aria-hidden="true"><span /><span /><span /></span>
           <span className="admin-brand-copy">Skill Tree<small>ADMIN CONSOLE</small></span>
         </a>
         <span className="page-eyebrow">TEAM INVITATION</span>
         {state === "loading" && <><h1>正在確認邀請</h1><p role="status">請稍候…</p></>}
-        {state === "error" && <><h1>邀請無法使用</h1><p>{error}</p><a className="admin-primary-button" href="/admin">前往管理員登入</a></>}
-        {state === "accepted" && <><h1>後台帳號已建立</h1><p>登入帳號為 <strong>{username}</strong>，角色是管理員。請使用剛設定的帳號和密碼登入。</p><a className="admin-primary-button" href="/admin">登入管理後台</a></>}
+        {state === "error" && <><h1>邀請無法使用</h1><p>{error}</p><a className="admin-primary-button" href="/admin-583104">前往管理員登入</a></>}
+        {state === "accepted" && <><h1>後台帳號已建立</h1><p>登入帳號為 <strong>{username}</strong>，角色是管理員。請使用剛設定的帳號和密碼登入。</p><a className="admin-primary-button" href="/admin-583104">登入管理後台</a></>}
         {state === "ready" && <>
           <h1>接受後台邀請</h1>
           <p>邀請寄至 <strong>{invite.email}</strong><br />角色：管理員</p>

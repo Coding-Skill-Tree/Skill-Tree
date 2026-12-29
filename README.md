@@ -1,6 +1,6 @@
 # Skill Tree
 
-Skill Tree 是遊戲化的前端工程學習工作區。前端以 React、JavaScript、Vite 開發；共用視覺 tokens 放在 `src/style/variables.css`。主線學習儀表板位於 `/`，E 管理後台位於 `/admin`。
+Skill Tree 是遊戲化的前端工程學習工作區。前端以 React、JavaScript、Vite 開發；共用視覺 tokens 放在 `src/style/variables.css`。主線學習儀表板位於 `/`，E 管理後台位於 `/admin-583104`。
 
 ## Commit 訊息格式
 
