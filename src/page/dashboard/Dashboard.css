@@ -1,10 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=DotGothic16&display=swap");
-
 /* Dashboard shell and card styles. */
 .dashboard {
-  --dashboard-pixel-font: "Silkscreen", "Noto Sans TC", system-ui, sans-serif;
-  --dashboard-pixel-font-v2: "DotGothic16";
+  --dashboard-pixel-font: var(--font-pixel);
+  --dashboard-pixel-font-v2: var(--font-pixel);
   --dashboard-lime: #b3e77c;
   --dashboard-mint: #6ee7b7;
   --dashboard-gold: #facc15;
