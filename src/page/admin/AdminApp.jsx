@@ -9,6 +9,7 @@ import AdminQuestionDetailPage from "./AdminQuestionDetailPage";
 import AdminQuestionFormPage from "./AdminQuestionFormPage";
 import AdminPlaceholderPage from "./AdminPlaceholderPage";
 import AdminTeamPage from "./AdminTeamPage";
+import AdminInviteAcceptPage from "./AdminInviteAcceptPage";
 import "./Admin.css";
 
 function AdminLoading() {
@@ -35,6 +36,7 @@ export default function AdminApp() {
   const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
+    if (path === "/admin/invite") return undefined;
     let active = true;
     getCurrentAdmin()
       .then((currentAdmin) => {
@@ -52,7 +54,7 @@ export default function AdminApp() {
         }
       });
     return () => { active = false; };
-  }, [retryKey]);
+  }, [path, retryKey]);
 
   async function handleLogout() {
     try {
@@ -69,6 +71,7 @@ export default function AdminApp() {
     setSessionState("authenticated");
   }
 
+  if (path === "/admin/invite") return <AdminInviteAcceptPage />;
   if (sessionState === "loading") return <AdminLoading />;
   if (sessionState === "unavailable") {
     return <AdminConnectionError onRetry={() => { setSessionState("loading"); setRetryKey((key) => key + 1); }} />;

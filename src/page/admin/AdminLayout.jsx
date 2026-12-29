@@ -18,7 +18,7 @@ export default function AdminLayout({ children, activePage, breadcrumb, question
           {admin?.role === "owner" && <a className={`admin-nav-link${activePage === "team" ? " is-active" : ""}`} href="/admin/team" aria-current={activePage === "team" ? "page" : undefined}><AdminIcon name="users"/>組員權限</a>}
         </nav>
         <div className="admin-sidebar-bottom">
-          <div className="admin-sidebar-user"><span className="admin-avatar">{admin?.username?.slice(0, 1)?.toUpperCase() || "A"}</span><span><strong>{admin?.username || "管理員"}</strong><small>{admin?.role === "owner" ? "專案最高管理者" : "組員編輯權限"}</small></span></div>
+          <div className="admin-sidebar-user"><span className="admin-avatar">{admin?.username?.slice(0, 1)?.toUpperCase() || "A"}</span><span><strong>{admin?.username || "管理員"}</strong><small>{admin?.role === "owner" ? "專案最高管理者" : "管理員"}</small></span></div>
         </div>
       </aside>
 
@@ -26,7 +26,7 @@ export default function AdminLayout({ children, activePage, breadcrumb, question
         <header className="admin-topbar">
           <Brand compact/>
           <div className="admin-breadcrumb"><span>管理後台</span><AdminIcon name="chevron-right" size={14}/><strong>{breadcrumb}</strong></div>
-          <div className="admin-topbar-right"><div className="topbar-account"><span className="admin-avatar admin-avatar-small">{admin?.username?.slice(0, 1)?.toUpperCase() || "A"}</span><span><strong>{admin?.username || "管理員"}</strong><small>{admin?.role === "owner" ? "Owner" : "Editor"}</small></span></div><button className="admin-logout-button" type="button" onClick={onLogout}>登出</button></div>
+          <div className="admin-topbar-right"><div className="topbar-account"><span className="admin-avatar admin-avatar-small">{admin?.username?.slice(0, 1)?.toUpperCase() || "A"}</span><span><strong>{admin?.username || "管理員"}</strong><small>{admin?.role === "owner" ? "Owner" : "Admin"}</small></span></div><button className="admin-logout-button" type="button" onClick={onLogout}>登出</button></div>
         </header>
         {children}
       </div>

@@ -1,4 +1,19 @@
 .team-panel { overflow: hidden; }
+.team-invite-panel { margin-bottom: 18px; padding: 20px; }
+.team-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 18px; }
+.team-invite-panel .team-section-heading { padding: 0 0 16px; }
+.team-section-heading h2 { margin: 5px 0 0; color: var(--color-text); font-size: 17px; }
+.team-invite-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 1fr) auto; align-items: end; gap: 14px; }
+.team-invite-form .admin-primary-button { min-height: 44px; white-space: nowrap; }
+.team-fixed-role { display: flex; min-height: 44px; align-items: center; padding: 0 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); font-size: 13px; }
+.team-invite-link { margin-top: 16px; padding: 14px; border: 1px solid rgb(198 243 106 / 22%); border-radius: 9px; background: rgb(198 243 106 / 5%); }
+.team-invite-link-row { display: flex; gap: 8px; }
+.team-invite-link-row input { min-width: 0; }
+.team-invite-link-row .admin-secondary-button { flex: 0 0 auto; min-height: 44px; }
+.team-invite-link small { display: block; margin-top: 7px; color: var(--color-text-subtle); font-size: 12px; }
+.team-role-help { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-top: 16px; color: var(--color-text-subtle); font-size: 12px; line-height: 1.6; }
+.team-role-help strong { color: var(--color-text); }
+.team-pending-panel { margin-top: 18px; overflow: hidden; }
 .team-table-wrap { overflow-x: auto; }
 .team-table { width: 100%; border-collapse: collapse; text-align: left; }
 .team-table th,
@@ -20,6 +35,9 @@
 .team-role-indicator { cursor: default; }
 
 @media (max-width: 760px) {
+  .team-invite-form { grid-template-columns: 1fr; }
+  .team-invite-link-row { align-items: stretch; flex-direction: column; }
+  .team-invite-form .admin-primary-button { justify-content: center; }
   .team-table th,
   .team-table td { padding: 13px 11px; }
   .team-role-indicator { display: none; }

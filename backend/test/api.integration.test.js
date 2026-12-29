@@ -24,6 +24,8 @@ const fixtures = {
   memberEmails: [],
   adminId: null,
   ownerId: null,
+  inviteAdminIds: [],
+  adminInviteIds: [],
   categoryId: `it-${tag}`,
   skillId: `it-${tag}`,
   extraSkillIds: [],
@@ -414,6 +416,8 @@ after(async () => {
       await pool.query('DELETE FROM questions WHERE skill_id = ANY($1::text[])', [fixtures.extraSkillIds]);
     }
     await pool.query('DELETE FROM users WHERE id = ANY($1::bigint[])', [fixtures.userIds]);
+    if (fixtures.inviteAdminIds.length) await pool.query('DELETE FROM admin_accounts WHERE id = ANY($1::bigint[])', [fixtures.inviteAdminIds]);
+    if (fixtures.adminInviteIds.length) await pool.query('DELETE FROM admin_invites WHERE id = ANY($1::bigint[])', [fixtures.adminInviteIds]);
     if (fixtures.adminId) await pool.query('DELETE FROM admin_accounts WHERE id = $1', [fixtures.adminId]);
     if (fixtures.ownerId) await pool.query('DELETE FROM admin_accounts WHERE id = $1', [fixtures.ownerId]);
     if (fixtures.extraSkillIds.length) {
@@ -1587,8 +1591,54 @@ test('Skill Tree API integration contract', async (t) => {
     const team = await api('/api/admin/team', { cookie: ownerCookie });
     assert.equal(team.status, 200);
     const teamData = (await team.json()).data;
-    assert.ok(teamData.some((account) => account.id === fixtures.adminId && account.role === 'editor'));
+    assert.ok(teamData.some((account) => account.id === fixtures.adminId && account.role === 'admin'));
     assert.equal(JSON.stringify(teamData).includes('passwordHash'), false);
+
+    const inviteEmail = `invite-${tag}@example.test`;
+    const createdInvite = await api('/api/admin/team/invites', {
+      method: 'POST', cookie: ownerCookie, origin: appOrigin,
+      body: { email: inviteEmail, role: 'admin' },
+    });
+    assert.equal(createdInvite.status, 201);
+    const inviteData = (await createdInvite.json()).data;
+    assert.equal(inviteData.email, inviteEmail);
+    assert.equal(inviteData.role, 'admin');
+    assert.equal(typeof inviteData.emailSent, 'boolean');
+    fixtures.adminInviteIds.push(inviteData.id);
+
+    const pendingInvites = await api('/api/admin/team/invites', { cookie: ownerCookie });
+    assert.equal(pendingInvites.status, 200);
+    assert.ok((await pendingInvites.json()).data.some((invite) => invite.id === inviteData.id));
+
+    const inviteToken = new URL(inviteData.inviteUrl).searchParams.get('token');
+    assert.match(inviteToken, /^[a-f0-9]{64}$/u);
+    const inviteDetails = await api(`/api/admin/team/invites/accept?token=${encodeURIComponent(inviteToken)}`);
+    assert.equal(inviteDetails.status, 200);
+    assert.equal((await inviteDetails.json()).data.email, inviteEmail);
+    const acceptedInvite = await api('/api/admin/team/invites/accept', {
+      method: 'POST', origin: appOrigin,
+      body: { token: inviteToken, username: `invited_${tag}`, password: 'SkillTree2026' },
+    });
+    assert.equal(acceptedInvite.status, 201);
+    const acceptedAdmin = (await acceptedInvite.json()).data;
+    assert.equal(acceptedAdmin.role, 'admin');
+    fixtures.inviteAdminIds.push(acceptedAdmin.adminId);
+    assert.equal((await api(`/api/admin/team/invites/accept?token=${encodeURIComponent(inviteToken)}`)).status, 410);
+
+    const revokeEmail = `revoke-${tag}@example.test`;
+    const revocable = await api('/api/admin/team/invites', {
+      method: 'POST', cookie: ownerCookie, origin: appOrigin,
+      body: { email: revokeEmail, role: 'admin' },
+    });
+    assert.equal(revocable.status, 201);
+    const revokeData = (await revocable.json()).data;
+    fixtures.adminInviteIds.push(revokeData.id);
+    const revoked = await api(`/api/admin/team/invites/${revokeData.id}/revoke`, {
+      method: 'POST', cookie: ownerCookie, origin: appOrigin,
+    });
+    assert.equal(revoked.status, 200);
+    const revokeToken = new URL(revokeData.inviteUrl).searchParams.get('token');
+    assert.equal((await api(`/api/admin/team/invites/accept?token=${encodeURIComponent(revokeToken)}`)).status, 410);
 
     const roleChange = await api(`/api/admin/team/${fixtures.adminId}`, {
       method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { role: 'owner' },
