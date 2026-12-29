@@ -16,6 +16,8 @@ import skillAdventurer from "../../../../assets/技能探索家.png";
 import Notfound from "../../../../assets/404.png";
 import "./AchievementList.css";
 
+const ACHIEVEMENT_REFRESH_INTERVAL_MS = 3_000;
+
 const ACHIEVEMENT_ICONS = Object.freeze({
   "first-steps": firstSteps,
   "steady-growth": steadyGrowth,
@@ -67,29 +69,52 @@ const AchievementList = ({ onUnauthorized }) => {
 
   useEffect(() => {
     let isMounted = true;
+    let refreshTimer;
 
-    async function loadAchievements() {
-      setIsLoading(true);
-      setErrorMessage("");
-      setAchievements(null);
+    function scheduleRefresh() {
+      refreshTimer = setTimeout(() => {
+        if (document.visibilityState === "hidden") {
+          scheduleRefresh();
+          return;
+        }
+        void loadAchievements({ background: true });
+      }, ACHIEVEMENT_REFRESH_INTERVAL_MS);
+    }
+
+    async function loadAchievements({ background = false } = {}) {
+      if (!background) {
+        setIsLoading(true);
+        setErrorMessage("");
+        setAchievements(null);
+      }
       try {
         const response = await getMemberAchievements();
-        if (isMounted) setAchievements(normalizeAchievements(response));
+        const items = normalizeAchievements(response);
+        if (!isMounted) return;
+        setAchievements(items);
+        if (response.hasPendingXp && items.some((item) => item.status === "locked")) {
+          scheduleRefresh();
+        }
       } catch (error) {
         if (!isMounted) return;
         if (error instanceof ApiRequestError && error.status === 401) {
           onUnauthorized();
           return;
         }
+        if (background) {
+          scheduleRefresh();
+          return;
+        }
         setErrorMessage("成就資料暫時無法載入，請稍後重試。");
       } finally {
-        if (isMounted) setIsLoading(false);
+        if (isMounted && !background) setIsLoading(false);
       }
     }
 
-    loadAchievements();
+    void loadAchievements();
     return () => {
       isMounted = false;
+      if (refreshTimer !== undefined) clearTimeout(refreshTimer);
     };
   }, [reloadCount, onUnauthorized]);
 

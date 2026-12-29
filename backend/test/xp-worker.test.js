@@ -34,7 +34,7 @@ function fakePool(handler) {
     },
     release() { calls.push({ sql: 'RELEASE' }); },
   };
-  return { calls, async connect() { return client; } };
+  return { calls, query: client.query, async connect() { return client; } };
 }
 
 test('award schedule maps the formal catalog node types to the approved XP values', () => {
@@ -45,7 +45,7 @@ test('award schedule maps the formal catalog node types to the approved XP value
   });
 });
 
-test('claim uses one transaction, recovers exhausted leases, and applies adopted worker settings', async () => {
+test('Worker claim uses one SQL statement with optional exhausted-lease recovery', async () => {
   const pool = fakePool((sql) => sql.includes('FOR UPDATE SKIP LOCKED')
     ? { rows: [{ ...event }], rowCount: 1 }
     : { rows: [], rowCount: 0 });
@@ -53,11 +53,13 @@ test('claim uses one transaction, recovers exhausted leases, and applies adopted
 
   assert.equal(claimed.length, 1);
   assert.equal(claimed[0].leaseToken, event.leaseToken);
-  assert.equal(pool.calls[0].sql, 'BEGIN');
-  assert.match(pool.calls[1].sql, /attempts >= \$1/u);
-  assert.match(pool.calls[2].sql, /FOR UPDATE SKIP LOCKED/u);
-  assert.deepEqual(pool.calls[2].values, [5, 1, 60]);
-  assert.equal(pool.calls.at(-2).sql, 'COMMIT');
+  assert.equal(pool.calls.length, 1);
+  assert.match(pool.calls[0].sql, /attempts >= \$1/u);
+  assert.match(pool.calls[0].sql, /FOR UPDATE SKIP LOCKED/u);
+  assert.deepEqual(pool.calls[0].values, [5, 1, 60, null, true]);
+  await claimXpOutboxEvents(pool, null, false);
+  assert.equal(pool.calls.length, 2);
+  assert.deepEqual(pool.calls[1].values, [5, 1, 60, null, false]);
   assert.deepEqual(XP_WORKER_CONFIG, {
     maxAttempts: 5,
     leaseSeconds: 60,
@@ -183,6 +185,7 @@ test('an invalid event is isolated to its own batch result and reported under it
     },
     async query(sql, values) {
       calls.push({ sql, values });
+      if (sql.includes('FOR UPDATE SKIP LOCKED')) return { rows: [{ ...event, eventType: 'unsupported.type' }] };
       return { rowCount: 1 };
     },
   };

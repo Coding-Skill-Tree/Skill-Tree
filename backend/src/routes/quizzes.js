@@ -12,6 +12,7 @@ import {
 } from "../services/progress-service.js";
 import { getQuizAvailability } from "../services/question-bank.js";
 import { enqueueSkillFirstPassXpEvent } from "../services/xp-outbox.js";
+import { runXpOutboxBatch } from "../services/xp-worker.js";
 import { getQuizAttemptXpStatus } from "../services/xp-service.js";
 
 export const quizzesRouter = Router();
@@ -772,6 +773,7 @@ quizzesRouter.post(
         throw new HttpError(500, "INTERNAL_ERROR", "測驗成績更新失敗");
       }
       let newlyUnlockedSkills = [];
+      let xpEventId;
       if (passed) {
         const completion = await recordSkillCompletion(client, {
           userId,
@@ -783,16 +785,30 @@ quizzesRouter.post(
             userId,
             skillId: completedAttempt.skillId,
           });
-          await enqueueSkillFirstPassXpEvent(client, {
+          const event = await enqueueSkillFirstPassXpEvent(client, {
             userId,
             skillId: completedAttempt.skillId,
             attemptId: completedAttempt.attemptId,
           });
+          xpEventId = event.eventId;
         }
       }
 
       await client.query("COMMIT");
       transactionStarted = false;
+      client.release();
+      client = undefined;
+
+      if (xpEventId) {
+        try {
+          const [result] = await runXpOutboxBatch(pool, xpEventId);
+          if (result?.status === "failure_report_error") {
+            console.error("Immediate quiz XP failure could not be recorded:", result.errorCode);
+          }
+        } catch (error) {
+          console.error("Immediate quiz XP claim failed:", error?.code ?? "UNKNOWN");
+        }
+      }
 
       return sendSuccess(response, {
         attemptId: completedAttempt.attemptId,
