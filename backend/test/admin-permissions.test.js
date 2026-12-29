@@ -12,7 +12,7 @@ function runMiddleware(middleware, role) {
   return { error, continued };
 }
 
-test('admin permission roles separate member management from question editing', () => {
+test('admin can manage members and questions while writer can only edit questions', () => {
   assert.equal(runMiddleware(requireOwner, 'owner').continued, true);
   assert.equal(runMiddleware(requireOwner, 'admin').error.status, 403);
 
@@ -21,6 +21,6 @@ test('admin permission roles separate member management from question editing', 
   assert.equal(runMiddleware(requireMemberManager, 'writer').error.status, 403);
 
   assert.equal(runMiddleware(requireQuestionWriter, 'owner').continued, true);
+  assert.equal(runMiddleware(requireQuestionWriter, 'admin').continued, true);
   assert.equal(runMiddleware(requireQuestionWriter, 'writer').continued, true);
-  assert.equal(runMiddleware(requireQuestionWriter, 'admin').error.status, 403);
 });

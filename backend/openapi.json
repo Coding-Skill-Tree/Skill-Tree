@@ -2904,7 +2904,7 @@
               "admin",
               "writer"
             ],
-            "description": "owner 是完整管理權限帳號；admin 管理會員並邀請 writer；writer 編輯題庫。"
+            "description": "owner 是完整管理權限帳號；admin 可編輯題庫、管理會員並邀請 writer；writer 僅可編輯題庫。"
           }
         }
       },

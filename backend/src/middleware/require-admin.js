@@ -36,6 +36,6 @@ export function requireMemberManager(request, _response, next) {
 }
 
 export function requireQuestionWriter(request, _response, next) {
-  if (request.admin?.role === 'owner' || request.admin?.role === 'writer') return next();
+  if (request.admin?.role === 'owner' || request.admin?.role === 'admin' || request.admin?.role === 'writer') return next();
   return next(new HttpError(403, 'ADMIN_QUESTION_WRITER_REQUIRED', '此操作需要題庫編輯權限'));
 }

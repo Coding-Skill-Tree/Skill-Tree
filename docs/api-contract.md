@@ -86,7 +86,7 @@ XP worker 入帳時會依 `shared/levelConfig.js` 的門檻，在 ledger 交易�
 | GET    | `/api/admin/team`        | `owner`              | 列出組員帳號；不回傳密碼雜湊或會員資料                            |
 | PATCH  | `/api/admin/team/{id}`   | `owner`              | `{role}` 設為 `admin`／`writer`，或用 `{disabled}` 停用／恢復組員  |
 
-系統提供兩種組員角色。`admin` 可管理玩家會員、邀請作家，不能管理其他組員；`writer` 可檢視與編輯題庫，不能管理玩家會員或組員。內部 `owner` 帳號保有完整管理權限，介面顯示為「管理員」。新管理員不提供公開註冊，可由管理員邀請建立。登入失敗使用一致訊息並套用帳號節流；管理員 session 與會員 session 分開保存與驗證。
+系統提供兩種組員角色。`admin` 可檢視與編輯題庫、管理玩家會員及邀請作家，不能管理其他組員；`writer` 僅可檢視與編輯題庫，不能管理玩家會員或組員。內部 `owner` 帳號保有完整管理權限，介面顯示為「管理員」。新管理員不提供公開註冊，可由管理員邀請建立。登入失敗使用一致訊息並套用帳號節流；管理員 session 與會員 session 分開保存與驗證。
 
 登入成功與 `GET /api/admin/me` 都回傳 `{ "adminId": "1", "username": "site_admin", "role": "admin" }`。管理員 ID 也是十進位字串。
 
