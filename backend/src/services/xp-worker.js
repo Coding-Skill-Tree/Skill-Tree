@@ -41,23 +41,20 @@ async function inTransaction(pool, operation, beginStatement = 'BEGIN', immediat
   }
 }
 
-// 每次只領一筆，避免逐筆處理時批次尾端事件尚未開始就耗盡 60 秒 Lease。
-// 同一交易先將達上限的過期 Lease 收斂為 terminal failed，再用 SKIP LOCKED 領取可重試事件。
-export async function claimXpOutboxEvents(pool, eventId = null) {
-  return inTransaction(pool, async (client) => {
-    await client.query(
-      `UPDATE xp_outbox
-       SET status = 'failed', terminal_at = now(), last_failed_at = now(),
-           last_error_code = 'MAX_ATTEMPTS_LEASE_EXPIRED',
-           last_error = 'Lease expired on the final allowed attempt',
-           lease_token = NULL, lease_expires_at = NULL
-       WHERE status = 'processing' AND attempts >= $1
-         AND ($2::uuid IS NULL OR event_id = $2)
-         AND (lease_expires_at IS NULL OR lease_expires_at <= now())`,
-      [XP_WORKER_CONFIG.maxAttempts, eventId],
-    );
-    const result = await client.query(
-      `WITH candidates AS (
+// Claim and exhausted-lease recovery share one statement and update disjoint rows.
+export async function claimXpOutboxEvents(pool, eventId = null, recoverExpired = true) {
+  async function claim(database) {
+    const result = await database.query(
+      `WITH expired AS (
+         UPDATE xp_outbox
+         SET status = 'failed', terminal_at = now(), last_failed_at = now(),
+             last_error_code = 'MAX_ATTEMPTS_LEASE_EXPIRED',
+             last_error = 'Lease expired on the final allowed attempt',
+             lease_token = NULL, lease_expires_at = NULL
+         WHERE $5::boolean AND status = 'processing' AND attempts >= $1
+           AND ($4::uuid IS NULL OR event_id = $4)
+           AND (lease_expires_at IS NULL OR lease_expires_at <= now())
+       ), candidates AS (
          SELECT event_id
          FROM xp_outbox
          WHERE (
@@ -87,10 +84,13 @@ export async function claimXpOutboxEvents(pool, eventId = null) {
                  event.attempts,
                  event.lease_token::text AS "leaseToken",
                  event.lease_expires_at AS "leaseExpiresAt"`,
-      [XP_WORKER_CONFIG.maxAttempts, XP_WORKER_CONFIG.batchLimit, XP_WORKER_CONFIG.leaseSeconds, eventId],
+      [XP_WORKER_CONFIG.maxAttempts, XP_WORKER_CONFIG.batchLimit, XP_WORKER_CONFIG.leaseSeconds, eventId, recoverExpired],
     );
     return result.rows;
-  }, 'BEGIN', eventId !== null);
+  }
+
+  if (eventId !== null) return inTransaction(pool, claim, 'BEGIN', true);
+  return claim(pool);
 }
 
 function validateEnvelope(event) {
@@ -273,8 +273,8 @@ export async function failXpOutboxEvent(pool, event, error) {
 }
 
 // 單筆失敗會記錄狀態並繼續；失敗回報若也失敗，下一輪 claim 會復原過期 Lease。
-export async function runXpOutboxBatch(pool, eventId = null) {
-  const events = await claimXpOutboxEvents(pool, eventId);
+export async function runXpOutboxBatch(pool, eventId = null, { recoverExpired = true } = {}) {
+  const events = await claimXpOutboxEvents(pool, eventId, recoverExpired);
   const results = [];
   for (const event of events) {
     try {

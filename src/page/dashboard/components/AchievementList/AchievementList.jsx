@@ -88,10 +88,13 @@ const AchievementList = ({ onUnauthorized }) => {
         setAchievements(null);
       }
       try {
-        const items = normalizeAchievements(await getMemberAchievements());
+        const response = await getMemberAchievements();
+        const items = normalizeAchievements(response);
         if (!isMounted) return;
         setAchievements(items);
-        if (items.some((item) => item.status === "locked")) scheduleRefresh();
+        if (response.hasPendingXp && items.some((item) => item.status === "locked")) {
+          scheduleRefresh();
+        }
       } catch (error) {
         if (!isMounted) return;
         if (error instanceof ApiRequestError && error.status === 401) {
