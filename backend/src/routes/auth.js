@@ -184,6 +184,16 @@ authRouter.post('/auth/google', async (request, response, next) => {
     }
 
     session.attachCookie(response);
+    if (isNew) {
+      try {
+        await sendWelcomeEmail({ to: google.email });
+      } catch (error) {
+        console.error('Google welcome email delivery failed', {
+          requestId: response.locals.requestId,
+          message: error.message,
+        });
+      }
+    }
     sendSuccess(response, { ...memberPayload(member), isNew }, isNew ? 201 : 200);
   } catch (error) {
     next(error);
