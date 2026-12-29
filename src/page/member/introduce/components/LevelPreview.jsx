@@ -15,13 +15,7 @@ function LevelNode({ node }) {
       </span>
       <span className="level-node-text">
         <strong>{node.title}</strong>
-        {status === "done" ? (
-          <span className="level-node-stars only-desktop" role="img" aria-label="三顆星">
-            ★ ★ ★
-          </span>
-        ) : (
-          <span className="only-desktop">{node.note}</span>
-        )}
+        {node.note && <span className="only-desktop">{node.note}</span>}
       </span>
       <span className="level-node-badge">
         {status === "locked" && <Icon name="lock" className="only-desktop" />}
@@ -31,12 +25,12 @@ function LevelNode({ node }) {
   );
 }
 
-// 關卡長這樣：HTML 學習地圖的靜態示意（節點不能點）
+// 關卡長這樣
 function LevelPreview() {
   return (
     <section id="levels" className="welcome-section" aria-labelledby="level-title">
       <div className="site-container">
-        <SectionHeading id="level-title" eyebrow="LEARNING MAP" tone="info" title="關卡長這樣" />
+        <SectionHeading id="level-title" eyebrow="LEARNING MAP" tone="info" title="關卡清單" />
         <div className="panel level-map">
           <header className="level-map-header">
             <div>

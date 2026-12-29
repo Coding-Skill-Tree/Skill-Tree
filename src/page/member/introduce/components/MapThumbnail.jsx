@@ -1,4 +1,4 @@
-// 「技能樹地圖」卡片的示意圖：三個節點連成的地圖路線，內容是固定的示範資料。
+// 「技能樹地圖」卡片的示意圖
 const NODES = [
   { number: "01", status: "done" },
   { number: "02", status: "current" },
