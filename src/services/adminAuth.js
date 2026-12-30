@@ -14,3 +14,15 @@ export function loginAdmin(credentials) {
 export function logoutAdmin() {
   return apiRequest("/admin/auth/logout", { method: "POST" });
 }
+
+export function getAdminInvite(token) {
+  const query = new URLSearchParams({ token });
+  return apiRequest(`/admin/team/invites/accept?${query.toString()}`);
+}
+
+export function acceptAdminInvite(credentials) {
+  return apiRequest("/admin/team/invites/accept", {
+    method: "POST",
+    body: JSON.stringify(credentials),
+  });
+}

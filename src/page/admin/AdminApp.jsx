@@ -9,6 +9,7 @@ import AdminQuestionDetailPage from "./AdminQuestionDetailPage";
 import AdminQuestionFormPage from "./AdminQuestionFormPage";
 import AdminPlaceholderPage from "./AdminPlaceholderPage";
 import AdminTeamPage from "./AdminTeamPage";
+import AdminInviteAcceptPage from "./AdminInviteAcceptPage";
 import "./Admin.css";
 
 function AdminLoading() {
@@ -35,6 +36,7 @@ export default function AdminApp() {
   const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
+    if (path === "/admin/invite") return undefined;
     let active = true;
     getCurrentAdmin()
       .then((currentAdmin) => {
@@ -52,7 +54,7 @@ export default function AdminApp() {
         }
       });
     return () => { active = false; };
-  }, [retryKey]);
+  }, [path, retryKey]);
 
   async function handleLogout() {
     try {
@@ -69,6 +71,7 @@ export default function AdminApp() {
     setSessionState("authenticated");
   }
 
+  if (path === "/admin/invite") return <AdminInviteAcceptPage />;
   if (sessionState === "loading") return <AdminLoading />;
   if (sessionState === "unavailable") {
     return <AdminConnectionError onRetry={() => { setSessionState("loading"); setRetryKey((key) => key + 1); }} />;
@@ -76,9 +79,17 @@ export default function AdminApp() {
   if (!admin) return <AdminLoginPage onLogin={handleLogin} />;
 
   const sharedProps = { admin, onLogout: handleLogout };
+  const canManageQuestions = admin.role === "owner" || admin.role === "admin" || admin.role === "writer";
+  const canManageMembers = admin.role === "owner" || admin.role === "admin";
+  if (path.startsWith("/admin/questions") && !canManageQuestions) {
+    return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有題庫編輯權限</h1><p>只有管理員或作家可以檢視和編輯題庫內容。</p><a className="admin-primary-button" href="/admin">返回後台</a></section></main>;
+  }
+  if (path.startsWith("/admin/members") && !canManageMembers) {
+    return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有會員管理權限</h1><p>目前帳號沒有查看或管理玩家會員的權限。</p><a className="admin-primary-button" href="/admin">返回後台</a></section></main>;
+  }
   if (path === "/admin/team") {
-    if (admin.role !== "owner") {
-      return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有組員管理權限</h1><p>只有專案最高管理者可以檢視或停用組員帳號。</p><a className="admin-primary-button" href="/admin">返回後台</a></section></main>;
+    if (admin.role !== "owner" && admin.role !== "admin") {
+      return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有組員管理權限</h1><p>目前帳號沒有邀請組員或管理帳號的權限。</p><a className="admin-primary-button" href="/admin">返回後台</a></section></main>;
     }
     return <AdminTeamPage {...sharedProps} />;
   }

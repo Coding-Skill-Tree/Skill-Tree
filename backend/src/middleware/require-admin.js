@@ -27,5 +27,15 @@ export async function requireAdmin(request, _response, next) {
 
 export function requireOwner(request, _response, next) {
   if (request.admin?.role === 'owner') return next();
-  return next(new HttpError(403, 'ADMIN_OWNER_REQUIRED', '此操作需要專案最高管理權限'));
+  return next(new HttpError(403, 'ADMIN_OWNER_REQUIRED', '此操作需要組員管理權限'));
+}
+
+export function requireMemberManager(request, _response, next) {
+  if (request.admin?.role === 'owner' || request.admin?.role === 'admin') return next();
+  return next(new HttpError(403, 'ADMIN_MEMBER_MANAGER_REQUIRED', '此操作需要會員管理權限'));
+}
+
+export function requireQuestionWriter(request, _response, next) {
+  if (request.admin?.role === 'owner' || request.admin?.role === 'admin' || request.admin?.role === 'writer') return next();
+  return next(new HttpError(403, 'ADMIN_QUESTION_WRITER_REQUIRED', '此操作需要題庫編輯權限'));
 }
