@@ -35,12 +35,12 @@ The login, register, forgot-password, and reset-password pages SHALL render insi
 #### Scenario: Forgot-password page sets its title
 
 - **WHEN** a visitor opens the forgot-password page
-- **THEN** `document.title` is `忘記密碼｜技能樹學習站`
+- **THEN** `document.title` is `忘記密碼｜Skill Tree`
 
 #### Scenario: Reset-password page sets its title
 
 - **WHEN** a visitor opens the reset-password page
-- **THEN** `document.title` is `重設密碼｜技能樹學習站`
+- **THEN** `document.title` is `重設密碼｜Skill Tree`
 
 #### Scenario: Title is restored on leaving
 
