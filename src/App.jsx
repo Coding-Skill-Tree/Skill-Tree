@@ -8,6 +8,7 @@ import QuizResultPage from "./page/quiz/QuizResultPage.jsx";
 import Dashboard from "./page/dashboard/Dashboard.jsx";
 import AdminApp from "./page/admin/AdminApp.jsx";
 import RequireMember from "./page/shared-components/RequireMember.jsx";
+import RequireOnboarding from "./page/shared-components/RequireOnboarding.jsx";
 import CharacterCreatePage from "./page/member/onboarding/CharacterCreatePage.jsx";
 import MemberLoginPage from "./page/member/login/LoginPage.jsx";
 import MemberRegisterPage from "./page/member/register/RegisterPage.jsx";
@@ -34,7 +35,14 @@ function App() {
         />
         <Route path="/login" element={<MemberLoginPage />} />
         <Route path="/register" element={<MemberRegisterPage />} />
-        <Route path="/onboarding" element={<CharacterCreatePage />} />
+        <Route
+          path="/onboarding"
+          element={
+            <RequireOnboarding>
+              <CharacterCreatePage />
+            </RequireOnboarding>
+          }
+        />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route
