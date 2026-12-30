@@ -17,7 +17,7 @@ function TextField({
   className = "",
 }) {
   const hasError = Boolean(error);
-  const describedBy = [hasError && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
+  const describedBy = [hasError && `${id}-error`, !hasError && hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className={`text-field ${className}`.trim()}>
@@ -48,7 +48,7 @@ function TextField({
           <span>{error}</span>
         </p>
       )}
-      {hint && (
+      {!hasError && hint && (
         <p id={`${id}-hint`} className="text-field-hint">
           {hint}
         </p>
