@@ -1,3 +1,5 @@
+@import "./noto-sans-tc.css";
+
 /* 像素字體：英文 Silkscreen、中文 Cubic 11。字體由本站提供（CSP font-src 只允許 self），不要改用外部字體 CDN */
 @font-face {
   font-family: "Silkscreen";
