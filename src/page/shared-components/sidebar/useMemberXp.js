@@ -1,21 +1,25 @@
 import { useEffect, useState } from "react";
 import { getMemberXp } from "../../dashboard/service/memberXpService.js";
+import { loadDashboardData, readDashboardData } from "../../dashboard/service/dashboardCache.js";
 import { useMember } from "../memberContext.js";
 import { getCachedMember, getCachedXp, setCachedXp } from "./memberCache.js";
 import { toSidebarStats } from "./memberStats.js";
 
 
-export function useMemberXp() {
+export function useMemberXp({ dashboardMemberId } = {}) {
   const { user, memberDataRevision } = useMember();
   const memberId = user.userId;
   const [balance, setBalance] = useState(() => ({
     memberId,
-    xp: getCachedMember()?.userId === memberId ? getCachedXp() : undefined,
+    xp: dashboardMemberId === undefined
+      ? (getCachedMember()?.userId === memberId ? getCachedXp() : undefined)
+      : readDashboardData(dashboardMemberId, "xp"),
   }));
 
   useEffect(() => {
+    if (dashboardMemberId === null) return;
     let alive = true;
-    getMemberXp()
+    loadDashboardData(dashboardMemberId, "xp", getMemberXp)
       .then(
         (xp) => ({ ok: true, xp }),
         () => ({ ok: false }),
@@ -38,7 +42,7 @@ export function useMemberXp() {
     return () => {
       alive = false;
     };
-  }, [memberId, memberDataRevision]);
+  }, [dashboardMemberId, memberId, memberDataRevision]);
 
   return toSidebarStats(balance.memberId === memberId ? balance.xp : undefined);
 }
