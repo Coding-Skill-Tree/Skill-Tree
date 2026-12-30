@@ -89,7 +89,6 @@ export default function RegisterPage() {
             label="密碼"
             value={password}
             hint={TEXT.passwordHint}
-            showError={false}
             onChange={(value) => { setPassword(value); setServerErrors((current) => ({ ...current, password: "" })); }}
             onBlur={() => setTouched((current) => ({ ...current, password: true }))}
             error={passwordError}

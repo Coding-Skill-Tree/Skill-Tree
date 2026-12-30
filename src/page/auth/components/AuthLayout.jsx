@@ -11,11 +11,10 @@ const PAGE_TITLES = {
 };
 
 // 登入、註冊、忘記密碼、重設密碼頁共用的外框：頁首、頁面標題與深色底。
-// page：login | register | forgotPassword | resetPassword
 export default function AuthLayout({ page, children }) {
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = `${PAGE_TITLES[page]}｜技能樹學習站`;
+    document.title = `${PAGE_TITLES[page]}｜Skill Tree`;
     window.scrollTo(0, 0);
     return () => { document.title = previousTitle; };
   }, [page]);

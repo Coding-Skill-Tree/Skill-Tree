@@ -7,7 +7,6 @@ function TextField({
   onChange,
   onBlur,
   error,
-  showError = true,
   hint,
   placeholder,
   autoComplete,
@@ -18,8 +17,7 @@ function TextField({
   className = "",
 }) {
   const hasError = Boolean(error);
-  const errorVisible = hasError && showError;
-  const describedBy = [errorVisible && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
+  const describedBy = [hasError && `${id}-error`, !hasError && hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className={`text-field ${className}`.trim()}>
@@ -44,13 +42,13 @@ function TextField({
         />
         {trailing}
       </div>
-      {errorVisible && (
+      {hasError && (
         <p id={`${id}-error`} className="text-field-error">
           <span aria-hidden="true">⚠</span>
           <span>{error}</span>
         </p>
       )}
-      {hint && (
+      {!hasError && hint && (
         <p id={`${id}-hint`} className="text-field-hint">
           {hint}
         </p>
