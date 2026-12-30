@@ -13,7 +13,7 @@ export function isValidPassword(value) {
 }
 
 // 與前端 src/page/member/reset_pwd/utils/validators.js 的 MESSAGES.password 相同
-const PASSWORD_MESSAGE = '密碼需由 8 ~ 25 個英文字母與數字組成';
+const PASSWORD_MESSAGE = '密碼需為 8 ~ 25 個字，且英文字母與數字都要有';
 
 export function validateNewPassword(password, field = 'newPassword') {
   if (isValidPassword(password)) return;
