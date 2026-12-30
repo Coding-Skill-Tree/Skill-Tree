@@ -21,8 +21,16 @@ function isValidQuizResult(data, attemptId) {
     !Number.isInteger(data.catalogVersion) ||
     data.catalogVersion < 1 ||
     data.status !== "completed" ||
-    !["not_earned", "not_first_pass", "pending", "processing", "completed", "failed"].includes(data.xpStatus) ||
-    (data.xpAmount !== null && (!Number.isInteger(data.xpAmount) || data.xpAmount < 0))
+    ![
+      "not_earned",
+      "not_first_pass",
+      "pending",
+      "processing",
+      "completed",
+      "failed",
+    ].includes(data.xpStatus) ||
+    (data.xpAmount !== null &&
+      (!Number.isInteger(data.xpAmount) || data.xpAmount < 0))
   ) {
     return false;
   }
@@ -210,7 +218,11 @@ function QuizResultContent({ attemptId }) {
 
   function handleReturnToSkillMap() {
     const unlockedSkills = state?.newlyUnlockedSkills;
-    if (result?.passed && Array.isArray(unlockedSkills) && unlockedSkills.length > 0) {
+    if (
+      result?.passed &&
+      Array.isArray(unlockedSkills) &&
+      unlockedSkills.length > 0
+    ) {
       // Replace the result history entry so going back cannot replay this unlock.
       navigate("/skillmap", {
         replace: true,
@@ -270,50 +282,97 @@ function QuizResultContent({ attemptId }) {
   const totalQuestions = result.totalCount;
   const isPassed = result.passed;
   const canRetry = !isPassed;
-  const hasNewlyUnlockedSkills = Array.isArray(state?.newlyUnlockedSkills) && state.newlyUnlockedSkills.length > 0;
-  const accuracy = Math.round(correctCount / totalQuestions * 100);
+  const hasNewlyUnlockedSkills =
+    Array.isArray(state?.newlyUnlockedSkills) &&
+    state.newlyUnlockedSkills.length > 0;
+  const accuracy = Math.round((correctCount / totalQuestions) * 100);
   const earnedXp = result.xpStatus === "completed" ? result.xpAmount : null;
-  const xpMessage = result.xpStatus === "completed"
-    ? "+" + result.xpAmount + " XP 已入帳"
-    : result.xpStatus === "pending" || result.xpStatus === "processing"
-      ? "首次通過，XP 正在入帳。"
-      : result.xpStatus === "failed"
-        ? "首次通過，但 XP 尚未完成入帳。"
-        : result.xpStatus === "not_first_pass"
-          ? "此節點的 XP 僅在首次通過時發放。"
-          : "本次未達通過標準，沒有獲得 XP。";
+  const xpMessage =
+    result.xpStatus === "completed"
+      ? "+" + result.xpAmount + " XP 已入帳"
+      : result.xpStatus === "pending" || result.xpStatus === "processing"
+        ? "首次通過，XP 正在入帳。"
+        : result.xpStatus === "failed"
+          ? "首次通過，但 XP 尚未完成入帳。"
+          : result.xpStatus === "not_first_pass"
+            ? "此節點的 XP 僅在首次通過時發放。"
+            : "本次未達通過標準，沒有獲得 XP。";
 
   return (
     <section className="quiz-result-page">
       <div className="quiz-result-container">
         <header className="quiz-result-top">
           <div className="quiz-result-top-row">
-            <span className="quiz-result-skill">QUEST QUIZ · {result.skillId}</span>
-            <span>第 {totalQuestions} / {totalQuestions} 題</span>
-            <span className="quiz-result-top-correct">答對 {correctCount} 題</span>
-            <button type="button" className="quiz-result-review-button" onClick={handleRestart}><OpenBook />回顧教學</button>
+            <span className="quiz-result-skill">
+              QUEST QUIZ · {result.skillId}
+            </span>
+            <span>
+              第 {totalQuestions} / {totalQuestions} 題
+            </span>
+            <span className="quiz-result-top-correct">
+              答對 {correctCount} 題
+            </span>
+            <button
+              type="button"
+              className="quiz-result-review-button"
+              onClick={handleRestart}
+            >
+              <OpenBook />
+              回顧教學
+            </button>
           </div>
-          <div className="quiz-result-progress" role="progressbar" aria-label="測驗完成進度" aria-valuenow={totalQuestions} aria-valuemin={0} aria-valuemax={totalQuestions} />
+          <div
+            className="quiz-result-progress"
+            role="progressbar"
+            aria-label="測驗完成進度"
+            aria-valuenow={totalQuestions}
+            aria-valuemin={0}
+            aria-valuemax={totalQuestions}
+          />
         </header>
-        <div className={`quiz-result-summary ${isPassed ? "passed" : "failed"}`}>
-        <div className={`quiz-result-icon ${isPassed ? "passed" : "failed"}`}>
-          <Trophy />
-        </div>
-        {isPassed && <div className="quiz-result-stars" aria-hidden="true">★★★</div>}
-        <h2 className="quiz-result-title">
-          {isPassed ? "試煉通過！" : "挑戰未通過"}
-        </h2>
-        <div className="quiz-result-description">
-          <p>
-            {isPassed ? `恭喜完成 ${result.skillId}「${result.skillTitle}」試煉${hasNewlyUnlockedSkills ? "，已解鎖下一關！" : "！"}` : `已完成 ${result.skillId}「${result.skillTitle}」試煉。`}
+        <div
+          className={`quiz-result-summary ${isPassed ? "passed" : "failed"}`}
+        >
+          <div className={`quiz-result-icon ${isPassed ? "passed" : "failed"}`}>
+            <Trophy />
+          </div>
+          {isPassed && (
+            <div className="quiz-result-stars" aria-hidden="true">
+              ★★★
+            </div>
+          )}
+          <h2 className="quiz-result-title">
+            {isPassed ? "試煉通過！" : "挑戰未通過"}
+          </h2>
+          <div className="quiz-result-description">
+            <p>
+              {isPassed
+                ? `恭喜完成 ${result.skillId}「${result.skillTitle}」試煉${hasNewlyUnlockedSkills ? "，已解鎖下一關！" : "！"}`
+                : `已完成 ${result.skillId}「${result.skillTitle}」試煉。`}
+            </p>
+          </div>
+          <div className="quiz-result-stats">
+            <div>
+              <strong>
+                {correctCount} / {totalQuestions}
+              </strong>
+              <span>答對題數</span>
+            </div>
+            <div>
+              <strong>
+                {accuracy}
+                <strong className="percent">%</strong>
+              </strong>
+              <span>正確率</span>
+            </div>
+            <div>
+              <strong>{earnedXp === null ? "—" : `+${earnedXp} XP`}</strong>
+              <span>獲得經驗</span>
+            </div>
+          </div>
+          <p className="quiz-result-xpCount" role="status">
+            {xpMessage}
           </p>
-        </div>
-        <div className="quiz-result-stats">
-          <div><strong>{correctCount} / {totalQuestions}</strong><span>答對題數</span></div>
-          <div><strong>{accuracy}%</strong><span>正確率</span></div>
-          <div><strong>{earnedXp === null ? "—" : `+${earnedXp} XP`}</strong><span>獲得經驗</span></div>
-        </div>
-        <p className="quiz-result-xpCount" role="status">{xpMessage}</p>
         </div>
         <QuizAnswerList questions={result.questions} />
         <div className="quiz-result-change">
