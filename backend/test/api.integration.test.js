@@ -1613,6 +1613,23 @@ test('Skill Tree API integration contract', async (t) => {
       method: 'POST', cookie: editorCookie, origin: appOrigin, body: {},
     });
     assert.equal(adminQuestionWrite.status, 400);
+    const statusQuestionBody = {
+      skillId: fixtures.skillId,
+      prompt: 'Question status permission ' + tag,
+      answerMode: 'single',
+      choices: ['正確', '錯誤一', '錯誤二'],
+      correctChoices: [0],
+      choiceExplanations: ['符合題目說明。', '與題意不符。', '與題意不符。'],
+      explanation: '測試管理員和作家對題目狀態的權限差異。',
+      difficulty: 'beginner',
+      status: 'draft',
+    };
+    const statusQuestionResponse = await api('/api/admin/questions', {
+      method: 'POST', cookie: editorCookie, origin: appOrigin, body: statusQuestionBody,
+    });
+    assert.equal(statusQuestionResponse.status, 201);
+    const statusQuestionId = (await statusQuestionResponse.json()).data.id;
+    fixtures.questionIds.push(statusQuestionId);
     const adminInviteWriter = await api('/api/admin/team/invites', {
       method: 'POST', cookie: editorCookie, origin: appOrigin,
       body: { email: `writer-by-admin-${tag}@example.test`, role: 'writer' },
@@ -1640,6 +1657,42 @@ test('Skill Tree API integration contract', async (t) => {
       method: 'POST', cookie: writerCookie, origin: appOrigin, body: {},
     });
     assert.equal(writerQuestionWrite.status, 400);
+    const writerCreatePublishedQuestion = await api('/api/admin/questions', {
+      method: 'POST', cookie: writerCookie, origin: appOrigin,
+      body: { ...statusQuestionBody, prompt: 'Writer cannot publish a new question ' + tag, status: 'published' },
+    });
+    assert.equal(writerCreatePublishedQuestion.status, 403);
+    assert.equal((await writerCreatePublishedQuestion.json()).error.code, 'ADMIN_QUESTION_STATUS_REQUIRED');
+    const writerDraftUpdate = await api(`/api/admin/questions/${statusQuestionId}`, {
+      method: 'PUT', cookie: writerCookie, origin: appOrigin,
+      body: { ...statusQuestionBody, prompt: 'Writer updated question content ' + tag },
+    });
+    assert.equal(writerDraftUpdate.status, 200);
+    assert.equal((await writerDraftUpdate.json()).data.status, 'draft');
+    const writerPublishQuestion = await api(`/api/admin/questions/${statusQuestionId}`, {
+      method: 'PUT', cookie: writerCookie, origin: appOrigin,
+      body: { ...statusQuestionBody, status: 'published' },
+    });
+    assert.equal(writerPublishQuestion.status, 403);
+    assert.equal((await writerPublishQuestion.json()).error.code, 'ADMIN_QUESTION_STATUS_REQUIRED');
+    const adminPublishQuestion = await api(`/api/admin/questions/${statusQuestionId}`, {
+      method: 'PUT', cookie: editorCookie, origin: appOrigin,
+      body: { ...statusQuestionBody, prompt: 'Admin published question ' + tag, status: 'published' },
+    });
+    assert.equal(adminPublishQuestion.status, 200);
+    assert.equal((await adminPublishQuestion.json()).data.status, 'published');
+    const writerPublishedEdit = await api(`/api/admin/questions/${statusQuestionId}`, {
+      method: 'PUT', cookie: writerCookie, origin: appOrigin,
+      body: { ...statusQuestionBody, prompt: 'Writer edited published question content ' + tag, status: 'published' },
+    });
+    assert.equal(writerPublishedEdit.status, 200);
+    assert.equal((await writerPublishedEdit.json()).data.status, 'published');
+    const writerUnpublishQuestion = await api(`/api/admin/questions/${statusQuestionId}`, {
+      method: 'PUT', cookie: writerCookie, origin: appOrigin,
+      body: { ...statusQuestionBody, prompt: 'Writer cannot unpublish ' + tag, status: 'draft' },
+    });
+    assert.equal(writerUnpublishQuestion.status, 403);
+    assert.equal((await writerUnpublishQuestion.json()).error.code, 'ADMIN_QUESTION_STATUS_REQUIRED');
     assert.equal((await api('/api/admin/members', { cookie: writerCookie })).status, 403);
     assert.equal((await api('/api/admin/team/invites', { cookie: writerCookie })).status, 403);
 

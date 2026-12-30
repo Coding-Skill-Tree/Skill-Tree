@@ -299,6 +299,9 @@ adminQuestionsRouter.post('/', requireQuestionWriter, async (request, response, 
   const question = parseQuestionBody(request.body);
   const client = await pool.connect();
   try {
+    if (request.admin.role === 'writer' && question.status !== 'draft') {
+      throw new HttpError(403, 'ADMIN_QUESTION_STATUS_REQUIRED', '作家只能建立草稿，題目狀態需由管理員設定');
+    }
     await client.query('BEGIN');
     await assertActiveSkill(client, question.skillId);
     const inserted = await client.query(
@@ -330,10 +333,13 @@ adminQuestionsRouter.put('/:id', requireQuestionWriter, async (request, response
   try {
     await client.query('BEGIN');
     const existing = await client.query(
-      'SELECT id FROM questions WHERE id = $1 AND deleted_at IS NULL FOR UPDATE',
+      'SELECT id, status FROM questions WHERE id = $1 AND deleted_at IS NULL FOR UPDATE',
       [questionId],
     );
     if (!existing.rows[0]) throw questionNotFound();
+    if (request.admin.role === 'writer' && question.status !== existing.rows[0].status) {
+      throw new HttpError(403, 'ADMIN_QUESTION_STATUS_REQUIRED', '作家可以編輯題目內容，題目狀態需由管理員修改');
+    }
     await assertActiveSkill(client, question.skillId);
     await client.query(
       `UPDATE questions
