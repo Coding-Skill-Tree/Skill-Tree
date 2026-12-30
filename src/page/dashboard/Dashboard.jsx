@@ -97,60 +97,62 @@ function MemberDashboard({ onUnauthorized }) {
   };
 
   return (
-    <div className="dashboard">
-      <Sidebar
-        activePage="dashboard"
-        {...member}
-        isMobileNavOpen={isMobileNavOpen}
-        onCloseMobileNav={closeMobileNav}
-      />
-      <div className="dashboard-layout">
-        <PageHeader
-          title="學習儀錶板"
-          eyebrow="QUEST DASHBOARD"
-          avatarSrc={member.avatar?.image ?? null}
-          onOpenMobileNav={openMobileNav}
-          mobileNavToggleRef={mobileNavToggleRef}
+    <div className="dashboard-bg">
+      <div className="dashboard">
+        <Sidebar
+          activePage="dashboard"
+          {...member}
+          isMobileNavOpen={isMobileNavOpen}
+          onCloseMobileNav={closeMobileNav}
         />
-        <main className="dashboard-main">
-          <section aria-label="經驗值">
-            <XpOverview
-              key={memberStateRevision}
-              onUnauthorized={onUnauthorized}
-            />
-          </section>
+        <div className="dashboard-layout">
+          <PageHeader
+            title="學習儀錶板"
+            eyebrow="QUEST DASHBOARD"
+            avatarSrc={member.avatar?.image ?? null}
+            onOpenMobileNav={openMobileNav}
+            mobileNavToggleRef={mobileNavToggleRef}
+          />
+          <main className="dashboard-main">
+            <section aria-label="經驗值">
+              <XpOverview
+                key={memberStateRevision}
+                onUnauthorized={onUnauthorized}
+              />
+            </section>
 
-          <section aria-label="等級進度">
-            <LevelOverview
-              key={memberStateRevision}
-              onUnauthorized={onUnauthorized}
-            />
-          </section>
-          <section
-            className="dashboard-skill-progress"
-            aria-label="技能學習進度"
-          >
-            <SkillProgress
-              key={memberStateRevision}
-              onUnauthorized={onUnauthorized}
-            />
-          </section>
-          <section
-            className="dashboard-recent-activity"
-            aria-label="近期學習紀錄"
-          >
-            <RecentActivity key={memberStateRevision} />
-          </section>
-          <section
-            className="dashboard-achievement-list"
-            aria-label="已取得成就"
-          >
-            <AchievementList
-              key={memberStateRevision}
-              onUnauthorized={onUnauthorized}
-            />
-          </section>
-        </main>
+            <section aria-label="等級進度">
+              <LevelOverview
+                key={memberStateRevision}
+                onUnauthorized={onUnauthorized}
+              />
+            </section>
+            <section
+              className="dashboard-skill-progress"
+              aria-label="技能學習進度"
+            >
+              <SkillProgress
+                key={memberStateRevision}
+                onUnauthorized={onUnauthorized}
+              />
+            </section>
+            <section
+              className="dashboard-recent-activity"
+              aria-label="近期學習紀錄"
+            >
+              <RecentActivity key={memberStateRevision} />
+            </section>
+            <section
+              className="dashboard-achievement-list"
+              aria-label="已取得成就"
+            >
+              <AchievementList
+                key={memberStateRevision}
+                onUnauthorized={onUnauthorized}
+              />
+            </section>
+          </main>
+        </div>
       </div>
     </div>
   );
