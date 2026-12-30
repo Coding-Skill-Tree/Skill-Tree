@@ -12,7 +12,7 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)),
     url("../../assets/dashboard-forest.png") center / cover no-repeat;
 }
 
