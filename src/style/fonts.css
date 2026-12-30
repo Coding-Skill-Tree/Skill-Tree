@@ -25,4 +25,5 @@
 :root {
   /* Silkscreen 沒有中文字形，中文會自動使用 Cubic 11 */
   --font-pixel: "Silkscreen", "Cubic 11", "Noto Sans TC", sans-serif;
+  --font-cubic: "Cubic 11", "Noto Sans TC", sans-serif;
 }

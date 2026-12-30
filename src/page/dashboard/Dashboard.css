@@ -18,8 +18,7 @@
 
 .dashboard {
   --dashboard-pixel-font: var(--font-pixel);
-  --dashboard-pixel-font-v2: var(--font-pixel);
-  --dashboard-lime: #b3e77c;
+  --dashboard-pixel-font-v2: var(--font-cubic);
   --dashboard-mint: #6ee7b7;
   --dashboard-gold: #facc15;
   --dashboard-card: #1a201e;
