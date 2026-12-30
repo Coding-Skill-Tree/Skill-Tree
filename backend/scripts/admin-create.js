@@ -32,12 +32,12 @@ function readHidden(prompt) {
 
 try {
   const username = (process.argv[2] || '').trim().toLowerCase();
-  const role = (process.argv[3] || 'editor').trim().toLowerCase();
+  const role = (process.argv[3] || 'admin').trim().toLowerCase();
   if (!/^[a-z0-9_]{3,32}$/.test(username)) {
     throw new Error('帳號需為 3 到 32 個字，只能使用英文字母、數字與底線。');
   }
-  if (!['owner', 'editor'].includes(role)) {
-    throw new Error('角色只能是 owner 或 editor。');
+  if (!['owner', 'admin'].includes(role)) {
+    throw new Error('角色只能是 owner 或 admin。');
   }
   const password = await readHidden('管理員密碼（12–72 字，含英文字母與數字，不會顯示）：');
   if (password.length < 12 || password.length > 72 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {

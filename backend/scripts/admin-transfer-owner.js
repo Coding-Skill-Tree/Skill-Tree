@@ -5,7 +5,7 @@ const username = String(process.argv[2] || '').trim().toLowerCase();
 
 try {
   if (!/^[a-z0-9_]{3,32}$/u.test(username)) {
-    throw new Error('Usage: npm run admin:transfer-owner -- <active-editor-username>');
+    throw new Error('Usage: npm run admin:transfer-owner -- <active-admin-username>');
   }
 
   const client = await migrationPool.connect();
@@ -27,11 +27,11 @@ try {
     const currentOwner = ownerResult.rows[0] || null;
     if (currentOwner && String(currentOwner.id) === String(target.id)) {
       await client.query('COMMIT');
-      console.log(`${username} 已是目前的最高管理者。`);
+      console.log(`${username} 已是目前具完整權限的管理員。`);
     } else {
       if (currentOwner) {
         await client.query(
-          `UPDATE admin_accounts SET role = 'editor', updated_at = now() WHERE id = $1`,
+          `UPDATE admin_accounts SET role = 'admin', updated_at = now() WHERE id = $1`,
           [currentOwner.id],
         );
       }

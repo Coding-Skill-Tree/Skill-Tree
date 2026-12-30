@@ -1208,6 +1208,19 @@
             }
           },
           {
+            "name": "sortOrder",
+            "in": "query",
+            "description": "題目編號排序方向",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            }
+          },
+          {
             "name": "page",
             "in": "query",
             "schema": {
@@ -1545,7 +1558,7 @@
         ],
         "summary": "列出組員帳號",
         "operationId": "listAdminTeam",
-        "description": "僅 owner 可讀取；不回傳密碼雜湊或會員資料。",
+        "description": "僅組員管理員可讀取；不回傳密碼雜湊或會員資料。",
         "security": [
           {
             "adminSession": []
@@ -1592,7 +1605,8 @@
                             "type": "string",
                             "enum": [
                               "owner",
-                              "editor"
+                              "admin",
+                              "writer"
                             ]
                           },
                           "disabledAt": {
@@ -1643,9 +1657,9 @@
         "tags": [
           "Admin Auth"
         ],
-        "summary": "停用或恢復組員帳號",
+        "summary": "更新組員角色或帳號狀態",
         "operationId": "updateAdminTeamAccount",
-        "description": "僅 owner 可操作。停用會撤銷該帳號的現有管理員 session。角色建立／變更只能由可信任主機使用 migration credential 執行。",
+        "description": "僅組員管理員可操作。角色可設定為 admin 或 writer；停用會撤銷該帳號的現有管理員 session。",
         "security": [
           {
             "adminSession": []
@@ -1660,6 +1674,13 @@
                 "additionalProperties": false,
                 "minProperties": 1,
                 "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "writer"
+                    ]
+                  },
                   "disabled": {
                     "type": "boolean",
                     "description": "true 停用並撤銷 session；false 恢復登入。"
@@ -2880,9 +2901,10 @@
             "type": "string",
             "enum": [
               "owner",
-              "editor"
+              "admin",
+              "writer"
             ],
-            "description": "owner 為唯一最高管理者；editor 為組員瀏覽／編輯權限。"
+            "description": "owner 是完整管理權限帳號；admin 可編輯題庫與題目狀態、管理會員並邀請 writer；writer 可編輯題目內容，但不能修改題目狀態或管理會員。"
           }
         }
       },
