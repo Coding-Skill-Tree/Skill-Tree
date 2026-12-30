@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { onRequest } from "../functions/[[path]].js";
 
-function makeContext(pathname, response = new Response("app", { headers: { "content-type": "text/html" } })) {
+function makeContext(pathname, response = new Response("app", { headers: { "content-type": "text/html" } }), env = {}) {
   return {
     request: new Request(`https://skill-tree.example${pathname}`),
+    env,
     next: async () => response,
   };
 }
@@ -21,11 +22,34 @@ test("known application routes continue returning status 200", async () => {
   assert.equal(response.status, 200);
 });
 
-test("missing static assets and API responses preserve their original response", async () => {
+test("missing static assets preserve their original response", async () => {
   const asset = new Response("missing asset", { status: 404, headers: { "content-type": "text/plain" } });
-  const api = new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
-  const apiFallback = new Response("API fallback", { headers: { "content-type": "text/html" } });
   assert.equal((await onRequest(makeContext("/assets/missing.js", asset))).status, 404);
-  assert.equal((await onRequest(makeContext("/api/me", api))).status, 200);
-  assert.equal((await onRequest(makeContext("/api/me", apiFallback))).status, 200);
+});
+
+test("API requests proxy to the staging API and preserve its response", async (t) => {
+  let receivedRequest;
+  t.mock.method(globalThis, "fetch", async (request) => {
+    receivedRequest = request;
+    return Response.json({ success: false, error: { code: "UNAUTHENTICATED" } }, { status: 401 });
+  });
+
+  const context = makeContext("/api/me?from=onboarding");
+  const response = await onRequest(context);
+  assert.equal(new URL(receivedRequest.url).origin, "https://skill-tree-staging-api.zxc555432.workers.dev");
+  assert.equal(new URL(receivedRequest.url).pathname, "/api/me");
+  assert.equal(new URL(receivedRequest.url).search, "?from=onboarding");
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { success: false, error: { code: "UNAUTHENTICATED" } });
+});
+
+test("API proxy uses the configured API origin when provided", async (t) => {
+  let receivedRequest;
+  t.mock.method(globalThis, "fetch", async (request) => {
+    receivedRequest = request;
+    return Response.json({ success: true });
+  });
+
+  await onRequest(makeContext("/api/me", undefined, { SKILL_TREE_API_URL: "https://api.example.test" }));
+  assert.equal(new URL(receivedRequest.url).origin, "https://api.example.test");
 });
