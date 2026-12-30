@@ -2,9 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { onRequest } from "../functions/[[path]].js";
 
-function makeContext(pathname, response = new Response("app", { headers: { "content-type": "text/html" } }), env = {}) {
+function makeContext(
+  pathname,
+  response = new Response("app", { headers: { "content-type": "text/html" } }),
+  env = {},
+  hostname = "skill-tree-staging.pages.dev",
+) {
   return {
-    request: new Request(`https://skill-tree.example${pathname}`),
+    request: new Request(`https://${hostname}${pathname}`),
     env,
     next: async () => response,
   };
@@ -52,4 +57,15 @@ test("API proxy uses the configured API origin when provided", async (t) => {
 
   await onRequest(makeContext("/api/me", undefined, { SKILL_TREE_API_URL: "https://api.example.test" }));
   assert.equal(new URL(receivedRequest.url).origin, "https://api.example.test");
+});
+
+test("production hostnames proxy API requests to the production API", async (t) => {
+  let receivedRequest;
+  t.mock.method(globalThis, "fetch", async (request) => {
+    receivedRequest = request;
+    return Response.json({ success: false }, { status: 401 });
+  });
+
+  await onRequest(makeContext("/api/me", undefined, {}, "skill-tree.cc"));
+  assert.equal(new URL(receivedRequest.url).origin, "https://skill-tree-production-api.zxc555432.workers.dev");
 });
