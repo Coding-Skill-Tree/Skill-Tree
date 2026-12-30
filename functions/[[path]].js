@@ -6,19 +6,25 @@ const APP_ROUTES = [
   /^\/learn\/[^/]+$/u,
   /^\/quiz\/attempts\/[^/]+(?:\/result)?$/u,
 ];
-const DEFAULT_API_ORIGIN = "https://skill-tree-staging-api.zxc555432.workers.dev";
+const STAGING_API_ORIGIN = "https://skill-tree-staging-api.zxc555432.workers.dev";
+const PRODUCTION_API_ORIGIN = "https://skill-tree-production-api.zxc555432.workers.dev";
+const PRODUCTION_HOSTS = new Set(["skill-tree.cc", "www.skill-tree.cc", "skill-tree-production.pages.dev"]);
 
 export async function onRequest(context) {
-  const { pathname } = new URL(context.request.url);
+  const requestUrl = new URL(context.request.url);
+  const { pathname } = requestUrl;
   if (pathname === "/api" || pathname.startsWith("/api/")) {
     let apiOrigin;
     try {
-      apiOrigin = new URL(context.env?.SKILL_TREE_API_URL || DEFAULT_API_ORIGIN);
+      const defaultOrigin = PRODUCTION_HOSTS.has(requestUrl.hostname)
+        ? PRODUCTION_API_ORIGIN
+        : STAGING_API_ORIGIN;
+      apiOrigin = new URL(context.env?.SKILL_TREE_API_URL || defaultOrigin);
     } catch {
       return Response.json({ error: "STAGING_API_UNAVAILABLE" }, { status: 503 });
     }
 
-    const upstream = new URL(`${pathname}${new URL(context.request.url).search}`, apiOrigin);
+    const upstream = new URL(`${pathname}${requestUrl.search}`, apiOrigin);
     try {
       return await fetch(new Request(upstream, context.request));
     } catch {
