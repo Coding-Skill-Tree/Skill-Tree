@@ -146,7 +146,7 @@ export default function AdminTeamPage({ admin, onLogout }) {
           <div>
             <span className="page-eyebrow">ACCESS CONTROL <i>/</i> {isOwner ? "ADMIN" : "TEAM"}</span>
             <h1>{isOwner ? "組員權限" : "邀請作家"}</h1>
-            <p>{isOwner ? "邀請管理員或作家，並管理各組員的角色與帳號狀態。" : "邀請作家協助編輯題庫；管理員可管理玩家會員帳號。"}</p>
+            <p>{isOwner ? "邀請管理員或作家，並管理各組員的角色與帳號狀態。" : "邀請作家協助編輯題庫；管理員可編輯題庫並管理玩家會員帳號。"}</p>
           </div>
           <span className="admin-primary-button team-role-indicator"><AdminIcon name="users" size={17}/>管理員</span>
         </section>
@@ -160,7 +160,7 @@ export default function AdminTeamPage({ admin, onLogout }) {
           </div>
           <form className="team-invite-form" onSubmit={createInvite}>
             <label className="question-form-field" htmlFor="team-invite-email"><span className="question-form-label">組員 Email</span><input className="question-form-control" id="team-invite-email" type="email" autoComplete="email" required maxLength={100} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="teammate@example.com" /></label>
-            {isOwner ? <label className="question-form-field" htmlFor="team-invite-role"><span className="question-form-label">後台角色</span><select className="question-form-control" id="team-invite-role" value={role} onChange={(event) => setRole(event.target.value)}><option value="admin">管理員：管理玩家會員權限</option><option value="writer">作家：編輯題庫</option></select></label> : <div className="question-form-field"><span className="question-form-label">後台角色</span><div className="team-fixed-role">作家：編輯題庫</div></div>}
+            {isOwner ? <label className="question-form-field" htmlFor="team-invite-role"><span className="question-form-label">後台角色</span><select className="question-form-control" id="team-invite-role" value={role} onChange={(event) => setRole(event.target.value)}><option value="admin">管理員：編輯題庫、管理會員</option><option value="writer">作家：編輯題庫</option></select></label> : <div className="question-form-field"><span className="question-form-label">後台角色</span><div className="team-fixed-role">作家：編輯題庫</div></div>}
             <button className="admin-primary-button" type="submit" disabled={sendingInvite}><AdminIcon name="plus" size={16}/>{sendingInvite ? "建立邀請中…" : "建立邀請"}</button>
           </form>
           {inviteResult && <div className="team-invite-link">
@@ -173,7 +173,7 @@ export default function AdminTeamPage({ admin, onLogout }) {
             </label>
             <small>連結有效至 {formatDateTime(inviteResult.expiresAt)}，接受後立即失效。</small>
           </div>}
-          <div className="team-role-help">{isOwner ? <><span><strong>管理員</strong>可查看、停用及恢復玩家會員帳號，也能邀請作家。</span><span><strong>作家</strong>可新增、修改及刪除題庫內容。</span><span><strong>目前登入的管理員</strong>可使用全部功能並管理組員。</span></> : <><span>邀請信會寄到指定 Email，對方可透過一次性連結設定自己的作家帳號和密碼。</span><span>若郵件暫時未送達，可複製邀請連結提供給對方。</span><span>管理員只能邀請作家，也只能撤銷自己建立的待接受邀請。</span></>}</div>
+          <div className="team-role-help">{isOwner ? <><span><strong>管理員</strong>可新增、修改及刪除題庫，也能查看、停用及恢復玩家會員帳號，並邀請作家。</span><span><strong>作家</strong>可新增、修改及刪除題庫內容，無法管理玩家會員。</span><span><strong>目前登入的管理員</strong>可使用全部功能並管理組員。</span></> : <><span>邀請信會寄到指定 Email，對方可透過一次性連結設定自己的作家帳號和密碼。</span><span>若郵件暫時未送達，可複製邀請連結提供給對方。</span><span>管理員只能邀請作家，也只能撤銷自己建立的待接受邀請。</span></>}</div>
         </section>
 
         {isOwner && <section className="admin-panel team-panel" aria-busy={loading} aria-label="組員帳號清單">

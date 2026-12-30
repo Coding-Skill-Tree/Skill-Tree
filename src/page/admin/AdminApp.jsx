@@ -79,7 +79,7 @@ export default function AdminApp() {
   if (!admin) return <AdminLoginPage onLogin={handleLogin} />;
 
   const sharedProps = { admin, onLogout: handleLogout };
-  const canManageQuestions = admin.role === "owner" || admin.role === "writer";
+  const canManageQuestions = admin.role === "owner" || admin.role === "admin" || admin.role === "writer";
   const canManageMembers = admin.role === "owner" || admin.role === "admin";
   if (path.startsWith("/admin/questions") && !canManageQuestions) {
     return <main className="admin-auth-page"><section className="admin-auth-card"><h1>沒有題庫編輯權限</h1><p>只有管理員或作家可以檢視和編輯題庫內容。</p><a className="admin-primary-button" href="/admin">返回後台</a></section></main>;
