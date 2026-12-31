@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { pool } from '../db/pool.js';
 import { readCookie, sessionCookie } from '../lib/cookies.js';
+import { HttpError } from '../lib/http-error.js';
 import { runtimeConfig } from '../lib/runtime-config.js';
 
 function digest(token) {
@@ -23,6 +24,11 @@ export async function createMemberSessionRecord(database, userId) {
   const token = randomBytes(32).toString('base64url');
   const ttlDays = runtimeConfig.sessionTtlDays;
   const expiresAt = new Date(Date.now() + ttlDays * 86_400_000);
+  const activeMember = await database.query(
+    'SELECT id FROM users WHERE id = $1 AND suspended_at IS NULL AND deleted_at IS NULL FOR UPDATE',
+    [userId],
+  );
+  if (!activeMember.rowCount) throw new HttpError(403, 'ACCOUNT_UNAVAILABLE', '此帳號目前無法登入');
   await database.query(
     'INSERT INTO member_sessions(user_id, token_hash, expires_at) VALUES ($1, $2, $3)',
     [userId, digest(token), expiresAt],

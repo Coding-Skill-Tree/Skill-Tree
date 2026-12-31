@@ -598,6 +598,11 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
 .member-detail-state .admin-primary-button,.member-detail-state .admin-secondary-button { text-decoration: none; }
 .member-detail-heading { align-items: center; }
 .member-detail-heading .member-suspend-button,.member-detail-heading > .admin-secondary-button { min-height: 44px; }
+.member-detail-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.member-delete-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 15px; border: 1px solid rgb(240 120 114 / 62%); border-radius: 8px; background: #792e29; color: #fff3f1; font-size: 13px; font-weight: 700; cursor: pointer; }
+.member-delete-button:hover { border-color: #f29b94; background: #913b35; }
+.member-delete-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.member-delete-button:disabled { opacity: .65; cursor: wait; }
 .member-suspend-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 15px; border: 1px solid rgb(240 120 114 / 42%); border-radius: 8px; background: rgb(111 43 39 / 32%); color: #f2a09a; font-size: 13px; font-weight: 680; cursor: pointer; }
 .member-suspend-button:hover { border-color: #e77d76; background: rgb(122 48 43 / 45%); }
 .member-suspend-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
@@ -637,6 +642,7 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
 .member-confirm-dialog { width: min(100% - 32px, 440px); padding: 24px; border: 1px solid #45503c; border-radius: 14px; background: #1a2018; color: var(--color-text); box-shadow: 0 24px 80px rgb(0 0 0 / 48%); }
 .member-confirm-dialog::backdrop { background: rgb(5 8 4 / 72%); backdrop-filter: blur(3px); }
 .member-confirm-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #4a523b; border-radius: 12px; background: #272e20; color: var(--color-accent); }
+.member-confirm-icon.is-danger { border-color: rgb(240 120 114 / 55%); background: rgb(111 43 39 / 48%); color: #f2a09a; }
 .member-confirm-dialog h2 { margin: 15px 0 8px; font-size: 20px; }
 .member-confirm-dialog p { margin: 0; color: #a9b29f; font-size: 14px; line-height: 1.65; }
 .member-confirm-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 22px; }
@@ -671,6 +677,8 @@ select.question-form-control { padding-right: 35px; color-scheme: dark; }
   .member-pagination-controls { width: 100%; justify-content: space-between; }
   .member-detail-heading { align-items: flex-start; }
   .member-detail-heading .member-suspend-button,.member-detail-heading > .admin-secondary-button { width: 100%; }
+  .member-detail-actions { width: 100%; flex-direction: column; }
+  .member-detail-actions > * { width: 100%; }
   .member-profile-card { flex-wrap: wrap; gap: 12px; padding: 14px; }
   .member-detail-avatar { width: 54px; height: 54px; }
   .member-profile-copy { flex-basis: calc(100% - 70px); }

@@ -491,7 +491,7 @@ async function readMemberDetails(database, memberId) {
             u.suspended_at AS "suspendedAt"
      FROM users u
      LEFT JOIN member_profiles p ON p.user_id = u.id
-     WHERE u.id = $1`,
+     WHERE u.id = $1 AND u.deleted_at IS NULL`,
     [memberId],
   );
   const member = result.rows[0];
@@ -539,9 +539,11 @@ adminRouter.get('/members', requireMemberManager, async (request, response, next
     const countResult = await client.query(
       `SELECT count(*)::int AS total
        FROM users u LEFT JOIN member_profiles p ON p.user_id = u.id
-       WHERE $1 = ''
-          OR strpos(lower(COALESCE(p.nickname, '')), lower($1)) > 0
-          OR strpos(lower(u.email_normalized), lower($1)) > 0`,
+       WHERE u.deleted_at IS NULL AND (
+         $1 = ''
+         OR strpos(lower(COALESCE(p.nickname, '')), lower($1)) > 0
+         OR strpos(lower(u.email_normalized), lower($1)) > 0
+       )`,
       [keyword],
     );
     const total = countResult.rows[0].total;
@@ -552,9 +554,11 @@ adminRouter.get('/members', requireMemberManager, async (request, response, next
       `SELECT u.id::text AS id, p.nickname, p.avatar_id AS "avatarId", u.email_normalized AS email,
               u.created_at AS "createdAt", (u.suspended_at IS NOT NULL) AS suspended
        FROM users u LEFT JOIN member_profiles p ON p.user_id = u.id
-       WHERE $1 = ''
-          OR strpos(lower(COALESCE(p.nickname, '')), lower($1)) > 0
-          OR strpos(lower(u.email_normalized), lower($1)) > 0
+       WHERE u.deleted_at IS NULL AND (
+         $1 = ''
+         OR strpos(lower(COALESCE(p.nickname, '')), lower($1)) > 0
+         OR strpos(lower(u.email_normalized), lower($1)) > 0
+       )
        ORDER BY u.created_at DESC, u.id DESC
        LIMIT $2 OFFSET $3`,
       [keyword, MEMBERS_PAGE_SIZE, offset.toString()],
@@ -602,7 +606,7 @@ async function setMemberSuspension(request, response, next, suspend) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    const current = await client.query('SELECT suspended_at AS "suspendedAt" FROM users WHERE id = $1 FOR UPDATE', [memberId]);
+    const current = await client.query('SELECT suspended_at AS "suspendedAt" FROM users WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [memberId]);
     if (!current.rows[0]) throw memberNotFound();
 
     const currentlySuspended = Boolean(current.rows[0].suspendedAt);
@@ -636,3 +640,76 @@ async function setMemberSuspension(request, response, next, suspend) {
 
 adminRouter.post('/members/:id/suspend', requireMemberManager, (request, response, next) => setMemberSuspension(request, response, next, true));
 adminRouter.post('/members/:id/restore', requireMemberManager, (request, response, next) => setMemberSuspension(request, response, next, false));
+
+adminRouter.delete('/members/:id', requireMemberManager, async (request, response, next) => {
+  let memberId;
+  try {
+    memberId = parseMemberId(request.params.id);
+  } catch (error) {
+    return next(error);
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const current = await client.query(
+      'SELECT id, email_normalized FROM users WHERE id = $1 AND deleted_at IS NULL FOR UPDATE',
+      [memberId],
+    );
+    const member = current.rows[0];
+    if (!member) throw memberNotFound();
+
+    const loginHash = hashRateLimitSubject('member_login', member.email_normalized);
+    const resetHash = hashRateLimitSubject('password_reset', member.email_normalized);
+    const verifyHash = hashRateLimitSubject('email_verify', member.email_normalized);
+    const anonymizedEmail = `deleted-${member.id}-${randomBytes(16).toString('hex')}@deleted.invalid`;
+    await client.query(
+      `UPDATE users
+       SET email_normalized = $1,
+           password_hash = NULL,
+           email_verified_at = NULL,
+           suspended_at = COALESCE(suspended_at, now()),
+           deleted_at = now(),
+           created_at = now(),
+           updated_at = now()
+       WHERE id = $2`,
+      [anonymizedEmail, member.id],
+    );
+    const deletedSessions = await client.query('DELETE FROM member_sessions WHERE user_id = $1', [member.id]);
+    const deletedTokens = await client.query('DELETE FROM email_tokens WHERE user_id = $1', [member.id]);
+    const deletedIdentities = await client.query('DELETE FROM member_auth_identities WHERE user_id = $1', [member.id]);
+    const deletedNotifications = await client.query('DELETE FROM member_notifications WHERE user_id = $1', [member.id]);
+    await client.query(
+      `DELETE FROM auth_rate_limits
+       WHERE (scope = 'member_login' AND subject_hash = $1)
+          OR (scope = 'password_reset' AND subject_hash = $2)
+          OR (scope = 'email_verify' AND subject_hash = $3)`,
+      [loginHash, resetHash, verifyHash],
+    );
+    await client.query(
+      `UPDATE member_profiles
+       SET nickname = NULL, avatar_id = NULL, route = NULL,
+           onboarding_completed = false, updated_at = now()
+       WHERE user_id = $1`,
+      [member.id],
+    );
+    await client.query(
+      `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
+       VALUES ($1, 'member.anonymize', 'member', $2, $3::jsonb)`,
+      [request.admin.id, member.id, JSON.stringify({
+        sessionsRemoved: deletedSessions.rowCount,
+        tokensRemoved: deletedTokens.rowCount,
+        identitiesRemoved: deletedIdentities.rowCount,
+        notificationsRemoved: deletedNotifications.rowCount,
+        learningHistoryRetained: true,
+      })],
+    );
+    await client.query('COMMIT');
+    response.status(204).end();
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    client.release();
+  }
+});

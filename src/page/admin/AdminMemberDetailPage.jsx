@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getAdminMember, restoreAdminMember, suspendAdminMember } from "../../services/adminMembers";
+import { deleteAdminMember, getAdminMember, restoreAdminMember, suspendAdminMember } from "../../services/adminMembers";
 import { AVATARS } from "../member/onboarding/data/characterOptions";
 import AdminIcon from "./AdminIcon";
 import AdminLayout from "./AdminLayout";
@@ -78,16 +78,25 @@ export default function AdminMemberDetailPage({ admin, onLogout }) {
   }, [action]);
 
   const member = state.member;
-  const actionName = member?.suspended ? "restore" : "suspend";
-  const actionCopy = actionName === "suspend"
-    ? { title: "停權這位會員？", message: "停權後，會員將無法登入；目前有效的會員 sessions 也會立即撤銷。", confirm: "確認停權", done: "會員已停權" }
-    : { title: "恢復這位會員？", message: "恢復後，會員可以重新登入 Skill Tree。", confirm: "確認恢復", done: "會員已恢復" };
+  const actionName = action === "delete" ? "delete" : member?.suspended ? "restore" : "suspend";
+  const actionCopy = actionName === "delete"
+    ? { title: "永久刪除這位會員？", message: "Email、Google 登入連結、暱稱與個人設定會移除，會員將無法再登入。測驗紀錄、技能進度、成就與 XP 會以匿名形式保留。此操作無法復原。", confirm: "永久刪除會員", done: "會員已刪除" }
+    : actionName === "suspend"
+      ? { title: "停權這位會員？", message: "停權後，會員將無法登入；目前有效的會員 sessions 也會立即撤銷。", confirm: "確認停權", done: "會員已停權" }
+      : { title: "恢復這位會員？", message: "恢復後，會員可以重新登入 Skill Tree。", confirm: "確認恢復", done: "會員已恢復" };
 
   async function confirmStatusChange() {
     if (!member || saving) return;
     setSaving(true);
     setNotice(null);
     try {
+      if (actionName === "delete") {
+        await deleteAdminMember(member.userId);
+        const returnQuery = new URLSearchParams(from.startsWith("?") ? from.slice(1) : "");
+        returnQuery.set("notice", "member-deleted");
+        window.location.assign(`/admin/members?${returnQuery.toString()}`);
+        return;
+      }
       const updated = actionName === "suspend"
         ? await suspendAdminMember(member.userId)
         : await restoreAdminMember(member.userId);
@@ -119,9 +128,12 @@ export default function AdminMemberDetailPage({ admin, onLogout }) {
         {state.status === "ready" && member && <>
           <section className="admin-page-heading member-detail-heading">
             <div><span className="page-eyebrow">MEMBER PROFILE</span><h1>會員詳情</h1><p>檢視會員基本資料、帳號狀態與學習進度。</p></div>
-            <button ref={actionButtonRef} className={member.suspended ? "admin-secondary-button" : "member-suspend-button"} type="button" onClick={() => setAction(actionName)}>
-              {member.suspended ? "恢復會員" : "停權會員"}
-            </button>
+            <div className="member-detail-actions">
+              <button ref={actionButtonRef} className={member.suspended ? "admin-secondary-button" : "member-suspend-button"} type="button" onClick={() => setAction(member.suspended ? "restore" : "suspend")}>
+                {member.suspended ? "恢復會員" : "停權會員"}
+              </button>
+              {(admin?.role === "owner" || admin?.role === "admin") && <button className="member-delete-button" type="button" onClick={() => setAction("delete")}>刪除會員</button>}
+            </div>
           </section>
 
           <section className="admin-panel member-profile-card" aria-label="會員摘要">
@@ -162,12 +174,12 @@ export default function AdminMemberDetailPage({ admin, onLogout }) {
       </main>
 
       <dialog ref={dialogRef} className="member-confirm-dialog" onCancel={(event) => { event.preventDefault(); if (!saving) setAction(null); }}>
-        <div className="member-confirm-icon"><AdminIcon name={actionName === "suspend" ? "users" : "check"} size={20}/></div>
+        <div className={`member-confirm-icon${actionName === "delete" ? " is-danger" : ""}`}><AdminIcon name={actionName === "suspend" ? "users" : actionName === "delete" ? "users" : "check"} size={20}/></div>
         <h2>{actionCopy.title}</h2>
         <p>{actionCopy.message}</p>
         <div className="member-confirm-actions">
           <button className="admin-secondary-button" type="button" onClick={() => setAction(null)} disabled={saving}>取消</button>
-          <button className={actionName === "suspend" ? "member-suspend-button" : "admin-primary-button"} type="button" onClick={confirmStatusChange} disabled={saving}>{saving ? "處理中…" : actionCopy.confirm}</button>
+          <button className={actionName === "suspend" ? "member-suspend-button" : actionName === "delete" ? "member-delete-button" : "admin-primary-button"} type="button" onClick={confirmStatusChange} disabled={saving}>{saving ? "處理中…" : actionCopy.confirm}</button>
         </div>
       </dialog>
     </AdminLayout>

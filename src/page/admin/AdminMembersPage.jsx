@@ -28,6 +28,7 @@ function MemberStatus({ suspended }) {
 export default function AdminMembersPage({ admin, onLogout }) {
   const params = new URLSearchParams(window.location.search);
   const keyword = (params.get("keyword") || "").trim();
+  const notice = params.get("notice");
   const page = readPage();
   const [search, setSearch] = useState(keyword);
   const [list, setList] = useState({ status: "loading", data: null, error: null });
@@ -67,6 +68,7 @@ export default function AdminMembersPage({ admin, onLogout }) {
   return (
     <AdminLayout activePage="members" breadcrumb="會員管理" admin={admin} onLogout={onLogout}>
       <main className="admin-content member-admin-content">
+        {notice === "member-deleted" && <div className="member-notice is-success" role="status">會員已刪除，個人資料已移除，學習紀錄與 XP 已保留。</div>}
         <section className="admin-page-heading">
           <div>
             <span className="page-eyebrow">MEMBER MANAGEMENT</span>

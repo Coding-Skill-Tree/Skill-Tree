@@ -41,15 +41,21 @@ function tokenDigest(token) {
 const INVALID_RESET_CODE = () => new HttpError(400, 'INVALID_OR_EXPIRED_CODE', '驗證碼無效、已過期或已達輸入次數上限');
 
 async function lockResetCode(client, email, code) {
+  const userResult = await client.query(
+    'SELECT id FROM users WHERE email_normalized = $1 AND deleted_at IS NULL FOR UPDATE',
+    [email],
+  );
+  const userId = userResult.rows[0]?.id;
+  if (!userId) return null;
   const result = await client.query(
     `SELECT et.id, et.user_id AS "userId", et.token_hash AS "tokenHash",
             et.attempt_count AS "attemptCount"
-     FROM users u JOIN email_tokens et ON et.user_id = u.id
-     WHERE u.email_normalized = $1 AND et.purpose = 'reset_password'
+     FROM email_tokens et
+     WHERE et.user_id = $1 AND et.purpose = 'reset_password'
        AND et.used_at IS NULL AND et.expires_at > now()
      ORDER BY et.created_at DESC
      LIMIT 1 FOR UPDATE OF et`,
-    [email],
+    [userId],
   );
   const resetCode = result.rows[0];
   if (!resetCode || resetCode.attemptCount >= EMAIL_CODE_MAX_ATTEMPTS) return null;
@@ -140,13 +146,13 @@ authRouter.post('/auth/google', async (request, response, next) => {
 
       const byIdentity = await client.query(
         `${memberSql} JOIN member_auth_identities i ON i.user_id = u.id
-         WHERE i.provider = 'google' AND i.provider_subject = $1 FOR UPDATE OF u`,
+         WHERE i.provider = 'google' AND i.provider_subject = $1 AND u.deleted_at IS NULL FOR UPDATE OF u`,
         [google.subject],
       );
       member = byIdentity.rows[0];
 
       if (!member) {
-        const byEmail = await client.query(`${memberSql} WHERE u.email_normalized = $1 FOR UPDATE OF u`, [google.email]);
+        const byEmail = await client.query(`${memberSql} WHERE u.email_normalized = $1 AND u.deleted_at IS NULL FOR UPDATE OF u`, [google.email]);
         member = byEmail.rows[0];
         if (member) {
           // Google verified this address, so an existing account with the same email may be linked.
@@ -199,11 +205,19 @@ authRouter.post('/auth/verify-email', async (request, response, next) => {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    const ownerResult = await client.query(
+      `SELECT u.id FROM users u JOIN email_tokens et ON et.user_id = u.id
+       WHERE et.token_hash = $1 AND et.purpose = 'verify_email'
+         AND et.used_at IS NULL AND et.expires_at > now() AND u.deleted_at IS NULL
+       FOR UPDATE OF u`,
+      [tokenDigest(token)],
+    );
+    if (!ownerResult.rows[0]) throw new HttpError(400, 'INVALID_OR_EXPIRED_TOKEN', '驗證連結無效或已過期');
     const tokenResult = await client.query(
       `SELECT id, user_id FROM email_tokens
-       WHERE token_hash = $1 AND purpose = 'verify_email' AND used_at IS NULL AND expires_at > now()
+       WHERE token_hash = $1 AND user_id = $2 AND purpose = 'verify_email' AND used_at IS NULL AND expires_at > now()
        FOR UPDATE`,
-      [tokenDigest(token)],
+      [tokenDigest(token), ownerResult.rows[0].id],
     );
     if (!tokenResult.rows[0]) throw new HttpError(400, 'INVALID_OR_EXPIRED_TOKEN', '驗證連結無效或已過期');
 
@@ -233,13 +247,13 @@ authRouter.post('/auth/login', async (request, response, next) => {
               u.created_at AS "createdAt", p.nickname, p.avatar_id AS "avatarId", p.route,
               p.onboarding_completed AS "onboardingCompleted", u.password_hash IS NOT NULL AS "hasPassword"
        FROM users u LEFT JOIN member_profiles p ON p.user_id = u.id
-       WHERE u.email_normalized = $1`,
+       WHERE u.email_normalized = $1 AND u.deleted_at IS NULL`,
       [email],
     );
     const member = result.rows[0];
     const passwordMatches = await verifyPassword(password, member?.passwordHash || await dummyPasswordHash());
     if (!member || !member.hasPassword || !passwordMatches) {
-      await recordLoginFailure('member_login', subjectHash);
+      if (member) await recordLoginFailure('member_login', subjectHash);
       throw new HttpError(401, 'INVALID_CREDENTIALS', 'Email 或密碼錯誤');
     }
 
@@ -267,24 +281,30 @@ authRouter.post('/auth/forgot-password', async (request, response, next) => {
   }
 
   try {
-    const userResult = await pool.query('SELECT id FROM users WHERE email_normalized = $1', [email]);
-    const user = userResult.rows[0];
     const subjectHash = hashRateLimitSubject('password_reset', email);
     const client = await pool.connect();
     let shouldSend = false;
     let resetCode = null;
+    let user = null;
     try {
       await client.query('BEGIN');
-      const throttle = await client.query(
-        `INSERT INTO auth_rate_limits(scope, subject_hash, failure_count, last_sent_at, updated_at)
-         VALUES ('password_reset', $1, 0, now(), now())
-         ON CONFLICT (scope, subject_hash) DO UPDATE SET last_sent_at = now(), updated_at = now()
-         WHERE auth_rate_limits.last_sent_at IS NULL
-            OR auth_rate_limits.last_sent_at <= now() - interval '60 seconds'
-         RETURNING scope`,
-        [subjectHash],
+      const userResult = await client.query(
+        'SELECT id FROM users WHERE email_normalized = $1 AND deleted_at IS NULL FOR UPDATE',
+        [email],
       );
-      shouldSend = throttle.rowCount === 1;
+      user = userResult.rows[0] || null;
+      if (user) {
+        const throttle = await client.query(
+          `INSERT INTO auth_rate_limits(scope, subject_hash, failure_count, last_sent_at, updated_at)
+           VALUES ('password_reset', $1, 0, now(), now())
+           ON CONFLICT (scope, subject_hash) DO UPDATE SET last_sent_at = now(), updated_at = now()
+           WHERE auth_rate_limits.last_sent_at IS NULL
+              OR auth_rate_limits.last_sent_at <= now() - interval '60 seconds'
+           RETURNING scope`,
+          [subjectHash],
+        );
+        shouldSend = throttle.rowCount === 1;
+      }
       if (user && shouldSend) {
         resetCode = generateEmailCode();
         await client.query(
@@ -391,7 +411,7 @@ authRouter.post('/auth/change-password', requireMember, async (request, response
     try {
       await client.query('BEGIN');
       const userResult = await client.query(
-        'SELECT password_hash AS "passwordHash" FROM users WHERE id = $1 AND suspended_at IS NULL FOR UPDATE',
+        'SELECT password_hash AS "passwordHash" FROM users WHERE id = $1 AND suspended_at IS NULL AND deleted_at IS NULL FOR UPDATE',
         [request.member.id],
       );
       if (!userResult.rows[0]) throw new HttpError(401, 'UNAUTHENTICATED', '尚未登入');
@@ -456,6 +476,11 @@ authRouter.patch('/me/profile', requireMember, async (request, response, next) =
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    const activeMember = await client.query(
+      'SELECT id FROM users WHERE id = $1 AND deleted_at IS NULL FOR UPDATE',
+      [request.member.id],
+    );
+    if (!activeMember.rows[0]) throw new HttpError(401, 'UNAUTHENTICATED', '尚未登入');
     await client.query(
       `INSERT INTO member_profiles(user_id, nickname, avatar_id, onboarding_completed, updated_at)
        VALUES ($1, $2, $3, true, now())
