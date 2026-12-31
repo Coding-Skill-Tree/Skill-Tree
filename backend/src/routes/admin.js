@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { createHash, randomBytes } from 'node:crypto';
 import { pool } from '../db/pool.js';
-import { requireAdmin, requireMemberManager, requireOwner } from '../middleware/require-admin.js';
+import { requireAdmin, requireMemberManager } from '../middleware/require-admin.js';
 import { HttpError, validationError } from '../lib/http-error.js';
 import { sendSuccess } from '../lib/api-response.js';
 import { hashPassword, verifyPassword } from '../lib/password.js';
@@ -174,9 +174,7 @@ adminRouter.post('/team/invites', requireMemberManager, async (request, response
   const role = request.body?.role;
   const fields = {};
   if (!isValidEmail(email)) fields.email = '請輸入有效的 Email';
-  if (!['admin', 'writer'].includes(role) || (request.admin.role === 'admin' && role !== 'writer')) {
-    fields.role = request.admin.role === 'admin' ? '管理員只能邀請作家' : '角色只能選擇管理員或作家';
-  }
+  if (!['admin', 'writer'].includes(role)) fields.role = '角色只能選擇管理員或作家';
   if (Object.keys(fields).length) return next(validationError(fields));
 
   const token = randomBytes(32).toString('hex');
@@ -296,7 +294,7 @@ function parseTeamAccountChanges(body) {
   return changes;
 }
 
-adminRouter.get('/team', requireOwner, async (_request, response, next) => {
+adminRouter.get('/team', requireMemberManager, async (_request, response, next) => {
   try {
     const result = await pool.query(
       `SELECT id::text AS id, username, email_normalized AS email, role,
@@ -313,7 +311,7 @@ adminRouter.get('/team', requireOwner, async (_request, response, next) => {
   }
 });
 
-adminRouter.patch('/team/:id', requireOwner, async (request, response, next) => {
+adminRouter.patch('/team/:id', requireMemberManager, async (request, response, next) => {
   const accountId = parseTeamAccountId(request.params.id);
   let changes;
   try {
@@ -335,7 +333,10 @@ adminRouter.patch('/team/:id', requireOwner, async (request, response, next) => 
       throw validationError({ account: '目前登入的管理員不能透過此操作修改或停用自己的帳號' });
     }
     if (current.role === 'owner') {
-      throw validationError({ account: '不能透過組員管理修改目前登入的管理員帳號' });
+      throw validationError({ account: '最高權限管理員帳號不能修改' });
+    }
+    if (request.admin.role === 'admin' && current.role !== 'writer') {
+      throw new HttpError(403, 'ADMIN_TEAM_WRITER_ONLY', '一般管理員只能修改作家帳號');
     }
 
     const nextDisabled = changes.disabled ?? Boolean(current.disabledAt);
