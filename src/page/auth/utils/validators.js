@@ -3,7 +3,7 @@
 
 export const MESSAGES = {
   email: "請輸入有效的 Email",
-  password: "密碼需由 8 ~ 25 個英文字母與數字組成",
+  password: "密碼需為 8 ~ 25 個字，且英文字母與數字都要有",
   confirm: "兩次輸入的密碼不一致",
 };
 

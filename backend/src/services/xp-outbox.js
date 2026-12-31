@@ -29,7 +29,7 @@ export async function enqueueSkillFirstPassXpEvent(database, { userId, skillId, 
        AND attempt.status = 'completed'
        AND attempt.passed = true
        AND attempt.completed_at IS NOT NULL
-     FOR SHARE OF attempt`,
+     FOR SHARE OF completion, attempt`,
     [userId, skillId, attemptId],
   );
   if (!completion.rowCount) {

@@ -6,12 +6,13 @@ function makeEnv(response = new Response("app", { headers: { "content-type": "te
   return { ASSETS: { fetch: async () => response }, ...overrides };
 }
 
-const request = (path) => new Request(`https://skill-tree.cc${path}`);
+const request = (path, hostname = "skill-tree.cc") => new Request(`https://${hostname}${path}`);
 
 test("unknown HTML routes return 404 while retaining the SPA page", async () => {
   const response = await pagesWorker.fetch(request("/not-a-real-page"), makeEnv());
   assert.equal(response.status, 404);
   assert.equal(await response.text(), "app");
+  assert.equal((await pagesWorker.fetch(request("/profile/not-a-real-page"), makeEnv())).status, 404);
 });
 
 test("known application routes return 200", async () => {
@@ -25,7 +26,7 @@ test("missing static assets preserve their original response", async () => {
   assert.equal((await pagesWorker.fetch(request("/assets/missing.js"), makeEnv(asset))).status, 404);
 });
 
-test("API requests proxy to the production API and preserve the response", async (t) => {
+test("production API requests preserve the path, query, and response", async (t) => {
   let receivedRequest;
   t.mock.method(globalThis, "fetch", async (upstream) => {
     receivedRequest = upstream;
@@ -40,6 +41,16 @@ test("API requests proxy to the production API and preserve the response", async
   assert.deepEqual(await response.json(), { success: false, error: { code: "UNAUTHENTICATED" } });
 });
 
+test("non-production preview hosts use the staging API", async (t) => {
+  let receivedRequest;
+  t.mock.method(globalThis, "fetch", async (upstream) => {
+    receivedRequest = upstream;
+    return Response.json({ success: true });
+  });
+  await pagesWorker.fetch(request("/api/me", "preview.example.test"), makeEnv());
+  assert.equal(new URL(receivedRequest.url).origin, "https://skill-tree-staging-api.zxc555432.workers.dev");
+});
+
 test("API proxy honors the configured origin", async (t) => {
   let receivedRequest;
   t.mock.method(globalThis, "fetch", async (upstream) => {
@@ -48,4 +59,13 @@ test("API proxy honors the configured origin", async (t) => {
   });
   await pagesWorker.fetch(request("/api/me"), makeEnv(undefined, { SKILL_TREE_API_URL: "https://api.example.test" }));
   assert.equal(new URL(receivedRequest.url).origin, "https://api.example.test");
+});
+
+test("invalid API origins return a host-specific service error", async () => {
+  const response = await pagesWorker.fetch(
+    request("/api/me"),
+    makeEnv(undefined, { SKILL_TREE_API_URL: "invalid" }),
+  );
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "PRODUCTION_API_UNAVAILABLE" });
 });

@@ -4,6 +4,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { migrationPool, closeMigrationPool } from '../src/db/migration-pool.js';
+import { isMigrationCoveredByProductionHistory } from '../src/lib/migration-compatibility.js';
 
 const migrationsDirectory = fileURLToPath(new URL('../migrations/', import.meta.url));
 const lockKey = 746_821_114;
@@ -29,6 +30,8 @@ try {
     )`);
 
     const files = (await readdir(migrationsDirectory)).filter((file) => file.endsWith('.sql')).sort();
+    const migrationHistory = await client.query('SELECT name, checksum FROM schema_migrations');
+    const appliedMigrations = new Map(migrationHistory.rows.map(({ name, checksum }) => [name, checksum]));
     for (const file of files) {
       const sql = await readFile(path.join(migrationsDirectory, file), 'utf8');
       const checksum = createHash('sha256').update(sql).digest('hex');
@@ -45,11 +48,17 @@ try {
         continue;
       }
 
+      if (isMigrationCoveredByProductionHistory(file, appliedMigrations)) {
+        console.log(`skip ${file} (covered by recorded production migration history)`);
+        continue;
+      }
+
       await client.query('BEGIN');
       try {
         await client.query(sql);
         await client.query('INSERT INTO schema_migrations(name, checksum) VALUES ($1, $2)', [file, checksum]);
         await client.query('COMMIT');
+        appliedMigrations.set(file, checksum);
         console.log(`applied ${file}`);
       } catch (error) {
         await client.query('ROLLBACK');

@@ -7,24 +7,28 @@ const APP_ROUTES = [
   /^\/quiz\/attempts\/[^/]+(?:\/result)?$/u,
 ];
 
-const DEFAULT_API_ORIGIN = 'https://skill-tree-production-api.zxc555432.workers.dev';
+const STAGING_API_ORIGIN = 'https://skill-tree-staging-api.zxc555432.workers.dev';
+const PRODUCTION_API_ORIGIN = 'https://skill-tree-production-api.zxc555432.workers.dev';
+const PRODUCTION_HOSTS = new Set(['skill-tree.cc', 'www.skill-tree.cc', 'skill-tree-production.pages.dev']);
 
 export default {
   async fetch(request, env) {
     const incoming = new URL(request.url);
     if (incoming.pathname === '/api' || incoming.pathname.startsWith('/api/')) {
+      const isProductionHost = PRODUCTION_HOSTS.has(incoming.hostname);
       let apiOrigin;
       try {
-        apiOrigin = new URL(env.SKILL_TREE_API_URL || DEFAULT_API_ORIGIN);
+        const defaultOrigin = isProductionHost ? PRODUCTION_API_ORIGIN : STAGING_API_ORIGIN;
+        apiOrigin = new URL(env.SKILL_TREE_API_URL || defaultOrigin);
       } catch {
-        return Response.json({ error: 'PRODUCTION_API_UNAVAILABLE' }, { status: 503 });
+        return Response.json({ error: isProductionHost ? 'PRODUCTION_API_UNAVAILABLE' : 'STAGING_API_UNAVAILABLE' }, { status: 503 });
       }
 
       const upstream = new URL(`${incoming.pathname}${incoming.search}`, apiOrigin);
       try {
         return await fetch(new Request(upstream, request));
       } catch {
-        return Response.json({ error: 'PRODUCTION_API_UNAVAILABLE' }, { status: 502 });
+        return Response.json({ error: isProductionHost ? 'PRODUCTION_API_UNAVAILABLE' : 'STAGING_API_UNAVAILABLE' }, { status: 502 });
       }
     }
 
