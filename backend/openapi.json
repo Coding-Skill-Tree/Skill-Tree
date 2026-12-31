@@ -39,6 +39,10 @@
     {
       "name": "Quizzes",
       "description": "會員測驗建立與題目快照讀取；答案與解析不會由本組端點洩漏。"
+    },
+    {
+      "name": "Notifications",
+      "description": "會員通知查詢、標記已讀與清除"
     }
   ],
   "paths": {
@@ -2124,6 +2128,159 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "查詢會員通知",
+        "description": "僅回傳目前會員尚未清除的通知，依建立時間與 ID 由新到舊排序；未讀數只計算可見且尚未讀取的通知。",
+        "operationId": "getNotifications",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "通知列表與未讀數；沒有通知時 items 為空陣列。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationsResponse"
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "items": [],
+                    "unreadCount": 0
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "清除會員全部通知",
+        "description": "將目前會員尚未清除的通知標記為已清除；列表已空時仍回傳 200。",
+        "operationId": "clearNotifications",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "本次清除筆數與操作後的未讀數。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationsClearResponse"
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "clearedCount": 0,
+                    "unreadCount": 0
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/api/notifications/{notificationId}/read": {
+      "parameters": [
+        {
+          "name": "notificationId",
+          "in": "path",
+          "required": true,
+          "description": "要標記為已讀的通知 UUID。",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "patch": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "標記會員通知已讀",
+        "description": "僅能更新目前會員尚未清除的通知；重複操作保留第一次讀取時間。",
+        "operationId": "markNotificationRead",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已讀通知 ID、讀取時間與操作後的未讀數。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationReadResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/MemberUnauthorized"
+          },
+          "404": {
+            "description": "通知不存在、不屬於目前會員或已清除。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "code": "NOTIFICATION_NOT_FOUND",
+                    "message": "找不到此通知",
+                    "requestId": "a7d2f8a4-8134-4c43-83cf-3092a0c2ef01"
+                  }
                 }
               }
             }
@@ -4853,6 +5010,149 @@
                     }
                   }
                 }
+              }
+            }
+          }
+        }
+      },
+      "NotificationItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "message",
+          "createdAt",
+          "readAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "skill_unlocked",
+              "achievement_earned",
+              "level_up"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "NotificationsResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "items",
+              "unreadCount"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/NotificationItem"
+                }
+              },
+              "unreadCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "NotificationReadResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "id",
+              "readAt",
+              "unreadCount"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "readAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "unreadCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "NotificationsClearResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "clearedCount",
+              "unreadCount"
+            ],
+            "properties": {
+              "clearedCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unreadCount": {
+                "type": "integer",
+                "minimum": 0
               }
             }
           }

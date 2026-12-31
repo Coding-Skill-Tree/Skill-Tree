@@ -1,6 +1,7 @@
 import { grantEligibleAchievements } from './achievement-service.js';
 import { XP_BY_NODE_TYPE } from '../lib/xp-rewards.js';
 import { getMemberLevel } from '../lib/member-level.js';
+import { createNotification } from './notification-service.js';
 
 const EVENT_TYPE = 'skill.first_pass';
 const SOURCE_TYPE = 'quiz_attempt';
@@ -173,10 +174,11 @@ export async function processXpOutboxEvent(pool, event, { immediate = false } = 
        ON CONFLICT (user_id) DO NOTHING`,
       [event.userId],
     );
-    await client.query(
-      'SELECT user_id FROM member_profiles WHERE user_id = $1 FOR UPDATE',
+    const profile = await client.query(
+      'SELECT level FROM member_profiles WHERE user_id = $1 FOR UPDATE',
       [event.userId],
     );
+    const previousLevel = profile.rows[0].level;
 
     const ledger = await client.query(
       `INSERT INTO xp_ledger(event_id, user_id, amount, reason)
@@ -206,6 +208,15 @@ export async function processXpOutboxEvent(pool, event, { immediate = false } = 
       'UPDATE member_profiles SET level = $2, updated_at = now() WHERE user_id = $1',
       [event.userId, level],
     );
+    if (level > previousLevel) {
+      await createNotification(client, {
+        userId: event.userId,
+        type: 'level_up',
+        eventKey: event.eventId,
+        title: '等級提升',
+        message: `恭喜提升至 Lv.${level}（原本 Lv.${previousLevel}）`,
+      });
+    }
 
     await grantEligibleAchievements(client, {
       userId: event.userId,

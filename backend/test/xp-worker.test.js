@@ -68,8 +68,8 @@ test('Worker claim uses one SQL statement with optional exhausted-lease recovery
   });
 });
 
-test('processing writes the ledger and acknowledges the event in the same transaction', async () => {
-  const pool = fakePool((sql) => {
+function successfulProcessingPool(previousLevel, totalXp) {
+  return fakePool((sql, values) => {
     if (sql.includes('SELECT event.event_id')) {
       return { rows: [{
         eventId: event.eventId,
@@ -84,10 +84,23 @@ test('processing writes the ledger and acknowledges the event in the same transa
         nodeType: 'unit-challenge',
       }], rowCount: 1 };
     }
+    if (sql.includes('SELECT level FROM member_profiles')) {
+      return { rows: [{ level: previousLevel }], rowCount: 1 };
+    }
     if (sql.includes('INSERT INTO xp_ledger')) return { rows: [{ event_id: event.eventId }], rowCount: 1 };
+    if (sql.includes('SELECT COALESCE(SUM(amount)')) {
+      return { rows: [{ totalXp }], rowCount: 1 };
+    }
+    if (sql.includes('INSERT INTO member_notifications')) {
+      return { rows: [{ id: values[0] }], rowCount: 1 };
+    }
     if (sql.includes('UPDATE xp_outbox')) return { rows: [], rowCount: 1 };
     return { rows: [], rowCount: 0 };
   });
+}
+
+test('processing writes the ledger and acknowledges the event in the same transaction', async () => {
+  const pool = successfulProcessingPool(1, '150');
 
   assert.deepEqual(await processXpOutboxEvent(pool, event), { status: 'completed', amount: 150 });
   const ledgerCall = pool.calls.find((call) => call.sql.includes('INSERT INTO xp_ledger'));
@@ -101,6 +114,33 @@ test('processing writes the ledger and acknowledges the event in the same transa
   assert.equal(pool.calls[2], snapshotCall);
   assert.match(snapshotCall.sql, /skill_catalog_node_types/u);
   assert.deepEqual(snapshotCall.values, [event.eventId, event.payload.catalogVersion]);
+  const notificationCalls = pool.calls.filter(
+    (call) => call.sql.includes('INSERT INTO member_notifications'),
+  );
+  assert.equal(notificationCalls.length, 1);
+  assert.deepEqual(notificationCalls[0].values.slice(1), [
+    event.userId,
+    'level_up',
+    event.eventId,
+    '等級提升',
+    '恭喜提升至 Lv.2（原本 Lv.1）',
+  ]);
+  assert.ok(pool.calls.indexOf(notificationCalls[0]) < pool.calls.indexOf(completeCall));
+  assert.equal(pool.calls.at(-2).sql, 'COMMIT');
+});
+
+test('processing without a level increase does not create a notification', async () => {
+  const pool = successfulProcessingPool(2, '250');
+
+  assert.deepEqual(await processXpOutboxEvent(pool, event), {
+    status: 'completed',
+    amount: 150,
+  });
+
+  assert.equal(
+    pool.calls.some((call) => call.sql.includes('INSERT INTO member_notifications')),
+    false,
+  );
   assert.equal(pool.calls.at(-2).sql, 'COMMIT');
 });
 
@@ -128,12 +168,19 @@ test('ledger or acknowledgement errors roll back both writes', async () => {
       payload: event.payload,
       nodeType: 'lesson',
     }], rowCount: 1 };
+    if (sql.includes('SELECT level FROM member_profiles')) {
+      return { rows: [{ level: 1 }], rowCount: 1 };
+    }
     if (sql.includes('INSERT INTO xp_ledger')) return { rows: [], rowCount: 0 };
     if (sql.includes('SELECT user_id::text')) return { rows: [{ userId: event.userId, amount: 99, reason: 'skill.first_pass' }], rowCount: 1 };
     return { rows: [], rowCount: 0 };
   });
 
   await assert.rejects(processXpOutboxEvent(pool, event), /Existing ledger entry conflicts/u);
+  assert.equal(
+    pool.calls.some((call) => call.sql.includes('INSERT INTO member_notifications')),
+    false,
+  );
   assert.equal(pool.calls.at(-2).sql, 'ROLLBACK');
 });
 
