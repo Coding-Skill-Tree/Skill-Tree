@@ -32,3 +32,7 @@ export function setAdminTeamRole(accountId, role) {
     body: JSON.stringify({ role }),
   });
 }
+
+export function deleteAdminTeamAccount(accountId) {
+  return apiRequest(`/admin/team/${encodeURIComponent(accountId)}`, { method: "DELETE" });
+}
