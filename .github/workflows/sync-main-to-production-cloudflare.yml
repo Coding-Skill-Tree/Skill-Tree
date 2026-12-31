@@ -1,0 +1,52 @@
+name: Sync main to production deployment branch
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-main-to-production-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge main into production deployment branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure commit identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge main into production branch
+        run: |
+          git fetch origin main codex/production-cloudflare
+          git switch --force-create codex/production-cloudflare origin/codex/production-cloudflare
+
+          if ! git merge --no-edit --no-ff origin/main; then
+            git merge --abort
+            echo "::error::Automatic sync stopped because main conflicts with codex/production-cloudflare."
+            exit 1
+          fi
+
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::The production deployment branch does not contain the latest main commit."
+            exit 1
+          fi
+
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/codex/production-cloudflare)" ]; then
+            echo "Production deployment branch already contains main."
+            exit 0
+          fi
+
+          git push origin HEAD:refs/heads/codex/production-cloudflare
