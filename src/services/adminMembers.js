@@ -18,3 +18,7 @@ export function suspendAdminMember(userId) {
 export function restoreAdminMember(userId) {
   return apiRequest(`/admin/members/${encodeURIComponent(userId)}/restore`, { method: "POST" });
 }
+
+export function deleteAdminMember(userId) {
+  return apiRequest(`/admin/members/${encodeURIComponent(userId)}`, { method: "DELETE" });
+}

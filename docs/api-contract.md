@@ -129,6 +129,9 @@ XP worker 入帳時會依 `shared/levelConfig.js` 的門檻，在 ledger 交易�
 | GET    | `/api/admin/members/:userId`         | 管理員 | 讀取會員基本與遊戲資料                          |
 | POST   | `/api/admin/members/:userId/suspend` | 管理員 | 停權、撤銷該會員所有 sessions、寫入管理稽核紀錄 |
 | POST   | `/api/admin/members/:userId/restore` | 管理員 | 恢復登入並寫入管理稽核紀錄                      |
+| DELETE | `/api/admin/members/:userId`         | 管理員 | 移除會員個人資料並匿名保留學習紀錄、成就與 XP    |
+
+會員刪除會清除 Email、密碼、Google 登入連結、暱稱、頭像、學習路線、會員通知、驗證 token、有效 sessions 及登入節流雜湊，並重設帳號建立時間。帳號會標記為已刪除並從管理列表隱藏。測驗紀錄、技能進度、成就、XP Outbox 與 XP Ledger 保留在匿名會員 ID 下。刪除後原 Email 可重新註冊為新帳號。此操作僅允許最高權限與一般管理員，作家無會員管理權限。
 
 詳情 `data` 欄位：`userId`、`username`、`avatarId`、`email`、`role`、`createdAt`、`learningRoute`、`onboardingCompleted`、`googleLinked`、`suspended`、`suspendedAt`、`xp`、`level`、`courseProgress`。`xp` 為十進位整數字串；沒有活動時是 `"0"`。`courseProgress` 每筆包含 `courseName`、`currentLevel`（已完成節點數）及 `totalLevels`（啟用節點數）。
 

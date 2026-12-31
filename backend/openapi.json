@@ -26,7 +26,7 @@
     },
     {
       "name": "Members Admin",
-      "description": "管理員會員查詢與停權"
+      "description": "管理員會員查詢、停權、恢復及匿名刪除"
     },
     {
       "name": "Skills",
@@ -896,6 +896,39 @@
           },
           "401": {
             "$ref": "#/components/responses/AdminUnauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/MemberNotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/DatabaseUnavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Members Admin"
+        ],
+        "summary": "匿名刪除會員",
+        "operationId": "anonymizeMember",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "description": "清除會員 Email、密碼、Google 登入連結與個人設定，撤銷 sessions 和驗證 token，並從管理列表隱藏。測驗紀錄、技能進度、成就與 XP 保留在匿名會員 ID 下。僅 owner 和 admin 可用，無法復原。",
+        "responses": {
+          "204": {
+            "description": "會員個人資料已清除，匿名遊戲紀錄與 XP 保留"
+          },
+          "401": {
+            "$ref": "#/components/responses/AdminUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenRequest"
           },
           "404": {
             "$ref": "#/components/responses/MemberNotFound"

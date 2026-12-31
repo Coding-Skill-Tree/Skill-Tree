@@ -29,18 +29,19 @@
 | `016_d05_achievements.sql` | 版本化成就定義與會員成就授予紀錄 |
 | `017_question_bank_v2_2.sql` | 匯入 V2.2 題庫並將已發布題目對應到正式技能節點 |
 | `018_xp_member_level_sync.sql` | 依共用 XP 門檻回填會員等級；XP worker 每次入帳時同步更新 `member_profiles.level` |
+| `038_member_anonymized_deletion.sql` | 會員匿名刪除時間與有效會員索引 |
 
 ## 資料表與關聯
 
 | 資料表 | 核心內容 | 關聯與責任 |
 | --- | --- | --- |
-| `users` | Email、密碼雜湊、驗證及停權時間 | A 管理帳號生命週期；E 管理身份 Schema |
+| `users` | Email、密碼雜湊、驗證、停權及匿名刪除時間 | 已刪除會員的個人資料會清除，帳號從管理列表隱藏並禁止登入 |
 | `member_profiles` | 暱稱、頭像、學習路線、onboarding、角色及等級 | 一位 user 對一筆 profile；`level` 依 `shared/levelConfig.js` 門檻由 XP ledger 同步；會員只能由 `sid` 對應的 user 更新 |
 | `member_sessions` | session token 雜湊、會員及到期時間 | token 只保存雜湊；停權或登出撤銷 session |
 | `email_tokens` | 舊 Email 驗證／密碼重設碼用途、HMAC 雜湊、到期、失敗次數與使用時間 | 不保存原始驗證碼；重設碼 10 分鐘有效、一次性使用，錯誤 5 次後失效 |
 | `member_auth_identities` | Google provider subject 與會員關聯 | `POST /api/auth/google` 首次登入或綁定時寫入 |
 | `admin_accounts`, `admin_sessions` | 獨立後台帳號與 session | `owner` 是具完整管理權限的帳號；`admin` 與 `writer` 是受限組員角色；管理員身份不與會員 session 混用 |
-| `admin_audit_log` | 管理員動作、目標及 metadata | 會員停權／恢復及題目維護操作留存稽核紀錄 |
+| `admin_audit_log` | 管理員動作、目標及 metadata | 會員停權／恢復／匿名刪除及題目維護操作留存稽核紀錄，不將會員 Email 寫入刪除事件 |
 | `auth_rate_limits` | scope、雜湊 subject、失敗數、冷卻與寄送節流 | 不以 Email 明文作 rate-limit key |
 | `skill_categories` | 技能分類名稱、排序、啟用狀態 | B 確認正式分類及排序 |
 | `skills` | `skillId`、分類、學習內容、座標、catalog version、排序、啟用狀態 | B 提供正式目錄；E 維護儲存與讀取契約 |
