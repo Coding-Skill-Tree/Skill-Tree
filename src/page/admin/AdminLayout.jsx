@@ -10,7 +10,7 @@ export default function AdminLayout({ children, activePage, breadcrumb, question
     const canManageMembers = admin?.role === "owner" || admin?.role === "admin";
     const canManageTeamInvites = canManageMembers;
     const roleLabel = admin?.role === "writer" ? "作家" : "管理員";
-    const teamLabel = admin?.role === "owner" ? "組員權限" : "邀請作家";
+    const teamLabel = "組員權限";
     return (<div className="admin-app">
       <aside className="admin-sidebar">
         <Brand />
@@ -40,7 +40,7 @@ export default function AdminLayout({ children, activePage, breadcrumb, question
         <a className={activePage === "overview" ? "is-active" : ""} href="/admin" aria-current={activePage === "overview" ? "page" : undefined}><AdminIcon name="grid" size={19}/><span>總覽</span></a>
         {canManageQuestions && <a className={activePage === "questions" ? "is-active" : ""} href="/admin/questions" aria-current={activePage === "questions" ? "page" : undefined}><AdminIcon name="stack" size={19}/><span>題庫</span></a>}
         {canManageMembers && <a className={activePage === "members" ? "is-active" : ""} href="/admin/members" aria-current={activePage === "members" ? "page" : undefined}><AdminIcon name="users" size={19}/><span>會員</span></a>}
-        {canManageTeamInvites && <a className={activePage === "team" ? "is-active" : ""} href="/admin/team" aria-current={activePage === "team" ? "page" : undefined}><AdminIcon name="users" size={19}/><span>{admin?.role === "owner" ? "組員" : "邀請"}</span></a>}
+        {canManageTeamInvites && <a className={activePage === "team" ? "is-active" : ""} href="/admin/team" aria-current={activePage === "team" ? "page" : undefined}><AdminIcon name="users" size={19}/><span>組員</span></a>}
       </nav>
     </div>);
 }

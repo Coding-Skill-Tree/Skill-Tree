@@ -83,10 +83,10 @@ XP worker 入帳時會依 `shared/levelConfig.js` 的門檻，在 ledger 交易�
 | POST   | `/api/admin/auth/login`  | 無                   | `{username,password}`；成功建立 `admin_sid`，回傳 `role`          |
 | GET    | `/api/admin/me`          | 管理員               | 讀取目前管理員與 `role`                                           |
 | POST   | `/api/admin/auth/logout` | `admin_sid` 可有可無 | 撤銷管理員 session，回 `204`                                      |
-| GET    | `/api/admin/team`        | `owner`              | 列出組員帳號；不回傳密碼雜湊或會員資料                            |
-| PATCH  | `/api/admin/team/{id}`   | `owner`              | `{role}` 設為 `admin`／`writer`，或用 `{disabled}` 停用／恢復組員  |
+| GET    | `/api/admin/team`        | `owner`、`admin`      | 列出全部組員帳號；不回傳密碼雜湊或會員資料                        |
+| PATCH  | `/api/admin/team/{id}`   | `owner`、`admin`      | `owner` 可管理其他組員；`admin` 僅能管理 `writer`                 |
 
-系統提供 `owner`、`admin`、`writer` 三種組員角色。`owner` 可使用完整管理功能並管理組員；`admin` 可檢視與編輯題庫、修改題目狀態、管理玩家會員及邀請作家；`writer` 可檢視與編輯題目內容，但不能修改題目狀態或管理玩家會員、組員。`owner` 與 `admin` 在介面都顯示為「管理員」。新管理員不提供公開註冊，可由管理員邀請建立。登入失敗使用一致訊息並套用帳號節流；管理員 session 與會員 session 分開保存與驗證。
+系統提供 `owner`、`admin`、`writer` 三種組員角色。`owner` 可查看所有組員、邀請 `admin` 或 `writer`，並修改或停用其他管理員和作家；最高權限帳號不可修改。`admin` 可查看所有組員、邀請 `admin` 或 `writer`，但只能修改或停用作家；登入中的管理員不能修改自己的帳號。`admin` 可檢視與編輯題庫、修改題目狀態及管理玩家會員；`writer` 可檢視與編輯題目內容，但不能修改題目狀態或管理玩家會員、組員。`owner` 與 `admin` 在介面都顯示為「管理員」。新管理員不提供公開註冊，可由管理員邀請建立。登入失敗使用一致訊息並套用帳號節流；管理員 session 與會員 session 分開保存與驗證。
 
 登入成功與 `GET /api/admin/me` 都回傳 `{ "adminId": "1", "username": "site_admin", "role": "admin" }`。管理員 ID 也是十進位字串。
 
