@@ -15,7 +15,8 @@ export async function requireMember(request, _response, next) {
        FROM member_sessions s
        JOIN users u ON u.id = s.user_id
        LEFT JOIN member_profiles p ON p.user_id = u.id
-       WHERE s.token_hash = $1 AND s.expires_at > now() AND u.suspended_at IS NULL`,
+       WHERE s.token_hash = $1 AND s.expires_at > now()
+         AND u.suspended_at IS NULL AND u.deleted_at IS NULL`,
       [tokenHash],
     );
 

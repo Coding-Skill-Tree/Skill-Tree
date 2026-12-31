@@ -71,6 +71,7 @@ quizzesRouter.post(
    FROM users
    WHERE id = $1
      AND suspended_at IS NULL
+     AND deleted_at IS NULL
    FOR UPDATE`,
         [userId],
       );
@@ -473,6 +474,7 @@ quizzesRouter.post(
    FROM users
    WHERE id = $1
      AND suspended_at IS NULL
+     AND deleted_at IS NULL
    FOR UPDATE`,
         [userId],
       );
@@ -612,6 +614,7 @@ quizzesRouter.post(
         FROM users
         WHERE id = $1
         AND suspended_at IS NULL
+        AND deleted_at IS NULL
         FOR UPDATE`,
         [userId],
       );

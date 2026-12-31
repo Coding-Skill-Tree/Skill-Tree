@@ -1536,6 +1536,157 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal((await api('/api/me', { cookie: memberCookie })).status, 401);
   });
 
+  await t.test('admin anonymizes a member while retaining learning history and XP', async () => {
+    const deletedMember = await createMember('anonymize');
+    const oldSession = await loginMember(deletedMember);
+    await pool.query(
+      `INSERT INTO member_auth_identities(user_id, provider, provider_subject, email_at_link)
+       VALUES ($1, 'google', $2, $3)`,
+      [deletedMember.id, `google-${tag}`, deletedMember.email],
+    );
+    await pool.query(
+      `INSERT INTO email_tokens(user_id, token_hash, purpose, expires_at)
+       VALUES ($1, $2, 'reset_password', now() + interval '1 hour')`,
+      [deletedMember.id, createHash('sha256').update(`token-${tag}`).digest('hex')],
+    );
+    await pool.query(
+      `INSERT INTO auth_rate_limits(scope, subject_hash, failure_count, updated_at)
+       VALUES ('member_login', $1, 1, now()), ('password_reset', $2, 0, now()), ('email_verify', $3, 0, now())`,
+      [
+        hashRateLimitSubject('member_login', deletedMember.email),
+        hashRateLimitSubject('password_reset', deletedMember.email),
+        hashRateLimitSubject('email_verify', deletedMember.email),
+      ],
+    );
+    await pool.query(
+      `INSERT INTO member_notifications(id, user_id, type, event_key, title, message)
+       VALUES ($1, $2, 'achievement_earned', $3, 'achievement-test', 'achievement fixture')`,
+      [randomUUID(), deletedMember.id, `delete-test-${tag}`],
+    );
+
+    const attemptId = randomUUID();
+    const skill = await pool.query('SELECT title FROM skills WHERE id = $1', [fixtures.skillId]);
+    await pool.query(
+      `INSERT INTO quiz_attempts(
+         id, user_id, skill_id, catalog_version, status, total_questions,
+         skill_title_snapshot, correct_count, passed, completed_at
+       ) VALUES ($1, $2, $3, $4, 'completed', 5, $5, 5, true, now())`,
+      [attemptId, deletedMember.id, fixtures.skillId, activeCatalogVersion, skill.rows[0].title],
+    );
+    await pool.query(
+      `INSERT INTO user_skill_completions(user_id, skill_id, first_passed_attempt_id)
+       VALUES ($1, $2, $3)`,
+      [deletedMember.id, fixtures.skillId, attemptId],
+    );
+    const eventId = randomUUID();
+    await pool.query(
+      `INSERT INTO xp_outbox(event_id, user_id, source_type, source_id, event_type, amount, status, processed_at)
+       VALUES ($1, $2, 'test_anonymize', $3, 'test.award', 100, 'completed', now())`,
+      [eventId, deletedMember.id, attemptId],
+    );
+    await pool.query(
+      `INSERT INTO xp_ledger(event_id, user_id, amount, reason)
+       VALUES ($1, $2, 100, 'skill.first_pass')`,
+      [eventId, deletedMember.id],
+    );
+    await pool.query('UPDATE member_profiles SET level = 2 WHERE user_id = $1', [deletedMember.id]);
+    await pool.query(
+      `INSERT INTO member_achievements(user_id, achievement_id, source_type, source_id, rule_version)
+       VALUES ($1, 'first-steps', 'xp_ledger', $2, 1)`,
+      [deletedMember.id, eventId],
+    );
+
+    const deletion = await api(`/api/admin/members/${deletedMember.id}`, {
+      method: 'DELETE', cookie: adminCookie, origin: appOrigin,
+    });
+    assert.equal(deletion.status, 204);
+    assert.equal((await api('/api/me', { cookie: oldSession })).status, 401);
+    assert.equal((await api(`/api/admin/members/${deletedMember.id}`, { cookie: adminCookie })).status, 404);
+    assert.equal((await api(`/api/admin/members/${deletedMember.id}/suspend`, {
+      method: 'POST', cookie: adminCookie, origin: appOrigin,
+    })).status, 404);
+    assert.equal((await api(`/api/admin/members/${deletedMember.id}`, {
+      method: 'DELETE', cookie: adminCookie, origin: appOrigin,
+    })).status, 404);
+    const oldEmailLogin = await api('/api/auth/login', {
+      method: 'POST', origin: appOrigin, body: { email: deletedMember.email, password },
+    });
+    assert.equal(oldEmailLogin.status, 401);
+    const deletedForgotPassword = await api('/api/auth/forgot-password', {
+      method: 'POST', origin: appOrigin, body: { email: deletedMember.email },
+    });
+    assert.equal(deletedForgotPassword.status, 200);
+    const hiddenMember = await api(`/api/admin/members?keyword=${encodeURIComponent(deletedMember.email)}`, { cookie: adminCookie });
+    assert.equal(hiddenMember.status, 200);
+    assert.equal((await hiddenMember.json()).data.total, 0);
+
+    const retained = await pool.query(
+      `SELECT u.email_normalized, u.password_hash, u.email_verified_at, u.suspended_at, u.deleted_at,
+              p.nickname, p.avatar_id, p.route, p.onboarding_completed, p.level,
+              (SELECT count(*)::int FROM quiz_attempts WHERE user_id = u.id) AS attempts,
+              (SELECT count(*)::int FROM user_skill_completions WHERE user_id = u.id) AS completions,
+              (SELECT COALESCE(sum(amount), 0)::int FROM xp_ledger WHERE user_id = u.id) AS xp,
+              (SELECT count(*)::int FROM member_achievements WHERE user_id = u.id) AS achievements,
+              (SELECT count(*)::int FROM member_auth_identities WHERE user_id = u.id) AS identities,
+              (SELECT count(*)::int FROM member_notifications WHERE user_id = u.id) AS notifications,
+              (SELECT count(*)::int FROM email_tokens WHERE user_id = u.id) AS tokens,
+              (SELECT count(*)::int FROM member_sessions WHERE user_id = u.id) AS sessions
+       FROM users u LEFT JOIN member_profiles p ON p.user_id = u.id WHERE u.id = $1`,
+      [deletedMember.id],
+    );
+    const row = retained.rows[0];
+    assert.ok(row.email_normalized.startsWith(`deleted-${deletedMember.id}-`));
+    assert.ok(row.email_normalized.endsWith('@deleted.invalid'));
+    assert.equal(row.password_hash, null);
+    assert.equal(row.email_verified_at, null);
+    assert.ok(row.suspended_at);
+    assert.ok(row.deleted_at);
+    assert.equal(row.nickname, null);
+    assert.equal(row.avatar_id, null);
+    assert.equal(row.route, null);
+    assert.equal(row.onboarding_completed, false);
+    assert.equal(row.level, 2);
+    assert.equal(row.attempts, 1);
+    assert.equal(row.completions, 1);
+    assert.equal(row.xp, 100);
+    assert.equal(row.achievements, 1);
+    assert.equal(row.identities, 0);
+    assert.equal(row.notifications, 0);
+    assert.equal(row.tokens, 0);
+    assert.equal(row.sessions, 0);
+    const retainedRateLimits = await pool.query(
+      `SELECT count(*)::int AS count FROM auth_rate_limits
+       WHERE (scope = 'member_login' AND subject_hash = $1)
+          OR (scope = 'password_reset' AND subject_hash = $2)
+          OR (scope = 'email_verify' AND subject_hash = $3)`,
+      [
+        hashRateLimitSubject('member_login', deletedMember.email),
+        hashRateLimitSubject('password_reset', deletedMember.email),
+        hashRateLimitSubject('email_verify', deletedMember.email),
+      ],
+    );
+    assert.equal(retainedRateLimits.rows[0].count, 0);
+
+    const audit = await pool.query(
+      `SELECT metadata::text AS metadata FROM admin_audit_log
+       WHERE admin_id = $1 AND action = 'member.anonymize' AND target_id = $2
+       ORDER BY id DESC LIMIT 1`,
+      [fixtures.adminId, deletedMember.id],
+    );
+    assert.equal(audit.rowCount, 1);
+    assert.equal(audit.rows[0].metadata.includes(deletedMember.email), false);
+    await pool.query("DELETE FROM admin_audit_log WHERE admin_id = $1 AND action = 'member.anonymize' AND target_id = $2", [fixtures.adminId, deletedMember.id]);
+
+    const reRegistration = await api('/api/auth/register', {
+      method: 'POST', origin: appOrigin, body: { email: deletedMember.email, password },
+    });
+    assert.equal(reRegistration.status, 201);
+    const reRegisteredId = (await reRegistration.json()).data.userId;
+    assert.notEqual(reRegisteredId, deletedMember.id);
+    fixtures.userIds.push(reRegisteredId);
+    fixtures.memberEmails.push(deletedMember.email);
+  });
+
   await t.test('admin and writer permissions are enforced for invitations, members, and questions', async () => {
     const editorLogin = await api('/api/admin/auth/login', {
       method: 'POST', origin: appOrigin,
@@ -1693,6 +1844,9 @@ test('Skill Tree API integration contract', async (t) => {
     });
     const writerCookie = cookieFrom(writerLogin, 'admin_sid');
     assert.equal((await api('/api/admin/questions', { cookie: writerCookie })).status, 200);
+    assert.equal((await api(`/api/admin/members/${member.id}`, {
+      method: 'DELETE', cookie: writerCookie, origin: appOrigin,
+    })).status, 403);
     const writerQuestionWrite = await api('/api/admin/questions', {
       method: 'POST', cookie: writerCookie, origin: appOrigin, body: {},
     });

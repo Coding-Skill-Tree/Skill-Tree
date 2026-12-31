@@ -32,21 +32,22 @@ GRANT USAGE ON SCHEMA public TO skill_tree_runtime;
 GRANT USAGE ON SCHEMA public TO skill_tree_xp_worker;
 
 -- Runtime queries and mutations used by the current API.
-GRANT SELECT (id, email_normalized, password_hash, email_verified_at, suspended_at, created_at)
+GRANT SELECT (id, email_normalized, password_hash, email_verified_at, suspended_at, deleted_at, created_at)
   ON TABLE users TO skill_tree_runtime;
 GRANT INSERT (email_normalized, password_hash, email_verified_at) ON TABLE users TO skill_tree_runtime;
-GRANT UPDATE (password_hash, email_verified_at, suspended_at, updated_at) ON TABLE users TO skill_tree_runtime;
+GRANT UPDATE (email_normalized, password_hash, email_verified_at, suspended_at, deleted_at, created_at, updated_at) ON TABLE users TO skill_tree_runtime;
 GRANT SELECT (user_id, nickname, avatar_id, role, level, route, onboarding_completed)
   ON TABLE member_profiles TO skill_tree_runtime;
 GRANT INSERT (user_id, nickname, avatar_id, onboarding_completed, updated_at)
   ON TABLE member_profiles TO skill_tree_runtime;
-GRANT UPDATE (nickname, avatar_id, onboarding_completed, updated_at) ON TABLE member_profiles TO skill_tree_runtime;
+GRANT UPDATE (nickname, avatar_id, route, onboarding_completed, updated_at) ON TABLE member_profiles TO skill_tree_runtime;
 GRANT SELECT (id, user_id, token_hash, expires_at) ON TABLE member_sessions TO skill_tree_runtime;
 GRANT INSERT (user_id, token_hash, expires_at) ON TABLE member_sessions TO skill_tree_runtime;
 GRANT DELETE ON TABLE member_sessions TO skill_tree_runtime;
 GRANT SELECT (id, user_id, token_hash, purpose, created_at, expires_at, used_at, attempt_count) ON TABLE email_tokens TO skill_tree_runtime;
 GRANT INSERT (user_id, token_hash, purpose, expires_at) ON TABLE email_tokens TO skill_tree_runtime;
 GRANT UPDATE (used_at, attempt_count) ON TABLE email_tokens TO skill_tree_runtime;
+GRANT DELETE ON TABLE email_tokens TO skill_tree_runtime;
 GRANT SELECT (id, username, email_normalized, role, password_hash, disabled_at, created_at) ON TABLE admin_accounts TO skill_tree_runtime;
 GRANT INSERT (username, email_normalized, password_hash, role) ON TABLE admin_accounts TO skill_tree_runtime;
 GRANT UPDATE (role, disabled_at, updated_at) ON TABLE admin_accounts TO skill_tree_runtime;
@@ -67,6 +68,7 @@ GRANT UPDATE (failure_count, first_failure_at, blocked_until, last_sent_at, upda
   ON TABLE auth_rate_limits TO skill_tree_runtime;
 GRANT DELETE ON TABLE auth_rate_limits TO skill_tree_runtime;
 GRANT SELECT (user_id, provider) ON TABLE member_auth_identities TO skill_tree_runtime;
+GRANT DELETE ON TABLE member_auth_identities TO skill_tree_runtime;
 GRANT SELECT ON TABLE skill_categories, skills, skill_prerequisites TO skill_tree_runtime;
 GRANT SELECT ON TABLE skill_catalog_versions, skill_catalog_node_types, skill_catalog_state TO skill_tree_runtime;
 GRANT SELECT, INSERT, UPDATE ON TABLE questions TO skill_tree_runtime;
@@ -107,6 +109,7 @@ GRANT INSERT (
 GRANT UPDATE (read_at, cleared_at)
   ON TABLE public.member_notifications
   TO skill_tree_runtime;
+GRANT DELETE ON TABLE public.member_notifications TO skill_tree_runtime;
 
 -- Dedicated least-privilege credential for the D XP Outbox worker.
 GRANT SELECT ON TABLE xp_outbox TO skill_tree_xp_worker;
