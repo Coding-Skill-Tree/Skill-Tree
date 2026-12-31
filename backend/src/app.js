@@ -17,6 +17,7 @@ import { adminQuestionsRouter } from './routes/admin-questions.js';
 import { progressRouter } from './routes/progress.js';
 import { skillsRouter } from './routes/skills.js';
 import { quizzesRouter } from './routes/quizzes.js';
+import { notificationsRouter } from './routes/notifications.js';
 import { devWorkbenchRouter } from './routes/dev-workbench.js';
 
 const openApiDocument = JSON.parse(readFileSync(new URL('../openapi.json', import.meta.url), 'utf8'));
@@ -62,6 +63,7 @@ export function createApp() {
   app.use('/api/admin/questions', adminQuestionsRouter);
   app.use('/api/admin', adminRouter);
   app.use('/api', quizzesRouter);
+  app.use('/api', notificationsRouter);
   app.use('/api', notFound);
   app.use(errorHandler);
   return app;
