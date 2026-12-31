@@ -1645,7 +1645,36 @@ test('Skill Tree API integration contract', async (t) => {
       body: { email: `admin-by-admin-${tag}@example.test`, role: 'admin' },
     });
     assert.equal(adminInviteAdmin.status, 201);
-    fixtures.adminInviteIds.push((await adminInviteAdmin.json()).data.id);
+    const adminInviteAdminData = (await adminInviteAdmin.json()).data;
+    fixtures.adminInviteIds.push(adminInviteAdminData.id);
+    const adminInviteAdminToken = new URL(adminInviteAdminData.inviteUrl).searchParams.get('token');
+    const acceptedAdminByAdminResponse = await api('/api/admin/team/invites/accept', {
+      method: 'POST', origin: appOrigin,
+      body: { token: adminInviteAdminToken, username: `adminby_${tag}`, password: 'SkillTree2026' },
+    });
+    assert.equal(acceptedAdminByAdminResponse.status, 201);
+    const acceptedAdminByAdmin = (await acceptedAdminByAdminResponse.json()).data;
+    assert.equal(acceptedAdminByAdmin.role, 'admin');
+    fixtures.inviteAdminIds.push(acceptedAdminByAdmin.adminId);
+    const addedAdminLogin = await api('/api/admin/auth/login', {
+      method: 'POST', origin: appOrigin,
+      body: { username: `adminby_${tag}`, password: 'SkillTree2026' },
+    });
+    const addedAdminCookie = cookieFrom(addedAdminLogin, 'admin_sid');
+    const inviteByAddedAdmin = await api('/api/admin/team/invites', {
+      method: 'POST', cookie: addedAdminCookie, origin: appOrigin,
+      body: { email: `writer-by-deleted-admin-${tag}@example.test`, role: 'writer' },
+    });
+    assert.equal(inviteByAddedAdmin.status, 201);
+    const inviteByAddedAdminData = (await inviteByAddedAdmin.json()).data;
+    fixtures.adminInviteIds.push(inviteByAddedAdminData.id);
+    const inviteByAddedAdminToken = new URL(inviteByAddedAdminData.inviteUrl).searchParams.get('token');
+
+    const adminCannotDeleteAdmin = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'DELETE', cookie: editorCookie, origin: appOrigin,
+    });
+    assert.equal(adminCannotDeleteAdmin.status, 403);
+    assert.equal((await adminCannotDeleteAdmin.json()).error.code, 'ADMIN_TEAM_WRITER_ONLY');
 
     const adminCannotEditAdmin = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
       method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { role: 'writer' },
@@ -1710,6 +1739,9 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal((await api(`/api/admin/team/${fixtures.adminId}`, {
       method: 'PATCH', cookie: writerCookie, origin: appOrigin, body: { disabled: true },
     })).status, 403);
+    assert.equal((await api(`/api/admin/team/${fixtures.adminId}`, {
+      method: 'DELETE', cookie: writerCookie, origin: appOrigin,
+    })).status, 403);
 
     const revokeEmail = `revoke-${tag}@example.test`;
     const revocable = await api('/api/admin/team/invites', {
@@ -1736,11 +1768,21 @@ test('Skill Tree API integration contract', async (t) => {
     });
     assert.equal(ownerRoleChange.status, 400);
     assert.equal((await ownerRoleChange.json()).error.fields.account, '最高權限管理員帳號不能修改');
+    const ownerDelete = await api(`/api/admin/team/${fixtures.ownerId}`, {
+      method: 'DELETE', cookie: editorCookie, origin: appOrigin,
+    });
+    assert.equal(ownerDelete.status, 400);
+    assert.equal((await ownerDelete.json()).error.fields.account, '最高權限管理員帳號不能刪除');
 
     const selfRoleChange = await api(`/api/admin/team/${fixtures.adminId}`, {
       method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { role: 'writer' },
     });
     assert.equal(selfRoleChange.status, 400);
+    const selfDelete = await api(`/api/admin/team/${fixtures.adminId}`, {
+      method: 'DELETE', cookie: editorCookie, origin: appOrigin,
+    });
+    assert.equal(selfDelete.status, 400);
+    assert.equal((await selfDelete.json()).error.fields.account, '目前登入的管理員不能刪除自己的帳號');
 
     const adminDisabled = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
       method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { disabled: true },
@@ -1763,6 +1805,31 @@ test('Skill Tree API integration contract', async (t) => {
     });
     assert.equal(adminCannotDisableAdmin.status, 403);
     assert.equal((await adminCannotDisableAdmin.json()).error.code, 'ADMIN_TEAM_WRITER_ONLY');
+
+    const ownerDemotedWriter = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { role: 'writer' },
+    });
+    assert.equal(ownerDemotedWriter.status, 200);
+    const deletedWriterLogin = await api('/api/admin/auth/login', {
+      method: 'POST', origin: appOrigin,
+      body: { username: `invited_${tag}`, password: 'SkillTree2026' },
+    });
+    const deletedWriterCookie = cookieFrom(deletedWriterLogin, 'admin_sid');
+    const deletedWriter = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'DELETE', cookie: editorCookie, origin: appOrigin,
+    });
+    assert.equal(deletedWriter.status, 200);
+    const deletedWriterData = (await deletedWriter.json()).data;
+    assert.equal(deletedWriterData.deleted, true);
+    assert.equal(deletedWriterData.role, 'writer');
+    assert.equal((await api('/api/admin/me', { cookie: deletedWriterCookie })).status, 401);
+
+    const deletedAdmin = await api(`/api/admin/team/${acceptedAdminByAdmin.adminId}`, {
+      method: 'DELETE', cookie: ownerCookie, origin: appOrigin,
+    });
+    assert.equal(deletedAdmin.status, 200);
+    assert.equal((await api(`/api/admin/team/invites/accept?token=${encodeURIComponent(inviteByAddedAdminToken)}`)).status, 410);
+    assert.equal((await api('/api/admin/me', { cookie: addedAdminCookie })).status, 401);
 
     const disabled = await api(`/api/admin/team/${fixtures.adminId}`, {
       method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { disabled: true },
