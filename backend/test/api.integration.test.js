@@ -1542,7 +1542,11 @@ test('Skill Tree API integration contract', async (t) => {
       body: { username: admin.username, password },
     });
     const editorCookie = cookieFrom(editorLogin, 'admin_sid');
-    assert.equal((await api('/api/admin/team', { cookie: editorCookie })).status, 403);
+    const editorTeam = await api('/api/admin/team', { cookie: editorCookie });
+    assert.equal(editorTeam.status, 200);
+    const editorTeamData = (await editorTeam.json()).data;
+    assert.ok(editorTeamData.some((account) => account.id === fixtures.ownerId && account.role === 'owner'));
+    assert.ok(editorTeamData.some((account) => account.id === fixtures.adminId && account.role === 'admin'));
 
     const ownerLogin = await api('/api/admin/auth/login', {
       method: 'POST', origin: appOrigin,
@@ -1640,7 +1644,14 @@ test('Skill Tree API integration contract', async (t) => {
       method: 'POST', cookie: editorCookie, origin: appOrigin,
       body: { email: `admin-by-admin-${tag}@example.test`, role: 'admin' },
     });
-    assert.equal(adminInviteAdmin.status, 400);
+    assert.equal(adminInviteAdmin.status, 201);
+    fixtures.adminInviteIds.push((await adminInviteAdmin.json()).data.id);
+
+    const adminCannotEditAdmin = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { role: 'writer' },
+    });
+    assert.equal(adminCannotEditAdmin.status, 403);
+    assert.equal((await adminCannotEditAdmin.json()).error.code, 'ADMIN_TEAM_WRITER_ONLY');
 
     const roleChange = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
       method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { role: 'writer' },
@@ -1695,6 +1706,10 @@ test('Skill Tree API integration contract', async (t) => {
     assert.equal((await writerUnpublishQuestion.json()).error.code, 'ADMIN_QUESTION_STATUS_REQUIRED');
     assert.equal((await api('/api/admin/members', { cookie: writerCookie })).status, 403);
     assert.equal((await api('/api/admin/team/invites', { cookie: writerCookie })).status, 403);
+    assert.equal((await api('/api/admin/team', { cookie: writerCookie })).status, 403);
+    assert.equal((await api(`/api/admin/team/${fixtures.adminId}`, {
+      method: 'PATCH', cookie: writerCookie, origin: appOrigin, body: { disabled: true },
+    })).status, 403);
 
     const revokeEmail = `revoke-${tag}@example.test`;
     const revocable = await api('/api/admin/team/invites', {
@@ -1715,6 +1730,39 @@ test('Skill Tree API integration contract', async (t) => {
       method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { role: 'owner' },
     });
     assert.equal(invalidRoleChange.status, 400);
+
+    const ownerRoleChange = await api(`/api/admin/team/${fixtures.ownerId}`, {
+      method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { role: 'writer' },
+    });
+    assert.equal(ownerRoleChange.status, 400);
+    assert.equal((await ownerRoleChange.json()).error.fields.account, '最高權限管理員帳號不能修改');
+
+    const selfRoleChange = await api(`/api/admin/team/${fixtures.adminId}`, {
+      method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { role: 'writer' },
+    });
+    assert.equal(selfRoleChange.status, 400);
+
+    const adminDisabled = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { disabled: true },
+    });
+    assert.equal(adminDisabled.status, 200);
+    assert.ok((await adminDisabled.json()).data.disabledAt);
+    const adminEnabled = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { disabled: false },
+    });
+    assert.equal(adminEnabled.status, 200);
+    assert.equal((await adminEnabled.json()).data.disabledAt, null);
+
+    const ownerPromotedAdmin = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { role: 'admin' },
+    });
+    assert.equal(ownerPromotedAdmin.status, 200);
+    assert.equal((await ownerPromotedAdmin.json()).data.role, 'admin');
+    const adminCannotDisableAdmin = await api(`/api/admin/team/${acceptedAdmin.adminId}`, {
+      method: 'PATCH', cookie: editorCookie, origin: appOrigin, body: { disabled: true },
+    });
+    assert.equal(adminCannotDisableAdmin.status, 403);
+    assert.equal((await adminCannotDisableAdmin.json()).error.code, 'ADMIN_TEAM_WRITER_ONLY');
 
     const disabled = await api(`/api/admin/team/${fixtures.adminId}`, {
       method: 'PATCH', cookie: ownerCookie, origin: appOrigin, body: { disabled: true },
