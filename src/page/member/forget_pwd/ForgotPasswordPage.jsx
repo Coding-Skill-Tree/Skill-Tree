@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { FORGOT_TEXT } from "./data/authContent.js";
 import { normalizeEmail, validateEmail } from "../../auth/utils/validators.js";
+import { startCooldown } from "../../auth/utils/resendCooldown.js";
 import { ApiRequestError } from "../../../services/api.js";
 import { requestPasswordReset } from "../../../services/memberAuth.js";
 import AuthLayout from "../../auth/components/AuthLayout.jsx";
@@ -44,6 +45,7 @@ function ForgotPasswordPage() {
       if (result?.accepted !== true) {
         throw new Error("Forgot-password response does not match the API contract");
       }
+      startCooldown(normalizeEmail(email));
       setSentOpen(true);
     } catch (error) {
       if (error instanceof ApiRequestError && error.status < 500) {

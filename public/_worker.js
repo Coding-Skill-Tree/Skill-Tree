@@ -1,3 +1,12 @@
+const APP_ROUTES = [
+  /^\/$/u,
+  /^\/(?:skilltree|profile|login|register|onboarding|forgot-password|reset-password|skillmap|demo|quizs|dashboard)$/u,
+  /^\/admin(?:\/.*)?$/u,
+  /^\/materials\/[^/]+$/u,
+  /^\/learn\/[^/]+$/u,
+  /^\/quiz\/attempts\/[^/]+(?:\/result)?$/u,
+];
+
 const DEFAULT_API_ORIGIN = 'https://skill-tree-production-api.zxc555432.workers.dev';
 
 export default {
@@ -19,6 +28,15 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    if (response.status !== 200 || !response.headers.get('content-type')?.includes('text/html')) {
+      return response;
+    }
+    if (APP_ROUTES.some((route) => route.test(incoming.pathname))) return response;
+    return new Response(response.body, {
+      status: 404,
+      statusText: 'Not Found',
+      headers: response.headers,
+    });
   },
 };

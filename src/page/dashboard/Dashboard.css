@@ -1,11 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=DotGothic16&display=swap");
-
 /* Dashboard shell and card styles. */
+
+.dashboard-bg {
+  min-height: 100vh;
+  isolation: isolate;
+  background-color: var(--color-bg);
+}
+
+.dashboard-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)),
+    url("../../assets/dashboard-forest.png") center / cover no-repeat;
+}
+
 .dashboard {
-  --dashboard-pixel-font: "Silkscreen", "Noto Sans TC", system-ui, sans-serif;
-  --dashboard-pixel-font-v2: "DotGothic16";
-  --dashboard-lime: #b3e77c;
+  --dashboard-pixel-font: var(--font-pixel);
+  --dashboard-pixel-font-v2: var(--font-cubic);
   --dashboard-mint: #6ee7b7;
   --dashboard-gold: #facc15;
   --dashboard-card: #1a201e;
@@ -14,12 +27,11 @@
   --dashboard-shadow: #100d15;
   --dashboard-content-width: 1100px;
   --dashboard-gutter: clamp(24px, 3vw, 36px);
-
   display: grid;
   min-height: 100vh;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   color: var(--color-text);
-  background: var(--color-bg);
+  background: transparent;
 }
 
 .dashboard-layout {

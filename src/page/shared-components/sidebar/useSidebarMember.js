@@ -3,9 +3,9 @@ import { useMember } from "../memberContext.js";
 import { useMemberXp } from "./useMemberXp.js";
 
 
-export function useSidebarMember() {
+export function useSidebarMember(options) {
   const { user } = useMember();
-  const stats = useMemberXp();
+  const stats = useMemberXp(options);
 
   return {
     user,

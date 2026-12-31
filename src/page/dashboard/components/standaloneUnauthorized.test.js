@@ -42,6 +42,12 @@ test("Dashboard cards report standalone 401s only while mounted", async (t) => {
       if (sources.has(context.parentURL)) {
         if (specifier === "react") return { url: reactStub, shortCircuit: true };
         if (specifier.endsWith(".css")) return { url: emptyCss, shortCircuit: true };
+        if (specifier.endsWith(".png")) {
+          return { url: "data:text/javascript,export%20default%20''", shortCircuit: true };
+        }
+      }
+      if (/\.(?:png|jpe?g|svg|woff2?|ttf)$/u.test(specifier)) {
+        return { url: "data:text/javascript,export%20default%20%22%22", shortCircuit: true };
       }
       return next(specifier, context);
     },

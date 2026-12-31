@@ -9,9 +9,7 @@ import AuthLayout from "../../auth/components/AuthLayout.jsx";
 import AuthCard from "../../auth/components/AuthCard/AuthCard.jsx";
 import TextField from "../../auth/components/fields/TextField.jsx";
 import FloatingNotice from "../../auth/components/FloatingNotice/FloatingNotice.jsx";
-
-// 與後端 forgot-password 的 60 秒重發間隔一致：進頁面（剛寄出驗證碼）後倒數，歸零才開放重新申請。
-const RESEND_COOLDOWN_SECONDS = 60;
+import { remainingSeconds } from "../../auth/utils/resendCooldown.js";
 
 function ResetPasswordPage() {
   const location = useLocation();
@@ -25,7 +23,7 @@ function ResetPasswordPage() {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [codeError, setCodeError] = useState("");
-  const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SECONDS);
+  const [cooldown, setCooldown] = useState(remainingSeconds);
   const [notice, setNotice] = useState(null);
   const codeRef = useRef(null);
   const passwordRef = useRef(null);
@@ -39,11 +37,11 @@ function ResetPasswordPage() {
   const confirmError = validateConfirm(password, confirm);
   const fieldsDisabled = sending;
 
+  // 每秒用「可重寄時間點 − 現在」重算；沒申請過就是 0，直接顯示重新申請
   useEffect(() => {
-    if (cooldown <= 0) return undefined;
-    const timer = setTimeout(() => setCooldown((seconds) => seconds - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [cooldown]);
+    const timer = setInterval(() => setCooldown(remainingSeconds()), 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   async function handleSubmit(event) {
     event.preventDefault();

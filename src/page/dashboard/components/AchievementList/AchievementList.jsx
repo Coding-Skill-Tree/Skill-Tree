@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { loadDashboardData, readDashboardData } from "../../service/dashboardCache.js";
+import { notifyMemberStateUpdated } from "../../../../services/memberStateEvents.js";
 import { ApiRequestError } from "../../../../services/api.js";
 import { getMemberAchievements } from "../../service/achievementService.js";
 import firstSteps from "../../../../assets/初次啟程.png";
@@ -61,10 +63,11 @@ function normalizeAchievements(response) {
   return response.items;
 }
 
-const AchievementList = ({ onUnauthorized }) => {
-  const [achievements, setAchievements] = useState(null);
+const AchievementList = ({ onUnauthorized, memberId, revision }) => {
+  const cached = readDashboardData(memberId, "achievements");
+  const [achievements, setAchievements] = useState(cached?.items ?? null);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(cached === undefined);
   const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
@@ -82,18 +85,28 @@ const AchievementList = ({ onUnauthorized }) => {
     }
 
     async function loadAchievements({ background = false } = {}) {
+      const cachedAchievements = readDashboardData(memberId, "achievements");
       if (!background) {
-        setIsLoading(true);
+        setIsLoading(cachedAchievements === undefined);
         setErrorMessage("");
-        setAchievements(null);
       }
       try {
-        const response = await getMemberAchievements();
-        const items = normalizeAchievements(response);
+        const { items, hasPendingXp } = await loadDashboardData(
+          memberId,
+          "achievements",
+          async () => {
+            const response = await getMemberAchievements();
+            return { items: normalizeAchievements(response), hasPendingXp: response.hasPendingXp };
+          },
+          { force: background },
+        );
         if (!isMounted) return;
         setAchievements(items);
-        if (response.hasPendingXp && items.some((item) => item.status === "locked")) {
+        if (hasPendingXp) {
           scheduleRefresh();
+        }
+        if (background && !hasPendingXp && memberId != null) {
+          notifyMemberStateUpdated();
         }
       } catch (error) {
         if (!isMounted) return;
@@ -103,6 +116,10 @@ const AchievementList = ({ onUnauthorized }) => {
         }
         if (background) {
           scheduleRefresh();
+          return;
+        }
+        if (cachedAchievements !== undefined) {
+          if (cachedAchievements.hasPendingXp) scheduleRefresh();
           return;
         }
         setErrorMessage("成就資料暫時無法載入，請稍後重試。");
@@ -116,7 +133,7 @@ const AchievementList = ({ onUnauthorized }) => {
       isMounted = false;
       if (refreshTimer !== undefined) clearTimeout(refreshTimer);
     };
-  }, [reloadCount, onUnauthorized]);
+  }, [reloadCount, onUnauthorized, memberId, revision]);
 
   const hasAchievements =
     !isLoading && !errorMessage && achievements?.length > 0;

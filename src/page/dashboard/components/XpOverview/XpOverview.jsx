@@ -2,21 +2,24 @@ import { useEffect, useState } from "react";
 import { ApiRequestError } from "../../../../services/api.js";
 import "./XpOverview.css";
 import { getMemberXp } from "../../service/memberXpService.js";
+import { loadDashboardData, readDashboardData } from "../../service/dashboardCache.js";
 
-const XpOverview = ({ onUnauthorized }) => {
-  const [totalXp, setTotalXp] = useState(null);
+const XpOverview = ({ onUnauthorized, memberId, revision }) => {
+  const cachedXp = readDashboardData(memberId, "xp");
+  const [totalXp, setTotalXp] = useState(cachedXp ?? null);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(cachedXp === undefined);
   const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
 
-    async function loadXp() {
-      setIsLoading(true);
+    async function loadXp(force = false) {
+      const cached = readDashboardData(memberId, "xp");
+      setIsLoading(cached === undefined);
       setErrorMessage("");
       try {
-        const currentXp = await getMemberXp();
+        const currentXp = await loadDashboardData(memberId, "xp", getMemberXp, { force });
         if (isMounted) setTotalXp(currentXp);
       } catch (error) {
         if (!isMounted) return;
@@ -24,14 +27,16 @@ const XpOverview = ({ onUnauthorized }) => {
           onUnauthorized();
           return;
         }
-        setErrorMessage("XP 資料暫時無法載入，請稍後重試。");
+        if (cached === undefined) {
+          setErrorMessage("XP 資料暫時無法載入，請稍後重試。");
+        }
       } finally {
         if (isMounted) setIsLoading(false);
       }
     }
 
     function handleXpUpdate() {
-      void loadXp();
+      void loadXp(true);
     }
 
     void loadXp();
@@ -40,7 +45,7 @@ const XpOverview = ({ onUnauthorized }) => {
       isMounted = false;
       window.removeEventListener("xp-updated", handleXpUpdate);
     };
-  }, [reloadCount, onUnauthorized]);
+  }, [reloadCount, onUnauthorized, memberId, revision]);
 
   return (
     <article className="summary-card">

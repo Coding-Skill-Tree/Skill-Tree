@@ -11,11 +11,10 @@ import SkillProgress from "./components/SkillProgress/SkillProgress.jsx";
 import RecentActivity from "./components/RecentActivity/RecentActivity.jsx";
 import AchievementList from "./components/AchievementList/AchievementList.jsx";
 import { observeDashboardSession } from "./service/observeDashboardSession.js";
-import { subscribeToMemberStateUpdated } from "../../services/memberStateEvents.js";
 import "./Dashboard.css";
 
 export default function Dashboard() {
-  const { beginVerification, acceptVerifiedMember, invalidateSession } =
+  const { user, beginVerification, acceptVerifiedMember, invalidateSession } =
     useMember();
   const [session, setSession] = useState({ status: "checking" });
   const [attempt, setAttempt] = useState(0);
@@ -70,26 +69,21 @@ export default function Dashboard() {
     );
   }
 
+  const verifiedMemberId = session.memberId === user?.userId ? session.memberId : undefined;
   return (
     <MemberDashboard
-      key={session.memberId}
+      key={verifiedMemberId}
+      memberId={verifiedMemberId}
       onUnauthorized={handleUnauthorized}
     />
   );
 }
 
-function MemberDashboard({ onUnauthorized }) {
-  const member = useSidebarMember();
+function MemberDashboard({ memberId, onUnauthorized }) {
+  const member = useSidebarMember({ dashboardMemberId: memberId ?? null });
+  const { memberDataRevision } = useMember();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
-  const [memberStateRevision, setMemberStateRevision] = useState(0);
   const mobileNavToggleRef = useRef(null);
-  useEffect(
-    () =>
-      subscribeToMemberStateUpdated(() => {
-        setMemberStateRevision((revision) => revision + 1);
-      }),
-    [],
-  );
   const openMobileNav = () => setIsMobileNavOpen(true);
   const closeMobileNav = () => {
     setIsMobileNavOpen(false);
@@ -97,60 +91,72 @@ function MemberDashboard({ onUnauthorized }) {
   };
 
   return (
-    <div className="dashboard">
-      <Sidebar
-        activePage="dashboard"
-        {...member}
-        isMobileNavOpen={isMobileNavOpen}
-        onCloseMobileNav={closeMobileNav}
-      />
-      <div className="dashboard-layout">
-        <PageHeader
-          title="學習儀錶板"
-          eyebrow="QUEST DASHBOARD"
-          avatarSrc={member.avatar?.image ?? null}
-          onOpenMobileNav={openMobileNav}
-          mobileNavToggleRef={mobileNavToggleRef}
+    <div className="dashboard-bg">
+      <div className="dashboard">
+        <Sidebar
+          activePage="dashboard"
+          {...member}
+          isMobileNavOpen={isMobileNavOpen}
+          onCloseMobileNav={closeMobileNav}
         />
-        <main className="dashboard-main">
-          <section aria-label="經驗值">
-            <XpOverview
-              key={memberStateRevision}
-              onUnauthorized={onUnauthorized}
-            />
-          </section>
+        <div className="dashboard-layout">
+          <PageHeader
+            title="學習儀錶板"
+            eyebrow="QUEST DASHBOARD"
+            avatarSrc={member.avatar?.image ?? null}
+            onOpenMobileNav={openMobileNav}
+            mobileNavToggleRef={mobileNavToggleRef}
+          />
+          {memberId != null && (
+            <main className="dashboard-main">
+              <section aria-label="經驗值">
+                <XpOverview
+                  memberId={memberId}
+                  revision={memberDataRevision}
+                  onUnauthorized={onUnauthorized}
+                />
+              </section>
 
-          <section aria-label="等級進度">
-            <LevelOverview
-              key={memberStateRevision}
-              onUnauthorized={onUnauthorized}
-            />
-          </section>
-          <section
-            className="dashboard-skill-progress"
-            aria-label="技能學習進度"
-          >
-            <SkillProgress
-              key={memberStateRevision}
-              onUnauthorized={onUnauthorized}
-            />
-          </section>
-          <section
-            className="dashboard-recent-activity"
-            aria-label="近期學習紀錄"
-          >
-            <RecentActivity key={memberStateRevision} />
-          </section>
-          <section
-            className="dashboard-achievement-list"
-            aria-label="已取得成就"
-          >
-            <AchievementList
-              key={memberStateRevision}
-              onUnauthorized={onUnauthorized}
-            />
-          </section>
-        </main>
+              <section aria-label="等級進度">
+                <LevelOverview
+                  memberId={memberId}
+                  revision={memberDataRevision}
+                  onUnauthorized={onUnauthorized}
+                />
+              </section>
+              <section
+                className="dashboard-skill-progress"
+                aria-label="技能學習進度"
+              >
+                <SkillProgress
+                  memberId={memberId}
+                  revision={memberDataRevision}
+                  onUnauthorized={onUnauthorized}
+                />
+              </section>
+              <section
+                className="dashboard-recent-activity"
+                aria-label="近期學習紀錄"
+              >
+                <RecentActivity
+                  memberId={memberId}
+                  revision={memberDataRevision}
+                  onUnauthorized={onUnauthorized}
+                />
+              </section>
+              <section
+                className="dashboard-achievement-list"
+                aria-label="已取得成就"
+              >
+                <AchievementList
+                  memberId={memberId}
+                  revision={memberDataRevision}
+                  onUnauthorized={onUnauthorized}
+                />
+              </section>
+            </main>
+          )}
+        </div>
       </div>
     </div>
   );

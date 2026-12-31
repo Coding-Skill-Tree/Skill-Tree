@@ -3,11 +3,13 @@ import "./SkillProgress.css";
 import { Archive, CheckCircle, OpenBook } from "iconoir-react";
 import { ApiRequestError } from "../../../../services/api.js";
 import { loadSkillProgress } from "../../service/skillProgress.js";
+import { loadDashboardData, readDashboardData } from "../../service/dashboardCache.js";
 
-const SkillProgress = ({ onUnauthorized }) => {
-  const [data, setData] = useState(null);
+const SkillProgress = ({ onUnauthorized, memberId, revision }) => {
+  const cached = readDashboardData(memberId, "progress");
+  const [data, setData] = useState(cached ?? null);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(cached === undefined);
 
   const [attempt, setAttempt] = useState(0);
 
@@ -22,17 +24,22 @@ const SkillProgress = ({ onUnauthorized }) => {
     let active = true;
 
     async function load() {
+      const cachedProgress = readDashboardData(memberId, "progress");
       try {
         await Promise.resolve();
         if (!active) return;
-        const result = await loadSkillProgress();
-        if (active) setData(result);
+        const result = await loadDashboardData(memberId, "progress", loadSkillProgress);
+        if (active) {
+          setData(result);
+          setError("");
+        }
       } catch (loadError) {
         if (!active) return;
         if (loadError instanceof ApiRequestError && loadError.status === 401) {
           onUnauthorized();
           return;
         }
+        if (cachedProgress !== undefined) return;
         setError(
           loadError instanceof Error
             ? loadError.message
@@ -47,7 +54,7 @@ const SkillProgress = ({ onUnauthorized }) => {
     return () => {
       active = false;
     };
-  }, [attempt, onUnauthorized]);
+  }, [attempt, onUnauthorized, memberId, revision]);
   return (
     <article
       className="panel-card"

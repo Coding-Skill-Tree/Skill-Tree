@@ -88,7 +88,7 @@ export const LEVEL_PREVIEW = {
   title: "HTML 學習地圖",
   goal: "能夠獨立撰寫具有正確結構、語意及表單功能的網頁。",
   stats: [
-    { value: "Lv. 3", label: "目前等級" },
+    { value: "Lv. 2", label: "目前等級" },
     { value: "2 / 20", label: "已完成節點", desktopOnly: true },
     { value: "200 XP", label: "總獲得經驗", tone: "primary" },
     { value: "10%", label: "學習進度", tone: "accent", desktopOnly: true },
@@ -117,8 +117,8 @@ export const REWARDS = {
     description: "通過關卡能獲得 XP，累積你的前端戰力。",
   },
   level: {
-    value: "Lv. 3",
-    note: { mobile: "累積 XP 自動升級與解鎖徽章", desktop: "距離 Lv.4 還差 50%" },
+    value: "Lv. 2",
+    note: { mobile: "累積 XP 自動升級與解鎖徽章", desktop: "距離 Lv.3 還差 50%" },
     percent: 50,
     achievements: [
       { name: "初次啟程", description: "累積獲得 100 XP", id: "first-steps" },

@@ -3,6 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import { invalidateMemberXpRequest } from "../../services/api.js";
 import { getMe } from "../../services/memberAuth.js";
 import { subscribeToMemberStateUpdated } from "../../services/memberStateEvents.js";
+import { invalidateDashboardCache, setDashboardCacheOwner } from "../dashboard/service/dashboardCache.js";
 import { ROUTES } from "./memberShellContent.js";
 import PageStatus from "./PageStatus/PageStatus.jsx";
 import { MemberContext } from "./memberContext.js";
@@ -35,6 +36,7 @@ export default function RequireMember({ children }) {
     if (outcome.redirect) {
       beginVerification();
       currentMember.current = null;
+      setDashboardCacheOwner(null);
       setCachedMember(null);
       setCachedXp(undefined);
       invalidateMemberXpRequest();
@@ -53,6 +55,7 @@ export default function RequireMember({ children }) {
       invalidateMemberXpRequest();
     }
     currentMember.current = outcome.user;
+    setDashboardCacheOwner(outcome.user.userId);
     setCachedMember(outcome.user);
     setUser(outcome.user);
     setStatus("ready");
@@ -91,7 +94,10 @@ export default function RequireMember({ children }) {
       if (document.visibilityState === "visible") refreshMemberData();
     }
 
-    const unsubscribe = subscribeToMemberStateUpdated(refreshMemberData);
+    const unsubscribe = subscribeToMemberStateUpdated(() => {
+      invalidateDashboardCache();
+      refreshMemberData();
+    });
     document.addEventListener("visibilitychange", refreshWhenVisible);
     return () => {
       document.removeEventListener("visibilitychange", refreshWhenVisible);
