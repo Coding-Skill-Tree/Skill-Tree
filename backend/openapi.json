@@ -1562,7 +1562,7 @@
         ],
         "summary": "列出組員帳號",
         "operationId": "listAdminTeam",
-        "description": "僅組員管理員可讀取；不回傳密碼雜湊或會員資料。",
+        "description": "owner 與 admin 可讀取全部組員；不回傳密碼雜湊或會員資料。",
         "security": [
           {
             "adminSession": []
@@ -1663,7 +1663,7 @@
         ],
         "summary": "更新組員角色或帳號狀態",
         "operationId": "updateAdminTeamAccount",
-        "description": "僅組員管理員可操作。角色可設定為 admin 或 writer；停用會撤銷該帳號的現有管理員 session。",
+        "description": "owner 可操作其他非 owner 組員；admin 只能操作 writer。最高權限帳號與登入中的管理員帳號不可修改。停用會撤銷該帳號的現有管理員 session。",
         "security": [
           {
             "adminSession": []
@@ -3061,7 +3061,7 @@
               "admin",
               "writer"
             ],
-            "description": "owner 是完整管理權限帳號；admin 可編輯題庫與題目狀態、管理會員並邀請 writer；writer 可編輯題目內容，但不能修改題目狀態或管理會員。"
+            "description": "owner 是不可修改的最高權限帳號；owner 可查看並管理所有其他組員。admin 可查看所有組員、邀請 admin 或 writer，但只能管理 writer。admin 可編輯題庫與題目狀態、管理會員；writer 可編輯題目內容，但不能修改題目狀態或管理會員及組員。"
           }
         }
       },
