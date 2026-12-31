@@ -14,6 +14,7 @@ import { getQuizAvailability } from "../services/question-bank.js";
 import { enqueueSkillFirstPassXpEvent } from "../services/xp-outbox.js";
 import { runXpOutboxBatch } from "../services/xp-worker.js";
 import { getQuizAttemptXpStatus } from "../services/xp-service.js";
+import { createNotification } from "../services/notification-service.js";
 
 export const quizzesRouter = Router();
 
@@ -785,6 +786,15 @@ quizzesRouter.post(
             userId,
             skillId: completedAttempt.skillId,
           });
+          for (const skill of newlyUnlockedSkills) {
+            await createNotification(client, {
+              userId,
+              type: "skill_unlocked",
+              eventKey: `${completedAttempt.attemptId}:${skill.skillId}`,
+              title: "技能解鎖",
+              message: `已解鎖技能：${skill.title}`,
+            });
+          }
           const event = await enqueueSkillFirstPassXpEvent(client, {
             userId,
             skillId: completedAttempt.skillId,

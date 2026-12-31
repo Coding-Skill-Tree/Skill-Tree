@@ -1,3 +1,5 @@
+import { createNotification } from './notification-service.js';
+
 const VALID_SOURCE_TYPES = new Set(['xp_ledger', 'skill_completion']);
 
 function validateMemberId(userId) {
@@ -29,6 +31,23 @@ export async function grantEligibleAchievements(database, { userId, sourceType, 
      RETURNING achievement_id AS "achievementId", earned_at AS "earnedAt"`,
     [userId, sourceType, sourceId],
   );
+
+  if (result.rows.length > 0) {
+    const achievementIds = result.rows.map((row) => row.achievementId);
+    const { rows: achievements } = await database.query(
+      'SELECT id, name, description FROM achievements WHERE id = ANY($1::varchar[])',
+      [achievementIds],
+    );
+    for (const achievement of achievements) {
+      await createNotification(database, {
+        userId,
+        type: 'achievement_earned',
+        eventKey: achievement.id,
+        title: '成就獲得',
+        message: `${achievement.name}：${achievement.description}`,
+      });
+    }
+  }
 
   return result.rows;
 }

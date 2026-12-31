@@ -92,12 +92,34 @@ GRANT SELECT (event_id, user_id, status, source_type, source_id, event_type, amo
   (event_id, user_id, source_type, source_id, event_type, amount, payload)
   ON TABLE xp_outbox TO skill_tree_runtime;
 
+-- Member notifications.
+GRANT SELECT (
+  id, user_id, type, event_key, title, message,
+  created_at, read_at, cleared_at
+) ON TABLE public.member_notifications
+  TO skill_tree_runtime, skill_tree_xp_worker;
+
+GRANT INSERT (
+  id, user_id, type, event_key, title, message
+) ON TABLE public.member_notifications
+  TO skill_tree_runtime, skill_tree_xp_worker;
+
+GRANT UPDATE (read_at, cleared_at)
+  ON TABLE public.member_notifications
+  TO skill_tree_runtime;
+
 -- Dedicated least-privilege credential for the D XP Outbox worker.
 GRANT SELECT ON TABLE xp_outbox TO skill_tree_xp_worker;
 GRANT UPDATE (
   status, attempts, available_at, processed_at, amount, last_error,
   last_error_code, last_failed_at, terminal_at, lease_token, lease_expires_at
 ) ON TABLE xp_outbox TO skill_tree_xp_worker;
+GRANT SELECT (user_id, level)
+  ON TABLE member_profiles TO skill_tree_xp_worker;
+GRANT INSERT (user_id, level, updated_at)
+  ON TABLE member_profiles TO skill_tree_xp_worker;
+GRANT UPDATE (level, updated_at)
+  ON TABLE member_profiles TO skill_tree_xp_worker;
 GRANT SELECT ON TABLE xp_ledger TO skill_tree_xp_worker;
 GRANT INSERT (event_id, user_id, amount, reason) ON TABLE xp_ledger TO skill_tree_xp_worker;
 GRANT SELECT ON TABLE skill_catalog_node_types TO skill_tree_xp_worker;
@@ -112,8 +134,9 @@ GRANT SELECT ON TABLE user_learning_activity_history TO skill_tree_runtime;
 GRANT SELECT (name, applied_at) ON TABLE schema_migrations TO skill_tree_runtime;
 
 -- Achievement evaluation and member achievement lookup.
-GRANT SELECT (id, active, criterion_type, threshold, rule_version)
-  ON TABLE public.achievements TO skill_tree_xp_worker;
+GRANT SELECT (
+  id, active, name, description, criterion_type, threshold, rule_version
+) ON TABLE public.achievements TO skill_tree_xp_worker;
 GRANT SELECT (id, name, description, criterion_type, threshold, display_order, rule_version, active)
   ON TABLE public.achievements TO skill_tree_runtime;
 GRANT SELECT (user_id, achievement_id, earned_at),
