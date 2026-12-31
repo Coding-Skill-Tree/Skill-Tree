@@ -6,26 +6,29 @@ import {
   hasLeveledUp,
 } from "../../service/levelService.js";
 import { getMemberXp } from "../../service/memberXpService.js";
+import { loadDashboardData, readDashboardData } from "../../service/dashboardCache.js";
 
-const LevelOverview = ({ onUnauthorized }) => {
+const LevelOverview = ({ onUnauthorized, memberId, revision }) => {
   //========升級通知關閉控制=========
   const [isVisible, setIsVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [levelUpCount, setLevelUpCount] = useState(0);
-  const [totalXp, setTotalXp] = useState(null);
+  const cachedXp = readDashboardData(memberId, "xp");
+  const [totalXp, setTotalXp] = useState(cachedXp ?? null);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(cachedXp === undefined);
   const [reloadCount, setReloadCount] = useState(0);
   const previousXp = useRef(null);
 
   useEffect(() => {
     let isMounted = true;
 
-    async function loadXp() {
-      setIsLoading(true);
+    async function loadXp(force = false) {
+      const cached = readDashboardData(memberId, "xp");
+      setIsLoading(cached === undefined);
       setErrorMessage("");
       try {
-        const currentXp = await getMemberXp();
+        const currentXp = await loadDashboardData(memberId, "xp", getMemberXp, { force });
         if (!isMounted) return;
         if (previousXp.current !== null && hasLeveledUp(previousXp.current, currentXp)) {
           setLevelUpCount((count) => count + 1);
@@ -40,14 +43,16 @@ const LevelOverview = ({ onUnauthorized }) => {
           onUnauthorized();
           return;
         }
-        setErrorMessage("等級資料暫時無法載入，請稍後重試。");
+        if (cached === undefined) {
+          setErrorMessage("等級資料暫時無法載入，請稍後重試。");
+        }
       } finally {
         if (isMounted) setIsLoading(false);
       }
     }
 
     function handleXpUpdate() {
-      void loadXp();
+      void loadXp(true);
     }
 
     void loadXp();
@@ -56,7 +61,7 @@ const LevelOverview = ({ onUnauthorized }) => {
       isMounted = false;
       window.removeEventListener("xp-updated", handleXpUpdate);
     };
-  }, [reloadCount, onUnauthorized]);
+  }, [reloadCount, onUnauthorized, memberId, revision]);
 
   if (errorMessage) {
     return (

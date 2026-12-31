@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import "./RecentActivity.css";
 import { getMemberLearningHistory } from "../../../../services/progress.js";
+import { ApiRequestError } from "../../../../services/api.js";
+import { loadDashboardData, readDashboardData } from "../../service/dashboardCache.js";
 import emptyIcon from "../../../../assets/empty-icon.png";
 
 function normalizeHistoryItems(response) {
@@ -34,30 +36,39 @@ function formatActivityDate(value) {
   );
 }
 
-const RecentActivity = () => {
+const RecentActivity = ({ memberId, revision, onUnauthorized } = {}) => {
+  const cached = readDashboardData(memberId, "history");
   // 保存學習紀錄的查詢
-  const [data, setData] = useState([]);
+  const [data, setData] = useState(cached ?? []);
   // 保存錯誤訊息
   const [errorMsg, setErrorMsg] = useState("");
   // 紀錄Loading 狀態
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(cached === undefined);
 
   useEffect(() => {
     let isMounted = true;
 
     async function getLearningRecords() {
-      setLoading(true);
+      const cachedHistory = readDashboardData(memberId, "history");
+      setLoading(cachedHistory === undefined);
 
       try {
-        const response = await getMemberLearningHistory();
+        const items = await loadDashboardData(memberId, "history", async () =>
+          normalizeHistoryItems(await getMemberLearningHistory()),
+        );
 
         if (!isMounted) return;
 
-        setData(normalizeHistoryItems(response));
+        setData(items);
         setErrorMsg("");
       } catch (err) {
         if (!isMounted) return;
 
+        if (err instanceof ApiRequestError && err.status === 401 && onUnauthorized) {
+          onUnauthorized();
+          return;
+        }
+        if (cachedHistory !== undefined) return;
         console.error("取得資料失敗：", err.message);
         setErrorMsg("取得資料失敗");
         setData([]);
@@ -73,7 +84,7 @@ const RecentActivity = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [memberId, revision, onUnauthorized]);
 
   return (
     <article className="panel-card activity-panel">
