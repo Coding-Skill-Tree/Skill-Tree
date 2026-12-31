@@ -1731,6 +1731,104 @@
             "$ref": "#/components/responses/UnexpectedError"
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "Admin Auth"
+        ],
+        "summary": "永久刪除組員帳號",
+        "operationId": "deleteAdminTeamAccount",
+        "description": "owner 可永久刪除其他管理員或作家；admin 僅能永久刪除 writer。最高權限帳號與登入中的管理員帳號不可刪除。刪除會撤銷 session、取消未接受邀請並保留稽核紀錄。",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "組員帳號已永久刪除",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "deleted",
+                        "id",
+                        "username",
+                        "role",
+                        "revokedInvites"
+                      ],
+                      "properties": {
+                        "deleted": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[1-9][0-9]*$"
+                        },
+                        "username": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "admin",
+                            "writer"
+                          ]
+                        },
+                        "revokedInvites": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/AdminUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenRequest"
+          },
+          "404": {
+            "description": "找不到組員帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyAttempts"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
       }
     },
     "/api/skills/{skillId}/quiz-availability": {
