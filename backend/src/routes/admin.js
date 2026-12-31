@@ -391,6 +391,60 @@ adminRouter.patch('/team/:id', requireMemberManager, async (request, response, n
   }
 });
 
+adminRouter.delete('/team/:id', requireMemberManager, async (request, response, next) => {
+  const accountId = parseTeamAccountId(request.params.id);
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const currentResult = await client.query(
+      `SELECT id::text AS id, username, role
+       FROM admin_accounts WHERE id = $1 FOR UPDATE`,
+      [accountId],
+    );
+    const current = currentResult.rows[0];
+    if (!current) throw new HttpError(404, 'TEAM_ACCOUNT_NOT_FOUND', '找不到這位組員');
+    if (current.id === String(request.admin.id)) {
+      throw validationError({ account: '目前登入的管理員不能刪除自己的帳號' });
+    }
+    if (current.role === 'owner') {
+      throw validationError({ account: '最高權限管理員帳號不能刪除' });
+    }
+    if (request.admin.role === 'admin' && current.role !== 'writer') {
+      throw new HttpError(403, 'ADMIN_TEAM_WRITER_ONLY', '一般管理員只能刪除作家帳號');
+    }
+
+    const revokedInvites = await client.query(
+      `UPDATE admin_invites SET revoked_at = now()
+       WHERE created_by = $1 AND accepted_at IS NULL AND revoked_at IS NULL
+       RETURNING id`,
+      [accountId],
+    );
+    await client.query(
+      `INSERT INTO admin_audit_log(admin_id, action, target_type, target_id, metadata)
+       VALUES ($1, 'admin.delete', 'admin_account', $2, $3::jsonb)`,
+      [request.admin.id, accountId, JSON.stringify({
+        username: current.username,
+        role: current.role,
+        revokedInvites: revokedInvites.rowCount,
+      })],
+    );
+    await client.query('DELETE FROM admin_accounts WHERE id = $1', [accountId]);
+    await client.query('COMMIT');
+    sendSuccess(response, {
+      deleted: true,
+      id: current.id,
+      username: current.username,
+      role: current.role,
+      revokedInvites: revokedInvites.rowCount,
+    });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    client.release();
+  }
+});
+
 function memberNotFound() {
   return new HttpError(404, 'MEMBER_NOT_FOUND', '找不到這位會員');
 }

@@ -28,6 +28,9 @@
 .team-status { display: inline-flex; padding: 5px 9px; border: 1px solid #435535; border-radius: 999px; color: #c6f36a; font-size: 11px; }
 .team-status.is-disabled { border-color: #5a3a38; color: #f0a39b; }
 .team-action { min-height: 36px; white-space: nowrap; }
+.team-actions { display: flex; align-items: center; gap: 8px; }
+.team-action.is-danger { border-color: #673c38; color: #f09186; }
+.team-action.is-danger:hover { border-color: #9a5148; background: #34211f; color: #ffb0a6; }
 .team-owner-note,
 .team-empty,
 .team-create-note { color: var(--color-text-subtle); font-size: 13px; line-height: 1.7; }

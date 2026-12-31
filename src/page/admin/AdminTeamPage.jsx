@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   createAdminTeamInvite,
+  deleteAdminTeamAccount,
   listAdminTeam,
   listAdminTeamInvites,
   revokeAdminTeamInvite,
@@ -90,6 +91,22 @@ export default function AdminTeamPage({ admin, onLogout }) {
     }
   }
 
+  async function deleteAccount(account) {
+    if (!window.confirm(`確定要永久刪除「${account.username}」嗎？此操作會立即撤銷登入並取消其尚未接受的邀請，無法復原。`)) return;
+    setBusyId(account.id);
+    setError("");
+    setNotice("");
+    try {
+      await deleteAdminTeamAccount(account.id);
+      setAccounts((previous) => previous.filter((item) => item.id !== account.id));
+      setNotice(`已永久刪除 ${account.username} 的組員帳號。`);
+    } catch (requestError) {
+      setError(requestError.message || "永久刪除組員帳號失敗。");
+    } finally {
+      setBusyId("");
+    }
+  }
+
   async function copyInviteLink() {
     if (!inviteResult?.inviteUrl) return;
     try {
@@ -173,7 +190,7 @@ export default function AdminTeamPage({ admin, onLogout }) {
             </label>
             <small>連結有效至 {formatDateTime(inviteResult.expiresAt)}，接受後立即失效。</small>
           </div>}
-          <div className="team-role-help"><span><strong>管理員</strong>可管理玩家會員、題目與題目狀態，並邀請管理員或作家，只能管理作家帳號。</span><span><strong>作家</strong>可編輯題目內容，不能管理玩家會員、組員或題目狀態。</span><span><strong>最高權限管理員</strong>可管理所有其他組員；最高權限帳號本身不可修改或停用。</span><span>邀請連結可供組員設定帳號；郵件暫時未送達時，可複製連結轉交。</span></div>
+          <div className="team-role-help"><span><strong>管理員</strong>可管理玩家會員、題目與題目狀態，並邀請管理員或作家，只能管理或刪除作家帳號。</span><span><strong>作家</strong>可編輯題目內容，不能管理玩家會員、組員或題目狀態。</span><span><strong>最高權限管理員</strong>可管理或刪除所有其他組員；最高權限帳號本身不可修改或刪除。</span><span>永久刪除會撤銷登入並取消該組員尚未接受的邀請，操作前會再次確認。</span></div>
         </section>
 
         {canManageTeam && <section className="admin-panel team-panel" aria-busy={loading} aria-label="組員帳號清單">
@@ -194,7 +211,7 @@ export default function AdminTeamPage({ admin, onLogout }) {
                       <td>{isOwnerAccount ? <span className="team-role-owner">管理員</span> : isCurrentAccount ? <span className="team-role-owner">{roleLabels[account.role]}</span> : canEditAccount ? <select className="team-role-select" aria-label={`${account.username} 的後台角色`} value={account.role} disabled={busyId === account.id} onChange={(event) => changeRole(account, event.target.value)}><option value="admin">管理員</option><option value="writer">作家</option></select> : <span className="team-owner-note">僅最高權限可修改</span>}</td>
                       <td><span className={`team-status${disabled ? " is-disabled" : ""}`}>{disabled ? "已停用" : "使用中"}</span></td>
                       <td>{formatDate(account.createdAt)}</td>
-                      <td>{isOwnerAccount ? <span className="team-owner-note">最高權限不可修改</span> : isCurrentAccount ? <span className="team-owner-note">目前登入帳號</span> : canEditAccount ? <button className="admin-secondary-button team-action" type="button" disabled={busyId === account.id} onClick={() => toggleDisabled(account)}>{busyId === account.id ? "更新中…" : disabled ? "恢復權限" : "停用帳號"}</button> : <span className="team-owner-note">僅最高權限可修改</span>}</td>
+                      <td>{isOwnerAccount ? <span className="team-owner-note">最高權限不可修改</span> : isCurrentAccount ? <span className="team-owner-note">目前登入帳號</span> : canEditAccount ? <div className="team-actions"><button className="admin-secondary-button team-action" type="button" disabled={busyId === account.id} onClick={() => toggleDisabled(account)}>{busyId === account.id ? "更新中…" : disabled ? "恢復權限" : "停用帳號"}</button><button className="admin-secondary-button team-action is-danger" type="button" disabled={busyId === account.id} onClick={() => deleteAccount(account)}>{busyId === account.id ? "處理中…" : "永久刪除"}</button></div> : <span className="team-owner-note">僅最高權限可修改</span>}</td>
                     </tr>;
                   })}
                 </tbody>
